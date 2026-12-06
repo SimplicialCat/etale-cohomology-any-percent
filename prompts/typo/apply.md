@@ -28,3 +28,5 @@ Return JSON:
   ]
 }
 ```
+
+If the orchestrator specifies an output file path under `qa/apply/`, write this JSON to that path and reply on the board with a one-line status and the path.

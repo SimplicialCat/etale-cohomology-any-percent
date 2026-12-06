@@ -44,4 +44,4 @@ Return only JSON:
 }
 ```
 
-Return `{"findings": []}` if the range is clean. Do not edit the file.
+Return `{"findings": []}` if the range is clean. If the orchestrator specifies an output file path under `qa/raw/`, write only this JSON to that path and reply on the board with a one-line status and the path. Do not edit any `.typ` source file.

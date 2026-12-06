@@ -29,19 +29,23 @@ Only Git-tracked Typst chapter sources are eligible. Enumerate them with `git ls
 
 ## Start
 
-Give the orchestrator this prompt:
+Run in Antigravity with either:
 
 > Read `prompts/typo/START.md` and follow it.
 
-`START.md` sends it to `CONTROL.md`, which owns the review flow.
+or explicitly in Swarm mode (to open the Swarm UI directly):
+
+> `/swarm` Read `prompts/typo/START.md` and follow it.
+
+`START.md` loads the workspace skill `.agents/skills/typo-review/SKILL.md` (which authorizes Antigravity's `swarm` tool for exact per-worker model pinning) and sends the orchestrator to `CONTROL.md`, which owns the review flow.
 
 ## Models
 
-Use Codex with ChatGPT models:
+Use Antigravity Swarm workers (`swarm` tool — not `invoke_subagent` or `run_workflow`, which only support coarse model tiers) with Gemini 4 Neon models:
 
-- `allocate`, `math`, `verify-math`: **6.1 Sol (Extra high)**
-- `surface`: **6.1 Sol (High)**
-- `apply`: High for surface-only changes; Extra high if any math is involved
+- `allocate`, `math`, `verify-math`: **Gemini 4 Neon (High)**
+- `surface`: **Gemini 4 Neon (Medium)**
+- `apply`: **Gemini 4 Neon (Medium)** for surface-only changes; **Gemini 4 Neon (High)** if any math is involved
 
 ## Review flow
 
@@ -77,8 +81,8 @@ Do not edit source files during steps 1–4. Do not run a separate mechanical sp
   "new": "Pick a primitive element $alpha$ so that $L = k(alpha)$",
   "reason": "The primitive element is alpha, not the field L.",
   "confidence": "high",
-  "model": "6.1 Sol",
-  "effort": "extra-high"
+  "model": "Gemini 4 Neon",
+  "effort": "high"
 }
 ```
 

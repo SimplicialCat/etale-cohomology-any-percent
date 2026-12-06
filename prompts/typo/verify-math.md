@@ -32,4 +32,4 @@ Return only JSON:
 }
 ```
 
-Vetoed findings are removed before the GUI. Do not edit the file.
+Vetoed findings are removed before the GUI. If the orchestrator specifies an output file path under `qa/raw/`, write only this JSON to that path and reply on the board with a one-line status and the path. Do not edit any `.typ` source file.
