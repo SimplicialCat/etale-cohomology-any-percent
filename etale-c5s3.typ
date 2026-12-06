@@ -19,7 +19,7 @@
   $
     Phi: caron(H)^1_et (X, GG_m) -> Pic(X)
   $
-  Since $X$ is affine hence quasi-compact, every etale cover may be refined by a finite subcover using affine schemes. Passing to the disjoint union, we see that: 
+  Since $X$ is affine hence quasi-compact, every etale cover may be refined by a finite cover by affine schemes. Passing to the disjoint union, we see that: 
   $
     caron(H)^1_et (X, GG_m) = dirlim_(cal(U) in cal(S)) caron(H)^1_et (cal(U), GG_m)
   $
@@ -77,7 +77,7 @@
 
   - $Phi_(cal(U))$ is compatible with the direct system. 
 
-    Suppose that $Spec(tilde(A)')$ refines $Spec(A') -> Spec(A)$ as etale covers, i.e. we have etale ring maps $A -> A' -> tilde(A)'$. Given an element $u in A''$ mapping to $tilde(u) in tilde(A)''$, we need to show that the elements of $Pic(Spec(A))$ given by $u$ and $tilde(u)$ are equal. For this, suppose that $[M] in Pic(Spec(A))$ is the image of $u$. In other words, we have an isomorphism $phi: M otimes_A A' -> A'$ s.t. the canonical descent datum $eta: (M otimes_A A') otimes_A A' -> A' otimes_A (M otimes_A A')$ is given by:
+    Suppose that $Spec(tilde(A)')$ refines $Spec(A') -> Spec(A)$ as etale covers, i.e. we have etale ring maps $A -> A' -> tilde(A)'$. Given a cocycle $u in (A'')^times$ mapping to $tilde(u) in (tilde(A)'')^times$, we need to show that the elements of $Pic(Spec(A))$ given by $u$ and $tilde(u)$ are equal. For this, suppose that $[M] in Pic(Spec(A))$ is the image of $u$. In other words, we have an isomorphism $phi: M otimes_A A' -> A'$ s.t. the canonical descent datum $eta: (M otimes_A A') otimes_A A' -> A' otimes_A (M otimes_A A')$ is given by:
     $
       (M otimes_A A') otimes_A A' -->^(phi otimes id) A' otimes_A A' -->^(times u) A' otimes_A A' -->^(id otimes phi^(-1)) A' otimes_A (M otimes_A A')
     $

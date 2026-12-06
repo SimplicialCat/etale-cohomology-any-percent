@@ -43,7 +43,7 @@ Tsen's theorem describes the algebraic properties of the function field of a cur
   $
     g(arrow(y)) = Nm_(L\/K) (f(arrow(x)(arrow(y))))
   $
-  Then this is homogeneous of degree $d s$ in $n s$ variables, so by the $C_1$ property of $K$, since $d s < n s$, $g$ has a nonzero solution of $arrow(y)$ in $K$. This gives a nonzero solution of $arrow(x)$ in $L$. 
+  Then this is homogeneous of degree $d s$ in $n s$ variables, so by the $C_1$ property of $K$, since $d s < n s$, $g$ has a nonzero solution $arrow(y)$ in $K$. This gives a nonzero solution $arrow(x)$ in $L$. 
 ]
 
 #theorem(name: <tsen-theorem>)[
@@ -72,7 +72,7 @@ Tsen's theorem describes the algebraic properties of the function field of a cur
     To find a root of a homogeneous polynomial, we may first take its coefficients, which generate a finitely generated subfield of $K$ and are hence contained in a finite extension $L$ of $k(t)$. Since $L$ is $C_1$ as a finite extension of $k(t)$ by the previous lemma, we may find a nontrivial solution of this equation in $L$, hence in $K$. 
 ]
 
-We now apply Tsen's theorem to get consequences of cohomology:
+We now apply Tsen's theorem to get consequences for cohomology:
 
 #theorem(name: <tsen-thm-in-galois-cohom>)[
   Suppose that $K$ is a $C_1$ field (or in particular, any extension of an algebraically closed field $k$ of transcendence degree $1$). 
@@ -103,7 +103,7 @@ We now apply Tsen's theorem to get consequences of cohomology:
     $
     Now $H^1_#[cont] (Gal_K, (K^sep)^times) = 0$ by Hilbert 90, and $H^2_#[cont] (Gal_K, (K^sep)^times) = 0$ by @brauer-grp-of-c1-field-trivial. As such, $H^2_#[cont] (Gal_K, mu_p (K^sep)) = 0$. 
 
-    However, it does not necessarily hold that $mu_p (K^sep) cong ZZ\/p$ as $Gal_K$-modules, since $K$ might not contain all $p$-th roots of unity. For this, let $L = K(zeta_p)$ be $K$ with one (or equivalently, every) $p$-th root of unity adjoined, and consider the restriction-corestriction composition: 
+    However, it does not necessarily hold that $mu_p (K^sep) cong ZZ\/p$ as $Gal_K$-modules, since $K$ might not contain all $p$-th roots of unity. For this, let $L = K(zeta_p)$ be $K$ with a primitive $p$-th root of unity adjoined, and consider the restriction-corestriction composition: 
     $
       H^2 (Gal_K, ZZ\/p) ->^#[res] H^2 (Gal_L, ZZ\/p) ->^#[cores] H^2 (Gal_K, ZZ\/p)
     $
@@ -157,7 +157,7 @@ We now apply Tsen's theorem to get consequences of cohomology:
 
     We claim that:
     
-    - For each $0 <= j <= k$, any Galois extension $T\/F$ containing $E$, every class $beta_j in H^q (Gal(T\/F), M_j)$ may be killed upon inflation to $Gal(L\/F)$ for a sufficiently large finite Galois extension $L\/F$ containing $T$. 
+    - For each $0 <= j <= k$, for any finite Galois extension $T\/F$ containing $E$, every class $beta_j in H^q (Gal(T\/F), M_j)$ may be killed upon inflation to $Gal(L\/F)$ for a sufficiently large finite Galois extension $L\/F$ containing $T$. 
 
     The base case $j = 0$ is automatic. Suppose that we are done with the case $j-1$ and are dealing with the case $j$. Consider the exact sequence: 
     $
@@ -252,7 +252,7 @@ We now apply Tsen's theorem to get consequences of cohomology:
     $
       coInd_1^(Gal_K) (ZZ\/n) = dirlim_(L\/K #[finite Galois]) coInd_1^(Gal(L\/K)) (ZZ\/n) = dirlim_(L\/K #[finite Galois]) C(Gal(L\/K), ZZ\/n) = C(Gal_K, ZZ\/n)
     $
-    is the module of all locally constant functions $Gal_K -> ZZ\/n$ with left regular $Gal_K$-action, and is of course $n$-torsion. Furthermore, the topology on this module is discrete as can be checked from the direct limit. 
+    It is the module of all locally constant functions $Gal_K -> ZZ\/n$ with left regular $Gal_K$-action, and is of course $n$-torsion. Furthermore, the topology on this module is discrete as can be checked from the direct limit. 
     
     The quotient $R$ is thus $n$-torsion and discrete. By Shapiro's lemma, $H^(q-1)_#[cont] (Gal_K, coInd_1^(Gal_K) (ZZ\/n)) = H^q_#[cont] (Gal_K, coInd_1^(Gal_K) (ZZ\/n)) = 0$. Thus, from the exact sequence of the derived functor, we have: 
     $

@@ -53,7 +53,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
   that is simply transitive on sections on an open $U$ whenever $cal(L)(U) != emptyset$. 
 ]
 #proof[
-  We construct this sheaf action locally. Let $U = Spec(A) subset T$ be an affine open s.t. $v(U)$ is contained in an affine open $Spec(B)$ of $Y$, and $u_0 (U_0)$ is contained in an affine open $Spec(C)$ of $X$. Then on $U$, the sections $cal(L)(U)$ of lifts are exactly those lifts fitting in the following commutative diagram: 
+  We construct this sheaf action locally. Let $U = Spec(A) subset T$ be an affine open s.t. $v(U)$ is contained in an affine open $Spec(B)$ of $Y$, and $u_0 (U_0)$ is contained in an affine open $Spec(C)$ of $f^(-1)(Spec(B))$. Then on $U$, the sections $cal(L)(U)$ of lifts are exactly those lifts fitting in the following commutative diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJTcGVjKEFcXC9JKSJdLFswLDEsIlNwZWMoQSkiXSxbMSwwLCJTcGVjKEMpIl0sWzEsMSwiU3BlYyhCKSJdLFswLDIsInVfMCJdLFsyLDMsImYiXSxbMSwzLCJ2IiwyXSxbMCwxXSxbMSwyLCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XV0=
   #align(center, diagram({
     node((0, 0), [$Spec(A\/I)$])
@@ -72,7 +72,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
   $
   and $u_(1,2)^\#$ agree after reduction to $A\/I$. Thus $delta = u_2^\# - u_1^\#: C -> A$ has its image in $I$. We claim that $delta$ is a $B$-derivation. Indeed, 
   $
-    delta(f^\# (b)) = u_2^\# (f(b)) - u_1^\# (f(b)) = 0
+    delta(f^\# (b)) = u_2^\# (f^\# (b)) - u_1^\# (f^\# (b)) = 0
   $
   and: 
   $
@@ -100,7 +100,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
 ]
 
 #lemma[
-  For morphisms locally of finite presentation, smoothness is Zariski local on source. That is, for every open cover ${X_i}$ of $X$, a morphism $f: X -> Y$ locally of finite presentation is formally smooth if and only if $f|_(X_i): X_i -> Y$ is formally smooth. 
+  For morphisms locally of finite presentation, formal smoothness is Zariski local on source. That is, for every open cover ${X_i}$ of $X$, a morphism $f: X -> Y$ locally of finite presentation is formally smooth if and only if $f|_(X_i): X_i -> Y$ is formally smooth. 
 ]
 #proof[
   ($==>$) is easy, so we only prove ($<==$). For any commutative diagram: 
@@ -128,7 +128,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
     edge((0, 0), (1, 0), [$u_0$], label-side: left, "->")
     edge((0, 1), (1, 0), [$u_i$], label-side: center, "-->")
   }, crossing-fill: thm-box-curr-color()))
-  By formal smoothness of $f_i$, the dotted lift $u_i$ exists. Now $u_i: Spec(A_(f_(i,j))) ->^(u_i) X_i -> X$ lifts $u_0: Spec(A_(f_(i,j))\/I_(f_(i,j))) -> X_i$. Thus, let $cal(L)$ be the sheaf of lifts as in the previous lemma, 
+  By formal smoothness of $f_i$, the dotted lift $u_i$ exists. Now the composite $Spec(A_(f_(i,j))) ->^(u_i) X_i -> X$ lifts $u_0: Spec(A_(f_(i,j))\/I_(f_(i,j))) -> X$. Thus, let $cal(L)$ be the sheaf of lifts as in the previous lemma, 
   $
     cal(L)(Spec(A_(f_(i,j)))) != emptyset
   $
@@ -174,7 +174,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
   
   (1)($==>$) 
   #proof[
-    Since formal smoothness has been shown to be local on source, it suffices to prove that standard smooth morphisms are formally smooth. Now for $AA^d_Y -> Y$, 
+    Since formal smoothness has been shown to be local on source, by @equiv-defns-of-smooth (3) it suffices to prove that composites $X ->^j AA^d_Y -> Y$ with $j$ etale are formally smooth. Now for $AA^d_Y -> Y$, 
     // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJTcGVjKEFcXC9JKSJdLFswLDEsIlNwZWMoQSkiXSxbMSwxLCJZIl0sWzEsMCwiQUFeZF9ZIl0sWzMsMiwicCJdLFswLDFdLFsxLDIsInYiLDJdLFswLDMsInVfMCJdXQ==
     #align(center, diagram({
       node((0, 0), [$Spec(A\/I)$])
@@ -186,7 +186,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
       edge((0, 1), (1, 1), [$v$], label-side: right, "->")
       edge((0, 0), (1, 0), [$u_0$], label-side: left, "->")
     }))
-    a lift $u: Spec(A) -> AA^d_Y$ is equivalent to $d$ sections $a_1, dots.c, a_d in A$ reducing to the $d$ functions in $A\/I$ defining $u_0$. Thus we may lift them arbitrarily. Since formal smoothness is formally known to be compatible with composition, it suffices to prove that etale morphisms are formally smooth. By locality on source again, we may assume that $X = Spec(C), Y = Spec(B)$, and: 
+    a lift $u: Spec(A) -> AA^d_Y$ is equivalent to $d$ sections $a_1, dots.c, a_d in A$ reducing to the $d$ functions in $A\/I$ defining $u_0$. Thus we may lift them arbitrarily. Since formal smoothness is formally known to be compatible with composition, it suffices to prove that etale morphisms are formally smooth. Since open immersions are formally smooth, by @local-struct-of-etale-morphisms and locality on source again, we may assume that $X = Spec(C), Y = Spec(B)$, and: 
     $
       C = (B[T]_(h(T)))/((g(T)))
     $
@@ -208,7 +208,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
     $
       g_beta (a + epsilon) = g_beta (a) + g'_beta (a) epsilon
     $
-    Since $(g(T), g'(T)) = (1)$ as ideals of $B[T]_(h(T))$, we may choose polynomials $p_0 (T), p_1 (T) in B[T]$ s.t: 
+    Since $(g(T), g'(T)) = (1)$ as ideals of $B[T]_(h(T))$, we may choose polynomials $p_0 (T), p_1 (T) in B[T]$ s.t.: 
     $
       p_0 (T) g(T) + p_1 (T) g'(T) = h(T)^N
     $

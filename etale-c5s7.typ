@@ -35,6 +35,7 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
   $
     0 -> GG_m -> j_* GG_(m,eta) ->^#[div] oplus.big_(x in abs(X)) x_* ul(ZZ) -> 0
   $
+  Here, $abs(dot)$ denotes taking closed points of a scheme.
 ]
 #proof[
   Since $X$ is noetherian, etale schemes over it are locally noetherian, hence locally connected. The connected affine objects of $Et_X$ form a basis, so it suffices to construct and check the sequence on this basis and then glue.
@@ -123,7 +124,7 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
     $
       H^q (eta times_X tilde(X)_x, GG_(m,eta)|_(eta times_X tilde(X)_x)) = 0
     $
-    By our arguments in @divisor-exact-sequence, every connected $U in Et_X$ is nonsingular of dimension $1$, and $eta times_X U = eta_U = Spec(K(U))$ the generic point of $U$ (by @inverting-nonzeros-in-henselization (1)). Such $U$ are also cofinal among etale neighborhoods of $(X, x)$. As such, 
+    By our arguments in @divisor-exact-sequence, every connected $U in Et_X$ is nonsingular of dimension $1$, and $eta times_X U = eta_U = Spec(K(U))$ the generic point of $U$. Such $U$ are also cofinal among etale neighborhoods of $(X, x)$. As such, 
     $
       eta times_X tilde(X)_x &= lim_((U,ol(u)) -> (X,x) \ #[connected]) eta times_X U = lim_((U,ol(u)) -> (X,x) \ #[connected]) Spec(K(U)) \
       &= Spec(dircolim_((U,ol(u)) -> (X,x) \ #[connected])K(U))
@@ -190,7 +191,7 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
   $
     0 -> GG_m -> nu_* GG_(m,tilde(X)) -> cal(R) -> 0
   $
-  Since $nu$ induces an isomorphism $nu^(-1) (V) -> V$, $GG_m -> nu_* GG_(m,tilde(X))$ is an isomorphism on all sections on $U in Et_X$ whose image lies in $V$. Thus, passing to the stalks, $GG_m -> nu_* GG_(m,tilde(X))$ is an isomorphism on all geometric points above $V$. In other words, $cal(R)$ has zero stalks on all geometric points above $V$, so its pullback to $V$ is zero. Take $Z = X - V$, a finite set of closed points, and the closed immersion $i: Z -> X$. Then by @pushforward-by-closed-immersion (1), there exists $cal(R)_0 in cAb(Z_et)$ s.t: 
+  Since $nu$ induces an isomorphism $nu^(-1) (V) -> V$, $GG_m -> nu_* GG_(m,tilde(X))$ is an isomorphism on all sections on $U in Et_X$ whose image lies in $V$. Thus, passing to the stalks, $GG_m -> nu_* GG_(m,tilde(X))$ is an isomorphism on all geometric points above $V$. In other words, $cal(R)$ has zero stalks on all geometric points above $V$, so its pullback to $V$ is zero. Take $Z = X - V$, a finite set of closed points, and the closed immersion $i: Z -> X$. Then by @pushforward-by-closed-immersion (2), there exists $cal(R)_0 in cAb(Z_et)$ s.t: 
   $
     cal(R) cong i_* cal(R)_0
   $
@@ -220,7 +221,7 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
   $
     ul(ZZ\/n)_0 -> mu_n
   $
-  by sending $ZZ\/n -> mu_n (U), [m] |-> zeta^m$ for all $U in Et_X$, where $mu_n (k) subset mu_n (U)$. This presheaf morphism is injective on the section level, hence injective. Passing to the sheafification, we have an injective sheaf morphism: 
+  by defining its components as $ZZ\/n -> mu_n (U), [m] |-> zeta^m$ for nonempty $U in Et_X$. The $zeta$-powers remain distinct in $cal(O)_U (U)$, because their pairwise differences are units in $A$. Passing to the sheafification, we have an injective sheaf morphism: 
   $
     ul(ZZ\/n) -> mu_n
   $
@@ -230,7 +231,7 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
     &= mu_n (dircolim_((U,ol(u)) -> (X,ol(x))) cal(O)_U (U)) #[as can be checked elementarily] \
     &= mu_n (cal(O)_(X,ol(x)))
   $
-  can be expressed using the strict local ring at $X$. 
+  can be expressed using the strict local ring of $X$ at $ol(x)$. 
 
   #lemma[
     Let $(A, frak(m), k)$ be a henselian local ring with $k$ containing $n$ distinct $n$-th roots of unity, and $(R, frak(n))$ be a local $A$-algebra. Then: 
@@ -359,12 +360,12 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
         0 &\, q >= 2
       )
     $
-    for an invariant $0 <= gamma(X) <= g(X)$, called the *Hasse-Witt invariant* associated with the curve $X$. 
+    for an invariant $0 <= gamma(X) <= g(X)$, called the *Hasse-Witt invariant* associated with the curve $X$. Here, $g(X)$ is the genus of curve $X$. 
 
   + If $p = "char"(k) > 0$, then $H^q_et (X, ZZ\/p^a) = 0$ for all $q >= 2$. 
 ]
 #proof[
-  (1) Since $X$ is projective, $cal(O)_X^times = k^times$. Indeed, $cal(O)_X (X) = k$:
+  (1) Since $X$ is projective, $cal(O)_X (X)^times = k^times$. Indeed, $cal(O)_X (X) = k$:
   
   - The reason is that $cal(O)_X (X)$ is a reduced finite-dimensional $k$-algebra, hence a product of copies of $k$. If it is a product of more than one copy of $k$, then an idempotent splits $X$ into two closed and open sets, which is impossible since $X$ is connected. 
   
@@ -484,11 +485,12 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
     $
       A = k[X_1, dots.c, X_n]/(({X_i - sum_(j=1)^n m_(i,j) X_j^p, forall 1<=i<=n}))
     $
-    Since $M$ is an invertible matrix, these equations are equivalent to writing each $x_i^p$ as a linear combination of the $x_i$'s. Thus, $A$ is a $p^n$-dimensional finite $k$-algebra. Now: 
+    // Reviewer: Power reduction gives spanning. For independence, check that the defining relations have pairwise coprime leading monomials in a graded monomial order.
+    Since $M$ is an invertible matrix, these equations are equivalent to writing each $X_i^p$ as a linear combination of the $X_i$'s. Thus, $A$ is a $p^n$-dimensional finite $k$-algebra. Thus, every element of $A$ has a unique representative by a polynomial in $X_1, dots.c, X_n$ with degree $<p$ in every variable. Hence $A$ is a $p^n$-dimensional finite $k$-algebra. Now: 
     $
-      Omega_(A\/k) = (oplus.big_(i=1)^n k[X_1, dots.c, X_n] d X_i)/(({d(X_i - sum_(j=1)^n m_(i,j) X_j^p), forall 1<=i<=n}))
+      Omega_(A\/k) = (oplus.big_(i=1)^n A d X_i)/(({d(X_i - sum_(j=1)^n m_(i,j) X_j^p), forall 1<=i<=n}))
     $
-    However, $d(X_i - sum_(j=1)^n m_(i,j) X_j^p) = d X_i$ by characteristic $p$, so the submodule on the denominator is really just $(d X_1, dots.c, d X_n)$, i.e. the whole $oplus.big_(i=1)^n k[X_1, dots.c, X_n] d X_i$. In other words, $Omega_(A\/k) = 0$, so $A$ is an etale $k$-algebra. Since $k$ is algebraically closed, $A$ is a direct product of copies of $k$, which must be $p^n$ copies since $dim_k (A) = p^n$. Thus, $Spec(A)$ has $p^n$ closed points, or $F$ has $p^n$ fixed points. 
+    However, $d(X_i - sum_(j=1)^n m_(i,j) X_j^p) = d X_i$ by characteristic $p$, so the submodule on the denominator is really just $(d X_1, dots.c, d X_n)$, i.e. the whole $oplus.big_(i=1)^n A d X_i$. In other words, $Omega_(A\/k) = 0$, so $A$ is an etale $k$-algebra. Since $k$ is algebraically closed, $A$ is a direct product of copies of $k$, which must be $p^n$ copies since $dim_k (A) = p^n$. Thus, $Spec(A)$ has $p^n$ closed points, or $F$ has $p^n$ fixed points. 
 
     Let $V^F$ denote the fixed points of $F$. Since $F$ is $FF_p$-linear, $V^F$ is an $FF_p$-vector space of cardinality $p^n$, hence dimension $n$. Now pick $v_1, dots.c, v_n in V^F$ to be an $FF_p$-basis of $V^F$. We claim that these vectors are indeed $k$-linearly independent. If not, pick a smallest $1<=m<=n$ s.t. $v_1, dots.c, v_m$ admit a nontrivial linear relation over $k$. The coefficient of $v_m$ must be nonzero, since otherwise we have a nontrivial linear relation of $v_1, dots.c, v_(m-1)$. Normalize this coefficient to $1$, and we obtain a linear relation: 
     $
@@ -580,7 +582,7 @@ With explicit computations involving constant sheaves done, we dedicate the rema
 #remark(name: <remark-on-vanishing>)[
   The example of etale cohomology of a curve demonstrates vanishing theorems. 
 
-  There is a comparison theorem (@cite-SGA4[Expos\'e XI, Th\'eor\`eme 4.4]) saying that for a variety $X$ over $CC$, there is a canonical isomorphism:
+  There is a comparison theorem (@cite-SGA4[Exposé XVI, Théorème 4.1]) saying that for a variety $X$ over $CC$, there is a canonical isomorphism:
   $
     H^q_et (X, ul(ZZ\/ell)) cong H^q_#[sing] (X(CC), ZZ\/ell)
   $
@@ -588,9 +590,9 @@ With explicit computations involving constant sheaves done, we dedicate the rema
 
   - (Grothendieck vanishing) Let $X$ be a scheme of finite type of dimension $d$ over a separably closed field $k$. Then $H^q_et (X, cal(F)) = 0$ for $q > 2d$ for all torsion $cal(F) in cAb(X_et)$. 
 
-  This is demonstrated in the case of a curve, that we just showed to have vanishing cohomology beyond degree $2$. 
+  This is demonstrated for a curve over an algebraically closed field with constant finite coefficients, that we just showed to have vanishing cohomology beyond degree $2$. 
 
-  We also saw that affine smooth curves have vanishing cohomology beyond degree $1$. This is an example of a stronger vanishing theorem for affine schemes: 
+  We also saw that affine smooth curves over such a field have vanishing cohomology with constant finite coefficients beyond degree $1$. This is an example of a stronger vanishing theorem for affine schemes: 
 
   - (Artin vanishing) Let $X$ be an affine scheme of finite type of dimension $d$ over a separably closed field $k$. Then $H^q_et (X, cal(F)) = 0$ for $q > d$ for all torsion $cal(F) in cAb(X_et)$. 
 ]

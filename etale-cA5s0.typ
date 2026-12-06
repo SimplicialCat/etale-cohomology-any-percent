@@ -59,11 +59,11 @@ This appendix mostly follows the development of #cite-stacks("0GIN")[Section 10.
   $
     D\/frak(m)_B D cong k(B) otimes_A C cong k(B) otimes_(k(A)) C\/frak(m)_A C
   $
-  Since $C$ is local and integral over $A$, $Spec(C\/frak(m)_A C)$ is local and integral over the field $k(A)$. By going up it is $0$-dimensional, and is thus the single point $frak(m)_C\/frak(m)_A C$. 
+  Since $C$ is local and integral over $A$, $Spec(C\/frak(m)_A C)$ is local, and also integral over the field $k(A)$, hence $0$-dimensional. Thus it is a single point $frak(m)_C\/frak(m)_A C$. 
   
   Thus, $k(C) = (C\/frak(m)_A C)_#[red]$, and so $Spec(D\/frak(m)_B D)$ is homeomorphic to $Spec(k(B) otimes_(k(A)) k(C))$. Since one of $k(B)\/k(A)$ and $k(C)\/k(A)$ is purely inseparable, $Spec(k(B) otimes_(k(A)) k(C))$ is a point. Thus $Spec(D\/frak(m)_B D)$ is a single point. 
 
-  The map $B -> D$ is integral as the base change of the integral map $A -> C$. Hence, by going up, every maximal ideal of $D$ lies above $frak(m)_B$. But $Spec(D\/frak(m)_B D)$ is a point. Thus $D$ has only one maximal ideal, and so $D$ is local with $frak(m)_D$ lying above $frak(m)_B$. Furthermore, $D\/frak(m)_B D cong k(B) otimes_(k(A)) C\/frak(m)_A C$, where $frak(m)_D$ is the only point on the left, and $frak(m)_C$ is the only point on the right. Thus $frak(m)_D$ lies above $frak(m)_C$, and so $B -> D$ and $C -> D$ are local homomorphisms. 
+  The map $B -> D$ is integral as the base change of the integral map $A -> C$. Hence, by going up, every maximal ideal of $D$ lies above $frak(m)_B$. But $Spec(D\/frak(m)_B D)$ is a point. Thus $D$ has only one maximal ideal, and so $D$ is local with $frak(m)_D$ lying above $frak(m)_B$. Furthermore, consider the natural map $D\/frak(m)_B D <- C\/frak(m)_A C$, where $frak(m)_D\/frak(m)_B D$ is the unique prime of the left ring, and $frak(m)_C\/frak(m)_A C$ is the only prime of the right ring. Thus $frak(m)_D$ lies above $frak(m)_C$, and so $B -> D$ and $C -> D$ are local homomorphisms. 
 ]
 
 #lemma(name: <strict-henselizations-tensors-and-qfinites>)[

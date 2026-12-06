@@ -13,7 +13,7 @@ We recall the statements of Poincare duality and the Lefschetz trace formula in 
 
 Let $X$ be a compact connected orientable smooth $n$-dimensional manifold without boundary. 
 
-- Singular Poincare duality says that the natural map: #h(1fr)
+- After choosing an orientation of $X$, singular Poincare duality says that the natural map: #h(1fr)
   $
     H^k_c (X) -> H_(n-k) (X)
   $
@@ -27,7 +27,7 @@ Let $X$ be a compact connected orientable smooth $n$-dimensional manifold withou
   $
     Lambda_f = sum_(i=0)^n (-1)^i tr(f_*: H_i (X, QQ))
   $
-  nonzero, then $f$ has a fixed point. To convert to cohomology, we use Poincare duality, giving rise to compactly supported cohomology on the way: 
+  nonzero, then $f$ has a fixed point. By the universal coefficient theorem over $QQ$, $f^*$ on $H^i (X, QQ)$ is dual to $f_*$ on $H_i (X, QQ)$. Compactness gives $H^i (X, QQ) = H^i_c (X, QQ)$, so: 
   $
     Lambda_f = sum_(i=0)^n (-1)^i tr(f^*: H^i_c (X, QQ))
   $
@@ -36,11 +36,11 @@ As such, to establish analogs of Poincare duality and the Lefschetz trace formul
 
 We will also need a relative notion of compactly supported cohomology, namely $R f_!$. Briefly speaking, $R f_!$ is to $R f_*$ what $R Gamma_c (X, -)$ is to $R Gamma(X, -)$. The significance of $R f_!$ can be seen as follows: 
 
-- $R f_*$ is in some sense the "bad" push forward. It does not commute with arbitrary base change, and is not suitable for stating the projection and Kunneth formulas, unless $f$ is proper. 
+- $R f_*$ is in some sense the "bad" push forward. In general, it need not commute with arbitrary base change, and is not suitable for stating the projection and Kunneth formulas. 
   
   On the other hand, $R f_!$ is the "good" push forward. It commutes with arbitrary base change, and can be used to state the projection and Kunneth formulas. 
 
-- $R f_!$ defined on the derived category allows a relative form of Poincare duality to be stated. Unlike its sister $R f_*$ which is a right adjoint, $R f_!$ is left adjoint to a functor $R f^!$. Then Poincare duality in this setting amounts to an explicit description of $R f^!$ whenever $f$ is smooth. 
+- $R f_!$ defined on the derived category allows a relative form of Poincare duality to be stated. Unlike its sister $R f_*$ which is a right adjoint, $R f_!$ is left adjoint to a functor $R f^!$. Then Poincare duality in this setting amounts to an explicit description of $R f^!$ whenever $f$ is separated smooth. 
 
   The six functors: 
   $
@@ -61,7 +61,7 @@ Finally, we bring some insight to the construction of $R Gamma_c (X, -)$ (and $R
   $
   Therefore, we see that singular cohomology with compact support may be defined using an external compactification. 
 
-In the settings of etale cohomology, Nagata compactification will play the role of a (non-canonical) compactification, allowing $R Gamma_c$ and $R f_!$ to be defined. One must remark that although these functors are (of course) independent from the choice of compactification, they cannot be defined intrinsically without the choice of an embedding into a "compact" (i.e. proper) ambient space. 
+In the settings of etale cohomology, Nagata compactification will play the role of a (non-canonical) compactification, allowing $R Gamma_c$ and $R f_!$ to be defined. One must remark that although these functors are (of course) independent from the choice of compactification, their definition here uses the choice of an embedding into a "compact" (i.e. proper) ambient space. 
 
 == Construction of $R f_!$ and $R Gamma_c$
 
@@ -107,7 +107,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
 ]
 
 #proposition(name: <compactification-filtered>)[
-  Let $f: X -> Y$ be a separated morphism of finite type between qcqs schemes. Then the compactifications of $f$ form a directed system. In other words: 
+  Let $f: X -> Y$ be a separated morphism of finite type between qcqs schemes. Then the category of compactifications of $f$ is cofiltered. In other words: 
 
   + Given two compactifications $X ->^(j_i) ol(X)_i ->^(ol(f)_i) Y$, there exists a third compactification $X ->^j ol(X) ->^(ol(f)) Y$ admitting morphisms to both $ol(X)_1$ and $ol(X)_2$. 
 
@@ -132,7 +132,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
     edge((-1, 0), (1, 0), [$gamma$], label-side: center, "->")
   }, crossing-fill: thm-box-curr-color()))
 
-  Now consider $gamma: X -> ol(X)_1 times_Y ol(X)_2$. It is the product of two immersions, hence an immersion. All schemes here are qcqs. By #cite-stacks("01QV")[Lemma 29.3.2], a quasi-compact immersion factors into an open immersion followed by a closed immersion. Thus, $gamma$ factors into: 
+  Now consider $gamma: X -> ol(X)_1 times_Y ol(X)_2$. It comes from two immersions, hence is also an immersion. All schemes here are qcqs. By #cite-stacks("01QV")[Lemma 29.3.2], a quasi-compact immersion factors into an open immersion followed by a closed immersion. Thus, $gamma$ factors into: 
   $
     X ->^j ol(X) ->^t ol(X)_1 times_Y ol(X)_2
   $
@@ -163,7 +163,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
   $
     Gamma_(h_1), Gamma_(h_2): ol(X)_1 -> ol(X)_1 times_Y ol(X)_2
   $
-  These morphisms are the base changes of the diagonal $Delta_(ol(X)_2\/Y): ol(X)_2 -> ol(X)_2 times_Y ol(X)_2$ along $h_(1,2): ol(X)_1 -> ol(X)_2$ respectively, hence are closed immersions. We now form the Cartesian square: 
+  These morphisms are the base changes of the diagonal $Delta_(ol(X)_2\/Y): ol(X)_2 -> ol(X)_2 times_Y ol(X)_2$ along $h_(1,2) times id: ol(X)_1 times_Y ol(X)_2 -> ol(X)_2 times_Y ol(X)_2$ respectively, hence are closed immersions. We now form the Cartesian square: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJXIl0sWzEsMCwib2woWClfMSJdLFswLDEsIm9sKFgpXzEiXSxbMSwxLCJvbChYKV8xIHRpbWVzX1kgb2woWClfMiJdLFswLDEsInBfMSJdLFswLDIsInBfMiIsMl0sWzEsMywiR2FtbWFfKGhfMSkiXSxbMiwzLCJHYW1tYV8oaF8yKSIsMl1d
   #align(center, diagram({
     node((-1, -1), [$W$])
@@ -197,7 +197,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
     edge((-1, 0), (0, -1), [$j_0$], label-side: left, "-->")
     edge((0, -1), (0, 0), [$p$], label-side: left, "->")
     edge((-1, 0), (0, 0), [$j_1$], label-side: right, "->")
-    edge((0, 0), (1, 0), [$ol(f_1)$], label-side: right, "->")
+    edge((0, 0), (1, 0), [$ol(f)_1$], label-side: right, "->")
     edge((0, 0), (0, 1), [$h_1$], label-side: right, shift: -0.05, "->")
     edge((0, 0), (0, 1), [$h_2$], label-side: left, shift: 0.05, "->")
     edge((-1, 0), (0, 1), [$j_2$], label-side: right, "->")
@@ -257,7 +257,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
     $
       j_Y^(-1) R f_(2,*) j_(X,!) -> R tilde(f)_* tilde(j)^(-1) j_(X,!) -> R f_(1,*) j_X^(-1) j_(X,!)
     $
-    Here, the first base change is an isomorphism by @pbc-etale-bc. For the second base change, note that $p$ is an open and closed immersion, so $R p_* = p_!$, and so $R f_(1,*) j_X^(-1) j_(X,!)= R tilde(f)_* p_! p^(-1) tilde(j)^(-1) j_(X,!)$. Under this identification, the second base change is just the adjunction unit: 
+    Here, the first base change is an isomorphism by @derived-base-changes (2). For the second base change, note that $p$ is an open and closed immersion, so $R p_* = p_!$, and so $R f_(1,*) j_X^(-1) j_(X,!)= R tilde(f)_* p_! p^(-1) tilde(j)^(-1) j_(X,!)$. Under this identification, the second base change is just the adjunction unit: 
     $
       R tilde(f)_* tilde(j)^(-1) j_(X,!) -> R f_(1,*) j_X^(-1) j_(X,!)= R tilde(f)_* p_! p^(-1) tilde(j)^(-1) j_(X,!)
     $
@@ -317,7 +317,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
   $
     R tilde(f)_* -> R tilde(f)_* p_! p^(-1) = R f_(1,*) p^(-1)
   $
-  and that the composition $p_! p^(-1) -> id -> p_! p^(-1)$ of unit and counit is an isomorphism. Therefore, the map $t$ above is a section of the base change map $b: j_Y^(-1) R f_(2,*) -> R f_(1,*) j_X^(-1)$. 
+  and that the composition $p_! p^(-1) -> id -> p_! p^(-1)$ of counit and unit is the identity. Therefore, the map $t$ above is a section of the base change map $b: j_Y^(-1) R f_(2,*) -> R f_(1,*) j_X^(-1)$. 
 
   - Indeed, the Beck-Chevalley base change corresponding to this $t$ is the map: #h(1fr)
     $
@@ -345,11 +345,11 @@ However, the choice of compactification is highly non-unique and non-canonical, 
     $
       j_(X,!) j_X^(-1) cal(K) -> cal(K) -> i_* i^(-1) cal(K) ->^(+1)
     $
-    Note that $j_X^(-1) i_* i^(-1) cal(K) = 0$. Thus, $u$ is $0$ on $i_* i^(-1) cal(K)$, and so $u$ is determined by its action on objects of the form $j_(X,!) cal(L)$ for $cal(L) in D(X_(1,et), Lambda)$. 
+    Note that $j_X^(-1) i_* i^(-1) cal(K) = 0$. Thus $j_X^(-1)$ sends the first arrow of the triangle to an isomorphism. By naturality along that arrow, $u$ is determined by its action on objects of the form $j_(X,!) cal(L)$ for $cal(L) in D(X_(1,et), Lambda)$. 
 
   - For such objects, $b_2 j_(X,!)$ is the base change $R tilde(f)_* tilde(j)^(-1) j_(X,!) -> R f_(1,*) j_X^(-1) j_(X,!) = R f_(1,*)$, proven to be an isomorphism by the previous lemma. In other words, $b_2$ is an isomorphism on objects of the form $j_(X,!) cal(L)$, so $u$ acts on these objects by the inverse of $b_2$ and is determined. 
 
-  Thus, $b$ must have a unique section, which is $t$. Now for a horizontal or vertical concatenation of commutative squares, the diagonal maps $t$ defined for the two small squares must compose to $t$ defined for the rectangle, since by @base-change-naturality the naturality of base change, they are both sections to base changes of the large rectangle, hence equal by the uniqueness argued above. 
+  Thus, $b$ must have a unique section, which is $t$. Now for a horizontal or vertical concatenation of commutative squares, the diagonal maps $t$ defined for the two small squares must compose to $t$ defined for the rectangle, since by the naturality of base change (@base-change-naturality), they are both sections to base changes of the large rectangle, hence equal by the uniqueness argued above. 
 
   Thus, the map $j_(Y,!) R f_(1,*) ->^tilde R f_(2,*) j_(X,!)$ is compatible with horizontal and vertical concatenation of commutative squares, by generalities argued for Beck-Chevalley base changes in @bcbc-horizontal-concat and @bcbc-vertical-concat. 
 ]
@@ -516,7 +516,7 @@ We are now ready to prove the well-definedness of $R f_!$.
     
     By definition, $R(psi) compose R(phi)$ is the composition: 
     $
-      R ol(f)_(1,*) j_(1,!) = R ol(f)_(2,*) R phi_* j_(1,!) ->^(R ol(f)_(2,*) q_1^(-1)) R ol(f)_(2,*) j_(2,!) = R ol(f)_(3,*) R psi_* j_(2,!) ->^(R ol(f)_(3,*) q_2^(-1)) -> R ol(f)_(3,*) j_(3,!)
+      R ol(f)_(1,*) j_(1,!) = R ol(f)_(2,*) R phi_* j_(1,!) ->^(R ol(f)_(2,*) q_1^(-1)) R ol(f)_(2,*) j_(2,!) = R ol(f)_(3,*) R psi_* j_(2,!) ->^(R ol(f)_(3,*) q_2^(-1)) R ol(f)_(3,*) j_(3,!)
     $
     However, $R ol(f)_(3,*) q_2^(-1) compose R ol(f)_(2,*) q_1^(-1) = R ol(f)_(3,*) (q_2^(-1) compose R psi_* q_1^(-1)) = R ol(f)_(3,*) (R psi_* q_1 compose q_2)^(-1) = R ol(f)_(3,*) q_3^(-1) = R(psi compose phi)$, so we have proved our claim. 
 
@@ -535,7 +535,7 @@ We are now ready to prove the well-definedness of $R f_!$.
 
       phi_2 compose chi'_3, psi_2 compose chi'_4: ol(X)_5 -> ol(X)_2
     $
-    By @compactification-filtered, we may pick a sixth compactification $ol(X)_6$ and a morphism $chi: ol(X)_6 -> ol(X)_5$, s.t: 
+    By @compactification-filtered, we may pick a sixth compactification $ol(X)_6$ and a morphism $chi: ol(X)_6 -> ol(X)_5$ such that: 
     $
       phi_1 compose chi'_3 compose chi = psi_1 compose chi'_4 compose chi: ol(X)_6 -> ol(X)_1 \
 

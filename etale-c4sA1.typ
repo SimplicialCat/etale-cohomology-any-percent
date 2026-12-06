@@ -31,7 +31,7 @@ However, there is an important lemma that we will constantly use, and thus state
 
   - *bounded below*, if there exists $m$ s.t. $F(cal(D)_(>=n)) subset cal(C)_(>=n-m)$. 
 
-  In these cases, the *cohomological dimension above/below* of $F$ is defined as the smallest integer $m$ satisfying these properties. 
+  In these cases, the *cohomological dimension above/below* of $F$ is defined as the infimum of the integers $m$ satisfying the respective property. 
 ]
 
 #lemma[
@@ -56,7 +56,7 @@ We begin by defining the derived categories of etale sheaves.
 
   In @ab-x-et-the-abelian-cat, we have shown that $cAb(X_et)$ has (Ab5) and a generator $G$. 
   
-  - Since the forgetful functor $cAb(X_et, Lambda) -> cAb(X_et)$ is exact and conservative (which really just says that a sequence of sheaves of $Lambda$-modules is exact if and only if it is exact as a sequence of abelian sheaves), $cAb(X_et, Lambda)$ has (Ab5). 
+  - Since the forgetful functor $cAb(X_et, Lambda) -> cAb(X_et)$ is exact and conservative (which really just says that a sequence of sheaves of $Lambda$-modules is exact if and only if it is exact as a sequence of abelian sheaves) and preserves colimits (formed by sheafifying sectionwise colimits with their induced module actions), $cAb(X_et, Lambda)$ has (Ab5). 
   
   - Take a generator $G$ of $cAb(X_et)$, and by hom-tensor adjunction: 
     $
@@ -188,7 +188,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
         RHHom_Lambda (i_* cal(K), cal(L)) ->^tilde i_* RHHom_Lambda (cal(K), R i^! cal(L))
       $
     
-    All these quasi-isomorphisms hold whenever the outermost $RHHom_Lambda$ (or $R f_* RHHom_Lambda$) is replaced by $RHom_Lambda$. 
+    Applying derived global sections to both sides of each identity gives the corresponding identity for $RHom_Lambda$ by (5a) and (5d). 
 
   + (Monoidal identities) There are canonical quasi-isomorphisms: 
 
@@ -223,7 +223,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
         (f compose j)_! = f_! compose j_!, R(k compose i)^! = R i^! compose R k^!
       $
     
-    + On $D(X_et)$, 
+    + On $D(X_et, Lambda)$, 
       $
         RHom_Lambda (-, -) cong R Gamma(X, RHHom_Lambda (-, -))
       $
@@ -239,7 +239,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
       $
 ]
 #proof[
-  (1) Among these functors, $R f_*, RHom_Lambda, RHHom_Lambda, R Gamma(U, -), R i^!$ can be defined as right derived functors using K-injective resolutions, as we have discussed. $j_!$ and $f^(-1)$ are exact and so can be applied termwise. The only functor requiring some explanation is $Lotimes_Lambda$. For this, we need to show that every possibly unbounded complex in $D(X_et, Lambda)$ can be replaced by a K-flat complex. This is done through a limit with its bounded above truncations, see: #cite-stacks("06YS")[Lemma 21.17.11], which tells us that every complex in $D(X_et, Lambda)$ admits a termwise surjective quasi-isomorphism from a K-flat complex consisting of flat objects. 
+  (1) Among these functors, $R f_*, RHom_Lambda, RHHom_Lambda, R Gamma(U, -), R i^!$ can be defined as right derived functors using K-injective resolutions, as we have discussed. $j_!$ and $f^(-1)$ are exact and so can be applied termwise. The only functor requiring some explanation is $Lotimes_Lambda$. For this, we need to show that every possibly unbounded complex in $D(X_et, Lambda)$ can be replaced by a K-flat complex. This is done by forming the filtered colimit of compatible flat resolutions, starting with its bounded above truncations, see: #cite-stacks("06YS")[Lemma 21.17.11], which tells us that every complex in $D(X_et, Lambda)$ admits a termwise surjective quasi-isomorphism from a K-flat complex consisting of flat objects. 
 
   (2) The adjunctions follow from their respective counterparts on abelian categories, namely: 
 
@@ -348,7 +348,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
   $
     h^q (RHom_Lambda (cal(K), cal(L))) = Hom_(D(X_et,Lambda)) (cal(K), cal(L)[q])
   $
-  so to prove these quasi-isomorphisms, we may replace $RHom_Lambda$ by $Hom_D$. Then we may conclude by (1). 
+  so to prove these quasi-isomorphisms, we may replace $RHom_Lambda$ by $Hom_D$. Then we may conclude by (2). 
 
   (4) is formal from (3). Indeed, for (4a): 
   $
@@ -426,17 +426,17 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
   $
   while: 
   $
-    R f_*^ZZ compose iota tack f_ZZ^(-1) (ul(Lambda) Lotimes_ZZ -)
+    R f_*^ZZ compose iota tack f_Lambda^(-1) (ul(Lambda) Lotimes_ZZ -)
   $
   These two left adjoints are identical by @derived-functoriality-etale (4a). Thus, we have a natural isomorphism $iota compose R f^Lambda_* cong R f_*^ZZ compose iota$. 
 
-  Similarly, let $g: U -> X$, and $R Gamma(U, -): D(X_et, Lambda) -> D(Lambda)$ has the left adjoint $g_! compose a_U$, where $a_U: D(Lambda) -> D(U_et, Lambda)$ is the constant sheaf functor. Thus, 
+  Similarly, let $g: U -> X$, and $R Gamma(U, -): D(X_et, Lambda) -> D(Lambda)$ has the left adjoint $g_! compose a^Lambda_U$, where $a^Lambda_U: D(Lambda) -> D(U_et, Lambda)$ is the constant sheaf functor. Thus, 
   $
-    iota compose R Gamma^Lambda (U, -) tack g_! a_U (Lambda Lotimes_ZZ -)
+    iota compose R Gamma^Lambda (U, -) tack g_! a^Lambda_U (Lambda Lotimes_ZZ -)
   $
   while: 
   $
-    R Gamma^ZZ (U, -) compose iota tack ul(Lambda) Lotimes_ZZ g_! a_U (-)
+    R Gamma^ZZ (U, -) compose iota tack ul(Lambda) Lotimes_ZZ g_! a_U^ZZ (-)
   $
   The two left adjoints are identical by @derived-functoriality-etale (4b). Thus, we have a natural isomorphism $iota compose R Gamma^Lambda (U, -) cong R Gamma^ZZ (U, -) compose iota$. 
 ]
@@ -509,7 +509,7 @@ Next, we translate @sect-stalks, the theory of stalks.
   ]
 ]
 #proof[
-  Just apply @stalks-detects-properties to the morphism on cohomology groups. 
+  Just apply @stalks-detects-properties to the morphisms on cohomology sheaves. 
 ]
 
 

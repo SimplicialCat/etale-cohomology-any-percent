@@ -30,7 +30,7 @@ To establish these compatibilities, the best way is to construct the projection 
     edge((0, 0), (2, 0), [$R f_*$], label-side: left, "->")
     edge(..tune-2-mor-coords((0, 2), (2, 0), l: 0.8), "=>")
   }, spacing: 2.5em))
-  where the natural transformation on the diagonal is the isomorphism: 
+  where the natural transformation on the diagonal is the inverse of the isomorphism: 
   $
     RHHom_Lambda (cal(L), R f_* (-)) -> R f_* RHHom_Lambda (f^(-1) cal(L), -)
   $
@@ -122,7 +122,7 @@ To establish these compatibilities, the best way is to construct the projection 
 
     - The base change map $g^(-1) R f_* -> R f'_* g'^(-1)$ is the Beck-Chevalley base change for $R f_* R g'_* = R p_* = R g_* R f'_*$. 
 
-    - The projection map $R f_* (-) Lotimes_Lambda cal(L) -> R f_* (- Lotimes_Lambda f^(-1) cal(L))$ is the Beck-Chevalley base change of the adjunction isomorphism $RHHom_Lambda (cal(L), R f_* (-)) -> R f_* RHHom_Lambda (f^(-1) cal(L), -)$. 
+    - The projection map $R f_* (-) Lotimes_Lambda cal(L) -> R f_* (- Lotimes_Lambda f^(-1) cal(L))$ is the Beck-Chevalley base change of the inverse of the adjunction isomorphism $RHHom_Lambda (cal(L), R f_* (-)) -> R f_* RHHom_Lambda (f^(-1) cal(L), -)$. 
 
     The desired compatibility thus follows from @bcbc-vertical-concat, @bcbc-naturality, and the equality of the red and blue paths in the following cube from the magenta functor to the green functor: 
     // https://q.uiver.app/#r=typst&q=WzAsOCxbMCwxLCJEKFknKSJdLFsyLDIsIkQoWScpIl0sWzEsMCwiRChZKSJdLFszLDEsIkQoWSkiXSxbMCw0LCJEKFgnKSJdLFsyLDUsIkQoWCcpIl0sWzEsMywiRChYKSJdLFszLDQsIkQoWCkiXSxbMCwyLCJSIGdfKiIsMV0sWzEsMywiUiBnXyoiLDFdLFs0LDYsIlIgZydfKiIsMV0sWzUsNywiUiBnJ18qIiwxXSxbMiwzLCJSSEhvbV9MYW1iZGEgKGNhbChMKSwgLSkiLDFdLFswLDEsIlJISG9tX0xhbWJkYSAoZ14oLTEpIGNhbChMKSwgLSkiLDFdLFs2LDcsIlJISG9tX0xhbWJkYSAoZl4oLTEpIGNhbChMKSwgLSkiLDFdLFs0LDUsIlJISG9tX0xhbWJkYSAocF4oLTEpIGNhbChMKSwgLSkiLDFdLFs3LDMsIlIgZl8qIiwxXSxbNSwxLCJSIGZfKiIsMSx7ImxhYmVsX3Bvc2l0aW9uIjo4MH1dLFs2LDIsIlIgZidfKiIsMSx7ImxhYmVsX3Bvc2l0aW9uIjoyMH1dLFs0LDAsIlIgZidfKiIsMV1d
@@ -280,7 +280,7 @@ We are now ready to combine the projection morphisms for $R f_*$ and for $f_!$ t
   $
     R f_! cal(K) Lotimes_Lambda cal(L) -> R f_! (cal(K) Lotimes_Lambda f^(-1) cal(L))
   $
-  for $cal(K) in D_#[tor] (X_et), cal(L) in D_#[tor] (Y_et)$, compatible with composition in $f$, tensors in $cal(L)$ and arbitrary base change. 
+  for $cal(K) in D_#[tor] (X_et, Lambda), cal(L) in D_#[tor] (Y_et, Lambda)$, compatible with composition in $f$, tensors in $cal(L)$ and arbitrary base change. 
 ]
 #proof[
   Pick a compactification $X ->^j ol(X) ->^(ol(f)) Y$ of $f$. We now define the projection map: 
@@ -350,7 +350,7 @@ With the projection map defined, we are now ready to prove the projection formul
   $
     R f_! cal(K) Lotimes_Lambda cal(L) -> R f_! (cal(K) Lotimes_Lambda f^(-1) cal(L))
   $
-  for $cal(K) in D_#[tor] (X_et), cal(L) in D_#[tor] (Y_et)$ is a quasi-isomorphism. 
+  for $cal(K) in D_#[tor] (X_et, Lambda), cal(L) in D_#[tor] (Y_et, Lambda)$ is a quasi-isomorphism. 
 ]
 #proof[
   Pick a compactification $X ->^j ol(X) ->^(ol(f)) Y$ of $f$. Then the projection for $R f_!$ is just the projection for $R ol(f)_*$ and that for $j_!$ chained. The projection for $j_!$ is already an isomorphism, so it suffices to prove the $R ol(f)_*$ part. We may thus replace $f$ with $ol(f)$, and assume that $f$ is proper. We aim to prove that the projection: 
@@ -418,7 +418,7 @@ With the projection map defined, we are now ready to prove the projection formul
         $
         is an isomorphism. Thus, to prove the desired isomorphism, we may argue for each degree separately, and truncate all complexes so that we may assume that each $cal(K)_i$ is supported on $[a,b]$. This uniformly bounded case then follows from @derived-absolute-limit-formula-composite.
       ]
-      The lemma above is applicable since $R Gamma(X, -)$ is bounded above on torsion complexes by Grothendieck vanishing. Now $Lotimes_Lambda$ is a left adjoint, and hence commutes with all direct sums. Hence: 
+      The lemma above is applicable since $R Gamma(X, -)$ is bounded above on torsion complexes by hypothesis. Now $Lotimes_Lambda$ is a left adjoint, and hence commutes with all direct sums. Hence: 
       $
         R Gamma(X, cal(K)) Lotimes_Lambda (oplus.big_i M_i) = oplus.big_i (R Gamma(X, cal(K)) Lotimes_Lambda M_i)
       $
@@ -668,13 +668,13 @@ Next, from the projection formula, we derive the Kunneth formula.
       -->^(BC_1^T) & R p_(2,!) R g_(2,!) (R q_(2,!) q_1^(-1) s_1^(-1) cal(K)_1 Lotimes s_2^(-1) cal(K)_2) & \ 
       -->^c & R h_(2,!) R s_(2,!) (R q_(2,!) q_1^(-1) s_1^(-1) cal(K)_1 Lotimes s_2^(-1) cal(K)_2)
     $
-    Next, in path (1'), the final $-->^(BC_1^T) -->^c$ may be exchanged to $-->^c -->^(BC_1^T)$ by naturality, and $BC_2^T$ may be thrown to the left of $P(p)_2$. In path (2'), by naturality, $BC_2^T, BC_4^T$ may be thrown to the left of $P'(h_2)$, and $BC_1^T$ may be thrown to the right of $P(s)_2$. In summary, we are comparing path (1'): 
+    Next, in path (1'), the final $-->^(BC_1^T) -->^c$ may be exchanged to $-->^c -->^(BC_1^T)$ by naturality, and $BC_2^T$ may be thrown to the left of $P(p_2)$. In path (2'), by naturality, $BC_2^T, BC_4^T$ may be thrown to the left of $P'(h_2)$, and $BC_1^T$ may be thrown to the right of $P(s_2)$. In summary, we are comparing path (1'): 
     $
       bullet -->^(BC_4^T) bullet -->^(BC_2^T) bullet -->^(P(p_2)) bullet -->^(BC_3) bullet -->^(P'(g_2)) bullet -->^c bullet -->^(BC_1^T) bullet
     $
     against path (2'): 
     $
-      bullet -->^(BC_4^T) bullet -->^(BC_2^T) bullet -->^(P'(h_2)) bullet -->^(BC_3) bullet -->^(P(s_2)) bullet -->^(BC_1^T) bullet
+      bullet -->^(BC_4^T) bullet -->^(BC_2^T) bullet -->^(P'(h_2)) bullet -->^(BC_3^T) bullet -->^(P(s_2)) bullet -->^(BC_1^T) bullet
     $
     We may now eliminate $BC_(1,2,4)^T$ and conclude that it suffices to show that path (1''): 
     $
@@ -698,7 +698,7 @@ Next, from the projection formula, we derive the Kunneth formula.
 
   - Step 1. Suppose that in the given Cartesian diagram, $f_2$ is an open immersion. Then we claim that the Kunneth map in this case is symmetric. #h(1fr)
   
-    Indeed, upon pulling back along a complementary closed immersion of $f_2$, both sides of the Kunneth map becomes zeroes, and so the Kunneth map is obtained by applying $f_(2,!)$ to its pullback along $f_2^(-1)$. Thus by compatibility of the Kunneth map with base change, it suffices to prove the symmetry of the Kunneth map on the diagram base changed along $f_2$. 
+    Indeed, upon pulling back along a complementary closed immersion of $f_2$, both sides of the Kunneth map become zeroes, and so the Kunneth map is obtained by applying $f_(2,!)$ to its pullback along $f_2^(-1)$. Thus by compatibility of the Kunneth map with base change, it suffices to prove the symmetry of the Kunneth map on the diagram base changed along $f_2$. 
     
     That is, it suffices to show that the Kunneth map is symmetric when $f_2 = p_1 = id$ and $p_2 = f_1$. Indeed, in this case the Kunneth map is: 
     $
@@ -748,6 +748,7 @@ Next, from the projection formula, we derive the Kunneth formula.
 
   All that remains to be proved is associativity w.r.t. triple products. We only sketch this proof here. The construction in @proper-kunneth-alt-desc is also associative, so the case in which all morphisms are proper is done. 
   
+  // Reviewer: For equality of these derived maps, check the open-immersion compatibility via extension-by-zero adjunction. Agreement on geometric stalks alone is insufficient.
   For a general triple product, we may pick compactifications $X_i ->^(j_i) ol(X)_i ->^(ol(f)_i) Y, i=1,2,3$. Now everything we will need when an open immersion occurs is automatic, for we may base change to a geometric point and make the open immersion the identity, and make the statement trivial. Then the $3 times 3$ compatibilities and other compatibility statements will conclude the proof based on the open immersion case and the proper case. 
   
   (The main reason that I didn't want to fully write down this part of the proof is that it requires constructing a $3 times 3 times 3$ cubical diagram, consisting of 27 nodes and 54 edges. You can probably infer why I chose to skip this part of the proof.)
@@ -828,12 +829,12 @@ As an application of the Kunneth formula, we are now ready to compute the cohomo
   $
     R Gamma_c (AA^d_k, ul(ZZ\/n)) &cong R Gamma_c (AA^d_k, p_1^(-1) ul(ZZ\/n) Lotimes_(ZZ\/n) dots.c Lotimes_(ZZ\/n) p_d^(-1) ul(ZZ\/n)) \
     &cong underbrace(R Gamma_c (AA^1_k, ul(ZZ\/n)) Lotimes_(ZZ\/n) dots.c Lotimes_(ZZ\/n) R Gamma_c (AA^1_k, ul(ZZ\/n)), d#[ copies]) #[by Kunneth formula] \
-    &cong underbrace(mu_n^(otimes -1)[-2] Lotimes_(ZZ\/n) dots.c Lotimes_(ZZ\/n) mu_n^(otimes -1)[-2], d#[ copies]) #[by Kunneth formula] \
+    &cong underbrace(mu_n^(otimes -1)[-2] Lotimes_(ZZ\/n) dots.c Lotimes_(ZZ\/n) mu_n^(otimes -1)[-2], d#[ copies]) #[by the computation for $AA^1_k$] \
     &cong mu_n^(otimes -d)[-2d]
   $
   We are thereby done. 
 
-  (2) We perform induction on $d$. The case $d=1$ is just @cohom-of-proj-curve (1). Now $PP^d_k$ has a pair of complementary open and closed immersions: 
+  (2) We perform induction on $d$. The case $d=0$ holds since $PP^0_k = Spec(k)$ and $k$ is separably closed. For $d >= 1$, $PP^d_k$ has a pair of complementary open and closed immersions: 
   $
     j: AA^d_k -> PP^d_k, i: PP^(d-1)_k -> PP^d_k
   $

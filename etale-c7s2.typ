@@ -374,7 +374,7 @@
       edge((1, 0), (1, 1), [$psi_i$], label-side: left, "->")
       edge((-1, 1), (0, 1), [$ell_i$], label-side: right, "->")
       edge((0, 1), (1, 1), [$tilde(f)_i$], label-side: right, "->")
-      edge((-1, 0), (0, 0), [$ell$], label-side: left, "->")
+      edge((-1, 0), (0, 0), [$ell'_i$], label-side: left, "->")
       edge((0, 0), (1, 0), [$tilde(f)'_i$], label-side: left, "->")
       edge((0, 0), (0, 1), [$chi_i$], label-side: left, "->")
     }))
@@ -443,7 +443,7 @@
       edge((0, 1), (2, 0), [$f'_1$], label-side: center, "->")
       edge((1, 2), (3, 1), [$f'_2$], label-side: center, "->", label-pos: 0.7)
     }, spacing: (2.5em, 1.6em), crossing-fill: thm-box-curr-color()))
-    in which $f_1, f_2, f'_1, f'_2$ are proper, $j_X, j_Y, j'_X, j'_Y$ are open immersions, and all four vertical faces are Cartesian. Then the following two natural transformations on functors $D_#[tor] ((X_1)_et, Lambda) -> D_#[tor] ((Y'_2)_et, Lambda)$ are the same: 
+    in which all schemes are noetherian, $f_1, f_2, f'_1, f'_2$ are proper, $j_X, j_Y, j'_X, j'_Y$ are open immersions, and all four vertical faces are Cartesian. Then the following two natural transformations on functors $D_#[tor] ((X_1)_et, Lambda) -> D_#[tor] ((Y'_2)_et, Lambda)$ are the same: 
     // https://q.uiver.app/#r=typst&q=WzAsNixbMCwxLCJnXzJeKC0xKSBqXyhZLCEpIFIgZl8oMSwqKSJdLFsxLDAsImdfMl4oLTEpIFIgZl8oMiwqKSBqXyhYLCEpIl0sWzIsMCwiUiBmJ18oMiwqKSBnJ18yXigtMSkgal8oWCwhKSJdLFszLDEsIlIgZidfKDIsKikgaidfKFgsISkgZydfMV4oLTEpIl0sWzEsMiwiaidfKFksISkgZ18xXigtMSkgUiBmXygxLCopIl0sWzIsMiwiaidfKFksISkgUiBmJ18oMSwqKSBnJ18xXigtMSkiXSxbMCwxLCJnXzJeKC0xKSBUKGZfMSwgZl8yLCBqX1gsal9ZKSIsMV0sWzEsMiwiQkMoZydfMiwgZ18yLCBmJ18yLCBmXzIpIGpfKFgsISkiXSxbMiwzLCJSIGYnXygyLCopIEJDXyEgKGcnXzEsIGcnXzIsIGonX1gsIGpfWCkiLDFdLFs1LDMsIlQoZidfMSwgZidfMiwgaidfWCwgaidfWSkiLDFdLFs0LDUsImonXyhZLCEpIEJDKGcnXzEsIGdfMSwgZidfMSwgZl8xKSIsMl0sWzAsNCwiQkNfISAoZ18xLCBnXzIsIGonX1ksIGpfWSkgUiBmXygxLCopIiwyXV0=
     #context align(center, diagram({
       node((0, 1), [$g_2^(-1) j_(Y,!) R f_(1,*)$])
@@ -486,7 +486,7 @@
       $
       and $j'_Y^(-1) j'_(Y,!) g_1^(-1) = g_1^(-1)$. 
 
-      Thus, upon applying $j'_Y^(-1)$ and identifying both sides of this map by $g_1^(-1) R f_(1,*)$, this map becomes the identity. 
+      Thus, upon applying $j'_Y^(-1)$ and identifying both sides of this map with $g_1^(-1) R f_(1,*)$, this map becomes the identity. 
 
     Thus, under these identifications, it suffices to prove the commutativity of the following pentagonal diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsNSxbMCwwLCJqJ19ZXigtMSkgZ18yXigtMSkgUiBmXygyLCopIGpfKFgsISkiXSxbMCwyLCJnXzFeKC0xKSBSIGZfKDEsKikiXSxbMiwyLCJSIGYnXygxLCopIGcnXzFeKC0xKSJdLFs0LDEsImonX1leKC0xKSBSIGYnXygyLCopIGonXyhYLCEpIGcnXzFeKC0xKSJdLFsyLDAsImonX1leKC0xKSBSIGYnXygyLCopIGcnXzJeKC0xKSBqXyhYLCEpIl0sWzEsMiwiQkMoZydfMSxnXzEsZidfMSxmXzEpIiwyXSxbMCw0LCJqJ19ZXigtMSkgQkMoZydfMixnXzIsZidfMixmXzIpIGpfKFgsISkiXSxbMCwxLCJnXzFeKC0xKSBCQyhqX1gsIGpfWSwgZl8xLCBmXzIpIGpfKFgsISkiLDJdLFs0LDMsImpfWV4oLTEpIFIgZl8oMiwqKSBCQ18hIChnXzEnLCBnXzInLCBqJ19YLCBqJ19ZKSJdLFszLDIsIkJDKGonX1gsIGonX1ksIGYnXzEsIGYnXzIpIGonXyhYLCEpIGcnXzFeKC0xKSJdXQ==
@@ -610,7 +610,7 @@
   }, crossing-fill: thm-box-curr-color(),  spacing: (3.125em, 2em)))
   Then base changes defined by both compactifications are paths from the magenta functor to the green functor. The red path is the base change defined by $ol(X)_1$, and the blue path is the base change defined by $ol(X)_2$ (where we used the naturality of base change here to split the base change along $R ol(f)_(2,*)$ into two steps). Now by naturality, steps 1 and 2 of the blue path may be exchanged, and so it suffices to compare steps 2, 3 of the red path with steps 1, 3, 4 of the blue path, i.e. the part of the paths on the left triangular prism. However, applying the previous lemma to the scheme morphisms on the left triangular prism (with identity maps on $X$ and $X'$) identifies these two paths. 
 
-  We have thus proved well-definedness. For compatibility with concatenation of Cartesian squares, the compatibility with vertical concatenation directly follows from the same compatibility for $R f_*$. Thus, it remains to prove compatibility with horizontal concatenation. Let $Z ->^h X ->^f Y$ be two separated morphisms of finite type, and pick a compactification of $(h, f)$ and form a base change: 
+  We have thus proved well-definedness. For compatibility with concatenation of Cartesian squares, the compatibility with vertical concatenation directly follows from the same compatibility for derived pushforward and extension by zero. Thus, it remains to prove compatibility with horizontal concatenation. Let $Z ->^h X ->^f Y$ be two separated morphisms of finite type, and pick a compactification of $(h, f)$ and form a base change: 
   // https://q.uiver.app/#r=typst&q=WzAsMTIsWzAsMiwiWiciXSxbMywyLCJYJyJdLFs2LDIsIlknIl0sWzIsMSwib2woWiknIl0sWzUsMSwib2woWCknIl0sWzQsMCwidGlsZGUoWiknIl0sWzAsNSwiWiJdLFszLDUsIlgiXSxbNiw1LCJZIl0sWzIsNCwib2woWikiXSxbNSw0LCJvbChYKSJdLFs0LDMsInRpbGRlKFopIl0sWzYsNywiaCIsMV0sWzcsOCwiZiIsMV0sWzYsOSwiayIsMV0sWzksMTEsImVsbCIsMSx7ImxhYmVsX3Bvc2l0aW9uIjo3MH1dLFs3LDEwLCJqIiwxXSxbOSw3LCJvbChoKSIsMV0sWzEwLDgsIm9sKGYpIiwxXSxbMTEsMTAsInRpbGRlKGgpIiwxXSxbMCwxLCJoJyIsMV0sWzEsMiwiZiciLDFdLFswLDMsImsnIiwxXSxbMyw1LCJlbGwnIiwxXSxbMSw0LCJqIiwxXSxbMywxLCJvbChoKSciLDFdLFs0LDIsIm9sKGYpJyIsMV0sWzUsNCwidGlsZGUoaCknIiwxXSxbMiw4LCJnIiwxLHsibGFiZWxfcG9zaXRpb24iOjIwfV0sWzEsNywiZyciLDEseyJsYWJlbF9wb3NpdGlvbiI6MjB9XSxbMCw2LCJnJyciLDEseyJsYWJlbF9wb3NpdGlvbiI6MjB9XSxbMyw5LCJvbChnKSciLDFdLFs0LDEwLCJvbChnKSIsMV0sWzUsMTEsInRpbGRlKGcpIiwxLHsibGFiZWxfcG9zaXRpb24iOjkwfV1d
   #context align(center, diagram({
     node((0, 2), [$Z'$])
@@ -706,7 +706,7 @@
   $
     j_! j^(-1) cal(K) -> cal(K) -> i_* i^(-1) cal(K) ->^(+1)
   $
-  This triangle is compatible with base change as can be checked on stalks. 
+  The short exact sequence of complexes defining this triangle is compatible with base change, as can be checked termwise on stalks. 
 
   Now $j$ is an open immersion and $i$ is proper, so $R j_! = j_!, R i_! = i_*$. The desired triangle:
   $
@@ -758,11 +758,11 @@ There is one more point to prove here, namely the compatibility of $R f_!$ we ju
 
     ol(f)_* j_! cal(F)(U) = {s in cal(F)(U times_Y X) : supp(s) -> U times_Y X -> U times_Y ol(X) #[proper]} subset cal(F)(U times_Y X) = f_* cal(F) (U)
   $
-  However, since $U times_Y ol(X) -> U$ is proper, $supp(s) -> U$ is proper if and only if $supp(s) -> U times_Y ol(X)$ is proper. Therefore, these two sheaves are really just the same subsheaves of $f_* cal(F)$. We have thus obtained a natural isomorphism: 
+  However, since $U times_Y ol(X) -> U$ is proper, $supp(s) -> U$ is proper if and only if $supp(s) -> U times_Y ol(X)$ is proper. Therefore, these two sheaves are really just the same subsheaf of $f_* cal(F)$. We have thus obtained a natural isomorphism: 
   $
     f_! cal(F) cong ol(f)_* j_! cal(F)
   $
-  Showing that this natural isomorphism is independent from the choice of compactification and is compatible with composition amounts to the following lemma and the compatibility of composition of the map in @sep-etale-lower-shriek-alt-desc: 
+  Showing that this natural isomorphism is independent from the choice of compactification and is compatible with composition amounts to the following lemma and the compatibility of the map in @sep-etale-lower-shriek-alt-desc with composition: 
 
   #lemma(name: <open-proper-compat-and-inclusion-of-lower-shriek>)[
     Denote: 
@@ -778,7 +778,7 @@ There is one more point to prove here, namely the compatibility of $R f_!$ we ju
     is just $I(j_Y) f_(1,*)$. 
   ]
   #proof[
-    Under pulling back along a complementary closed immersion to $j_Y$, both maps are zero. Thus, we may prove equality after pulling back along $j_Y^(-1)$. Furthermore, $j_Y^(-1) I(j_Y) = id$ if we identify $j_Y^(-1) j_(Y,!) = j_Y^(-1) j_(Y,*) = id$. Thus, it suffices to prove: 
+    Under pulling back along a complementary closed immersion to $j_Y$, both maps are zero. Thus, we may prove equality after applying $j_Y^(-1)$. Furthermore, $j_Y^(-1) I(j_Y) = id$ if we identify $j_Y^(-1) j_(Y,!) = j_Y^(-1) j_(Y,*) = id$. Thus, it suffices to prove: 
     $
       j_Y^(-1) f_(2,*) j_(X,!) -->^(BC(j_X,j_Y,f_1,f_2) j_(X,!)) f_(1,*)
     $
@@ -804,7 +804,7 @@ There is one more point to prove here, namely the compatibility of $R f_!$ we ju
 
 With this proposition proved, our notation $R^q f_!$ and $f_!$ defined using compactifications is finally consistent with the notation of $f_!$ as in @etale-lower-shriek-defn. 
 
-Furthermore, we have an identification of $f_! cal(F)$ as a subsheaf of $f_* cal(F)$ in the case of any separated of finite type $f$: 
+Furthermore, we have an identification of $f_! cal(F)$ as a subsheaf of $f_* cal(F)$ in the case of any separated morphism $f$ of finite type: 
 
 #lemma[
   Let $f: X -> Y$ be a separated morphism of finite type between noetherian schemes. Then there is a canonical natural injection: 

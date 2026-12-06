@@ -23,7 +23,7 @@ In this section, we prove Poincare duality for etale cohomology, and also prove 
   $
 ]
 
-In particular, when $Lambda$ is injective as a $Lambda$-module and $cal(F)$ is an l.c.c. sheaf of $Lambda$-modules, we will see that $EExt^p (cal(F), Lambda(d)) = 0$ for $p>0$ and so by the Hochschild-Serre spectral sequence, $Ext^(2d-q)_Lambda (cal(F), Lambda(d)) = H^(2d-q) (X, caron(cal(F))(d))$ where $caron(cal(F)) = HHom_Lambda (cal(F), Lambda)$. We will then have the classical Poincare duality, that:
+In particular, when $Lambda$ is injective as a $Lambda$-module and $cal(F)$ is an l.c.c. sheaf of $Lambda$-modules, we will see that $EExt^p (cal(F), Lambda(d)) = 0$ for $p>0$ and so by the local-to-global Ext spectral sequence, $Ext^(2d-q)_Lambda (cal(F), Lambda(d)) = H^(2d-q) (X, caron(cal(F))(d))$ where $caron(cal(F)) = HHom_Lambda (cal(F), Lambda)$. We will then have the classical Poincare duality, that:
 $
   smile: H^q_c (X, cal(F)) times H^(2d-q) (X, caron(cal(F))(d)) -> Lambda
 $
@@ -143,7 +143,7 @@ We are now motivated to find a right adjoint $R f^!$ to $R f_!$ for any $f: X ->
     h^q (R f_! (oplus.big_i cal(K)_i)) cong h^q (R f_! (oplus.big_i tau_(>=q-2d) cal(K)_i)) \
     h^q (R f_! cal(K)_i) cong h^q (R f_! (tau_(>=q-2d) cal(K)_i))
   $
-  Thus replacing $cal(K)_i$ with $tau_(>=q-2d)$, we may assume that there exists a fixed $a in ZZ$ s.t. every $cal(K)_i in D_(>=a) (X_et, Lambda)$. Picking a compatification $X ->^j ol(X) ->^(ol(f)) Y$, $j_!$ commutes with direct sums as a left adjoint, and $R ol(f)_*$ commutes with direct sums in this uniformly bounded below situation, according to @derived-relative-limit-formula-composite. We may thus conclude the proof.
+  Thus replacing $cal(K)_i$ with $tau_(>=q-2d)$, we may assume that there exists a fixed $a in ZZ$ s.t. every $cal(K)_i in D_(>=a) (X_et, Lambda)$. Picking a compactification $X ->^j ol(X) ->^(ol(f)) Y$, $j_!$ commutes with direct sums as a left adjoint, and $R ol(f)_*$ commutes with direct sums in this uniformly bounded below situation, according to @derived-relative-limit-formula-composite. We may thus conclude the proof.
 ]
 
 #construction(name: <purity-map>)[
@@ -230,7 +230,7 @@ For this, it turns out that we need to establish a special case Gysin purity sta
 
   Thus we have a map compatible with base change:
   $
-    T = (Tr_(PP^1_Y\/Y), r_oo): Tr_(PP^1_Y\/Y): R p_* ul(ZZ\/n) -> ul(ZZ\/n)(-1)[-2] oplus ul(ZZ\/n)
+    T = (Tr_(PP^1_Y\/Y), r_oo): R p_* ul(ZZ\/n) -> ul(ZZ\/n)(-1)[-2] oplus ul(ZZ\/n)
   $
   We claim that $T$ is an isomorphism. Indeed, we may check on stalks by base changing to a geometric point and assume that $Y = Spec(k)$ is the spectrum of an algebraically closed field. Then in this case, $Tr$ induces the isomorphism $H^2 (PP^1_k, ul(ZZ\/n)) cong ZZ\/n(-1)$ on $h^2$, and $r_oo$ induces the isomorphism $H^0 (PP^1_k, ul(ZZ\/n)) cong ZZ\/n$ on $h^0$, and so $T$ is an isomorphism.
 
@@ -430,11 +430,11 @@ We are now ready to prove Poincare duality.
   $
   The construction is as follows: 
 
-  - Take the diagonal $Delta: AA^1_Y -> AA^2_Y$ and projections $q_(1,2): AA^2_Y -> AA^1_Y$. $Delta$ is the zero section of both $q_1$ and $q_2$ under different coordinates. Thus by @a1-section-gysin-purity, there is a unique map: 
+  - Take the diagonal $Delta: AA^1_Y -> AA^2_Y$ and projections $q_(1,2): AA^2_Y -> AA^1_Y$. $Delta$ is the zero section of both $q_1$ and $q_2$ with the same fiber coordinate $x_2 - x_1$. Thus by @a1-section-gysin-purity, there is a unique map: 
     $
       c_Y: R Delta_* ul(ZZ\/n)_(AA^1_Y) -> ul(ZZ\/n)_(AA^2_Y) (1)[2]
     $
-    s.t the composition: 
+    s.t. the composition: 
     $
       ul(ZZ\/n)_(AA^1_Y) cong R q_(i,!) Delta_* ul(ZZ\/n)_(AA^1_Y) -->^(R q_(i,!) c) R q_(i,!) ul(ZZ\/n)_(AA^2_Y)(1)[2] -->^(Tr_(q_i:AA^2_Y\/AA^1_Y)) ul(ZZ\/n)_(AA^1_Y)
     $
@@ -495,7 +495,7 @@ We are now ready to prove Poincare duality.
     $
       p^(-1) R p_! ul(ZZ\/n) ->^BC R q_(1,!) q_2^(-1) ul(ZZ\/n) = R q_(1,!) ul(ZZ\/n) ->^(Tr_(q_1)) ul(ZZ\/n)(-1)[-2]
     $
-    is exactly $Tr_p$. This is just compatibility of the trace map with base change. Also the same relation holds with $q_1, q_2$ swapped by symmetry. 
+    is exactly $p^(-1) Tr_p$. This is just compatibility of the trace map with base change. Also the same relation holds with $q_1, q_2$ swapped by symmetry. 
 
   - To verify the first adjunction identity we consider the following diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsMTQsWzAsMCwiUiBwXyEgY2FsKEwpIl0sWzAsMSwiUiBwXyEgUiBxXygxLCEpIFIgRGVsdGFfKiBEZWx0YV4oLTEpIHFfMl4oLTEpIGNhbChMKSJdLFswLDIsIlIgcF8hIFIgcV8oMSwhKSAocV8yXigtMSkgY2FsKEwpIExvdGltZXNfKFpaXFwvbikgUiBEZWx0YV8qIHVsKFpaXFwvbikpIl0sWzAsMywiUiBwXyEgUiBxXygxLCEpIHFfMl4oLTEpIGNhbChMKSgxKVsyXSJdLFswLDQsIlIgcF8hIHBeKC0xKSBSIHBfISBjYWwoTCkoMSlbMl0iXSxbMCw1LCJSIHBfISBjYWwoTCkiXSxbMSwwLCJSIHBfISBjYWwoTCkiXSxbMSwxLCJSIHBfISBSIHFfKDIsISkgUiBEZWx0YV8qIERlbHRhXigtMSkgcV8yXigtMSkgY2FsKEwpIl0sWzEsMiwiUiBwXyEgUiBxXygyLCEpIChxXzJeKC0xKSBjYWwoTCkgTG90aW1lc18oWlpcXC9uKSBSIERlbHRhXyogdWwoWlpcXC9uKSkiXSxbMSwzLCJSIHBfISBSIHFfKDIsISkgcV8yXigtMSkgY2FsKEwpKDEpWzJdIl0sWzEsNSwiUiBwXyEgY2FsKEwpIl0sWzEsNCwiUiBwXyEgKGNhbChMKSBMb3RpbWVzXyhaWlxcL24pIFIgcV8oMiwhKSB1bChaWlxcL24pICgxKVsyXSkiXSxbMiwzLCJSIHBfISAoY2FsKEwpIExvdGltZXNfKFpaXFwvbikgUiBxXygyLCEpIFIgRGVsdGFfKiB1bChaWlxcL24pKSJdLFsyLDQsIlIgcF8hIGNhbChMKSBMb3RpbWVzXyhaWlxcL24pIFIgcV8oMiwhKSB1bChaWlxcL24pICgxKVsyXSJdLFswLDEsInRpbGRlIiwyXSxbMSwyLCJQIiwyXSxbMiwzLCJjIiwyXSxbMyw0LCJCQ14oLTEpIiwyXSxbNCw1LCJUcl9wIiwyXSxbNiw3LCJ0aWxkZSJdLFs3LDgsIlAiXSxbOCw5LCJjIl0sWzAsNiwiIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZG91YmxlIGJhcnJlZCJ9fX1dLFsxLDcsInRpbGRlIiwxXSxbMiw4LCJ0aWxkZSIsMV0sWzUsMTAsInRpbGRlIiwyXSxbMyw5LCJ0aWxkZSIsMV0sWzksMTEsIlAiXSxbMTEsMTAsIlRyXyhxXzIpIl0sWzgsMTIsIlAiLDFdLFs3LDEyLCJQIiwxLHsiY3VydmUiOi01fV0sWzEyLDEzLCJjIl0sWzEzLDEwLCJUciJdXQ==
@@ -579,6 +579,7 @@ We are now ready to prove Poincare duality.
     }, crossing-fill: thm-box-curr-color()))
     All cells except for the lower left one commute by naturality. 
 
+    // Reviewer: Check commutativity via compatibility of base change with the coefficient trace. Equality of derived maps does not follow from stalkwise agreement alone.
     - For the lower left one, to verify its commutativity, note that everything here is compatible with base change, and so by checking on stalks we may assume that $Y = Spec(k)$ is a geometric point. Now $D(Y_et, ZZ\/n) cong D(ZZ\/n)$ is generated by the compact object $ul(ZZ\/n)$, and both paths of this square preserve arbitrary direct sums. Thus by @cpct-generation-of-triangulated-cat it suffices to check for $cal(K) = ul(ZZ\/n)$. In this case the projection map is the identity, and we need to check that: 
       $
         R q_(2,!) ul(ZZ\/n)(1)[2] -->^(BC^(-1)) p^(-1) R p_! p^(-1) ul(ZZ\/n)(1)[2] -->^(Tr_p) ul(ZZ\/n)
@@ -658,11 +659,11 @@ We are now ready to prove Poincare duality.
   $
     Ext^(2d-q)_Lambda (cal(F), ul(Lambda)(d)) cong H^(2d-q) (X, caron(cal(F))(d))
   $
-  Take the Hochschild-Serre spectral sequence (essentially the Grothendieck-Leray spectral sequence of the composition of derived functors $R Gamma(X, RHHom_Lambda (-, -)) = RHom_Lambda (-, -)$): 
+  Take the local-to-global Ext spectral sequence (essentially the Grothendieck-Leray spectral sequence of the composition of derived functors $R Gamma(X, RHHom_Lambda (-, -)) = RHom_Lambda (-, -)$): 
   $
     E_2^(p,q) = H^p (X, EExt^q_Lambda (cal(F), ul(Lambda)(d))) -> Ext^(p+q)_Lambda (cal(F), ul(Lambda)(d))
   $
-  we see that it suffices to show that whenever $q>=1$, 
+  and we see that it suffices to show that whenever $q>=1$, 
   $
     EExt^q_Lambda (cal(F), ul(Lambda)(d)) = 0
   $
@@ -698,7 +699,7 @@ We are now ready to prove Poincare duality.
 #corollary(name: <relative-purity>)[
   (Relative purity) Let $Lambda$ be an $n$-torsion noetherian ring that is an injective module over itself. Let $S$ be a noetherian $ZZ[n^(-1)]$-scheme. 
   
-  Suppose that $i: X -> Y$ is a closed immersion between separated smooth $S$-schemes $X, Y$ of relative dimension $d-c$ and $d$ respectively. Let $f: Y -> S, f_X: X -> S$ be the structure maps. Then:
+  Suppose that $i: X -> Y$ is a closed immersion between separated smooth $S$-schemes $X, Y$ of finite type, with relative dimensions $d-c$ and $d$ respectively. Let $f: Y -> S, f_X: X -> S$ be the structure maps. Then:
   
   + For $cal(K) in D(S_et, Lambda)$ there is a canonical natural isomorphism: #h(1fr)
     $
@@ -767,7 +768,7 @@ We are now ready to prove Poincare duality.
   $
     H^0 (Z, ul(ZZ\/n)(-1)) cong (ZZ\/n(-1))^(oplus Z) -> ZZ\/n(-1) cong H^2 (ol(X), ul(ZZ\/n))
   $
-  sends a copy of $ZZ\/n$ indexed by a point $z in Z$ to the corresponding divisor in $H^2 (ol(X), ul(ZZ\/n)) cong Pic(ol(X))\/n Pic(ol(X))$. It is thus identified with $(ZZ\/n(-1))^(oplus Z) -> ZZ\/n(-1)$ a sum over components indexed by $Z$. Thus, we have a short exact sequence: 
+  is the $(-1)$-twist of the map sending the basis element indexed by $z in Z$ to the divisor class $[z]$ in $H^2 (ol(X), mu_n) cong Pic(ol(X))\/n Pic(ol(X))$. It is thus identified with $(ZZ\/n(-1))^(oplus Z) -> ZZ\/n(-1)$ a sum over components indexed by $Z$. Thus, we have a short exact sequence: 
   $
     0 -> H^1 (ol(X), ul(ZZ\/n)) -> H^1 (X, ul(ZZ\/n)) -> (ZZ\/n (-1))^(oplus (m-1)) -> 0
   $

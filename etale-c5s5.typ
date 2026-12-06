@@ -2,7 +2,7 @@
 
 == Topological invariance <sect-topological-invariance>
 
-In this section, we prove topological invariance of the etale site, that the etale site is insensitive to universal homeomorphisms, such as nilpotent thickenings and inseparable extensions of base fields. 
+In this section, we prove topological invariance of the etale site, that the etale site is insensitive to universal homeomorphisms, such as nilpotent thickenings and purely inseparable extensions of base fields. 
 
 // #definition[
 //   A scheme morphism $f: X' -> X$ is called a *universal homeomorphism*, if it induces a homeomorphism on underlying topological spaces upon any base change. 
@@ -150,10 +150,10 @@ We now start the proof. We first prove a lemma for limit arguments.
   To proceed, we prove a lemma that allows us to replace $Et_(Spec(A))$ with the category of etale $A$-algebras, thus introducing necessary qcqs conditions. 
 
   #lemma(name: <top-invariance-et-to-et-aff>)[
-    Let $f: X' = Spec(A') -> X = Spec(A)$ be a universal homeomorphism, and denote by $Et_S^#[aff]$ the full category of $Et_S$ consisting of affine schemes. Then topological invariance holds for $f$ (i.e. $Et_X -> Et_(X')$ is an equivalence), if and only if $Et_X^#[aff] -> Et_(X')^#[aff]$ is an equivalence. 
+    Let $f: X' = Spec(A') -> X = Spec(A)$ be a universal homeomorphism, and denote by $Et_S^#[aff]$ the full subcategory of $Et_S$ consisting of affine schemes. Then topological invariance holds for $f$ (i.e. $Et_X -> Et_(X')$ is an equivalence), if and only if $Et_X^#[aff] -> Et_(X')^#[aff]$ is an equivalence. 
   ]
   #proof[
-    Note that $Y in Et_X$ is affine if and only if $Y' = Y times_X X'$ is affine. Indeed, if $Y$ is affine then $Y'$ is obviously affine. Conversely, if $Y'$ is affine, note that $Y' -> Y$ is integral and surjective. By @passage-to-limit-of-morphisms, we may write $Y' = invlim_i Y'_i -> Y$ where $Y'_i$ are finite $Y$-schemes of finite presentation. Each $Y'_i -> Y$ is surjective, and by #cite-stacks("01Z6")[Lemma 32.4.13], $Y'_i$ is affine for sufficiently large $i$. Thus $Y$ admits a finite surjection from an affine scheme, and is affine by Chevalley's theorem. This immediately gives the ($==>$) direction. We now focus on the ($<==$) direction and assume that $Et_X^#[aff] -> Et_(X')^#[aff]$ is an equivalence. 
+    Note that $Y in Et_X$ is affine if and only if $Y' = Y times_X X'$ is affine. Indeed, if $Y$ is affine then $Y'$ is obviously affine. Conversely, if $Y'$ is affine, note that $Y' -> Y$ is integral and surjective. Thus $Y$ is affine by #cite-stacks("05YU")[Proposition 32.11.2]. This immediately gives the ($==>$) direction. We now focus on the ($<==$) direction and assume that $Et_X^#[aff] -> Et_(X')^#[aff]$ is an equivalence. 
  
     We first demonstrate full faithfulness. Faithfulness is known, so it suffices to prove fullness. Indeed, let $Y, Z in Et_X$ and let $u' in Hom_(X') (Y', Z')$, cover $Z'$ by affine opens ${Z'_i}$, and $Y'$ by affine opens ${Y'_j}$ s.t. $u'(Y'_j) subset Z'_(alpha(j))$ for some index $alpha(j)$. We may now restrict to maps $u'_j: Y'_j -> Z'_(alpha(j))$. 
 
@@ -204,7 +204,7 @@ We now start the proof. We first prove a lemma for limit arguments.
   #proof[
     (Full faithfulness) Faithfulness is already known, so we only deal with fullness. Let $Y, Z in Et_X^#[aff]$ and $u' in Hom_(X') (Y', Z')$. For every point $x in X$, let $ol(x)$ be a geometric point above $x$. Topological invariance holds for $tilde(f)_(ol(x)): tilde(X)_(ol(x)) times_X X' -> tilde(X)_(ol(x))$. Thus, the base change $tilde(u)'_(ol(x)) in Hom_(X' times_X tilde(X)_(ol(x))) (Y' times_X tilde(X)_(ol(x)), Z' times_X tilde(X)_(ol(x)))$ is base changed from a morphism $tilde(u)_(ol(x)) in Hom_(tilde(X)_(ol(x))) (Y times_X tilde(X)_(ol(x)), Z times_X tilde(X)_(ol(x)))$. 
 
-    By @passage-to-limit-of-morphisms (1), there exists an etale neighborhood $(V, ol(v)) -> (X, ol(x))$ and a morphism $u_V: Y times_X V -> Z times_X V$ that base changes to $tilde(u)_(ol(x))$. By @passage-to-limit-of-morphisms (3), up to shrinking $(V, ol(v))$, we may assume that the base change $u'_V: Y' times_X V -> Z' times_X V$ is the base change of $u'$ along $V -> X$. By shrinking $V$ further, we may assume that $V$ is affine. 
+    By @passage-to-limit-of-morphisms (2), there exists an etale neighborhood $(V, ol(v)) -> (X, ol(x))$ and a morphism $u_V: Y times_X V -> Z times_X V$ that base changes to $tilde(u)_(ol(x))$. By @passage-to-limit-of-morphisms (3), up to shrinking $(V, ol(v))$, we may assume that the base change $u'_V: Y' times_X V -> Z' times_X V$ is the base change of $u'$ along $V -> X$. By shrinking $V$ further, we may assume that $V$ is affine. 
 
     Repeating this process for every point $x in X$ and picking a finite subcover, we see that there exists a surjective etale $V -> X$ and a morphism $u_V: Y times_X V -> Z times_X V$, satisfying: 
 

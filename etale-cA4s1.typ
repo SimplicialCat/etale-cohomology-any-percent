@@ -38,7 +38,7 @@ The proof method that we shall adopt is that of @cite-Art69, instead of the more
 ]
 
 #proposition(name: <artin-approx-and-finitely-presented-functors>)[
-  Fix a noetherian local ring $(A, frak(m))$. TFAE: 
+  Fix a noetherian henselian local ring $(A, frak(m))$. TFAE: 
 
   + Artin approximation holds for $A$; 
 
@@ -51,7 +51,7 @@ The proof method that we shall adopt is that of @cite-Art69, instead of the more
   $
   Let $hat(xi) in F(hat(A))$ be represented by $xi_lambda in F(A_lambda)$. 
 
-  Let $A_lambda$ have a presentation $A[Y_1,dots.c,Y_m]\/(f_1,dots.c,f_r)$. Then the inclusion $A_lambda -> hat(A)$ is a formal solution $hat(a) in hat(A)^m$ to $arrow(f)(arrow(Y)) = 0$. There is thus a solution $a in A^m$ agreeing with $hat(a)$ modulo $frak(m)^N$. In other words, we have a section: 
+  Let $A_lambda$ have a presentation $A[Y_1,dots.c,Y_m]\/(f_1,dots.c,f_r)$. Then the inclusion $A_lambda -> hat(A)$ is a formal solution $hat(a) in hat(A)^m$ to $arrow(f)(arrow(Y)) = 0$. There is thus a solution $a in A^m$ agreeing with $hat(a)$ modulo $frak(m)^N$. In other words, we have a retraction: 
   $
     phi: A_lambda -> A
   $
@@ -97,13 +97,13 @@ The proof method that we shall adopt is that of @cite-Art69, instead of the more
     $
       R[T_1,dots.c,T_d]_((pi.alt)) -> A, T_i |-> z_i
     $
-    (This map is well-defined. Indeed, for any polynomial $f(T_1,dots.c,T_d) in R[T_1,dots.c,T_d]$ not divisible by $pi.alt$, $[f(z_1, dots.c, z_d)] in k(A)$ is a nonzero polynomial in $[z_1], dot.c, [z_d]$. By algebraic independence, $[f(z_1, dots.c, z_d)] in k(A)^times$.)
+    (This map is well-defined. Indeed, for any polynomial $f(T_1,dots.c,T_d) in R[T_1,dots.c,T_d]$ not divisible by $pi.alt$, $[f(z_1, dots.c, z_d)] in k(A)$ is a nonzero polynomial in $[z_1], dots.c, [z_d]$. By algebraic independence, $[f(z_1, dots.c, z_d)] in k(A)^times$.)
 
     Thus $A$ is a henselian local ring above $R' = R[T_1,dots.c,T_d]_((pi.alt))$. Since $A$ is a henselization of a finite type $R$-algebra at a prime, it is a henselization of a finite type $R'$-algebra at a prime. $R'$ is an excellent DVR, so we may replace $R$ with $R'$. Now the residue field extension is $k(A)$ over $k(R') = k(R)(z_1, dots.c, z_d)$, which is finite. 
 
-  Now choose a finite type $R$-algebra $C_0$ and $frak(m)_0 in Spec(C_0)$ s.t. $A = C_(0,frak(m)_0)^#[h]$. $frak(m)_0$ necessarily lies above $(pi.alt) in Spec(R)$. Since the residue field $k(A) = k(C_0)$ is finite over $k(R)$, by Hilbert's nullstellensatz, $frak(m)_0$ is a closed point of $Spec(C_0\/pi.alt C_0)$, hence a maximal ideal of $C_0$. 
+  Now choose a finite type $R$-algebra $C_0$ and $frak(m)_0 in Spec(C_0)$ s.t. $A = C_(0,frak(m)_0)^#[h]$. $frak(m)_0$ necessarily lies above $(pi.alt) in Spec(R)$. Since the residue field $k(A) = k(frak(m)_0)$ is finite over $k(R)$, by Hilbert's nullstellensatz, $frak(m)_0$ is a closed point of $Spec(C_0\/pi.alt C_0)$, hence a maximal ideal of $C_0$. 
 
-  Pick a set of generators $C_0 = R[z_1, dots.c, z_n]$. Now $[z_i] in k(C_0)$ admits a monic polynomial relation over $k(R)$. Lift this relation arbitrarily to $P_i [T] in R[T]$, so that $x_i = P_i (z_i) in frak(m)_0$. Define a map: 
+  Pick a set of generators $C_0 = R[z_1, dots.c, z_n]$. Now $[z_i] in k(frak(m)_0)$ admits a monic polynomial relation over $k(R)$. Lift this relation to a monic polynomial $P_i (T) in R[T]$, so that $x_i = P_i (z_i) in frak(m)_0$. Define a map: 
   $
     R[X_1,dots.c,X_n] -> C_0, X_i |-> x_i
   $
@@ -133,13 +133,13 @@ The proof method that we shall adopt is that of @cite-Art69, instead of the more
 
   In summary, it suffices to prove Artin approximation for the ring $A_n$. We already assumed Artin approximation on $A_n$ for those systems over $R[X_1,dots.c,X_n]$, so it suffices to reduce to such systems. 
 
-  Let $f_1,dots.c,f_r in A_n [Y_1,dots.c,Y_m]$ be a system over $A_n$ with a solution $hat(y) in hat(A_n)$. Enlarge the system so that $(f_1,dots.c,f_r)$ generates: 
+  Let $f_1,dots.c,f_r in A_n [Y_1,dots.c,Y_m]$ be a system over $A_n$ with a solution $hat(y) in hat(A_n)^m$. Enlarge the system so that $(f_1,dots.c,f_r)$ generates: 
   $
     frak(p) = ker(A_n [arrow(Y)], Y_i |-> hat(y)_i) in Spec(A_n [arrow(Y)])
   $
   Put $B_n = R[X_1,dots.c,X_n]_((pi.alt,X_1,dots.c,X_n))$ so that $A_n = B_n^#[h]$. Put $frak(p)_0 = frak(p) inter B_n [arrow(Y)] in Spec(B_n [arrow(Y)])$. Now: 
 
-  - $A_n [arrow(Y)]\/frak(p)_0 A_n [arrow(Y)]$ is a filtered limit of etale $B_n [arrow(Y)]\/frak(p)_0$-algebras, each reduced by @etale-local-properties (4). Thus $A_n [arrow(Y)]\/frak(p)_0 A_n [arrow(Y)]$ is reduced. 
+  - $A_n [arrow(Y)]\/frak(p)_0 A_n [arrow(Y)]$ is a filtered colimit of etale $B_n [arrow(Y)]\/frak(p)_0$-algebras, each reduced by @etale-local-properties (4). Thus $A_n [arrow(Y)]\/frak(p)_0 A_n [arrow(Y)]$ is reduced. 
 
     That is, $frak(p)_0 A_n [arrow(Y)]$ is a radical ideal of $A_n [arrow(Y)]$. 
 

@@ -40,7 +40,7 @@ We first perform some reductions.
 
   For this it suffices to show that $AA^1_(ZZ[n^(-1)]) -> Spec(ZZ[n^(-1)])$ is universally locally acyclic relative to $ul(ZZ\/n)$. Invoking @loc-acyc-and-base-change again, it suffices to show that: 
 
-  - For every $X = Spec(A)$ being the normalization of an affine integral finite type $ZZ[n^(-1)]$-scheme $Spec(A_0)$ in the algebraic closure of its function field $K$, with generic point $xi$, 
+  - For every $X = Spec(A)$ being the normalization of an affine integral finite type $ZZ[n^(-1)]$-scheme $Spec(A_0)$ in an algebraic closure $K$ of the fraction field of $A_0$, with generic point $xi = Spec(K)$, 
     $
       R Gamma(F_(ol(x'),xi), ul(ZZ\/n)) cong ZZ\/n
     $
@@ -133,7 +133,7 @@ We now start computing the desired $H^0$ and $H^1$, which boils down to connecte
   $
 ]
 #proof[
-  That $B$ is finite over $A$ is due to an elementary fact that the normalization of any normal domain in a finite separable extension of its fraction field remains finite (#cite-stacks("032L")[Lemma 10.161.8]). $B$ is by definition normal, and noetherian for being finite over the noetherian ring $A$. 
+  That $B$ is finite over $A$ is due to an elementary fact that the normalization of any noetherian normal domain in a finite separable extension of its fraction field remains finite (#cite-stacks("032L")[Lemma 10.161.8]). $B$ is by definition normal, and noetherian for being finite over the noetherian ring $A$. 
   
   Since $B$ is finite over $A$, by @finite-over-henselian-is-henselian, $B$ is a product of strict henselian local $A$-algebras. However $B$ is integral, so it has to be strict henselian local itself. 
 
@@ -164,7 +164,7 @@ We are now ready to tackle the $H^0$ case.
   By topological invariance, we may replace $K^sep$ with $ol(K)$ and conclude the proof. 
 ]
 
-The $H^1$ case is a lot more involved, and requires a special case of the so-called Abhyankar's lemma. The core algebraic engine behind all of this is the following lemma: 
+The $H^1$ case is a lot more involved, and requires a special case of Abhyankar's lemma. The core algebraic engine behind all of this is the following lemma: 
 
 #lemma(name: <normal-hartogs>)[
   (Normal Hartogs; @cite-matsumura-ca[Theorem 38]) Let $A$ be a normal noetherian domain. Then in $Frac(A)$,
@@ -193,13 +193,13 @@ We now develop the algebraic engine required for spreading the finite etale cove
 
   Choose a regular system of parameters $frak(m) = (x, y)$. Now: 
 
-  - Multiplication of $y$ on $B\/x B$ is injective. Indeed, suppose that $b_1, b_2 in B$ have $b_1 y = b_2 x$. Then: #h(1fr)
+  - Multiplication by $y$ on $B\/x B$ is injective. Indeed, suppose that $b_1, b_2 in B$ have $b_1 y = b_2 x$. Then: #h(1fr)
     $
       z = b_1/x = b_2/y in Frac(B)
     $
     has $x z, y z in B$, so $frak(m) z subset B$. By the previous bullet, $z in B$. Thus $x divides b_1$, so $[b_1] = 0 in B\/x B$. 
 
-  Now $A\/x A$ is a regular local ring of dimension $1$, hence a DVR with uniformizer $[y]$. $B\/x B$ is a finite $A\/x A$-module on which the multiplication of $[y]$ is injective. Thus $B\/x B$ is finite free over $A\/x A$. 
+  Now $A\/x A$ is a regular local ring of dimension $1$, hence a DVR with uniformizer $[y]$. $B\/x B$ is a finite $A\/x A$-module on which multiplication by $[y]$ is injective. Thus $B\/x B$ is finite free over $A\/x A$. 
 
   Pick a basis $B\/x B cong (A\/x A)^(oplus r)$, and lift it arbitrarily to a map $phi: A^(oplus r) -> B$. Then $coker(phi) = x coker(phi)$, so by Nakayama, $phi$ is surjective. Next, for any $k in ker(phi)$, $phi(k) = 0$ so $k in (x A)^(oplus r)$. Put $k = x k_0$. Then $0 = phi(k) = x phi(k_0)$. $B$ is a domain and $x != 0$, so $phi(k_0) = 0$ and $k_0 in ker(phi)$. Thus $ker(phi) = x ker(phi)$, and by Nakayama again, $phi$ is injective. We have thus constructed an isomorphism $B cong A^(oplus r)$ as $A$-modules. 
 
@@ -297,14 +297,14 @@ We now develop the algebraic engine required for spreading the finite etale cove
     Z_eta &= Spec(C_1) \
     Z'_(eta') &= Spec(C'_1), && C'_1 := C_1 otimes_K Frac(R') = C_1 [pi.alt^(1\/n)]
   $
-  All of these rings involved are regular for being smooth over a DVR or a field. $A$ and $A_1$ are known to be regular domains of dimension $2$. Put: 
+  All of these rings involved are regular for being smooth over a DVR or a field. $A$ and $A_1$ are regular domains, with $A_1$ of dimension $1$. Put: 
   $
     F = Frac(A) = Frac(A_1) 
   $
 
   Denote the closed points of $S, S'$ by $s, s'$, having the same residue field $k$. We may assume that $X_s = X'_(s') != emptyset$, for otherwise there is nothing to prove. In this case, $X'$ is also necessarily integral: 
 
-  - Choose a generic point $frak(p) in X_s = Spec(A\/frak(pi.alt) A)$. This fiber is smooth over a field, hence regular. Thus the local ring $A_(frak(p))\/frak(pi.alt) A_(frak(p))$ of a generic point is a field. Thus $A_(frak(p))$ is a DVR with uniformizer $pi.alt A_(frak(p))$. 
+  - Choose a generic point $frak(p) in X_s = Spec(A\/frak(pi.alt) A)$. This fiber is smooth over a field, hence regular. Thus the local ring $A_(frak(p))\/frak(pi.alt) A_(frak(p))$ of a generic point is a field. Thus $A_(frak(p))$ is a DVR with uniformizer $pi.alt$. 
 
     Thus $T^n - pi.alt$ is irreducible over the DVR $A_(frak(p))$, hence over its fraction field $F$. Hence it is irreducible over $A$. Thus $A' = A[T]\/(T^n - pi.alt)$ is an integral domain. 
 
@@ -408,6 +408,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
     $
       K^sep otimes_A A{T} = dirlim_(L\/K #[finite separable]) L otimes_A A{T}
     $
+    // Reviewer: Part (2) descends the inverse of the torsor map. Part (3) then descends the two inverse identities.
     by applying @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2a)(3d) to $pi$, and @passage-to-limit-of-morphisms (1)(3) to the inverse of the torsor isomorphism $Z times ZZ\/n cong Z times_Y Z$, we may assume that $pi$ comes from base changing an etale $ZZ\/n$-torsor $pi^((1)): Z^((1)) -> Y^((1)) := Spec(L otimes_A A{T})$ for a finite separable extension $L\/K$. 
 
     By @a-braces-t-and-normalization-in-fin-sep-ext, we may safely replace $A$ with the normalization of $A$ in $L$ without affecting the schemes in question. Thus we may assume that $pi$ comes from base changing an etale $ZZ\/n$-torsor: 
@@ -435,7 +436,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
     $
     that base changes to $pi^((2))$, hence to $pi^((1)), pi$. 
 
-  Throughout later paragraphs, we will implicitly use the following result: If $K'\/K$ is a finite separable extension and $A'$ is the normalization of $A$ in $K'$, then $Spec(A') -> Spec(A)$ preserves height of primes. Indeed, going up holds by finiteness and going down holds by normality and finiteness. 
+  Throughout later paragraphs, we will implicitly use the following result: If $K'\/K$ is a finite separable extension and $A'$ is the normalization of $A$ in $K'$, then $Spec(A') -> Spec(A)$ preserves height of primes. Indeed, integral maps have zero-dimensional fibers, and going down holds by normality and integrality. 
 
   - $U subset Spec(A)$ is a dense open. Thus there are only finitely many height-$1$ primes of $A$ not in $U$. Let them be $frak(p)_1, dots.c, frak(p)_t$. Since $A$ is normal, each $A_(frak(p)_i)$ is a DVR, say with uniformizer $pi.alt_i$. Put $K' = K(pi.alt_1^(1\/n), dots.c, pi.alt_t^(1\/n))$ and let $A'$ be the normalization of $A$ in $K'$, necessarily strict henselian local normal and finite over $A$ by @a-braces-t-and-normalization-in-fin-sep-ext. Let $U' subset Spec(A')$ be the base change of $U$. Base change $pi^((3)): Z^((3)) -> U times_A Spec(B)$ along $Spec(A') -> Spec(A)$ to obtain an etale $ZZ\/n$-torsor: 
     $
@@ -452,9 +453,10 @@ We now develop the algebraic engine required for spreading the finite etale cove
     $
     $B$ is a smooth $A$-algebra of relative dimension $1$. By @abhyankar-lemma-special-case, the generic fiber $Spec(K(pi.alt_i^(1\/n))) times_U Z^((3))-> Spec(K(pi.alt_i^(1\/n))) times_A Spec(B)$ extends to a finite etale covering above $Spec(A_(frak(p)_i) [pi.alt_i^(1\/n)]) times_A Spec(B)$. 
 
+    // Reviewer: On the overlap, descend the comparison isomorphism and its inverse using part (2), then their identities using part (3).
     Hence, $pi'_1: Z'_1 -> Spec(K') times_(A') Spec(B')$ extends to a finite etale covering above $Spec(A'_(frak(q))) times_(A') Spec(B')$. By @passage-to-limit-of-morphisms (1), it extends to a finite etale covering above $V_(frak(q)) times_(A') Spec(B')$ for an open neighborhood $frak(q) in V_(frak(q)) subset Spec(A')$. By @passage-to-limit-of-morphisms (3), this extension agrees with $pi': Z'_1 -> U' times_(A') Spec(B')$ over the intersection $(U' inter V_(frak(q))) times_(A') Spec(B')$, upon shrinking $V_(frak(q))$ around $frak(q)$. 
 
-    Thus, $pi': Z' -> U' times_(A') Spec(B')$ may be extended by replacing $U'$ with $U' union V_(frak(q))$, thereby removing one height-$1$ prime from $Spec(A') - U'$. Repeating this construction for the finitely many primes in $Spec(A') - U'$ yields a finite etale covering: 
+    Thus, $pi': Z' -> U' times_(A') Spec(B')$ may be extended by replacing $U'$ with $U' union V_(frak(q))$, thereby removing one height-$1$ prime from $Spec(A') - U'$. Repeating this construction for the finitely many height-$1$ primes in $Spec(A') - U'$ yields a finite etale covering: 
     $
       pi^((4)): Z^((4)) -> V times_(A') Spec(B')
     $
@@ -636,7 +638,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
   If $f: X -> S$ is smooth and $Lambda$ is a torsion ring whose torsion order is invertible in $S$, then $f$ is locally acyclic relative to every locally constant sheaf of $Lambda$-modules. 
 ]
 #proof[
-  By @loc-acyc-of-smooth-maps-reductions, @sbc-core-h0, @sbc-core-h1, all smooth morphisms are universally locally acyclic. The second statement on locally constant sheaves is due to @loc-acyc-pass-to-lcc-sheaves. 
+  By @loc-acyc-of-smooth-maps-reductions, @sbc-core-h0, @sbc-core-h1, all smooth morphisms are universally locally acyclic. The second statement follows from @loc-acyc-pass-to-lcc-sheaves after forgetting the coefficient ring to $ZZ\/n$, where $n$ is the torsion order of $Lambda$. 
 ]
 
 #theorem(name: <smooth-base-change>)[
@@ -735,7 +737,7 @@ As a consequence of smooth base change, we show that etale cohomology of torsion
 
   + $f$ is locally acyclic at $ol(x)$ relative to $cal(K)$; 
 
-  + For every geometric point $ol(t)$ of $tilde(S)_(ol(s))$ (not necessarily algebraic ones), the restriction morphism: 
+  + For every geometric point $ol(t)$ of $tilde(S)_(ol(s))$ (not necessarily algebraic), the restriction morphism: 
     $
       alpha_(cal(K),ol(x),ol(t)): cal(K)_(ol(x)) -> R Gamma(F_(ol(x),ol(t)), cal(K)|_(F_(ol(x),ol(t))))
     $
@@ -754,11 +756,11 @@ As a consequence of smooth base change, we show that etale cohomology of torsion
   $
   is an isomorphism. 
 
-  By topological invariance, we may replace $ol(t)$ with $Spec(ol(k(ol(t))))$, to assume that $ol(t)$ is algebraically closed too. Then $k(ol(t))\/ol(k(t))$ is an extension of algebraically closed field, and $F_(ol(x),ol(t_0))$ is a qcqs $ol(k(t))$-scheme. By @bc-along-extension-of-sep-cl-fields, the restriction map: 
+  By topological invariance, we may replace $ol(t)$ with $Spec(ol(k(ol(t))))$, to assume that $ol(t)$ is algebraically closed too. Then $k(ol(t))\/ol(k(t))$ is an extension of algebraically closed fields, and $F_(ol(x),ol(t_0))$ is a qcqs $ol(k(t))$-scheme. By @bc-along-extension-of-sep-cl-fields, the restriction map: 
   $
     R Gamma(F_(ol(x),ol(t_0)), cal(K)|_(F_(ol(x),ol(t_0)))) -> R Gamma(F_(ol(x),ol(t)), cal(K)|_(F_(ol(x),ol(t))))
   $
-  is an isomorphism. The map $alpha$'s are also restriction maps, so we may conclude that: 
+  is an isomorphism. The maps $alpha$ are also restriction maps, so we may conclude that: 
   $
     alpha_(cal(K),ol(x),ol(t)): cal(K)_(ol(x)) -> R Gamma(F_(ol(x),ol(t)), cal(K)|_(F_(ol(x),ol(t))))
   $

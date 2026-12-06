@@ -65,8 +65,6 @@ This section is a short interlude on radicial morphisms. They are somewhat oppos
     #suppress-qed
   ]
 
-  We have thus shown that (1)(2)(3) are all equivalent. 
-
   (1)$==>$(4): Since $f$ is universally injective, the projection $p_1: X times_Y X -> X$, being a base change of $f$, is injective. Thus $Delta_(X\/Y)$, being a section of $p_1$, is surjective. 
 
   (4)$==>$(2): //Suppose that $(x_(1,2), phi_(1,2)) in Hom(Spec(K), X)$ are both sent to $(y, psi) in Hom(Spec(K), Y)$. Recall that: 
@@ -109,7 +107,7 @@ This section is a short interlude on radicial morphisms. They are somewhat oppos
   #proof[
     Affineness can be checked locally on base, so we may assume that $Y$ is affine. 
 
-    For any $y in Y$ with $x = f^(-1)(y) in X$, we may pick an affine open $x in U subset X$. Now $f(U)$ is open in $f(X)$, so we may pick a function $u in A$ s.t. $y in D(u) subset f(U)$. Consequently, $f^(-1) (D(u)) = D(u) times_Y U = D(u) times_Y U$ is a fiber product of two affine schemes over an affine base, and is hence affine. Thus every point of $Y$ has an affine neighborhood pulling back to an affine open of $X$ under $f$. Since affineness is local on base, $f$ is affine. 
+    For any $y in Y$ with $x = f^(-1)(y) in X$, we may pick an affine open $x in U subset X$. Now $f(U)$ is open in $f(X)$, so we may pick a function $u in A$ s.t. $y in D(u) subset f(U)$. Consequently, $f^(-1) (D(u)) = D(u) times_Y U$ is a fiber product of two affine schemes over an affine base, and is hence affine. Thus every point of $Y$ has an affine neighborhood pulling back to an affine open of $X$ under $f$. Since affineness is local on base, $f$ is affine. 
   ]
 
   Thus $f$ is known to be affine. $f$ is also universally closed. To proceed: 

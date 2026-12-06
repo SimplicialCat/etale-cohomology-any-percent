@@ -9,7 +9,7 @@ The following lemma is attributed in @cite-Art69 to Tougeron.
 #lemma[
   Let $(A, frak(m))$ be a henselian local ring, let $f_1, dots.c, f_(m-d) in A[Y_1,dots.c,Y_m]$ and let $arrow(y^0) in A^m$. Write: 
   $
-    J = J_f (arrow(y^0)): A^m -> A^(m-d), e_i |-> sum_(j=1)^(m-d) (partial f_j)/(partial Y_i) e_j
+    J = J_f (arrow(y^0)): A^m -> A^(m-d), e_i |-> sum_(j=1)^(m-d) (partial f_j)/(partial Y_i) (arrow(y^0)) e_j
   $
   so $J in MM_((m-d) times m) (A)$. 
 
@@ -72,7 +72,7 @@ The following lemma is attributed in @cite-Art69 to Tougeron.
 #corollary(name: <jacobian-correction>)[
   Let $(A, frak(m))$ be a noetherian henselian local ring, let $f_1, dots.c, f_(m-d) in A[Y_1,dots.c,Y_m]$ and let $arrow(y^0) in A^m$. Write: 
   $
-    J = J_f (arrow(y^0)): A^m -> A^(m-d), e_i |-> sum_(j=1)^(m-d) (partial f_j)/(partial Y_i) e_j
+    J = J_f (arrow(y^0)): A^m -> A^(m-d), e_i |-> sum_(j=1)^(m-d) (partial f_j)/(partial Y_i) (arrow(y^0)) e_j
   $
   so $J in MM_((m-d) times m) (A)$. Let $d_0 in A$ be the determinant of the first $m-d$ columns of $J$. If for $N >= 0$: 
   $
@@ -200,7 +200,7 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
     $
       H(T) = G(T) dot (T^d + G(T)^(-1) sum_(j=0)^(d-1) h_j T^j)
     $
-    Here, each $h_j in frak(m)$, so $r(T) = G(T)^(-1) sum_(j=0)^(d-1) h_j T^j in frak(m) fps(T)$. It suffices to perform the same factorization for $r(T)$. 
+    Here, each $h_j in frak(m)$, so $r(T) = G(T)^(-1) sum_(j=0)^(d-1) h_j T^j in frak(m) fps(T)$. It suffices to perform the same factorization for $T^d + r(T)$. 
     
     For every $f = sum_(j>=0) f_j T^j in A fps(T)$, denote: 
     $
@@ -256,8 +256,8 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
 
   - Now evaluate at $A_s = hat(a)_s, Z_(i,s) = hat(y)^*_(i,s)$. Then the relations become: 
     $
-      g(arrow(X'), T, hat(y)^*_1, dots.c, hat(y)^*_m) = hat(a) Q_g (arrow(X'), {hat(a)_s}, {hat(y)^*_(i,s)}) + sum_(s=0)^(d-1) G_s (arrow(X'), {hat(a)_s}, {hat(y)^*_(i,s)}) T^s \
-      f_i (arrow(X'), T, hat(y)^*_1, dots.c, hat(y)^*_m) = hat(a) Q_i (arrow(X'), {hat(a)_s}, {hat(y)^*_(i,s)}) + sum_(s=0)^(d-1) F_(i,s) (arrow(X'), {hat(a)_s}, {hat(y)^*_(i,s)}) T^s
+      g(arrow(X'), T, hat(y)^*_1, dots.c, hat(y)^*_m) = hat(a) Q_g (arrow(X'), T, {hat(a)_s}, {hat(y)^*_(i,s)}) + sum_(s=0)^(d-1) G_s (arrow(X'), {hat(a)_s}, {hat(y)^*_(i,s)}) T^s \
+      f_i (arrow(X'), T, hat(y)^*_1, dots.c, hat(y)^*_m) = hat(a) Q_i (arrow(X'), T, {hat(a)_s}, {hat(y)^*_(i,s)}) + sum_(s=0)^(d-1) F_(i,s) (arrow(X'), {hat(a)_s}, {hat(y)^*_(i,s)}) T^s
     $
     Meanwhile, $hat(y)_i equiv hat(y)_i^* mod hat(a)$. Thus, since $hat(a) divides H = g(arrow(X), hat(y)) divides f_i (arrow(X), hat(y))$
     $
@@ -311,7 +311,7 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
     $
       "ord"_T (rho(g(arrow(X), arrow(y)))) = d
     $
-    Meanwhile, $a$ is monic in $T$ of degree $d$, so $"ord"_T (rho(a)) = d$. Now use $g(arrow(X), arrow(y)) = a v$, and so: 
+    Meanwhile, $a_s in frak(m)_(n-1)$ for each $s<d$, so $rho(a) = T^d$ and $"ord"_T (rho(a)) = d$. Now use $g(arrow(X), arrow(y)) = a v$, and so: 
     $
       "ord"_T (rho(v)) = "ord"_T (rho(g(arrow(X), arrow(y)))) - "ord"_T (rho(a)) = d - d = 0
     $

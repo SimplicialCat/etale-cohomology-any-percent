@@ -12,6 +12,8 @@ git ls-files -z -- 'etale-c*.typ'
 
 Exclude every untracked file, including ignored historical copies such as `*-defunct*.typ`. Git tracking determines eligibility; a matching filename or an existing file is not sufficient. Review the current working-tree contents of the eligible files.
 
+Review active content only. Skip Typst line comments and block comments, including nested blocks, in both passes and when verifying findings.
+
 Before resuming a review, remove out-of-scope entries from findings, checked versions, vetoes, and their associated decisions, raw results, and renders. Preserve in-scope decisions and do not delete source files. Recheck eligibility before dispatching, merging, rendering, or applying findings.
 
 ## State
@@ -53,7 +55,7 @@ For each tracked `etale-c*.typ` file selected above:
    - give it the whole file and all math findings for that file;
    - keep `confirm`, remove `veto`;
    - write vetoed entries to `qa/vetoed/vetoed.json`.
-6. Merge the surviving surface and math findings into `qa/findings.json` and update `checked_versions.json`.
+6. Before merging either pass, read the original and proposed text in context. Retain a language change only for a definite error or materially inaccurate wording. Accept an equation as a complete assertion or as a noun phrase naming the object it identifies, including across a display boundary. Drop style-only suggestions. If a real correction also rewrites sound prose, narrow the replacement to the error. Respect prior author decisions and comments, including requests to change only the typo. Merge the surviving findings into `qa/findings.json` and update `checked_versions.json`.
 
 ## Render
 
@@ -82,14 +84,15 @@ The source diff shows complete affected lines with five surrounding lines on eac
 After every finding has a decision, dispatch `apply.md` per file:
 
 - Extra high for files containing math findings, High for surface-only files;
-- comments override `new`;
-- rejected findings are untouched;
+- follow explicit changes requested in author comments, including a request for only part of an edit;
+- leave rejected findings alone unless the author explicitly requests a change in the comment;
 - skip conflicts and report them.
 
 Do not commit or push.
 
 ## Rules
 
+- Preserve formula spaces throughout review and application. When writing Typst, keep the space in `$a_b (c)$` so `(c)` stays on the baseline. The same rule applies after superscripts. Any proposed deletion of a formula space needs a specific reason.
 - No source edits during discovery.
 - Every range must produce a result, including `{"findings": []}`.
 - Do not invent line numbers or quotes.

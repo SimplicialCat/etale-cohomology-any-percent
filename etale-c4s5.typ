@@ -41,7 +41,7 @@ Let $Omega$ be a separably closed field.
     X cong union.sq.big_(x in X) Spec(Omega)
   $
 
-  (1) By (0), any etale cover $cal(U) = {U_i -> Spec(Omega)}$ is (non-canonically) refined by the single etale cover $id: Spec(Omega) -> Spec(Omega)$, by factoring $Spec(Omega)$ through an arbitrary connected component $Spec(Omega)$ of an arbitrary $U_i$. In other words, the direct limit: 
+  (1) By (0), any etale cover $cal(U) = {U_i -> Spec(Omega)}$ is (non-canonically) refined by the single etale cover $id: Spec(Omega) -> Spec(Omega)$, by factoring $Spec(Omega)$ through a connected component $Spec(Omega)$ of a nonempty $U_i$. In other words, the direct limit: 
   $
     cal(G)^+ (Spec(Omega)) = dircolim_(cal(U)) caron(H)^0 (cal(U), cal(G))
   $
@@ -138,7 +138,7 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
   $
   and so by the sheaf conditions, $s|_(phi(W)) = 0$. Taking $V = phi(W)$ concludes the proof. 
 
-  For the condition on $supp(s)$, note that if $u in U - supp(s)$, then $s|_V = 0$ for a Zariski neighborhood $V$ of $u in U$. Thus for all geometric points $ol(v)$ above a point of $V$, $s_(ol(v)) = 0$. Hence, the existential quantifier on $ol(u)$ in the definition of $supp(s)$ may be replaced by the universal quantifier, and $V subset U - supp(s)$. Thus $U - supp(s)$ is an open subset of $U$, making $supp(s) subset U$ closed.  
+  For the condition on $supp(s)$, note that if $s_(ol(u)) = 0$ for some geometric point $ol(u)$ above $u$, then $s|_V = 0$ for a Zariski neighborhood $V$ of $u in U$. Thus for all geometric points $ol(v)$ above a point of $V$, $s_(ol(v)) = 0$. Hence, the existential quantifier on $ol(u)$ in the definition of $supp(s)$ may be replaced by the universal quantifier, and $V subset U - supp(s)$. Thus $U - supp(s)$ is an open subset of $U$, making $supp(s) subset U$ closed.  
 ]
 
 #proposition(name: <stalks-detects-properties>)[
@@ -164,7 +164,7 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
 
   Indeed, let $ol(x)_1: Spec(Omega) -> X$. Since $Omega$ contains $k(x)$ and is separably closed, we may choose a non-canonical embedding $k(x)^sep -> Omega$ over $k(x)$. This gives a factorization $ol(x)_1: Spec(Omega) ->^(ol(xi)) Spec(k(x)^sep) ->^(ol(x)) X$. Now: 
   $
-    (ol(x)^(-1) cal(F))_(ol(xi)) = cal(F)_(ol(x_1))
+    (ol(x)^(-1) cal(F))_(ol(xi)) = cal(F)_(ol(x)_1)
   $
   while $ol(x)^(-1) cal(F)$ is the constant sheaf associated with $cal(F)_(ol(x))$, hence has stalk $cal(F)_(ol(x))$ at any geometric point. 
 
@@ -191,7 +191,7 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
   (3) is simply (1) and (2) combined. 
 ]
 #remark(name: <very-dense-sets-of-pts>)[
-  The condition of a subset $E subset X$ intersecting with every nonempty locally closed subset is called *very dense*. Common examples of very dense subsets include: 
+  A subset $E subset X$ intersecting with every nonempty locally closed subset is called *very dense*. Common examples of very dense subsets include: 
 
   + Trivially, $E = X$; 
 
@@ -257,7 +257,7 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
     $
       0 -> ul(ZZ\/p) arrow.r.hook GG_a -->^(x |-> x^p - x) GG_a -> 0 
     $
-    The morphism $ul(ZZ\/p) -> GG_a$ here is obtained by sheafifying the presheaf morphism defined by the inclusions $FF_p arrow.r.hook cal(O)_U (U)$ for each $U in Et_X$. It is thus injective since sheafification is exact. For each affine $U = Spec(A) in Et_X$, the left part of the sequence on sections on $U$ is: 
+    The morphism $ul(ZZ\/p) -> GG_a$ here is obtained by sheafifying the presheaf morphism defined by the inclusions $FF_p arrow.r.hook cal(O)_U (U)$ for nonempty $U in Et_X$. It is thus injective since sheafification is exact. For each affine $U = Spec(A) in Et_X$, the left part of the sequence on sections on $U$ is: 
     $
       0 -> C(U; ZZ\/p) -> A -->^(x |-> x^p - x) A 
     $

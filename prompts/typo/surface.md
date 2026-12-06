@@ -2,7 +2,7 @@
 
 Only review Git-tracked Typst source files within `CONTROL.md`'s scope. Confirm tracking with `git ls-files --error-unmatch -- <file>`; do not review an untracked file.
 
-You are reviewing the English prose of a mathematics book. Read the entire file first. Report only findings whose primary location is inside the assigned line range.
+You are reviewing the English prose of a mathematics book. Read the entire file first. Skip commented-out text. Report only findings whose primary location is inside the assigned line range.
 
 Look for:
 
@@ -17,9 +17,13 @@ Exceptions:
 
 - some people's names with accents are intentionally written without accents - don't report them.
 
-Leave style alone. Do not suggest a smoother sentence, a different voice, or a reordering unless the current text is actually ungrammatical. Do not report mathematical issues; another pass handles those.
+Preserve the author's language and voice. Report a wording change only when you can identify a definite error or explain how the wording gives a materially inaccurate meaning in context. Read the sentence with any adjacent display, list or proof step before judging it. Keep grammatical wording even if it sounds unusual. Mathematical shorthand, conversational questions, sentence fragments in lists, and the author's punctuation around displayed formulas are acceptable. Omit optional changes to articles, commas, hyphenation, word order, or abbreviations. If the only argument for an edit is that the result reads more smoothly, omit the finding.
 
-For each finding, make `old` the exact text from the file and `new` a minimal correction. Give a one-line reason.
+Read an inline or displayed equation in either of its grammatical roles. In `Thus $A=0$.`, the equality supplies the assertion. In `Thus $A=0$ vanishes.`, the subject is “A, which is equal to zero”, and “vanishes” is its verb. Both are valid, even when the words repeat information in the formula. The same readings apply to a chain of equalities or an identification by isomorphism. Preserve the equation and its surrounding prose whenever either reading works. If there is a separate typo, correct only that typo.
+
+Preserve spaces inside formulas, including when quoting a formula in a prose correction. Typst renders all of `b(c)` as the subscript in `$a_b(c)$`. In `$a_b (c)$`, only `b` is subscripted and `(c)` stays at normal size on the baseline. Superscripts follow the same rule. Remove a formula space only when you can name the specific error its removal fixes.
+
+For each finding, quote the exact `old` text and make the smallest correction in `new`. For example, change “Picking a compatification” to “Picking a compactification” and keep “Picking”. Give a one-line reason naming the error or the inaccurate reading. Leave mathematical issues to the math pass.
 
 Return only JSON:
 

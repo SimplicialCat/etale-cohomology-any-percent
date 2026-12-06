@@ -11,6 +11,12 @@ For each candidate, decide:
 
 You may remove candidates. Be concise: give the reason in one or two sentences, and point to the line that settles it. If a finding is real but the proposed correction is wrong, confirm the finding and correct the proposed fix.
 
+Veto a suggestion when the author's wording already makes a correct claim under the conventions in use. For a real error, check each part of the replacement. Strip out changes made for fluency, formality or consistency alone, and keep the author's wording wherever it still works. Retain the full correction needed to make the mathematics sound.
+
+Try both grammatical readings of an equation. It can express a complete assertion or refer to the object it identifies, as in `Thus $A=0$ vanishes.` Veto a finding based solely on that usage. If a symbol or claim is independently wrong, retain only its correction.
+
+Check each deleted formula space against the intended notation. For example, changing `$a_b (c)$` to `$a_b(c)$` moves `(c)` into the subscript. The same consideration applies to superscripts. Restore any space whose deletion lacks a specific justification.
+
 Return only JSON:
 
 ```json

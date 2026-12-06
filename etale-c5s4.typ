@@ -31,7 +31,7 @@ This statement is proved through a two step classification, bridging through the
   A *pointed etale $G$-torsor* over $X$ relative to a geometric point $ol(x)$ of $X$ is a pair $(Y, ol(y))$ where $Y$ is an etale $G$-torsor over $X$ and $ol(y) in F_(ol(x)) (Y)$ is a geometric point of $Y$ above $ol(x)$. 
 ]
 
-We first classify etale $G$-torsors over $X$ by $Hom_#[cont] (pi_1^et (X, ol(x)), G)$: 
+We first classify pointed etale $G$-torsors over $X$ by $Hom_#[cont] (pi_1^et (X, ol(x)), G)$: 
 
 #proposition[
   For a connected noetherian scheme $X$ and a finite group $G$, there is a canonical bijection: 
@@ -324,7 +324,7 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
 
     Now $X' -> X$ trivializes $Y_rho$. Indeed, 
     $
-      F_(ol(x)) (X' times_X Y) cong F_(ol(x)) (X') times F_(ol(x)) (Y) cong Q times G_rho = union.sq.big_(g in G) {(q, rho_Q (q) + g)}
+      F_(ol(x)) (X' times_X Y) cong F_(ol(x)) (X') times F_(ol(x)) (Y) cong Q times G_rho = union.sq.big_(g in G) {(q, rho_Q (q) + g) : q in Q}
     $
     partitions into left $Q$-orbits (i.e. $pi_1^et (X,ol(x))$-orbits) isomorphic to $Q$, inducing a trivialization: 
     $

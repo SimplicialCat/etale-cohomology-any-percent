@@ -19,7 +19,7 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
   We first show that $R^q f_* ul(ZZ\/n)$ has finite stalks. By proper base change $(R^q f_* ul(ZZ\/n))_(ol(y)) = H^q (X_(ol(y)), ul(ZZ\/n))$. These stalks are finite abelian groups by the following lemma: 
   
   #lemma[
-    For any finite type scheme $X$ of dimension $<=1$ proper over an algebraically closed field $k$, the groups $H^q (X, ul(ZZ\/n))$ are finite.  
+    For any finite type scheme $X$ of dimension $<=1$ proper over an algebraically closed field $k$, and any positive integer $n in k^times$, the groups $H^q (X, ul(ZZ\/n))$ are finite.  
   ]
   #proof[
     By Grothendieck vanishing, it suffices to deal with $q = 0,1,2$. $H^0 (X, ul(ZZ\/n)) = (ZZ\/n)^(pi_0 (X))$ is finite because $X$ has only finitely many irreducible components, so it suffices to deal with $q = 1,2$. 
@@ -32,7 +32,7 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
     $
       dots.c -> H^0 (X, cal(R)) -> H^1 (X, ul(ZZ\/n)) -> oplus.big_(j=1)^m H^1 (X_j, ul(ZZ\/n)) -> 0
     $
-    and an isomorphism $H^2 (X, ul(ZZ\/n)) cong oplus.big_(j=1)^m H^2 (X_j, ul(ZZ\/n))$. $H^0$ is finite as argued above. Thus, it suffices to prove that $H^q (X_j, ul(ZZ\/n))$ are finite for $q=1,2$, and so we may assume that $X$ is integral by replacing $X$ with $X_j$. 
+    and an isomorphism $H^2 (X, ul(ZZ\/n)) cong oplus.big_(j=1)^m H^2 (X_j, ul(ZZ\/n))$. $H^0 (X, cal(R))$ is finite since $cal(R)$ has finite stalks and is supported on finitely many closed points over $k$. Thus, it suffices to prove that $H^q (X_j, ul(ZZ\/n))$ are finite for $q=1,2$, and so we may assume that $X$ is integral by replacing $X$ with $X_j$. 
 
     Now consider the normalization $nu: X' -> X$. Then $nu$ is finite surjective and $X'$ is a smooth projective curve. Since $nu$ is surjective, $ul(ZZ\/n) -> nu_* ul(ZZ\/n)$ is injective by @surjection-has-injective-unit. Thus we may form a short exact sequence: 
     $

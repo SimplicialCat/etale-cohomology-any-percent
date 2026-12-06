@@ -79,16 +79,16 @@ Our first goal is the sheafification. We first establish presheaves as an abelia
 
     - Two set-theoretic subtleties: 
 
-      - Suppose that our ambient Grothendieck universe is $cal(W)$, where#footnote[We use $cal(W)$ instead of the customary $cal(U)$ since $cal(U)$ has been used to denote an etale cover in this context.] our sets/abelian groups are $cal(W)$-sets/abelian groups, and schemes are $cal(W)$-schemes. Then the category $cPSh(X_et)$ or $cPAb(X_et)$ is not even locally $cal(W)$-small. Indeed, $Et_X$ has the same cardinality as $cal(W)$, so a hom-set between two presheaves may have too many possibilities. 
+      - Suppose that our ambient Grothendieck universe is $cal(W)$, where#footnote[We use $cal(W)$ instead of the customary $cal(U)$ since $cal(U)$ has been used to denote an etale cover in this context.] our sets/abelian groups are $cal(W)$-sets/abelian groups, and schemes are $cal(W)$-schemes. Then the category $cPSh(X_et)$ or $cPAb(X_et)$ is generally not even locally $cal(W)$-small. Indeed, $Et_X$ generally has the same cardinality as $cal(W)$, so a hom-set between two presheaves may have too many possibilities. 
 
         This subtlety makes hom-sets of internal Hom sheaves poorly defined. To counteract this, we fix two Grothendieck universes $cal(W) in cal(W)'$, and require: 
         $
           cPSh(X_et) = "Fun"((Et_X^opp)_((cal(W))), cSet_((cal(W)'))) \
           cPAb(X_et) = "Fun"((Et_X^opp)_((cal(W))), cAb_((cal(W)')))
         $
-        That is, we only allow $cal(W)$-small schemes, but allow arbitrary $cal(W)'$-small sets/abelian groups as values. Then $(Et_X)_((cal(W)))$ is a $cal(W)'$-small category, and this makes the presheaf categories locally $cal(W)'$-small, and possess all $cal(W)'$-small limits and colimits. 
+        That is, we only allow $cal(W)$-small schemes, but allow arbitrary $cal(W)'$-small sets/abelian groups as values. Then $(Et_X)_((cal(W)))$ is a $cal(W)'$-small category, and so the presheaf categories are locally $cal(W)'$-small and possess all $cal(W)'$-small limits and colimits. 
 
-        Therefore, we fix the convention that, when we talk about presheaves and sheaves, we only allow $cal(W)$-small schemes, but allow them to take value in $cal(W)'$-small sets/abelian groups. 
+        Therefore, we fix the convention that, when we talk about presheaves and sheaves, we only allow $cal(W)$-small schemes, but allow them to take values in $cal(W)'$-small sets/abelian groups. 
 
       - The index category in the directed limit defining $caron(H)^0 (U, cal(G))$ is the category of ($cal(W)$-small) etale covers $cal(U)$ of $U$. This category is not $cal(W)$-small, and a priori, it might cause the Cech cohomology to depend on the choice of the universe $cal(W)$, which is pathological. 
 
@@ -96,7 +96,7 @@ Our first goal is the sheafification. We first establish presheaves as an abelia
 
         - Etale covers $cal(U) = {U_i -> U}$ in which every $U_i$ is affine, has image contained in an affine open of $U$, and whose morphisms are chosen without repetition from a fixed set of representatives of affine etale morphisms into affine opens of $U$. 
 
-        By picking sufficiently small affine opens and then removing duplicates, we see that every etale cover of $U$ may be refined by one in $cal(S)$. On the other hand, the affine opens of $U$ form a $cal(W)$-set, and for each affine open $Spec(A) subset U$, any etale $A$-algebra is finite presentation over $A$, hence isomorphic to a quotient of some $A[x_1, dots.c, x_k]$. There are thus at most $max(aleph_0, abs(A))$, hence a $cal(W)$-set of them. In other words, every cover in $cal(S)$ has its morphisms chosen among a $cal(W)$-set. $cal(S)$ is thus a $cal(W)$-set. 
+        By picking sufficiently small affine opens and then removing duplicates, we see that every etale cover of $U$ may be refined by one in $cal(S)$. On the other hand, the affine opens of $U$ form a $cal(W)$-set, and for each affine open $Spec(A) subset U$, any etale $A$-algebra is of finite presentation over $A$, hence isomorphic to a quotient of some $A[x_1, dots.c, x_k]$. There are thus at most $max(aleph_0, abs(A))$, hence a $cal(W)$-set of them. In other words, every cover in $cal(S)$ has its morphisms chosen among a $cal(W)$-set. $cal(S)$ is thus a $cal(W)$-set. 
 
         Now that every etale cover of $U$ may be refined by one in $cal(S)$, the directed limit: 
         $
@@ -189,7 +189,7 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
   $
   and so by the sheaf conditions on $cal(G)$, $f(s) = g(s)$. Hence $f = g$. 
 
-  We then prove surjectivity, i.e. any morphism $f': cal(F) -> cal(G)$ factors through $theta$. Indeed, given any $s in cal(F)^+ (U)$ represented by ${s_i in cal(F)(U_i)}$, the sections ${f'(s_i) in cal(G)(U_i)}$ are compatible on each $U_i times_U U_j$, since $f'$ is compatible with restrictions and the ${s_i}$'s are compatible. Thus, ${f'(s_i)}_i$ glue to a section $t in cal(G)(U)$. We then define $f(s) = t$. It is easy to check that $f$ is a morphism between sheaves and $f' = f compose theta$. 
+  We then prove surjectivity, i.e. any morphism $f': cal(F) -> cal(G)$ factors through $theta$. Indeed, given any $s in cal(F)^+ (U)$ represented by ${s_i in cal(F)(U_i)}$, the sections ${f'(s_i) in cal(G)(U_i)}$ are compatible on each $U_i times_U U_j$, since $f'$ is compatible with restrictions and the ${s_i}$'s are compatible. Thus, ${f'(s_i)}_i$ glue to a section $t in cal(G)(U)$. We then define $f(s) = t$. It is easy to check that $f$ is a morphism between presheaves and $f' = f compose theta$. 
 ]
 
 #lemma[
@@ -224,7 +224,7 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
 
   + For $V in X_et$, define $ul(ZZ)_(!,V,0) in cPAb(X_et)$ by $U |-> oplus.big_(Hom_X (U, V)) ZZ$. Then for $cal(G) in cPAb(X_et)$, we have an isomorphism:
     $
-      Hom_(cPAb) (ul(ZZ)_(!,V,0), cal(G)) overset(->, tilde) cal(G)(V), (f: ZZ_V -> cal(G)) |-> f_V (1_(id_V))
+      Hom_(cPAb) (ul(ZZ)_(!,V,0), cal(G)) overset(->, tilde) cal(G)(V), (f: ul(ZZ)_(!,V,0) -> cal(G)) |-> f_V (1_(id_V))
     $
     Thus, the sheafification $ul(ZZ)_(!,V) = ul(ZZ)_(!,V,0)^\# in cAb(X_et)$ would satisfy that for $cal(F) in cAb(X_et)$,
     $
@@ -233,7 +233,7 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
     
     In other words, morphisms from $ul(ZZ)_(!,V)$ detect sections on $V$. This construction has mild importance in the general theory. 
 
-  + For any abelian group $M$, we define the *constant sheaf* $ul(M)_X$ associated with $M$ on $X$ to be the sheafification of the presheaf sending every nonempty $U$ to $M$. 
+  + For any abelian group $M$, we define the *constant sheaf* $ul(M)_X$ associated with $M$ on $X$ to be the sheafification of the presheaf $ul(M)_(X,0)$ sending every nonempty $U$ to $M$ and the empty scheme to $0$, with identity restrictions. 
 
     /*
     #lemma[
@@ -298,7 +298,7 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
       $
         ul(M)_X(U) = dirlim_(cal(U)) caron(H)^0 (cal(U), ul(M)_(X,0)) -> C(U; M_#[disc])
       $
-      This morphism is surjective, since given any $f in C(U; ul(M)_#[disc])$, the Zariski covering $cal(U)_f = {f^(-1)(x) -> U}_(x in im(f))$ sends $(x)_x in caron(H)^0 (cal(U)_f, ul(M)_(X,0))$ to $f$. It is injective, since if $mu = (m_i)_(i in I) in caron(H)^0 (cal(U), ul(M)_(X,0))$ is sent to $0$, this means that $U_(mu,x) = emptyset$ for all $0 != x in M$, i.e. every $m_i = 0$. We are thereby done. The result on induced morphisms is just unfolding the definition of the adjunction isomorphism for sheafification. 
+      This morphism is surjective, since given any $f in C(U; M_#[disc])$, the Zariski covering $cal(U)_f = {f^(-1)(x) -> U}_(x in im(f))$ sends $(x)_x in caron(H)^0 (cal(U)_f, ul(M)_(X,0))$ to $f$. It is injective, since if $mu = (m_i)_(i in I) in caron(H)^0 (cal(U), ul(M)_(X,0))$ is sent to $0$, this means that $U_(mu,x) = emptyset$ for all $0 != x in M$, i.e. every $m_i = 0$. We are thereby done. The result on induced morphisms is just unfolding the definition of the adjunction isomorphism for sheafification. 
     ]
 ]
 
@@ -337,17 +337,14 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
 #proof[
   (0) Suppose that we have established (1), that $cAb(X_et)$ is an abelian category. Then we have shown that sheafification commutes with finite limits (hence left exact), and is a left adjoint (hence right exact), so it is exact. 
 
-  (1) For the kernel, the forgetful functor $iota: cAb(X_et) -> cPAb(X_et)$ is a right adjoint and preserves all limits. In particular, it preserves kernels, and so the kernel in $cPAb$ is simply the kernel in $cAb$. 
+  (3) Presheaf limits of sheaves are sheaves, since the sheaf condition is an equalizer condition and limits commute with limits. Fullness of the forgetful functor $iota: cAb(X_et) -> cPAb(X_et)$ then identifies this presheaf limit as the sheaf limit.
+  
+  For colimits, suppose that we are given any diagram $cal(F): I -> cAb(X_et)$ and any morphism from the diagram $cal(F)$ to an object $cal(G) in cAb(X_et)$, there is a unique morphism $colim_(i in I) iota(cal(F)_i) -> iota(cal(G))$, by sending the diagram via $iota$ into $cPAb(X_et)$. By adjunction, there is a unique morphism $(colim_(i in I) iota(cal(F)_i))^\# -> cal(G)$. Hence by definition, 
+  $
+    (colim_(i in I) iota(cal(F)_i))^\# = colim_(i in I) cal(F)_i
+  $
 
-  For the cokernel, let $cal(F) ->^f cal(G) -> cal(P)$ be the cokernel in $cPAb$, and we need to show that $cal(P)^\#$ is the cokernel in $cAb$. Indeed, since the composition $cal(F) ->^f cal(G) -> cal(P)$ is already zero, $cal(F) ->^f cal(G) -> cal(P)^\#$ is zero. For any $cal(H) in cAb(X_et)$ s.t. $cal(F) ->^f cal(G) ->^g cal(H)$ composes to zero, from the universal property of the presheaf cokernel, $g$ factors as: 
-  $
-    cal(G) -> cal(P) -> cal(H)
-  $
-  However since $cal(H)$ is a sheaf, from the adjoint pair involving the sheafification, $g$ further factors into: 
-  $
-    cal(G) -> cal(P) -> cal(P)^\# -> cal(H)
-  $
-  and thus factors through $cal(G) -> cal(P)^\#$. Hence $cal(G) -> cal(P)^\#$ is the cokernel of $f$ in $cAb(X_et)$. (Note that this argument is also purely categorical and abstract.)
+  (1) The kernel and cokernel formulas follow from (3), since the kernel is a limit, and the cokernel is a colimit.
 
   To show that $cAb(X_et)$ is an abelian category, and that the image is given by the formula above, all that remains to prove is that the kernel of the cokernel is the cokernel of the kernel in $cAb(X_et)$. We use a subscript $cPAb$ and $cAb$ to distinguish between the presheaf and sheaf cokernel, and do not distinguish for the kernel (since the kernel is the same for presheaves and sheaves). Then: 
   $
@@ -360,13 +357,6 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
 
   (2) follows from the formulas in (1). 
 
-  (3) Since $iota: cAb(X_et) -> cPAb(X_et)$ is a right adjoint, it commutes with all limits, and so limits in $cAb$ may be computed in $cPAb$. For colimits, we use a similar abstract proof showing that the sheaf cokernel is the presheaf cokernel sheafified. 
-
-  Given any diagram $cal(F): I -> cAb(X_et)$ and any morphism from the diagram $cal(F)$ to an object $cal(G) in cAb(X_et)$, there is a unique morphism $colim_(i in I) iota(cal(F)_i) -> iota(cal(G))$, by sending the diagram via $iota$ into $cPAb(X_et)$. By adjunction, there is a unique morphism $(colim_(i in I) iota(cal(F)_i))^\# -> cal(G)$. Hence by definition, 
-  $
-    (colim_(i in I) iota(cal(F)_i))^\# = colim_(i in I) cal(F)_i
-  $
-
   (4) 
   #remark[
     To show that the category of etale sheaves has enough injectives, there are at least two routes: 
@@ -377,7 +367,7 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
 
     The Godement resolution, option (2), has the advantage of being an explicit construction that is explicitly functorial. However, it requires defining stalks of etale sheaves on geometric points. We will thus introduce it in a later section. 
     
-    Meanwhile, albeit being abstract, (1) is in fact also a functorial construction, and has the advantage of working on not only the etale site, but also sites like fppf, fpqc and crystalline#footnote[...whatever that means.] sites, in which there are not enough points. We are going with (1) for now, and discuss (2) when we introduce stalks. 
+    Meanwhile, albeit being abstract, (1) is in fact also a functorial construction, and has the advantage of working on not only the etale site, but also sites like fppf, fpqc and crystalline#footnote[...whatever that means.] sites, regardless of whether the underlying site has enough points. We are going with (1) for now, and discuss (2) when we introduce stalks. 
   ]
 
   We use the following theorem from @cite-grothendieck-tohoku:
@@ -511,7 +501,7 @@ After establishing the abelian category $cAb(X_et)$ with enough injectives, and 
   We define the $n$-th *etale cohomology* functor $H^n (U, -)$ to be the $n$-th right derived functor of the left exact functor $Gamma(U, -): cAb(X_et) -> cAb$. 
 
   #notation[
-    $X in X_et$ is the final object of $Et_X$. We then additionally denote the cohomology of the etale site to be:
+    $X in X_et$ is the final object of $Et_X$. We then additionally denote the cohomology of the etale site by:
     $
       H^n_et (X, -) := H^n (X_et, -) := H^n (X, -): cAb(X_et) -> cAb
     $

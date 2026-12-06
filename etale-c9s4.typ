@@ -1,7 +1,7 @@
 #import "void-import.typ": *
 == Verdier duality
 
-In this section, we establish so-called Verdier duality, a result on the dualizability of complexes of etale sheaves. This will be our final puzzle piece in the theory of etale cohomology. 
+In this section, we establish so-called Verdier duality, a result on biduality for complexes of etale sheaves. This will be our final puzzle piece in the theory of etale cohomology. 
 
 The method of this section closely follows that of @cite-lei-fu[Section 9.6], with specialization to the case where the base is a field. The finiteness and biduality arguments in @cite-lei-fu also work over a regular $1$-dimensional base, so you should check it out if you want more general results. 
 
@@ -27,7 +27,7 @@ The statement of biduality is that the natural map $cal(K) -> DD_X DD_X cal(K)$ 
   The biduality map $cal(K) -> DD_X DD_X cal(K)$ is an isomorphism for all $cal(K) in D^b_#[ctf] (X_et, Lambda)$, whenever $X = Spec(k)$ itself and $k$ is separably closed. 
 ]
 #proof[
-  This is to show that for any complex $M^bullet$ of finite flat $Lambda$-modules, 
+  This is to show that for any bounded complex $M^bullet$ of finite flat $Lambda$-modules, 
   $
     M^bullet -> RHom_Lambda (RHom_Lambda (M^bullet, Lambda), Lambda)
   $
@@ -185,7 +185,7 @@ To proceed, we need some more limit formulas.
   $
 ]
 #proof[
-  Take complementary open immersions $g_i: U_i -> X_i$ and $g: U -> X$. Now $(g_i^(-1) cal(F)_i, g_i^(-1) phi_(i,j))$ is a system of sheaves on ${U_i}$ with limit sheaf $g^(-1) cal(F)$, so by the base change limit formula @limit-formula-for-base-change, we have: 
+  Take complementary open immersions $g_i: U_i -> X_i$ and $g: U -> X$. Now $(g_i^(-1) cal(F)_i, g_i^(-1) phi_(i,j))$ is a system of sheaves on ${U_i}$ with limit sheaf $g^(-1) cal(F)$, so by @derived-limit-formula-for-base-change, we have: 
   $
     dirhlim_i u_i^(-1) R g_(i,*) g_i^(-1) cal(F)_i cong R g_* g^(-1) cal(F)
   $
@@ -213,7 +213,7 @@ To proceed, we need some more limit formulas.
   $
 ]
 #proof[
-  The cohomology on both sides are cohomological functors in $cal(K)_0$. Thus, by an way-out argument via truncation triangles and the five lemma, we may assume that $cal(K)_0 = cal(F)_0$ is a constructible sheaf. We now want to apply @abstract-devissage to the maps: 
+  The cohomology on each side is a cohomological functor in $cal(K)_0$. Thus, by a way-out argument via truncation triangles and the five lemma, we may assume that $cal(K)_0 = cal(F)_0$ is a constructible sheaf. We now want to apply @abstract-devissage to the maps: 
   $
     dirlim_i h^q (RHom_Lambda (cal(F)_i, cal(G)_i)) -> h^q (RHom_Lambda (cal(F), cal(G))) \
     dirlim_i h^q (u_i^(-1) RHHom_Lambda (cal(F)_i, cal(G)_i)) -> h^q (RHHom_Lambda (cal(F), cal(G)))
@@ -222,7 +222,7 @@ To proceed, we need some more limit formulas.
 
   - Both sides vanish for $q < a$. 
 
-  - Suppose that $j_0: U_0 -> X_0$ is a quasi-compact etale map base changing to $j_i: U_i -> X_i$ and $j_!: U -> X$. If we take $cal(F)_0 = j_(0,!) ul(Lambda)$, then: 
+  - Suppose that $j_0: U_0 -> X_0$ is a quasi-compact etale map base changing to $j_i: U_i -> X_i$ and $j: U -> X$. If we take $cal(F)_0 = j_(0,!) ul(Lambda)$, then: 
     $
       & dirhlim_i RHom_Lambda (cal(F)_i, cal(G)_i) cong dirhlim_i RHom_Lambda (j_(i,!) ul(Lambda), cal(G)_i) cong dirhlim_i R Gamma(U_i, j_i^(-1) cal(G)_i) \
       cong& R Gamma(U, j^(-1) cal(G)) cong RHom_Lambda (j_! ul(Lambda), cal(G)) cong RHom_Lambda (cal(F), cal(G))
@@ -234,7 +234,7 @@ To proceed, we need some more limit formulas.
     $
     by @derived-limit-formula-for-base-change. Thus, the aforementioned maps are isomorphisms for $cal(F)_0 = j_(0,!) ul(Lambda)$. 
 
-  Now every constructible sheaf of $Lambda$-modules admit a surjection from some $j_(0,!) ul(Lambda)$. By the limit-free case of @abstract-devissage, we may conclude the proof.
+  Now every constructible sheaf of $Lambda$-modules admits a surjection from some $j_(0,!) ul(Lambda)$. By the limit-free case of @abstract-devissage, we may conclude the proof.
 ]
 
 #theorem[

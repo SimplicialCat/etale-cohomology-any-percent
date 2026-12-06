@@ -315,6 +315,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
 
     - In the left square, the top and the right arrows are injective. Hence the left arrow is injective. 
 
+      // Reviewer: Faithful flatness on stalks gives injectivity here. Check quasi-compactness before applying fpqc descent to this overlap.
       In other words, $QCoh(S) -> DD(f)$ is faithful for any fpqc $f$. Applying this to $f_(i,j)$, we see that the third vertical arrow is also injective. 
 
     - The second vertical arrow is bijective and all vertical arrows are injective, with all rows equalizers. By a simple diagram chase, the left arrow is surjective. 
@@ -327,6 +328,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
   #proof[
     Given any descent datum $(cal(G), eta) in DD(f)$, note that $(cal(G)|_(S'_i), lambda_i^* eta)$ are descent data w.r.t. $f_i: S'_i -> S_i$. By the affine case, they are isomorphic to $(f_i^* cal(F)_i, eta_(cal(F)_i))$ for some $cal(F)_i in QCoh(S_i)$. 
 
+    // Reviewer: Check gluing over the pairwise products over S using the descent datum and its cocycle, including the identification of the pullback with the given sheaf.
     Next, from compatibilities of ${(cal(G)|_(S'_i), lambda_i^* eta)}$, we see that there are isomorphisms $(f_(i,j)^* cal(F)_i|_(S_(i,j)), eta_#[natural]) cong (f_(i,j)^* cal(F)_j|_(S_(i,j)), eta_#[natural])$ in $DD(f_(i,j))$, satisfying the cocycle condition. By full faithfulness, these descend to isomorphisms $cal(F)_i|_(S_(i,j)) cong cal(F)_j|_(S_(i,j))$ satisfying the cocycle condition. Thus, the $cal(F)_i$'s glue together to form $cal(F) in QCoh(S)$. 
     #suppress-qed
   ]
@@ -340,7 +342,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
   form an equalizer for every $T$-scheme $X$. 
 ]
 #proof[
-  We first prove this under the assumption that $X = Spec(A)$ is affine and lies above an affine open $Spec(R) subset T$. Then it suffices to show that: 
+  We first prove this under the assumption that $X = Spec(A)$ is affine and lies above an affine open $Spec(R) subset T$. If the image of $S -> T$ meets the complement of $Spec(R)$, then so do the images of $S' -> T$ and $S'' -> T$, since their maps to $S$ are surjective. In this case all three Hom sets are empty. Otherwise their structure maps factor through $Spec(R)$, so it suffices to show that: 
   $
     Hom_(AAlg(R)) (A, cal(O)_S (S)) -> Hom_(AAlg(R)) (A, cal(O)_(S') (S')) arrows.rr Hom_(AAlg(R)) (A, cal(O)_(S'') (S''))
   $

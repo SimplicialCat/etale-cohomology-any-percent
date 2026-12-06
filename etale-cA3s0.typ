@@ -271,7 +271,7 @@ The proofs in this appendix are purely formal and categorical, so you are encour
     & #[by naturality of $eta_1: g_1^L g_1 -> id$ w.r.t. $f_2 u_4 g_3^L: f_2 g_3^L -> f_2 g_4 g_4^L g_3^L$] \
     =& eta_2 f_1 g_4^L g_3^L compose g_2^L (s compose eta_1 f_2 g_4) g_4^L g_3^L compose g_2^L g_1^L (g_1 f_2 u_4 compose t) g_3^L compose g_2^L g_1^L f_3 u_3 \
     =& eta_2 f_1 g_4^L g_3^L compose g_2^L (eta_1 g_2 f_1 compose g_1^L g_1 s) g_4^L g_3^L compose g_2^L g_1^L (t g_4 g_4^L compose f_3 g_3 u_4) g_3^L compose g_2^L g_1^L f_3 u_3 \
-    & #[by naturality of $s: f_2 g_4 -> g_2 f_1$ w.r.t. $eta_1: g_1^L g_1 -> id$] \
+    & #[by naturality of $eta_1: g_1^L g_1 -> id$ w.r.t. $s: f_2 g_4 -> g_2 f_1$] \
     & #[and naturality of $t: f_3 g_3 -> g_1 f_2$ w.r.t. $u_4: id -> g_4 g_4^L$] \
     =& (eta_2 compose g_2^L eta_1 g_2) f_1 g_4^L g_3^L compose g_2^L g_1^L (g_1 s compose t g_4) g_4^L g_3^L compose g_2^L g_1^L f_3 (g_3 u_4 g_3^L compose u_3) \
     =& BC(f_3, f_1, g_1 g_2, g_3 g_4, g_1 s compose t g_4)

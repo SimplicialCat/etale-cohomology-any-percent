@@ -56,13 +56,13 @@ The proof first reduces to the module category $AMod(R)$ by the Gabriel-Popescu 
     $
       tilde(i) compose Q(g) compose Q(a) = 0 <==> Q(g) compose Q(a) = 0
     $
-    We only need to prove $(==>)$. If $tilde(i) compose Q(g) compose Q(a) = 0$, then by adjunction $i compose g compose a: R -> M$ is zero. Since $i$ is injective, $g compose a = 0$ and so $Q(g) compose Q(a) = 0$. Thus for any map $alpha: U -> U^n$, $tilde(i) compose Q(g) compose alpha = 0 <==> Q(g) compose alpha = 0$. That is, 
+    We only need to prove $(==>)$. If $tilde(i) compose Q(g) compose Q(a) = 0$, then by adjunction $i compose g compose a: R -> G(A)$ is zero. Since $i$ is injective, $g compose a = 0$ and so $Q(g) compose Q(a) = 0$. Thus for any map $alpha: U -> U^n$, $tilde(i) compose Q(g) compose alpha = 0 <==> Q(g) compose alpha = 0$. That is, 
     $
       Hom_(cal(A)) (U, ker(Q(g))) -> Hom_(cal(A)) (U, ker(tilde(i) compose Q(g)))
     $
     is an isomorphism. Since $U$ is a generator, $ker(Q(g)) = ker(tilde(i) compose Q(g))$. 
 
-    Now pick any free resolution $h: R^(oplus I) -> M$. The above argument then says that for any finite subset $I' subset I$, $h_(I'): R^(oplus I')$ has: 
+    Now pick any free surjection $h: R^(oplus I) -> M$. The above argument then says that for any finite subset $I' subset I$, the restriction $h_(I'): R^(oplus I') -> M$ satisfies: 
     $
       ker(Q(h_(I'))) = ker(tilde(i) compose Q(h_(I')))
     $
@@ -72,7 +72,7 @@ The proof first reduces to the module category $AMod(R)$ by the Gabriel-Popescu 
     $
     Since $Q(h)$ is surjective (as $Q$ is right exact), this implies that $tilde(i)$ is injective. 
 
-  Now by the claim applied to $id_(G(A))$, we see that the unit $eta_A: Q G (A) -> A$ is always injective. On the other hand, any map $U = Q(R) -> A$ can be regarded as an element of $G(A)$, and factors into $U = Q(R) -> Q G(A) -> A$, hence through $eta_A$. Thus the evaluation map $oplus.big_(phi in Hom_(cal(A)) (U,A)) U -> A$ factors through $eta_A$. The evaluation map is surjective, so $eta_A$ is surjective. Hence the counit $eta: Q G -> id$ is a natural isomorphism, or equivalently $G$ is fully faithful. 
+  Now by the claim applied to $id_(G(A))$, we see that the counit $eta_A: Q G (A) -> A$ is always injective. On the other hand, any map $U = Q(R) -> A$ can be regarded as an element of $G(A)$, and factors into $U = Q(R) -> Q G(A) -> A$, hence through $eta_A$. Thus the evaluation map $oplus.big_(phi in Hom_(cal(A)) (U,A)) U -> A$ factors through $eta_A$. The evaluation map is surjective, so $eta_A$ is surjective. Hence the counit $eta: Q G -> id$ is a natural isomorphism, or equivalently $G$ is fully faithful. 
 
   Finally we show that $Q$ is exact. It is already right exact, so it suffices to show that it respects injections. 
 
@@ -212,7 +212,7 @@ Next, we give the bootstrapping compact case Brown representability theorem.
   $
     Hom_(cal(D)) (G, p_oo): Hom_(cal(D)) (G, P_oo) -> Hom_(cal(D)) (G, X)
   $
-  is bijective. It is surjective, because it factors through $Hom_(cal(D)) (G, P_0) -> Hom_(cal(D)) (G, X)$ which is by definition surjective. This map is injective: Since $G$ is compact, $Hom_(cal(D)) (G, P_oo) cong dirlim_(n>=0) Hom_(cal(D)) (G, P_n)$ so we need to show that: 
+  is bijective. It is surjective because the surjection $Hom_(cal(D)) (G, P_0) -> Hom_(cal(D)) (G, X)$ factors through it. This map is injective: Since $G$ is compact, $Hom_(cal(D)) (G, P_oo) cong dirlim_(n>=0) Hom_(cal(D)) (G, P_n)$ so we need to show that: 
   $
     dirlim_(n>=0) Hom_(cal(D)) (G, P_n) -> Hom_(cal(D)) (G, X)
   $
@@ -279,7 +279,7 @@ Next, we give the bootstrapping compact case Brown representability theorem.
   $
   is bijective. 
 
-  - It is surjective since it factors through $theta^(a_0)_G: Hom_(cal(D)) (G, X_0) -> H(G)$, which is surjective as we have shown. 
+  - It is surjective because the surjection $theta^(a_0)_G: Hom_(cal(D)) (G, X_0) -> H(G)$ factors through it. 
 
   - It is injective: Suppose that $f in Hom_(cal(D)) (G, X_oo)$ has $H(f)a_oo = 0$. Since $G$ is compact, 
     $
@@ -326,7 +326,7 @@ Next, we give the bootstrapping compact case Brown representability theorem.
   $
     Hom_(D(R)) (G Q(L), L) ->> Hom_(D(R)) (L, L)
   $
-  Take $r_L: G Q(L) -> L$ sent to $id_L$ under this morphism, and we see that $r_L compose u_L = id_L$, i.e. $r_L$ is a retract of $L$. 
+  Take $r_L: G Q(L) -> L$ sent to $id_L$ under this morphism, and we see that $r_L compose u_L = id_L$, i.e. $r_L$ is a retraction of $u_L$. 
 
   By full faithfulness of $G$, we now have a retract: 
   $
@@ -454,5 +454,5 @@ Next, we give the bootstrapping compact case Brown representability theorem.
     edge((3, 0), (3, 1), label-side: left, "=")
     edge((0, 0), (0, 1), "=")
   }))
-  For any $W in D(cal(A))$, apply $Hom_(D(cal(A))) (W, -)$ and use the five lemma to see that $Hom_(D(cal(A))) (W, X) -> Hom_(D(cal(A))) (W, G(C))$ is an isomorphism. By Yoneda, $psi$ is an isomorphism. Thus $G(A) -> G(B) -> G(C) ->^(+1)$ is isomorphic to a distinguished triangle, hence distinguished. 
+  For any $W in D(cal(A))$, apply $Hom_(D(cal(A))) (W, -)$. The bottom row extends to a long exact sequence by adjunction, since it identifies with the sequence obtained by applying $Hom_(cal(D)) (F(W), -)$ to the original distinguished triangle and all its shifts. The top row extends to a long exact sequence since it comes from a distinguished triangle. The five lemma now shows that $Hom_(D(cal(A))) (W, X) -> Hom_(D(cal(A))) (W, G(C))$ is an isomorphism. By Yoneda, $psi$ is an isomorphism. Thus $G(A) -> G(B) -> G(C) ->^(+1)$ is isomorphic to a distinguished triangle, hence distinguished. 
 ]

@@ -152,10 +152,10 @@ We will deal with these topics in this section and the following few sections. O
   #[
     #set enum(numbering: _ => "(c)")
 
-    + The sheaf condition holds for all etale covers consisting of a single map of any object $U in Et_X$ that is an affine scheme. 
+    + The sheaf condition holds for all etale covers consisting of a single map to any object $U in Et_X$ that is an affine scheme. 
   ]
 
-  Under this assumption, the middle row is the sheaf condition for an etale cover of $U_p$, an affine scheme, and is an equalizer. Then: 
+  Under this assumption, the middle row is a product of sheaf condition sequences for etale covers of affine schemes $U_p$, and is an equalizer. Then: 
 
   - In the top-left square, the left and bottom arrows are injective. Thus the top arrow must be injective. 
   

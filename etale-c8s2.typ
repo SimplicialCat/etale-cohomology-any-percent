@@ -26,7 +26,7 @@ With the reductions of the last section in mind, we are now ready to introduce l
   
   // - By @bc-along-extension-of-sep-cl-fields, whenever $cal(K) in D^+_(#[tor]\/S) (X_et, Lambda)$, $alpha_(cal(K),ol(x),ol(t))$ is independent from the choice of different geometric points $ol(t)$ above the same point of $tilde(S)_(ol(s))$. Thus, when checking local acyclicity for such complexes, we may assume that $ol(t)$ is an algebraic geometric point. 
 
-  - Local acyclicity depends only on the map $tilde(X)_(ol(x)) -> tilde(S)_(ol(s))$. It is thus in particular an etale-local property, and is also independent of the choice of geometric point $ol(x)$ above a point $x in X$. 
+  - Local acyclicity at $ol(x)$ relative to $cal(K)$ depends only on the map $tilde(X)_(ol(x)) -> tilde(S)_(ol(s))$ and the restriction of $cal(K)$ to $tilde(X)_(ol(x))$. It is thus in particular an etale-local property, and is also independent of the choice of geometric point $ol(x)$ above a point $x in X$. 
 ]
 
 Local acyclicity is a sort of compatibility condition between the cohomology of $cal(K)$ on the generic and special fibers, as illustrated in the following proposition. 
@@ -128,7 +128,7 @@ We are now ready to establish the relation between local acyclicity and base cha
 
   + $g$ is universally locally acyclic relative to $cal(L)_S$. 
 
-  + Let $X$ be any $S$-scheme that is the normalization of a finite type $S$-scheme in the algebraic closure of its function field with generic point $xi$. Then the base change $g_X: X' -> X$ and $cal(L)_X = cal(L)_S|_(X')$ satisfy that: 
+  + Let $X$ be any $S$-scheme that is the normalization of a finite type integral $S$-scheme in the algebraic closure of its function field with generic point $xi$. Then the base change $g_X: X' -> X$ and $cal(L)_X = cal(L)_S|_(X')$ satisfy that: 
 
     - For a very dense subset $E subset X'$ and a family of geometric points ${ol(x')}$ above each point of $E$, the map: 
       $
@@ -197,7 +197,7 @@ We are now ready to establish the relation between local acyclicity and base cha
   $
     tilde(cal(L)) cong tilde(g)^(-1) ul(Lambda) Lotimes_Lambda tilde(cal(L)) -> tilde(g)^(-1) R j_* ul(Lambda) Lotimes_Lambda tilde(cal(L)) -> R j'_* (g_(ol(t))^(-1) ul(Lambda) Lotimes_Lambda j'^(-1) tilde(cal(L))) cong R j'_* j'^(-1) tilde(cal(L)) 
   $
-  Now $ol(t) -> tilde(S)_(ol(s))$ is a morphism between qcqs schemes, so the second map, being a relative base change along the left square w.r.t. $cal(L)|_(S' times_S tilde(S)_(ol(s)))$ is an isomorphism. Thus, to prove that: 
+  Now $ol(t) -> tilde(S)_(ol(s))$ is a morphism between qcqs schemes, so the second map, being a relative base change along the left square w.r.t. $tilde(cal(L))$ is an isomorphism. Thus, to prove that: 
   $
     i'^(-1) tilde(cal(L)) -> i'^(-1) R j'_* j'^(-1) tilde(cal(L))
   $
@@ -213,7 +213,7 @@ We are now ready to establish the relation between local acyclicity and base cha
 
   (2)$==>$(3) is tautological. 
 
-  (3)$==>$(1): Recall that we assumed that every finite $Lambda$-module embeds into a finite free $Lambda$-module. By @rel-bc-reductions, it suffices to show the result when $X = Spec(A)$ is the normalization of a finite type affine $S$-scheme in the algebraic closure of its function field $K$, and $j: xi = Spec(K) -> X$ is the inclusion of the generic point, in the Cartesian diagram: 
+  (3)$==>$(1): Recall that we assumed that every finite $Lambda$-module embeds into a finite free $Lambda$-module. By @rel-bc-reductions, it suffices to show that when $X = Spec(A)$ is the normalization of a finite type affine integral $S$-scheme in the algebraic closure $K$ of its function field, and $j: xi = Spec(K) -> X$ is the inclusion of the generic point, in the Cartesian diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJ4aSciXSxbMCwxLCJ4aSJdLFsxLDEsIlgiXSxbMSwwLCJYJyJdLFszLDIsImdfWCJdLFswLDEsImdfeGkiLDJdLFsxLDIsImoiLDJdLFswLDMsImonIl1d
   #align(center, diagram({
     node((0, 0), [$X'_xi$])
@@ -346,7 +346,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
     edge((1, 0), (1, 1), [$f$], label-side: left, "->")
     edge((0, 0), (0, 1), [$f'$], label-side: right, "->")
   }))
-  Let $ol(x')$ be a geometric point of $X'$, $ol(x) = g'(ol(x'))$. Suppose that $S'$ is a projective limit of locally quasi-finite $S$-schemes with affine transition maps. Then:
+  Let $cal(K) in D^+ (X_et, Lambda)$, and $ol(x')$ be a geometric point of $X'$ with $ol(x) = g'(ol(x'))$. Suppose that $S'$ is a projective limit of locally quasi-finite $S$-schemes with affine transition maps. Then:
     
   - If $f$ is locally acyclic relative to $cal(K)$ at $ol(x)$, then $f'$ is locally acyclic relative to $cal(K)|_(X')$ at $ol(x')$. 
 ]
@@ -428,7 +428,8 @@ Now that we have seen the intimate connection between local acyclicity and base 
 #proof[
   By unfolding the definitions, we see that we may replace $f: X -> S$ with $tilde(f): tilde(X) = X times_S tilde(S)_(ol(s)) -> tilde(S)_(ol(s))$, and $cal(K)$ with $tilde(cal(K)) = cal(K)|_(X times_S tilde(S)_(ol(s)))$. Indeed, 
 
-  - $tilde(f)$ is locally acyclic relative to $tilde(cal(K))$. Indeed, $tilde(S)_(ol(s)) -> S$ is a projective limit of etale neighborhoods of $ol(s)$ in $S$, and thus $tilde(S)_(ol(s))$ is a projective limit of quasi-finite $S$-schemes. By @loc-acyc-and-limits-of-qfinite, $tilde(f)$ is locally acyclic relative to $tilde(cal(K))$. 
+  // Reviewer: Check quasi-compactness before invoking quasi-finiteness over S. One can first restrict the base to an affine neighborhood of the point.
+  - $tilde(f)$ is locally acyclic relative to $tilde(cal(K))$. Indeed, $tilde(S)_(ol(s)) -> S$ is a projective limit of affine etale neighborhoods of $ol(s)$ with affine transition maps, and these affine etale neighborhoods are quasi-finite over $S$. By @loc-acyc-and-limits-of-qfinite, $tilde(f)$ is locally acyclic relative to $tilde(cal(K))$. 
 
   - By @derived-stalks-of-derived-pushforward, we have isomorphisms: 
     $
@@ -509,7 +510,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
 
   We will directly prove that $cosp$ is an isomorphism. Indeed, $cosp$ is constructed as: 
   $
-    R Gamma(X_(ol(t)), cal(K)|_(X_(ol(t)))) &= R Gamma(X_(ol(t)), j'^(-1) tilde(K)) = R Gamma(X times_S tilde(S)_(ol(s)), R j'_* j'^(-1) tilde(cal(K))) \
+    R Gamma(X_(ol(t)), cal(K)|_(X_(ol(t)))) &= R Gamma(X_(ol(t)), j'^(-1) tilde(cal(K))) = R Gamma(X times_S tilde(S)_(ol(s)), R j'_* j'^(-1) tilde(cal(K))) \
     &-> R Gamma(X_(ol(s)), i'^(-1) R j'_* j'^(-1) tilde(cal(K))) \
     &->^(beta_(cal(K),ol(s),ol(t))^(-1)) R Gamma(X_(ol(s)), i'^(-1) tilde(cal(K))) = R Gamma(X_(ol(s)), cal(K)|_(X_(ol(s))))
   $
@@ -661,13 +662,13 @@ Now that we have seen the intimate connection between local acyclicity and base 
     $
     is an isomorphism whenever $cal(F) = j_* ul(Lambda)$ for an algebraic geometric point $j: ol(t) -> S$. 
 
-    Let $cal(K)$ have a flat resolution supported on $[b_1,b_2]$. We now aim to apply @abstract-devissage on the natural transformation: 
+    Let $cal(K)$ have a flat resolution supported on $[b_1,b_2]$. We now aim to apply @abstract-devissage to the natural transformation: 
     $
       h^q (R f_* (cal(K) Lotimes_Lambda f^(-1) (-)))_(ol(s)) -> h^q (R Gamma (X_(ol(s)), (cal(K) Lotimes_Lambda f^(-1) (-))|_(X_(ol(s)))))
     $
     of $delta$-functors. 
 
-    - Both sides vanish for $q < b_1$. Furthermore, they both commutes with directed limits. Suppose that $cal(F) = dirlim_lambda cal(F)_lambda$. Then: 
+    - Both sides vanish for $q < b_1$. Furthermore, they both commute with directed limits. Suppose that $cal(F) = dirlim_lambda cal(F)_lambda$. Then: 
 
       - By @dirhlim-and-bounded-flat-resln, $dirhlim_lambda (cal(K) Lotimes_Lambda f^(-1) cal(F)_lambda) cong cal(K) Lotimes_Lambda f^(-1) cal(F)$. Thus by @derived-relative-limit-formula-composite,
         $
@@ -711,7 +712,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
 
     The previous lemma is now applicable, and we have a base change isomorphism: 
     $
-      R Gamma(X times_S tilde(S)_(ol(s)), cal(K)|_(X times_S tilde(S)_(ol(s)))) cong R tilde(f)_(ol(s),*) (cal(K)|_(X times_S tilde(S)_(ol(s))))_(ol(s)) cong R Gamma(X_(ol(s)), cal(K)|_(X_(ol(s))))
+      R Gamma(X times_S tilde(S)_(ol(s)), cal(K)|_(X times_S tilde(S)_(ol(s)))) cong (R tilde(f)_(ol(s),*) (cal(K)|_(X times_S tilde(S)_(ol(s)))))_(ol(s)) cong R Gamma(X_(ol(s)), cal(K)|_(X_(ol(s))))
     $
     However, by @derived-stalks-of-derived-pushforward, $R Gamma(X times_S tilde(S)_(ol(s)), cal(K)|_(X times_S tilde(S)_(ol(s)))) cong (R f_* cal(K))_(ol(s))$. Thus, we have shown that: 
     $
@@ -759,7 +760,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
   $
     M = oplus.big_i ZZ\/d_i
   $
-  for some $d_i|n$. For any algebraic geometric point $t$ of $S$, by the limit formula @limit-formula-for-sheaves, 
+  for some $d_i|n$. For any algebraic geometric point $ol(t)$ of $S$, by the limit formula @limit-formula-for-sheaves, 
   $
     H^q (F_(ol(x),ol(t)), ul(M)) = H^q (F_(ol(x),ol(t)), oplus.big_i ZZ\/d_i) = oplus.big_i H^q (F_(ol(x),ol(t)), ZZ\/d_i) = cases(
       0 &\, q >= 1, 

@@ -66,7 +66,7 @@ We now introduce first properties of etale fundamental groups.
 
       The rest of the proof that passes from Galois coverings to general coverings is identical to the last part of the proof for @pi1et-as-invlim. As such, you can skip the rest of the proof if you want. 
 
-      Finally, first let $Y in FEt_X$ be connected and pick a Galois covering $f: Z -> Y$. For a general $Y$, apply the construction to each connected component. Then we define: 
+      Finally, first let $Y in FEt_X$ be connected and pick a finite etale covering $f: Z -> Y$ such that $Z -> X$ is Galois. For a general $Y$, apply the construction to each connected component. Then we define: 
       $
         eta_Y: F_(ol(x)) (Y) -> F_(ol(x')) (Y), f(ol(z)) |-> f(eta_Z (ol(z)))
       $
@@ -130,8 +130,8 @@ We now introduce first properties of etale fundamental groups.
     #align(center, diagram({
       node((-1, -1), [$FEt_Y$])
       node((1, -1), [$FEt_X$])
-      node((-1, 1), [$GSet(pi_1 (Y, ol(y)))^#[fin,cont]$])
-      node((1, 1), [$GSet(pi_1 (X, ol(x)))^#[fin,cont]$])
+      node((-1, 1), [$GSet(pi_1^et (Y, ol(y)))^#[fin,cont]$])
+      node((1, 1), [$GSet(pi_1^et (X, ol(x)))^#[fin,cont]$])
       edge((-1, -1), (1, -1), [$alpha^(-1)$], label-side: left, "->")
       edge((-1, -1), (-1, 1), [$tilde$], label-side: right, "->")
       edge((1, -1), (1, 1), [$tilde$], label-side: left, "->")
@@ -184,7 +184,7 @@ Next, we answer the question:
 
 - How much information about $alpha_*: pi_1^et (X, ol(x)) -> pi_1^et (Y, ol(y))$ can be read off from $alpha^(-1): FEt_Y -> FEt_X$? 
 
-Note that $FEt_X cong GSet(pi_1^et (X, ol(X)))^#[fin,cont]$. As such, this is really asking what information about a group homomorphism can be read off from its induced morphism on the category of finite sets under group actions. 
+Note that $FEt_X cong GSet(pi_1^et (X, ol(x)))^#[fin,cont]$. As such, this is really asking what information about a group homomorphism can be read off from its induced morphism on the category of finite sets under group actions. 
 
 #construction[
   Let $alpha: G -> H$ be a homomorphism between finite groups. Then we may construct the map $alpha^(-1): GSet(H)^#[fin] -> GSet(G)^#[fin]$. Then from elementary arguments:
@@ -248,15 +248,15 @@ With this toy example in mind, we propose the following results on profinite gro
   
   Next, we may restrict the view to open normal subgroups $H_1$. Then we have the condition that for any open normal subgroup $H_1$ of $H$, $H_0 subset H_1 ==> I subset H_1$. In a profinite group, a closed normal subgroup is the intersection of the open normal subgroups containing it. Thus taking an intersection yields $H_0 supset I$. 
 
-  (3)($==>$) Suppose that $alpha$ is injective, identifying $G$ as a closed subgroup of $H$ (equipped with the subspace topology). For every $T in GSet(G)^#[fin,cont]$, we'll replace $T$ with a $G$-orbit to assume that $T$ is transitive under $G$. Then picking the stabilizer of an element of $T$, we may assume that $T cong G\/G_0$ as $G$-sets, where $G_0$ is a subgroup of $G$ of finite index, hence an open and closed subgroup. 
+  (3)($==>$) Suppose that $alpha$ is injective, identifying $G$ as a closed subgroup of $H$ (equipped with the subspace topology). For every $T in GSet(G)^#[fin,cont]$, we'll replace $T$ with a $G$-orbit to assume that $T$ is transitive under $G$. Then picking the stabilizer of an element of $T$, we may assume that $T cong G\/G_0$ as $G$-sets, where the stabilizer $G_0$ is open by continuity of the action and is therefore also closed. 
 
-  Since $G_0 <= G$ is open and closed, there exists an open and closed subgroup $H_0 <= H$ s.t. $G_0 = H_0 ∩ G$. $H_0$ is necessarily of finite index, so we may pick the $H$-set $S = H\/H_0 in GSet(H)^#[fin,cont]$. Consider the $G$-orbit of the class $[1] in S = H\/H_0$, and by the second isomorphism theorem, 
+  Since $G_0 <= G$ is open and closed, there exists an open and closed subgroup $H_0 <= H$ s.t. $G_0 = H_0 ∩ G$. $H_0$ is necessarily of finite index, so we may pick the $H$-set $S = H\/H_0 in GSet(H)^#[fin,cont]$. Consider the $G$-orbit of the class $[1] in S = H\/H_0$, and by the orbit-stabilizer correspondence, 
   $
     im(G -> H\/H_0) cong G\/(G ∩ H_0) = G\/G_0 cong T
   $
   as $G$-sets. We are thereby done. 
 
-  ($<==$) Suppose that $ker(alpha) != {1}$, say with an element $1 != g in ker(alpha)$. From the profinite topology, there exists a finite index normal subgroup $N$ of $G$ s.t. $g in.not N$. Let $T = G\/N in GSet(G)^#[fin,cont]$. 
+  ($<==$) Suppose that $ker(alpha) != {1}$, say with an element $1 != g in ker(alpha)$. From the profinite topology, there exists a finite index open normal subgroup $N$ of $G$ s.t. $g in.not N$. Let $T = G\/N in GSet(G)^#[fin,cont]$. 
   
   By hypothesis, there exists a finite continuous $H$-set $S$ with a $G$-orbit $S_0$ and a $G$-equivariant morphism: 
   $
@@ -277,7 +277,7 @@ By translating these algebraic results into the language of etale covering space
   
   + $alpha_*$ is injective if and only if for any nonempty $(Z -> X) in FEt_X$, there exists a $(W -> Y) in FEt_Y$ and a morphism in $FEt_X$ from a connected component of $X times_Y W$ to $Z$. 
 
-  + Given a third scheme $(Z, ol(z))$ with $beta: (Y, ol(y)) -> (Z, ol(z))$ s.t. $beta_*$ is surjective, 
+  + Given a third connected scheme $(Z, ol(z))$ with $beta: (Y, ol(y)) -> (Z, ol(z))$ s.t. $beta_*$ is surjective, 
     $
       pi_1^et (X, ol(x)) ->^(alpha_*) pi_1^et (Y, ol(y)) ->^(beta_*) pi_1^et (Z, ol(z)) -> 1
     $
@@ -326,7 +326,7 @@ Using the functoriality for $pi_1^et$, we may obtain various methods to obtain i
 
     Let $C$ be such a connected component of $X'_(k^sep)$, so $C cong X_(k^sep)$ over $X_(k^sep)$. The natural action of $Gal(k^sep\/k)$ on $X'_(k^sep)$ permutes its connected components, and since $X'$ is connected, this action is transitive. Hence every connected component of $X'_(k^sep)$ is again a copy of $X_(k^sep)$ over $X_(k^sep)$.
 
-    Let $H <= Gal(k^sep\/k)$ be the stabilizer of $C$. Since there are only finitely many connected components, $H$ is open, so $L := (k^sep)^H$ is a finite separable extension of $k$. We claim that $X' cong X_L$ over $X$. Indeed, 
+    Let $H <= Gal(k^sep\/k)$ be the stabilizer of $C$. Since there are only finitely many connected components, $H$ is of finite index. Meanwhile by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2b)(3f) applied to the open and closed immersion $C -> X'_(k^sep)$, there exists a finite Galois extension $M\/k$ s.t. $C$ is base changed from a connected component of $X'_M$. Thus $Gal(k^sep\/M) subset H$, and so $H$ is finite index open. Thus, $L := (k^sep)^H$ is a finite separable extension of $k$. We claim that $X' cong X_L$ over $X$. Indeed, 
     $
       X' otimes_k k^sep = X'_(k^sep) = union.sq.big_(Gal(k^sep\/k)\/H) X_(k^sep) cong X_L otimes_k k^sep
     $
@@ -345,7 +345,7 @@ Using the functoriality for $pi_1^et$, we may obtain various methods to obtain i
   $
     X_(k^sep) times_X W = Z_L otimes_k k^sep.
   $
-  Since $L otimes_k k^sep cong union.sq.big_(Hom_k(L, k^sep)) k^sep$, this is a disjoint union of the conjugates of $Z$, and the component corresponding to the chosen embedding $L subset k^sep$ is exactly $Z$. Taking this component as $V$ gives the required morphism $V cong Z -> Z$.
+  Since $L otimes_k k^sep cong product_(Hom_k (L, k^sep)) k^sep$, this is a disjoint union of the conjugates of $Z$, and the component corresponding to the chosen embedding $L subset k^sep$ is exactly $Z$. Taking this component as $V$ gives the required morphism $V cong Z -> Z$.
 ]
 
 #remark[
@@ -424,14 +424,14 @@ This proposition gives a method to compute $pi_1^et (X)$ in principle, but often
 ]
 
 #example[
-  Suppose that $U subset Spec(cal(O)_K)$ is an open subset of the ring of integers of a global field $K$. Then by the previous proposition, we see that: 
+  Suppose that $U subset Spec(cal(O)_K)$ is a nonempty open subset of the spectrum of the ring of integers of a global field $K$. Then by the previous proposition, we see that: 
   $
     pi_1^et (U) cong Gal(K_U^"ur"\/K)
   $
-  where $K_U^"ur"$ is the maximal unramified extension of $K$ relative to points (i.e. places) in $U$.
+  where $K_U^"ur"$ is the maximal unramified extension of $K$ at the places corresponding to closed points of $U$.
   
   #example[
-    Minkowski's bound from number fields: 
+    For $n = [K:QQ]$ and $s_2$ the number of conjugate pairs of nonreal embeddings of $K$ into $CC$, Minkowski's bound from number fields: 
     $
       (4/pi)^(s_2) (n!)/(n^n) sqrt(abs("disc"(K))) >= 1
     $
@@ -450,7 +450,7 @@ Finally, we consider one more case: the etale fundamental group of the two simpl
   $
     f^* Omega_(Y\/k) arrow.r.hook Omega_(X\/k)
   $
-  that is an isomorphism on the stalk at the generic point. Thus, $cal(F) = Omega_(X\/k)\/f^* Omega_(Y\/k)$ is supported on a finite set. This sheaf is called the ramification divisor. 
+  that is an isomorphism on the stalk at the generic point. Thus, $cal(F) = Omega_(X\/k)\/f^* Omega_(Y\/k)$ is supported on a finite set. This sheaf defines the ramification divisor, with multiplicity at each closed point $x$ given by the length of the $cal(O)_(X,x)$-module $cal(F)_x$. 
   
   The Riemann-Hurwitz theorem states that, for $n = [K(X):K(Y)]$ the degree of $f$:
   $

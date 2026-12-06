@@ -19,7 +19,7 @@ Mimicking the topological case, we define the etale fundamental group:
   $
 ]
 #proof[
-  We first construct the morphism $Phi: Aut(Z\/X) -> Aut(Y\/X)$. Pick compatible geometric points $ol(z)$ of $Z$, $ol(y)$ of $Y$ and $ol(x)$ of $X$. For any fixed $sigma in Aut(Z\/X)$, consider the geometric point $f(sigma(ol(z)))$ of $Y$. This geometric point lies above $ol(x)$ and $Aut(Y\/X)$ acts faithfully and transitively on the fiber $F_(ol(x)) (Y)$ since $Y\/X$ is Galois. Therefore, there exists a unique $tau in Aut(Y\/X)$ s.t. $tau(ol(y)) = f(sigma(ol(z)))$. We then define $Phi(sigma) = tau$. 
+  We first construct the morphism $Phi: Aut(Z\/X) -> Aut(Y\/X)$. Pick compatible geometric points $ol(z)$ of $Z$, $ol(y)$ of $Y$ and $ol(x)$ of $X$. For any fixed $sigma in Aut(Z\/X)$, consider the geometric point $f(sigma(ol(z)))$ of $Y$. This geometric point lies above $ol(x)$ and $Aut(Y\/X)$ acts freely and transitively on the fiber $F_(ol(x)) (Y)$ since $Y\/X$ is Galois. Therefore, there exists a unique $tau in Aut(Y\/X)$ s.t. $tau(ol(y)) = f(sigma(ol(z)))$. We then define $Phi(sigma) = tau$. 
 
   In other words, $tau = Phi(sigma)$ is the unique element of $Aut(Y\/X)$ s.t. $tau(f(ol(z))) = f(sigma(ol(z)))$. Since $Z$ is connected, any pair of $X$-morphisms $Z -> Y$ agreeing on a single geometric point must be equal, so this condition is equivalent to $tau compose f = f compose sigma$. In particular, $Phi$ is independent from the choice of $ol(z),ol(y),ol(x)$. Furthermore, $Phi$ is indeed a group homomorphism: 
   $
@@ -49,7 +49,7 @@ Mimicking the topological case, we define the etale fundamental group:
   In particular, this equips $pi_1^et (X, ol(x))$ with the structure of a profinite group. 
   
   #example[
-    In the example $X = Spec(K)$, $I$ is the category of all intermediate Galois extensions $K subset L subset K^sep$. We then see that:
+    In the example $X = Spec(K)$, $I$ is the category of all finite intermediate Galois extensions $K subset L subset K^sep$. We then see that:
     $
       pi_1^et (Spec(K), Spec(K^sep)) = invlim_(i in I) Gal(L\/K) = Gal(K^sep\/K)
     $
@@ -59,7 +59,7 @@ Mimicking the topological case, we define the etale fundamental group:
 #proof[
   We first show that this projective limit is well-defined. The index category $I$ is cofiltered.
 
-  For every Galois covering space $(X_i, ol(x_i))$, its automorphism group $Aut(X_i\/X)$ acts on $F_(ol(x)) (X_i)$ transitively and faithfully. Thus there exists an isomorphism: 
+  For every Galois covering space $(X_i, ol(x_i))$, its automorphism group $Aut(X_i\/X)$ acts on $F_(ol(x)) (X_i)$ transitively and freely. Thus there exists an isomorphism: 
   $
     eta_i: Aut(X_i\/X) -> F_(ol(x)) (X_i), g |-> g(ol(x_i))
   $
@@ -84,7 +84,7 @@ Mimicking the topological case, we define the etale fundamental group:
   $
   where $gamma(f(ol(x_j))) = f(gamma(ol(x_j)))$ by naturality of $gamma$. Thus $sigma_j |-> sigma_i$ under the map $Aut(X_j\/X) -> Aut(X_i\/X)$. 
   
-  It suffices to show that $Psi$ is injective and surjective. For injectivity, if $gamma in ker(Psi)$, then it is sent to $id_(X_i)$ for each $i$, i.e. $gamma(ol(x_i)) = ol(x_i)$ for each $i$. Then for every pointed etale covering space $(Y, ol(y)) -> (X, ol(x))$, we may form its Galois closure, which is one of the $X_i$'s: 
+  It suffices to show that $Psi$ is injective and surjective. For injectivity, if $gamma in ker(Psi)$, then it is sent to $id_(X_i)$ for each $i$, i.e. $gamma(ol(x_i)) = ol(x_i)$ for each $i$. Then for every pointed etale covering space $(Y, ol(y)) -> (X, ol(x))$, we may form the Galois closure of the connected component containing $ol(y)$. This closure is one of the $X_i$'s: 
   $
     (X_i, ol(x_i)) ->^f (Y, ol(y)) -> (X, ol(x))
   $
@@ -111,7 +111,7 @@ Mimicking the topological case, we define the etale fundamental group:
     &= f_i (sigma_i (g_i (ol(x_k)))) #[by definition of the transition morphisms] \
     &= f_i (sigma_i (ol(x_i)))
   $
-  It then remains to prove that $gamma$ defined this way, a priori a set map $F_(ol(x)) (Y) -> F_(ol(x)) (Y)$ for every $Y in FEt_X$, is a natural automorphism of $F_(ol(x))$. For every morphism $f: (Z, ol(z)) -> (Y, ol(y))$ in $FEt_X$, we aim to show that $f(gamma(ol(z))) = gamma(ol(y)) = gamma(f(ol(z)))$. Indeed, pick a Galois closure $(X_i, ol(x_i)) -> (Y, ol(y))$, and then pick by existence of composite covering space (@fet-first-props (2)) and existence of Galois closure (@galois-closure-exists) some $(X_j, ol(x_j))$ fitting in a commutative diagram: 
+  It then remains to prove that $gamma$ defined this way, a priori a set map $F_(ol(x)) (Y) -> F_(ol(x)) (Y)$ for every $Y in FEt_X$, is a natural automorphism of $F_(ol(x))$. For every morphism $f: (Z, ol(z)) -> (Y, ol(y))$ in $FEt_X$, we aim to show that $f(gamma(ol(z))) = gamma(ol(y)) = gamma(f(ol(z)))$. Indeed, pick a Galois closure of the component of $Y$ containing $ol(y)$, giving $(X_i, ol(x_i)) -> (Y, ol(y))$, and then pick by existence of composite covering space (@fet-first-props (2)) and existence of Galois closure (@galois-closure-exists) some $(X_j, ol(x_j))$ fitting in a commutative diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCIoWF9qLG9sKHhfaikpIl0sWzIsMCwiKFhfaSxvbCh4X2kpKSJdLFswLDIsIihaLCBvbCh6KSkiXSxbMiwyLCIoWSwgb2woeSkpIl0sWzIsMywiZiIsMl0sWzEsMywiZl9pIl0sWzAsMSwiZyJdLFswLDIsImZfaiIsMl1d
   #align(center, diagram({
     node((-1, -1), [$(X_j,ol(x_j))$])
@@ -174,7 +174,7 @@ Mimicking the topological case, we define the etale fundamental group:
   #proof[
     Let $T$ be a finite set with a continuous $pi_1^et (X, ol(x))$-action. We may decompose $T$ into its $pi_1^et (X, ol(x))$-orbits ${T_s}$. If for each $T_s$ we may find some $Z_s in FEt_X$ s.t. $F_(ol(x)) (Z_s) cong T_s$ as $pi_1^et (X, ol(x))$-sets, then $F_(ol(x)) (union.sq.big_s Z_s) cong T$ as $pi_1^et (X, ol(x))$-sets. Thus, we are reduced to the case that $T$ is transitive under the action. 
 
-    Since $G = pi_1^et (X, ol(x))$ is profinite and acts transitively on $T$, $T cong G\/H$ as $G$-sets for some finite index subgroup $H <= G$. By the construction of $G$ as a projective limit, there exists some $i$ and a normal subgroup $N$ of $G$ s.t. $N <= H$ and $G\/N = Aut(X_i\/X)^opp$. Let $ol(H)$ be the image of $H$ in $G\/N = Aut(X_i\/X)^opp$. Then as $G$-sets, $T cong G\/H cong Aut(X_i\/X)^opp\/ol(H)$. 
+    Since $G = pi_1^et (X, ol(x))$ is profinite and acts transitively and continuously on $T$, $T cong G\/H$ as $G$-sets where $H <= G$ is the stabilizer of a point, necessarily a finite index open subgroup of $G$. By the construction of $G$ as a projective limit, there exists some $i$ and a normal subgroup $N$ of $G$ s.t. $N <= H$ and $G\/N = Aut(X_i\/X)^opp$. Let $ol(H)$ be the image of $H$ in $G\/N = Aut(X_i\/X)^opp$. Then as $G$-sets, $T cong G\/H cong Aut(X_i\/X)^opp\/ol(H)$. 
 
     We may take $Z = X_i\/ol(H)$, constructed according to @galois-theory-of-coverings (2). By @affine-sch-quotient (2), the fibers of $X_i -> Z$ are precisely $ol(H)$-orbits, i.e. $Spec(k(z)) = (X_i)_z\/ol(H)$. Then passing to the geometric fiber is a flat base change and preserves the quotient, so $F_(ol(x))(Z) cong F_(ol(x))(X_i)\/ol(H) cong Aut(X_i\/X)^opp\/ol(H) cong T$ as $Aut(X_i\/X)^opp$-sets, hence as $G$-sets. 
 
@@ -187,7 +187,8 @@ Mimicking the topological case, we define the etale fundamental group:
     $
       F_(ol(x)): Hom_X (Z, Y) -> Hom_(pi_1^et (X, ol(x))) (F_(ol(x)) (Z), F_(ol(x)) (Y))
     $
-    We want to show that this map is bijective. Write $Z, Y$ as a union of their connected components: $Z = union.sq.big_t Z_t, Y = union.sq.big_s Y_s$, and then we will be dealing with: 
+    // Reviewer: The following Hom decomposition needs each connected component’s fiber to be a single orbit. Check this using a dominating connected Galois cover.
+    We want to show that this map is bijective. Write $Z, Y$ as a union of their connected components: $Z = union.sq.big_t Z_t, Y = union.sq.big_s Y_s$. As $pi_1^et (X, ol(x))$-sets, $F_(ol(x)) (Z) = union.sq.big_t F_(ol(x)) (Z_t)$ and $F_(ol(x)) (Y) = union.sq.big_s F_(ol(x)) (Y_s)$, since by definition of their $pi_1^et (X, ol(x))$-action, $pi_1^et (X, ol(x))$ acts on each connected component individually. Thus, the given map is equivalent to: 
     $
       Hom_X (Z, Y) = product_t union.sq.big_s Hom_X (Z_t, Y_s) -> Hom_(pi_1^et (X, ol(x))) (F_(ol(x)) (Z), F_(ol(x)) (Y)) = product_t union.sq.big_s Hom_(pi_1^et (X, ol(x))) (F_(ol(x)) (Z_t), F_(ol(x)) (Y_s))
     $
@@ -199,9 +200,10 @@ Mimicking the topological case, we define the etale fundamental group:
       $
         F_(ol(x)) (Y times_X Z) = F_(ol(x)) (Y) times F_(ol(x)) (Z)
       $
+      // Reviewer: To realize this particular graph inside the product, identify it as a union of fibers of connected components using transitivity on each fiber.
       Given any element $phi in Hom_(pi_1^et (X, ol(x))) (F_(ol(x)) (Z), F_(ol(x)) (Y))$, consider its graph $Gamma_phi subset F_(ol(x)) (Y) times F_(ol(x)) (Z) = F_(ol(x)) (Y times_X Z)$. Since $phi$ is $pi_1^et (X, ol(x))$-equivariant, the subset $Gamma_phi$ is $pi_1^et (X, ol(x))$-invariant. From the construction for essential surjectivity, there exists an open-and-closed subscheme $W subset Y times_X Z$ s.t. $F_(ol(x)) (W) cong Gamma_phi$ as $pi_1^et (X, ol(x))$-sets. 
 
-      Consider the projection map $p_Z: W -> Z$. Then by definition, $F_(ol(x)) (p_Z): Gamma_phi -> F_(ol(x)) (Z)$ is the projection of a graph to the second factor, hence a bijection. By @fet-first-props (4), $p_Z$ is an isomorphism. Then the morphism: 
+      Consider the projection map $p_Z: W -> Z$. Then by definition, $F_(ol(x)) (p_Z): Gamma_phi -> F_(ol(x)) (Z)$ is the projection of a graph to the second factor, hence a bijection. By @fet-first-props (3), $p_Z$ is an isomorphism. Then the morphism: 
       $
         Z -->^(p_Z^(-1)) W -->^(p_Y) Y
       $

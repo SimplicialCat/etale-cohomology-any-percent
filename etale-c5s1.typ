@@ -197,7 +197,7 @@ Next, we deal with the limit formula for schemes.
   $
   with maps $v_i: Z -> Z_i, u_i: Z_i -> Z_0$. 
   
-  Take any $cal(F)_0 in cAb((Z_0)_et)$, and any qcqs $U in Et_Z$. Then there exists $k in I$ s.t. $U$ is the base change of $U_k in Et_(Z_k)$. Then the canonical map induced by the pullbacks $H^q (Z_j, u_j^(-1) cal(F)_0) -> H^q (Z, v_0^(-1) cal(F)_0)$ along $v_j$:
+  Take any $cal(F)_0 in cAb((Z_0)_et)$, and any qcqs $U in Et_Z$. Then there exists $k in I$ s.t. $U$ is the base change of $U_k in Et_(Z_k)$. Then put $U_j = U_k times_(Z_k) Z_j$ for $j>=k$, and there are canonical maps induced by the pullbacks $H^q (U_j, u_j^(-1) cal(F)_0) -> H^q (U, v_0^(-1) cal(F)_0)$ along the maps $U -> U_j$. Their induced map:
   $
     dirlim_(j>=k) H^q (U_j, u_j^(-1) cal(F)_0) -> H^q (U, v_0^(-1) cal(F)_0) 
   $
@@ -221,7 +221,7 @@ Next, we deal with the limit formula for schemes.
 
     + Every etale cover of any $U in Et_Z$ of finite presentation over $Z$ is refined by one in the subsystem $cal(S)$ of etale covers defined below: 
     
-      Suppose that $U$ is obtained by base changing $U_j in Et_(Z_j)$. Then $cal(S)$ consists of etale covers $cal(U) = {U_alpha -> U}$ with finitely many maps, so that there exists some $k in I$ and an etale cover $cal(U)_k = {U_(alpha,k) -> U_k}$ in $Et_(Z_k)$, whose base change to $Z$ is $cal(U)$, and where each $U_(alpha,k)$ is affine, and of finite presentation (i.e. qcqs, since we already have locally of finite presentation from etaleness) over $U_k$. 
+      Suppose that $U$ is obtained by base changing $U_j in Et_(Z_j)$. Then $cal(S)$ consists of etale covers $cal(U) = {U_alpha -> U}$ with finitely many maps, so that there exists some $k in I$ and an etale cover $cal(U)_k = {U_(alpha,k) -> U_k}$ in $Et_(Z_k)$, whose base change to $Z$ is $cal(U)$, and where each $U_(alpha,k)$ is affine, and of finite presentation (i.e. qcqs, since it is already locally of finite presentation by etaleness) over $U_k$. 
   ]
   #proof[
     (1) follows from Theorem @passage-to-limit-of-morphisms and @passage-to-limit-of-properties. 
@@ -325,7 +325,7 @@ Next, we deal with the limit formula for schemes.
       =& ker(dirlim_(j>=k') product_alpha u_(j,cPSh)^(-1) cal(F)_0 (U_(alpha,j)) -> dirlim_(j>=k') product_(alpha,beta) u_(j,cPSh)^(-1) cal(F)_0 (U_(alpha,j) times_(U_j) U_(beta,j))) \
       & #[as finite lims commute with filtered colims] \
       =& dirlim_(j>=k') ker(product_alpha u_(j,cPSh)^(-1) cal(F)_0 (U_(alpha,j)) -> product_(alpha,beta) u_(j,cPSh)^(-1) cal(F)_0 (U_(alpha,j) times_(U_j) U_(beta,j))) #[by (Ab5) of $cAb$] \
-      =& dirlim_(j>=k') caron(H)^0 (cal(U), u_(j,cPSh)^(-1) cal(F)_0)
+      =& dirlim_(j>=k') caron(H)^0 (cal(U)_j, u_(j,cPSh)^(-1) cal(F)_0)
     $
     Taking a directed limit over all $cal(U) in cal(S)$, we see that:
     $
@@ -409,11 +409,11 @@ Next, we deal with the limit formula for schemes.
 
   Finally, there exist filtrations: 
   $
-    0 = tilde(F)_(n+1) subset tilde(F)_n subset dots.c subset tilde(F)_0 = tilde(H)^n = dirlim_(j>=k) H^n (U_j, cal(F)_j)
+    0 = tilde(F)^(n+1) subset tilde(F)^n subset dots.c subset tilde(F)^0 = tilde(H)^n = dirlim_(j>=k) H^n (U_j, cal(F)_j)
   $
   and: 
   $
-    0 = F_(n+1) subset F_n subset dots.c subset F_0 = H^n = H^n (U, cal(F))
+    0 = F^(n+1) subset F^n subset dots.c subset F^0 = H^n = H^n (U, cal(F))
   $
   so that $Phi$ induces morphisms compatible with these filtrations. Furthermore, we have commutative diagrams: 
   // https://q.uiver.app/#r=typst&q=WzAsMTAsWzAsMCwiMCJdLFsxLDAsInRpbGRlKEYpXihwKzEpIl0sWzIsMCwidGlsZGUoRilecCJdLFszLDAsInRpbGRlKEUpX29vXihwLG4tcCkiXSxbNCwwLCIwIl0sWzAsMSwiMCJdLFsxLDEsIkZeKHArMSkiXSxbMiwxLCJGXnAiXSxbMywxLCJFX29vXihwLG4tcCkiXSxbNCwxLCIwIl0sWzAsMV0sWzEsMl0sWzIsM10sWzMsNF0sWzUsNl0sWzYsN10sWzcsOF0sWzgsOV0sWzEsNiwiUGhpIl0sWzIsNywiUGhpIl0sWzMsOCwiUGhpIl1d
@@ -465,7 +465,7 @@ We apply these limit formulas to compute stalks of push forwards of etale sheave
   $
   of etale neighborhoods of $(X, ol(x))$. 
   
-  For any etale neighborhood $(Spec(B), frak(q)) -> (cal(O)_(X,x), frak(m)_x)$ with inclusion $phi: k(frak(q)) -> k(x)^sep$, defining a stage $B_(frak(q))$ in the directed limit defining $A^#[sh]$, by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (3d), $(Spec(B), frak(q)) -> (cal(O)_(X,x), frak(m)_x)$ comes from base changing an etale map $(Spec(C), frak(r)) -> (Spec(A), frak(m)_x)$ for an affine neighborhood $x in Spec(A) subset X$. Furthermore, the compatible inclusion $k(frak(q)) -> k(x)^sep$ uniquely defines a geometric point of $Spec(C)$ above $frak(r)$ lying above $ol(x)$. Thus, 
+  For any etale neighborhood $(Spec(B), frak(q)) -> (Spec(cal(O)_(X,x)), frak(m)_x)$ with inclusion $phi: k(frak(q)) -> k(x)^sep$, defining a stage $B_(frak(q))$ in the directed limit defining $cal(O)_(X,x)^#[sh]$, by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (3d), $(Spec(B), frak(q)) -> (Spec(cal(O)_(X,x)), frak(m)_x)$ comes from base changing an etale map $(Spec(C), frak(r)) -> (Spec(A), x)$ for an affine neighborhood $x in Spec(A) subset X$. Furthermore, the compatible inclusion $k(frak(q)) -> k(x)^sep$ uniquely defines a geometric point of $Spec(C)$ above $frak(r)$ lying above $ol(x)$. Thus, 
   $
     cal(O)_(X,ol(x)) = cal(O)_(X,x)^#[sh] = dirlim_((Spec(B),frak(q),phi)) B_(frak(q)) = dirlim_((Spec(C),ol(u)) -> (X,ol(x)) #[etale]) cal(O)_(Spec(C),u) = dirlim_((Spec(C),ol(u)) -> (X,ol(x)) #[etale]) C
   $  
@@ -480,7 +480,7 @@ We apply these limit formulas to compute stalks of push forwards of etale sheave
   $
   is an inverse limit of a cofinal system of etale neighborhoods of $(X, ol(x))$ under affine transition morphisms. 
 
-  In other words, the strict henselization of the local ring at $x$ is the limit of etale neighborhoods of $(X, ol(x))$. It is to the etale topology what the local ring is to the Zariski topology. 
+  In other words, the strict henselization of the local ring at $x$ is the directed limit of the coordinate rings of affine etale neighborhoods of $(X, ol(x))$. It is to the etale topology what the local ring is to the Zariski topology. 
 ]
 
 #theorem(name: <limit-formula-for-schemes>)[
@@ -497,7 +497,7 @@ We apply these limit formulas to compute stalks of push forwards of etale sheave
   $
   is an isomorphism. */For any $cal(F)_0 in cAb((Z_0)_et)$, there is a canonical isomorphism:
   $
-    dircolim_(i in I) H^q (Z_i, u_i^(-1) cal(F)_0) -> H^q (Z, v_0^(-1) cal(F)_0)
+    dircolim_(i in I^opp) H^q (Z_i, u_i^(-1) cal(F)_0) -> H^q (Z, v_0^(-1) cal(F)_0)
   $
 ]
 #proof[
@@ -517,7 +517,7 @@ We apply these limit formulas to compute stalks of push forwards of etale sheave
   $
   Hence, applying the previous theorem to the directed set $P$ and the schemes ${Z_(F(p))}_(p in P)$, we see that: 
   $
-    dircolim_(i in I) H^q (Z_i, cal(F)_i) = dirlim_(p in P) H^q (Z_(F(p)), cal(F)_(F(p))) = H^q (Z, cal(F))
+    dircolim_(i in I^opp) H^q (Z_i, cal(F)_i) = dirlim_(p in P) H^q (Z_(F(p)), cal(F)_(F(p))) = H^q (Z, cal(F))
   $
 ]
 
@@ -594,6 +594,7 @@ Combining the limit formulas for sheaves and schemes, we have a composite limit 
     $
       psi_(i,k) = psi_(i,j) compose u_(i,j)^(-1) psi_(j,k)
     $
+    amd $psi_(i,i) = id$.
 
   The *limit sheaf* of this system of sheaves is defined as: 
   $
@@ -668,7 +669,7 @@ We also have relative versions of limit formulas:
   is an isomorphism. 
 ]
 #proof[
-  For a geometric point $ol(s)$ of $S$, since stalks commute with colimits as a left adjoint: 
+  For a geometric point $ol(s)$ of $S$, since the stalk functor commutes with colimits as a left adjoint: 
   $
     (dirlim_(i in I) R^q f_* cal(F)_i)_(ol(s)) = dirlim_(i in I) H^q (X times_S tilde(S)_(ol(s)), cal(F)_i|_(X times_S tilde(S)_(ol(s)))) = H^q (X times_S tilde(S)_(ol(s)), dirlim_(i in I) cal(F)_i|_(X times_S tilde(S)_(ol(s))))
   $
@@ -693,7 +694,7 @@ We also have relative versions of limit formulas:
   is an isomorphism. 
 ]
 #proof[
-  For a geometric point $ol(s)$ of $S$, since stalks commute with colimits as a left adjoint: 
+  For a geometric point $ol(s)$ of $S$, since the stalk functor commutes with colimits as a left adjoint: 
   $
     (dirlim_(i in I) R^q g_(i,*) cal(F)_i)_(ol(s)) = dirlim_(i in I) (R^q g_(i,*) cal(F)_i)_(ol(s)) = dirlim_(i in I) H^q (X_i times_S tilde(S)_(ol(s)), cal(F)_i|_(X_i times_S tilde(S)_(ol(s))))
   $
@@ -811,7 +812,7 @@ We first establish the relative version.
     tau_(<=b) cal(K)_i -> cal(K)_i -> tau_(>b) cal(K)_i ->^(+1) \
     tau_(<=b) cal(K) -> cal(K) -> tau_(>b) cal(K) ->^(+1)
   $
-  Now $h^(b-1) (R g_(i,*) (X_i, tau_(>b) cal(K)_i)) = h^b (R g_(i,*) (X_i, tau_(>b) cal(K)_i)) = 0$ and the same holds for $R g_* (X, tau_(>b) cal(K))$. Thus, there are canonical isomorphisms: 
+  Now $h^(b-1) (R g_(i,*) tau_(>b) cal(K)_i) = h^b (R g_(i,*) tau_(>b) cal(K)_i) = 0$ and the same holds for $R g_* tau_(>b) cal(K)$. Thus, there are canonical isomorphisms: 
   $
     h^b (R g_(i,*) cal(K)_i) cong h^b (R g_(i,*) tau_(<=b) cal(K)_i) \
     h^b (R g_* cal(K)) cong h^b (R g_* tau_(<=b) cal(K))
@@ -892,7 +893,7 @@ We first establish the relative version.
     edge((4, 0), (4, 1), "->")
     edge((5, 0), (5, 1), "->")
   }, spacing: (1em, 3em))))
-  By @relative-limit-formula-composite, the first and fourth vertical arrow are bijective. By the inductive hypothesis, the second and fifth vertical arrow are bijective. Thus by the five lemma, the third vertical arrow is bijective, and so we have the isomorphism: 
+  By @relative-limit-formula-composite, the first and fourth vertical arrows are bijective. By the inductive hypothesis, the second and fifth vertical arrows are bijective. Thus by the five lemma, the third vertical arrow is bijective, and so we have the isomorphism: 
   $
     dirlim_i h^q (R g_(i,*) cal(K)_i) cong h^q (R g_* cal(K))
   $

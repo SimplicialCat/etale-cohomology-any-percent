@@ -34,7 +34,7 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   is bijective. In other words, proper base change along $X -> Spec(A)$ always holds in degree $0$. 
 ]
 #proof[
-  By the abstract devissage @abstract-devissage applied with $a = b = 0$, with every torsion sheaf written as a direct limit of its constructible subsheaves, and constructible sheaves embedded into $h_* ul(ZZ\/n)$ for $h: tilde(X) -> X$ finite, it suffices to prove this when $cal(F) = h_* ul(ZZ\/n)$. Base change $h$ to $h_0: tilde(X)_0 -> X_0$, we see: 
+  By the abstract devissage @abstract-devissage applied with $a = b = 0$, with every torsion sheaf written as a direct limit of its constructible subsheaves, and constructible sheaves embedded into $h_* ul(ZZ\/n)$ for $h: tilde(X) -> X$ finite, it suffices to prove this when $cal(F) = h_* ul(ZZ\/n)$. Base changing $h$ to $h_0: tilde(X)_0 -> X_0$, we see: 
   $
     Gamma(X, h_* ul(ZZ\/n)) = Gamma(tilde(X), ul(ZZ\/n)) = (ZZ\/n)^(oplus pi_0 (tilde(X))) \
     Gamma(X_0, (h_* ul(ZZ\/n))|_(X_0)) = Gamma(X_0, h_(0,*) ul(ZZ\/n)) = Gamma(tilde(X)_0, ul(ZZ\/n)) = (ZZ\/n)^(oplus pi_0 (tilde(X)_0))
@@ -66,7 +66,7 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   $
     0 -> cal(F)|_(X_0) -> cal(I)^bullet|_(X_0)
   $
-  By hypothesis, each $cal(I)^bullet|_(X_0)$ is $Gamma(X_0, -)$-acyclic, and so: 
+  By hypothesis, each $cal(I)^p|_(X_0)$ is $Gamma(X_0, -)$-acyclic, and so: 
   $
     H^q (X_0, cal(F)|_(X_0)) = h^q (0 -> Gamma(X_0, cal(I)^bullet|_(X_0)))
   $
@@ -74,7 +74,7 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
 ]
 
 #theorem[
-  (Shift) In a diagram of successive base changes in which all schemes are noetherian and $A$ is strict henselian with $X', X$ proper over $Spec(A)$ and $pi: X' -> X$ surjective:
+  (Shift) In a diagram of successive base changes in which all schemes are noetherian with $A$ strict henselian local of residue field $k$, $X', X$ proper over $Spec(A)$ and $pi: X' -> X$ surjective:
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwxLCJYJyJdLFsxLDEsIlgiXSxbMiwxLCJTcGVjKEEpIl0sWzIsMCwiU3BlYyhrKSJdLFsxLDAsIlhfMCJdLFswLDAsIlgnXzAiXSxbMCwxLCJwaSIsMl0sWzEsMl0sWzMsMl0sWzUsNCwicGlfMCJdLFs0LDEsImkiXSxbNSwwLCJpJyIsMl0sWzQsM11d
   #align(center, diagram({
     node((-1, 0), [$X'$])
@@ -126,9 +126,9 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   $
     cal(I) -> pi_* pi^(-1) cal(I) -> pi_* cal(J)
   $
-  is an injective morphism in $cAb(X_et, ZZ\/n)$. Since $cal(I) in cAb(X_et, ZZ\/n)$ is an injective object, it is a direct summand of $pi_* cal(J)$. Thus, to prove $H^q (X_0, cal(I)|_(X_0)) = 0$ for $q>=1$, it remains to prove $H^q (X_0, pi_* cal(J)|_(X_0)) = 0$. 
+  is an injective morphism in $cAb(X_et, ZZ\/n)$. Since $cal(I) in cAb(X_et, ZZ\/n)$ is an injective object, it is a direct summand of $pi_* cal(J)$. Thus, to prove $H^q (X_0, cal(I)|_(X_0)) = 0$ for $q>=1$, it remains to prove $H^q (X_0, (pi_* cal(J))|_(X_0)) = 0$. 
 
-  Since $cal(J)$ is $n$-torsion and base change holds for the left square, $pi_* cal(J)|_(X_0) = pi_(0,*) (cal(J)|_(X'_0))$. Thus, we need to show that: 
+  Since $cal(J)$ is $n$-torsion and base change holds for the left square, $(pi_* cal(J))|_(X_0) = pi_(0,*) (cal(J)|_(X'_0))$. Thus, we need to show that: 
   $
     H^q (X_0, pi_(0,*) (cal(J)|_(X'_0))) = 0, forall q >= 1
   $
@@ -144,7 +144,7 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   $
     H^q (X_0, pi_(0,*) (cal(J)|_(X'_0))) cong H^q (X'_0, cal(J)|_(X'_0))
   $
-  which is $0$ for $q>=1$ by the second point of @pbc-and-injectives-of-ab-zn, since base change holds for the large rectangle. Thus $H^q (X_0, pi_* cal(J)|_(X_0)) = 0$ for all $q >= 1$ and we are done. 
+  which is $0$ for $q>=1$ by the second point of @pbc-and-injectives-of-ab-zn, since base change holds for the large rectangle. Thus $H^q (X_0, (pi_* cal(J))|_(X_0)) = 0$ for all $q >= 1$ and we are done. 
 ]
 // We give two essentially identical proofs of this result, one phrased using explicit resolutions and complexes, and one phrased in the derived category. The second proof is merely the first one with some details encapsulated in the mechanisms of derived categories. However, I think that we haven't used derived categories up to now, and we probably shouldn't require readers to digress to a hard categorical construction in the middle of a lengthy proof. Therefore, the manual proof will be the main line, and I will write how to abbreviate the long manual proof using derived category vocabulary in nested proof boxes. 
 

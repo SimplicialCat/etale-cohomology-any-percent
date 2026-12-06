@@ -157,7 +157,7 @@ As a final gift, the next page contains a cheat sheet for etale cohomology for y
     box(stroke: black, width: 100%, height: auto, inset: (x: 6pt, y: 6pt))[
       - $f: X -> Y$ loc. of fin. pres, $f$ unramified $:<==> Omega_(X\/Y) = 0$, $f$ etale $:<==>$ flat + unramified \
       - being noetherian/regular/reduced/normal are etale local properties \
-      - etale morphisms are locally std. etale: $Spec(A[T]_(g(T))\/h(T)) -> Spec(A)$ for $(h(T),h'(T))$ unit in $A[T]_(g(T))^times$ \
+      - etale morphisms are locally std. etale: $Spec(A[T]_(g(T))\/h(T)) -> Spec(A)$ for $(h(T),h'(T))$ unit in $A[T]_(g(T))$ \
       - smooth/unramified/etale morphisms can be tested by infinitesimal lifting criterion \
       - strict henselization is the correct local ring for the etale topology
     ], 
@@ -173,7 +173,7 @@ As a final gift, the next page contains a cheat sheet for etale cohomology for y
       [
         $X$ conn. noe., $ol(x)$ geom. pt., $exists$profinite group $pi_1^et (X,ol(x))$\
         - notion of finite etale \& Galois coverings
-        - $F_(ol(x)): FEt_X -> GSet(pi_1^et (X, ol(x)))^#[fin,disc]$ equiv. of cat.
+        - $F_(ol(x)): FEt_X -> GSet(pi_1^et (X, ol(x)))^#[fin,cont]$ equiv. of cat.
         - $f:X->Y$ induces $pi_1^et (X,ol(x)) -> pi_1^et (Y,ol(y))$ \
           inj./surj./trivial under geometric conditions
         - $pi_1^et (Spec(K)) = Gal_K$;
@@ -214,7 +214,7 @@ As a final gift, the next page contains a cheat sheet for etale cohomology for y
         ], 
         box(inset: (x: 6pt, y: 6pt), width: 100%, height: auto)[
           - $(R^q f_* cal(F))_(ol(y)) = H^q (X times_Y tilde(Y)_(ol(y)), cal(F)|_(X times_Y tilde(Y)_(ol(y))))$
-          - $f$ finite, $(f_* cal(F))_(ol(y)) = oplus.big_(ol(x) in f^(-1)(ol(y))) cal(F)_(ol(x))$
+          - $f$ finite, $ol(y)$ alg. closed, $(f_* cal(F))_(ol(y)) = oplus.big_(ol(x) in f^(-1)(ol(y))) cal(F)_(ol(x))$
         ]
       ), 
       stack(dir: ttb, 
@@ -274,7 +274,7 @@ As a final gift, the next page contains a cheat sheet for etale cohomology for y
         - (Kunneth) $R f_! (p_1^(-1) cal(K)_1 Lotimes_Lambda p_2^(-1) cal(K)_2) cong R f_(1,!) cal(K)_1 Lotimes_Lambda R f_(2,!) cal(K)_2$
       ], [
         - Smooth morphisms are univ. loc. acyc.
-        - (Smooth BC) $f:X->Y$ qcqs, $g:Y'->Y$ smooth $==>$ $g^(-1) R f_* cal(K) cong R f'_* g'^(-1) cal(K)$, $forall cal(K)$ torsion with order invertible in $Y$
+        - (Smooth BC) $f:X->Y$ qcqs, $g:Y'->Y$ smooth $==>$ $g^(-1) R f_* cal(K) cong R f'_* g'^(-1) cal(K)$, $forall cal(K) in D^+$ torsion with order invertible in $Y$
       ]
     ), 
     box(inset: (x: 6pt, y: 6pt), stroke: black, height: auto, width: 100%)[

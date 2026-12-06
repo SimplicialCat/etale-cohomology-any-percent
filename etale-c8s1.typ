@@ -34,6 +34,7 @@ The theory of local acyclicity, roughly speaking, consists of the following stat
 
 + (Proper smooth base change) Suppose that $f: X -> S$ is proper and smooth between noetherian schemes. Then for any $n$-torsion l.c.c. sheaf $cal(F) in cAb(X_et, ZZ\/n)$ where $n in cal(O)_S (S)^times$, $R^q f_* cal(F)$ is l.c.c. 
 
+// Reviewer: The lower-shriek finiteness theorem in §8.4 assumes Λ is noetherian and killed by an integer invertible on the base. Check both coefficient statements here.
 + (Finiteness of $R f_!$) Suppose that $f: X -> S$ is separated of finite type between noetherian schemes. Then for any constructible sheaf $cal(F) in cAb(X_et, ZZ\/n)$, $R^q f_! cal(F)$ is constructible. In other words, $R f_!$ is a functor $D^b_c (X_et, Lambda) -> D^b_c (S_et, Lambda)$. 
 
 Logically, (1) smooth base change is equivalent to (2) local acyclicity of smooth morphisms, with (3) smooth proper base change and (4) finiteness of $R f_!$ depending on (1)(2). The motivation to develop this theory lies in (3) and the sheaf-theoretic result @descs-of-lcc-sheaves (a)$<==>$(b): 
@@ -44,12 +45,12 @@ This allows us to ask the question: For a proper morphism $f: X -> S$, when is $
 $
   H^q (X_(ol(s)), ul(ZZ\/n)) ->^tilde H^q (X_(ol(t)), ul(ZZ\/n))
 $
-We will see how this morphism can be expressed by embedding both geometric fibers in $X times_S tilde(S)_(ol(s))$, then translated through a vanishing cycle construction to the statement (2). Then through devissage arguments, (3) will imply (4). 
+We will see how this morphism can be expressed by including both geometric fibers in $X times_S tilde(S)_(ol(s))$, then translated through a vanishing cycle construction to the statement (2). Then through devissage arguments, (3) will imply (4). 
 
 There is a final side remark regarding coefficient rings. 
 
 #remark[
-  The main application of the theory of etale cohomology is the proof of the Weil conjectures, which requires establishing the theory of $ell$-adic sheaves. That is, over a scheme $X$ with characteristic $p$, for every $ell != p$, there is a cohomology theory with coefficients in $ol(QQ_ell)$. Such a cohomology theory is established by doing it over every finite extension $E\/QQ_ell$, by passing from the ring of integers $cal(O)_E$, which is itself constructed by a limit construction from etale sheaves with coefficients $cal(O)_E\/frak(m)_E^N$. 
+  The main application of the theory of etale cohomology is the proof of the Weil conjectures, which requires establishing the theory of $ell$-adic sheaves. That is, over a scheme $X$ with characteristic $p$, for every $ell != p$, there is a cohomology theory with coefficients in $ol(QQ_ell)$. Such a cohomology theory is established by doing it over every finite extension $E\/QQ_ell$, by passing from the ring of integers $cal(O)_E$. The theory over $cal(O)_E$ is then constructed by some sort of limit construction from the theory of etale sheaves with coefficients $cal(O)_E\/frak(m)_E^N$. 
 
   Thus, the most important coefficient rings, and a class of coefficient rings enough for application, are the rings $Lambda = cal(O)_E\/frak(m)_E^N$ for a finite extension $E\/QQ_ell$ with $ell in cal(O)_X^times$. (This includes the rings $ZZ\/ell^N$.) These $Lambda$ together with $Lambda = ZZ\/n, n in cal(O)_X^times$ have the following desirable properties: 
 
@@ -185,6 +186,7 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
   $
   Here, the first map is a conventional base change map, and the second map is a projection map for $R f'_*$. 
 
+  // Reviewer: Check whether the cited proper base-change theorem covers this choice of base change, particularly when the new base is not locally noetherian.
   By proper base change and the projection formula, such a relative base change map is an isomorphism whenever $f$ is proper. 
 
   By naturalities of base change maps and projection maps, the relative base change map enjoys the following naturality statements: 
@@ -269,7 +271,7 @@ To establish the main result, we need some preliminary statements. Firstly, we n
   $
   Put $ol(x_i) = h compose ol(x'_i)$ and $M_i = M$. Since $h$ is finite, these are algebraic geometric points of $X$, proving the first assertion.
 
-  Under the additional hypothesis, choose injections $M_i -> Lambda^(oplus r_i)$. Taking constant sheaves and pushing forward along $ol(x_i)$ preserves these injections. Splitting each finite direct sum and repeating each $ol(x_i)$ by $r_i$ times proves the last assertion.
+  Under the additional hypothesis, choose injections $M_i -> Lambda^(oplus r_i)$. Taking constant sheaves and pushing forward along $ol(x_i)$ preserves these injections. Splitting each finite direct sum and replacing each $ol(x_i)$ with $r_i$ copies proves the last assertion.
 ]
 
 #proposition(name: <finite-bc-in-the-limit>)[
@@ -364,7 +366,7 @@ The main reduction result is now stated in the following theorem.
 
     - $X$ is the normalization of a finite type affine integral $S$-scheme in the algebraic closure of its function field;
     
-    - $xi$ is the generic point of $X$, which is algebraically closed; 
+    - $xi$ is the generic point of $X$ and has algebraically closed residue field; 
 
     and $cal(K) = ul(M)$ for a finite $Lambda$-module $M$. Furthermore, if every finite $Lambda$-module admits an injection into a finite free $Lambda$-module, then this condition is only required to hold for $cal(K) = ul(Lambda)$. 
 ]
@@ -454,13 +456,13 @@ The main reduction result is now stated in the following theorem.
       edge((0, 2), (1, 3), [$k_i$], label-side: center, "->")
       edge((0, 0), (1, 1), [$k'_i$], label-side: center, "->")
     }, crossing-fill: thm-box-curr-color()))
-    where the vertical morphisms are base changes of $g: S' -> S$. Put $cal(F)_i = k_(i,*) cal(F)$ so that $cal(F) = dirlim_i k_i^(-1) cal(F)_i$ by @limit-formula-adjunction. 
+    where the vertical morphisms are base changes of $g: S' -> S$. Write $cal(L)_i = cal(L)_(Y_i) = cal(L)_S|_(Y'_i)$. Put $cal(F)_i = k_(i,*) cal(F)$ so that $cal(F) = dirlim_i k_i^(-1) cal(F)_i$ by @limit-formula-adjunction. 
     
     - Consider: 
       $
         dirhlim_i h'_i^(-1) (g_(Y_i)^(-1) R f_(i,*) cal(F)_i Lotimes_Lambda cal(L)_(Y_i)) &cong dirhlim_i (h'_i^(-1) g_(Y_i)^(-1) R f_(i,*) cal(F)_i Lotimes_Lambda cal(L)_Y)
       $
-      By @limit-formula-for-base-change, $dirhlim_i h'_i^(-1) g_(Y_i)^(-1) R f_(i,*) cal(F)_i cong g_Y^(-1) dirhlim_i h_i^(-1) R f_(i,*) cal(F)_i cong g_Y^(-1) R f_* cal(F)$. Thus by @dirhlim-and-bounded-flat-resln, 
+      By exactness of pullbacks and @derived-limit-formula-for-base-change, $dirhlim_i h'_i^(-1) g_(Y_i)^(-1) R f_(i,*) cal(F)_i cong g_Y^(-1) dirhlim_i h_i^(-1) R f_(i,*) cal(F)_i cong g_Y^(-1) R f_* cal(F)$. Thus by @dirhlim-and-bounded-flat-resln, 
       $
         dirhlim_i h'_i^(-1) (g_(Y_i)^(-1) R f_(i,*) cal(F)_i Lotimes_Lambda cal(L)_(Y_i)) cong g_Y^(-1) R f_* cal(F) Lotimes_Lambda cal(L)_Y
       $
@@ -515,7 +517,7 @@ The main reduction result is now stated in the following theorem.
         g_Y^(-1) R f_* R j_* j^(-1) cal(K) Lotimes_Lambda cal(L)_Y cong R f'_* R j'_* (g_U^(-1) j^(-1) cal(K) Lotimes_Lambda cal(L)_U) cong R f'_* (g_X^(-1) R j_* j^(-1) cal(K) Lotimes_Lambda cal(L)_X) 
       $
 
-    These two isomorphisms together with the sections with support triangle establishes the isomorphism $g_Y^(-1) R f_* cal(K) Lotimes_Lambda cal(L)_Y cong R f'_* (g_X^(-1) cal(K) Lotimes_Lambda cal(L)_X)$.
+    These two isomorphisms together with the sections with support triangle establish the isomorphism $g_Y^(-1) R f_* cal(K) Lotimes_Lambda cal(L)_Y cong R f'_* (g_X^(-1) cal(K) Lotimes_Lambda cal(L)_X)$.
   ]
 
   Step 4. It suffices to deal with the case where $f$ is replaced by $j: xi -> X$, the inclusion of the generic point of $X$, where $X$ is the normalization of a finite type integral (not necessarily affine) $S$-scheme in the algebraic closure of its function field. 
@@ -529,7 +531,7 @@ The main reduction result is now stated in the following theorem.
     $
     is an isomorphism for all $cal(F) in cAb(X_et, Lambda)$. 
 
-    Let $j: ol(x) -> X$ be the inclusion of an algebraic geometric point $ol(x)$ above $x in X$. Let $T$ be the normalization of $ol({x}) subset X$ (equipped with its reduced induced substructure) in the algebraic closure of its function field. Then $T$ is an integral normal scheme with function field $ol(k(x)) = k(ol(x))$. Then $j$ factors as $ol(x) ->^q T ->^i X$, where $i$ is integral, and $q$ is the inclusion of the generic point of the normalization of a finite type integral $S$-scheme in the algebraic closure of its function field. By the hypothesis of the theorem, relative base change for the sheaf $ul(Lambda)$ along $q$ is an isomorphism. 
+    Let $j: ol(x) -> X$ be the inclusion of an algebraic geometric point $ol(x)$ above $x in X$. Let $T$ be the normalization of $ol({x}) subset X$ (equipped with its reduced induced substructure) in the algebraic closure of its function field. Then $T$ is an integral normal scheme with function field $ol(k(x)) = k(ol(x))$. Then $j$ factors as $ol(x) ->^q T ->^i X$, where $i$ is integral, and $q$ is the inclusion of the generic point of the normalization of a finite type integral $S$-scheme in the algebraic closure of its function field. By the case assumed in this step, relative base change for the sheaf $ul(Lambda)$ along $q$ is an isomorphism. 
 
     Forming the Cartesian diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsOCxbMCwwLCJQJyJdLFswLDEsIm9sKHgpIl0sWzEsMSwiVCJdLFsyLDEsIlgiXSxbMywxLCJZIl0sWzEsMCwiVCciXSxbMiwwLCJYJyJdLFszLDAsIlknIl0sWzIsMywiaSIsMl0sWzMsNCwiZiIsMl0sWzEsMiwicSIsMl0sWzAsNSwicSciXSxbNSw2LCJpJyJdLFs2LDcsImYnIl0sWzcsNCwiZ19ZIl0sWzYsMywiZ19YIl0sWzUsMiwiZ19UIl0sWzAsMSwiZ19QIiwyXV0=
@@ -584,9 +586,9 @@ The main reduction result is now stated in the following theorem.
       h^q (g_Y^(-1) R f_* (-) Lotimes_Lambda cal(L)_Y) -> h^q (R f'_* (g_X^(-1) (-) Lotimes_Lambda cal(L)_X))
     $
     on $cAb(X_et, Lambda)$. 
-    - Both sides vanishes for $q < b_1$, since $cal(L)_S$ has a flat resolution supported on $[b_1,b_2]$. 
+    - Both sides vanish for $q < b_1$, since $cal(L)_S$ has a flat resolution supported on $[b_1,b_2]$. 
 
-    - Both sides commutes with direct limits. Suppose $cal(F) = dirlim_lambda cal(F)_lambda$. Then:
+    - Both sides commute with direct limits. Suppose $cal(F) = dirlim_lambda cal(F)_lambda$. Then:
     
       - By @relative-limit-formula-for-sheaves, $dirhlim_lambda R f_* cal(F)_lambda cong R f_* cal(F)$. Thus by @dirhlim-and-bounded-flat-resln, 
         $
@@ -600,9 +602,9 @@ The main reduction result is now stated in the following theorem.
 
     - Every $cal(F) in cAb(X_et, Lambda)$ may be written as a direct limit of constructible sheaves of $Lambda$-modules. 
 
-    - By @constructible-godement-resolution, every constructible sheaf $cal(F)$ of $Lambda$-module on $X$ admits an embedding $cal(F) arrow.hook oplus.big_(i=1)^r ol(x_i)_* ul(Lambda)$ for geometric points $ol(x_1), dots.c, ol(x_r)$, which may be taken to be algebraic. We have shown that the relative base change map is an isomorphism for sheaves of the shape $oplus.big_(i=1)^r ol(x_i)_* ul(Lambda)$. 
+    - By @constructible-godement-resolution, every constructible sheaf $cal(F)$ of $Lambda$-modules on $X$ admits an embedding $cal(F) arrow.hook oplus.big_(i=1)^r ol(x_i)_* ul(Lambda)$ for geometric points $ol(x_1), dots.c, ol(x_r)$, which may be taken to be algebraic. We have shown that the relative base change map is an isomorphism for sheaves of the shape $oplus.big_(i=1)^r ol(x_i)_* ul(Lambda)$. 
 
-    Thus applying the abstract devissage @abstract-devissage concludes the proof in the case that every finite $Lambda$-module embeds into a finite free one. In case that we don't have this assumption, the proof is identical - use the same argument to show that the relative base change is an isomorphism for sheaves of the shape $ol(x)_* ul(M)$ for finite $Lambda$-modules $M$, then applying @constructible-godement-resolution for @abstract-devissage. 
+    Thus applying the abstract devissage @abstract-devissage concludes the proof in the case that every finite $Lambda$-module embeds into a finite free one. In case that we don't have this assumption, the proof is identical - use the same argument to show that the relative base change is an isomorphism for sheaves of the shape $ol(x)_* ul(M)$ for finite $Lambda$-modules $M$, then apply @constructible-godement-resolution for @abstract-devissage. 
   ]
 
   Step 5. Concluding the proof. 

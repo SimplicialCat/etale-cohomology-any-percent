@@ -57,25 +57,25 @@ The arguments in this section mostly follow from the Stacks Project.
     
     We need to check that $B_(frak(q)) cong D_(frak(r))$. Now: 
 
-    - Note that $frak(q) in Spec(B)$ is the only prime lying above $frak(r) in Spec(D)$. Indeed, any prime $x' = frak(q)' in Spec(B)$ above $frak(r)$ must lie above $y = frak(p) in Spec(A)$, thus correspond to a point in $X_y$. This point $x' = x_i$ corresponds to a factor $T_i$ in $B otimes_A k(y) = product_(i=1)^m T_i$. If $i >= 2$, $x_i$ lies above the prime ideal: 
+    - Note that $frak(q) in Spec(B)$ is the only prime lying above $frak(r) in Spec(D)$. Indeed, any prime $x' = frak(q)' in Spec(B)$ above $frak(r)$ must lie above $y = frak(p) in Spec(A)$, thus correspond to a point in $X_y$. This point $x' = x_i$ corresponds to a factor $T_i$ in $B otimes_A k(y) = product_(i=1)^m T_i$. Write $frak(q)_i$ for the prime of $B$ corresponding to $x_i$. If $i >= 2$, $frak(q)_i$ lies above the prime ideal: 
       $
-        ker(A[T] -->^("ev"_b) B\/frak(m)_(x_i) B) in Spec(A[T])
+        ker(A[T] -->^("ev"_b) B\/frak(q)_i) in Spec(A[T])
       $
-      This ideal contains $T$ since $b |-> 0 in T_i$. Meanwhile, $ker(A -> B\/frak(m)_(x_i) B)$ is $frak(p)$ since $x_i$ lies above $y = frak(p)$. Thus, this kernel is exactly $(frak(p), T)$. In summary, $x_2, dots.c, x_m$ all lie above the prime ideal $(frak(p), T) subset A[T]$. 
+      This ideal contains $T$ since $b |-> 0 in T_i$. Meanwhile, $ker(A -> B\/frak(q)_i)$ is $frak(p)$ since $x_i$ lies above $y = frak(p)$. Thus, this kernel is exactly $(frak(p), T)$. In summary, $x_2, dots.c, x_m$ all lie above the prime ideal $(frak(p), T) subset A[T]$. 
 
-      On the other hand, $b in.not frak(m)_x$ since it reduces to $0 != alpha$ in its residue field. Thus $x = frak(q)$ lies above a prime of $A[T]$ not containing $T$. This completes the proof that $x = frak(q) in Spec(B)$ is the only prime lying above $frak(r) in Spec(D)$. 
+      On the other hand, $b in.not frak(q)$ since it reduces to $0 != alpha$ in its residue field. Thus $x = frak(q)$ lies above a prime of $A[T]$ not containing $T$. This completes the proof that $x = frak(q) in Spec(B)$ is the only prime lying above $frak(r) in Spec(D)$. 
 
     - $B_(frak(r))$ is finite over $D_(frak(r))$ and has going-up. Thus, maximal ideals of $B_(frak(r))$ lie above maximal ideals of $D_(frak(r))$. Since only one prime of $B$ lies above $frak(r) subset D$, this forces $B_(frak(r))$ to be local with maximal ideal $frak(q) B_(frak(r))$. Thus every element of $B - frak(q)$ is already invertible in $B_(frak(r))$, and $B_(frak(r)) = B_(frak(q))$. 
 
     - Consider $D_(frak(r)) -> B_(frak(r)) -> k(x)$. Its image contains $k(y)$, and also contains the image of $b$ in $k(x)$, which is $alpha$. Thus this map is surjective. It shows that $k(frak(r)) = k(x)$. Now we have seen $B_(frak(r)) = B_(frak(q))$, which says: 
       $
-        D_(frak(r))\/frak(r) D_(frak(r)) = B_(frak(r))\/frak(r) B_(frak(r))
+        D_(frak(r))\/frak(r) D_(frak(r)) = k(D_(frak(r))) = k(x) = B_(frak(q))\/frak(q) B_(frak(q)) = B_(frak(r))\/frak(r) B_(frak(r))
       $
       under the injective finite map $D_(frak(r)) -> B_(frak(r))$. This says that $B_(frak(r)) = D_(frak(r)) + frak(r) B_(frak(r))$, and Nakayama's lemma applied to $B_(frak(r))\/D_(frak(r))$ gives $D_(frak(r)) = B_(frak(r)) = B_(frak(q))$. 
 
     - Since $D_(frak(r)) = B_(frak(r))$, by spreading out (maybe @passage-to-limit-of-morphisms (3)), there exists a function $u in D$ s.t. $D_u = B_u$. 
 
-    Thus, shrinking $Spec(B)$ to $Spec(B_u)$, we have an open immersion $Spec(B) -> Spec(A[T]\/I)$. By shrinking $B$ further, we may assume that $B$ is a principal affine open of $Spec(A[T]\/I)$. That is, there exists a polynomial $h(T) in A[T]$ s.t: 
+    Thus, shrinking $Spec(B)$ to $Spec(B_u)$, we have an open immersion $Spec(B) -> Spec(A[T]\/I)$. By shrinking $B$ further, we may assume that $B$ is a principal affine open of $Spec(A[T]\/I)$. That is, there exists a polynomial $h(T) in A[T]$ s.t.: 
     $
       B cong A[T]_(h(T))\/I
     $
@@ -87,7 +87,7 @@ The arguments in this section mostly follow from the Stacks Project.
   $
     B = (A[T]\/I)_(h(T))
   $
-  has $Spec(B) -> Spec(A)$ etale, with $h(T) in A[T]$, and $I subset A[T]$ being an ideal containing a monic polynomial in $A[T]$ that does not contain $h(T)$. 
+  has $Spec(B) -> Spec(A)$ etale, with $h(T) in A[T]$, and $I subset A[T]$ being an ideal that contains a monic polynomial in $A[T]$ but does not contain $h(T)$. 
 
   Step 2. Reduce $I$ to one monic relation. 
 

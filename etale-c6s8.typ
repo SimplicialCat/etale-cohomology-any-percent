@@ -6,7 +6,7 @@ In this section, we apply proper base change to prove higher vanishing of cohomo
 
 We will justify our remarks in @remark-on-vanishing, that $H^q (X, cal(F))$ for a torsion sheaf $cal(F)$ vanishes for $q > 2dim(X)$ whenever $X$ is of finite type over an algebraically closed field $k$, and for $q > dim(X)$ under the additional assumption that $X$ is affine. This is important for both a formal reason and a rigorous motivational reason: 
 
-- Establishing this will pave our way for transitioning statements on the abelian categories $cAb(X_et)$ to their derived categories $D^bullet (X_et)$, by showing that certain triangulated functors like $R f_*$ and $R Gamma$ are bounded both above and below, allowing for their definition on the bounded above derived category $D^- (X_et)$, and unbounded derived categories $D(X_et)$, allowing statements like the projection formula and Kunneth formula to be stated. 
+- Establishing this will pave our way for transitioning statements on the abelian categories $cAb(X_et)$ to their derived categories $D^bullet (X_et)$, by showing that, under mild hypotheses, certain triangulated functors like $R f_*$ and $R Gamma$ are bounded both above and below on torsion complexes, allowing statements like the projection formula and Kunneth formula to be stated. 
 
 - Once we have established vanishing of $H^q (X, -)$ for $q > 2d$ for $d = dim(X)$, we see that $H^(2d) (X, -): cAb(X_et, ZZ\/n) -> cAb$ is now right exact. 
 
@@ -14,7 +14,7 @@ We will justify our remarks in @remark-on-vanishing, that $H^q (X, cal(F))$ for 
   
   Not only does this give us a reason to believe that Poincare duality is at least reasonable, but it reveals the following point of view: that Poincare duality could even possibly hold is entirely dependent on the vanishing of etale cohomology beyond twice the dimension. If we do not establish this vanishing right now, it would be unreasonable for us to be able to proceed to Poincare duality. 
 
-There is also a historical reason for Artin vanishing, for it to hold a natural place in the theory of etale cohomology: 
+There is also a historical reason for Artin vanishing to hold a natural place in the theory of etale cohomology: 
 
 - We have been making analogies between singular cohomology and etale cohomology. In 1959, @cite-andreotti-frankel showed that a smooth affine complex variety has the homotopy type of a CW complex of its complex dimension. In particular, its singular cohomology vanishes beyond that dimension, as opposed to the _real_ dimension suggested by higher vanishing of singular cohomology of a manifold.
 
@@ -30,7 +30,7 @@ There is also a historical reason for Artin vanishing, for it to hold a natural 
   $
     (R^q f_* cal(F))_(ol(y)) cong H^q (X_(ol(y)), cal(F)|_(X_(ol(y))))
   $
-  by proper base change, since $f$ is proper. $cal(F)|_(X_(ol(y))) in cAb((X_(ol(y)))_et)$ is torsion by @pullback-of-torsion-sheaf, and $X_(ol(y))$ is proper of dimension 1 over the separably closed field $k(y)^sep$. Thus by @grothendieck-vanishing-in-dim-1, $H^q (X_(ol(y)), cal(F)|_(X_(ol(y)))) = 0$ for $q >= 3$. Thus $R^q f_* cal(F)$ has all stalks being zero, and so: 
+  by proper base change, since $f$ is proper. $cal(F)|_(X_(ol(y))) in cAb((X_(ol(y)))_et)$ is torsion by @pullback-of-torsion-sheaf, and $X_(ol(y))$ is proper of dimension $<=1$ over the separably closed field $k(y)^sep$. Thus by @grothendieck-vanishing-in-dim-1, $H^q (X_(ol(y)), cal(F)|_(X_(ol(y)))) = 0$ for $q >= 3$. Thus $R^q f_* cal(F)$ has all stalks being zero, and so: 
   $
     R^q f_* cal(F) = 0, forall q>=3
   $
@@ -72,11 +72,11 @@ There is also a historical reason for Artin vanishing, for it to hold a natural 
   $
     (R^q f_* cal(F))_(ol(k)) = H^q (X otimes_K K^sep, cal(F)|_(X otimes_K K^sep)) = H^q (ol(X), cal(F)|_(ol(X)))
   $
-  Since $ol(X)$ is an affine scheme finite type over $K^sep$ of dimension 1, by @artin-vanishing-in-dim-1, $cd(ol(X)) <= 1$. Thus, $H^q (ol(X), cal(F)|_(ol(X))) = 0$ for $q >= 2$, and so $R^q f_* cal(F) = 0$ for $q >= 2$. Now consider the Leray spectral sequence @derived-lower-star-first-props (2): 
+  Since $ol(X)$ is an affine scheme of finite type over $K^sep$ of dimension 1, by @artin-vanishing-in-dim-1, $cd(ol(X)) <= 1$. Thus, $H^q (ol(X), cal(F)|_(ol(X))) = 0$ for $q >= 2$, and so $R^q f_* cal(F) = 0$ for $q >= 2$. Now consider the Leray spectral sequence @derived-lower-star-first-props (2): 
   $
     E_2^(p,q) = H^p (Spec(K), R^q f_* cal(F)) => H^(p+q) (X, cal(F))
   $
-  By definition of cohomological dimension and our arguments above, the $E_2$-page is supported on $p <= cd(K), q <= 1$. Thus, $H^n (X, cal(F))$ is supported on $n <= cd(K) + 1$, i.e: 
+  By definition of cohomological dimension and our arguments above, the $E_2$-page is supported on $p <= cd(K), q <= 1$. Thus, $H^m (X, cal(F))$ is supported on $m <= cd(K) + 1$, i.e: 
   $
     cd(A) = cd(X) <= cd(K) + 1
   $
@@ -106,9 +106,9 @@ There is also a historical reason for Artin vanishing, for it to hold a natural 
   $
     L = dirlim_lambda A_lambda
   $
-  is the direct limit of its finite type $K$-subalgebras ${A_lambda}$. Since $L\/K$ is of transcendence degree $1$, each $Frac(A_lambda)\/K$ is of transcendence degree $<=1$, and so $dim(A_lambda) <= 1$. Thus by (1), each $cd(A_lambda) <= cd(K) + 1$. By (2), 
+  is the direct limit of its finite type $K$-subalgebras ${A_lambda}$. Since $L\/K$ is of transcendence degree $1$, each $Frac(A_lambda)\/K$ is of transcendence degree $<=1$, and so $dim(A_lambda) <= 1$. Thus by (1) in dimension 1 and (3) in dimension 0, each $cd(A_lambda) <= cd(K) + 1$. By (2), 
   $
-    cd(L) <= sup_i cd(A_lambda) <= cd(K) + 1
+    cd(L) <= sup_lambda cd(A_lambda) <= cd(K) + 1
   $
   and we are done. 
 ]
@@ -175,7 +175,7 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
   $
 ]
 #proof[
-  The case $d = 0$ is dealt with in @cohom-dim-of-rings-props (4) applied to a finite extension, and the case $d = 1$ is dealt with in @cohom-dim-of-rings-props (1). We thus assume that $d >= 2$, and Artin vanishing already holds in dimensions $<= d - 1$. 
+  The case $d = 0$ follows from @cohom-dim-of-rings-props (3), since every zero-dimensional finite type $K$-algebra is finite over $K$, and the case $d = 1$ is dealt with in @cohom-dim-of-rings-props (1). We thus assume that $d >= 2$, and Artin vanishing already holds in dimensions $<= d - 1$. 
 
   #lemma[
     Suppose that Artin vanishing holds in dimensions $<= d - 1$. 
@@ -183,19 +183,19 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
     Let $K$ be a field, and $j: U -> X$ be an open immersion of regular varieties over $K$ of dimension $d$, whose complement $D = X - U$ is the support of an effective Cartier divisor on $X$. Then for any torsion sheaf $cal(F) in cAb(U_et)$, $R^q j_* cal(F)$ is supported on dimension $<= d - q$. 
   ]
   #proof[
-    When $q = 0$, this result is automatic. We may thus assume $q >= 1$, and since $j$ is an isomorphism on $U$, $R^q j_* cal(F)|_U = 0$. Thus, it suffices to show that for $x in D$ s.t. $dim(ol({x})) = a > d - q$, we have $(R^q j_* cal(F))_(ol(x)) = 0$. 
+    When $q = 0$, this result is automatic. We may thus assume $q >= 1$, and since $j$ is an isomorphism on $U$, $(R^q j_* cal(F))|_U = 0$. Thus, it suffices to show that for $x in D$ s.t. $dim(ol({x})) = a > d - q$, we have $(R^q j_* cal(F))_(ol(x)) = 0$. 
 
     By @pbc-etale-bc, this problem is local in $X$. Since $D$ is the support of an effective Cartier divisor, we may assume that $j$ is the open immersion $Spec(A[f^(-1)]) = U -> X = Spec(A)$ for a regular integral domain $A$ and for some $0 != f in A$. Now by @stalks-of-derived-lowerstar: 
     $
     (R^q j_* cal(F))_(ol(x)) &= H^q (Spec(cal(O)_(X,x)^#[sh] otimes_A A[f^(-1)]), cal(F)|_(Spec(cal(O)_(X,x)^#[sh] otimes_A A[f^(-1)]))) \
     &= H^q (Spec(cal(O)_(X,x)^#[sh] [f^(-1)]), cal(F)|_(Spec(cal(O)_(X,x)^#[sh] [f^(-1)])))
     $
-    By @artin-vanishing-engine, there exists a finite type regular scheme $Y$ over $K(t_1, dots.c, t_a)^sep$ of dimension $<=d-a$ that is also an $X$-scheme, and a closed point $y in Y$ lying above $x in X$ s.t. $cal(O)_(Y,y)^#[sh] cong cal(O)_(X,x)^#[sh]$ as $K$-algebras. 
+    By @artin-vanishing-engine, there exists a finite type regular scheme $Y$ over $K(t_1, dots.c, t_a)^sep$ of dimension $<=d-a$ that is also an $X$-scheme, and a closed point $y in Y$ lying above $x in X$ s.t. the local map induces an isomorphism $cal(O)_(X,x)^#[sh] -> cal(O)_(Y,y)^#[sh]$. 
 
     #lemma[
       Let $k$ be a separably closed field, $Y = Spec(A)$ be a finite type affine regular scheme over $k$ of dimension $d$, and $y in Y$ be a point. 
       
-      Then for $f in frak(p)_y$, $cal(O)_(Y,y)^#[sh] [f^(-1)]$ is a directed limit of finite type $k(s)$-algebras of dimension $<=d-1$. 
+      Then for $0 != f in frak(p)_y$, $cal(O)_(Y,y)^#[sh] [f^(-1)]$ is a directed limit of finite type $k(s)$-algebras of dimension $<=d-1$. 
     ]
     #proof[
       By taking a connected component of $Y$, we may assume that $Y$ is integral. Since the problem is local in $y$, by shrinking $Y$, we may assume that $Y = Spec(A), f in frak(p)_y subset A$ where $frak(p)_y$ is the prime ideal of $A$ corresponding to $y in Spec(A)$. 
@@ -294,11 +294,11 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
   - For $q >= 3$ and $x in AA^(d-1)_K$ with $a := dim(ol({x})) > d - q$, 
     $
       (R^q f_* cal(F))_(ol(x)) &cong (ol(f)_* (R^q j_* cal(F)))_(ol(x)) \
-      &cong ol(f)_(ol(x),*) (R^q j_* cal(F)|_(PP^1_(ol(x))))
+      &cong ol(f)_(ol(x),*) ((R^q j_* cal(F))|_(PP^1_(ol(x))))
     $
-    for $ol(f)_(ol(x)): PP^1_(ol(x)) -> ol(x)$, a base change of $ol(f)$. Since $j$ is an open immersion of regular varieties of dimension $d$ whose complement is the support of an effective Cartier divisor, by the previous lemma, $R^q j_* cal(F)$ is supported in dimension $<= d - q$. For any point $y in AA^(d-1)_K times_K PP^1_K$ lying above $x$, $dim(ol({y})) >= dim(ol({x})) > d - q$, and so $(R^q j_* cal(F))_(ol(y)) = 0$. Thus, $R^q j_* cal(F)|_(PP^1_x) = 0$, and hence, 
+    for $ol(f)_(ol(x)): PP^1_(ol(x)) -> ol(x)$, a base change of $ol(f)$. Since $j$ is an open immersion of regular varieties of dimension $d$ whose complement is the support of an effective Cartier divisor, by the previous lemma, $R^q j_* cal(F)$ is supported in dimension $<= d - q$. For any point $y in AA^(d-1)_K times_K PP^1_K$ lying above $x$, $dim(ol({y})) >= dim(ol({x})) > d - q$, and so $(R^q j_* cal(F))_(ol(y)) = 0$. Thus, $(R^q j_* cal(F))|_(PP^1_x) = 0$, and hence, 
     $
-      R^q j_* cal(F)|_(PP^1_(ol(x))) = 0
+      (R^q j_* cal(F))|_(PP^1_(ol(x))) = 0
     $
     Therefore, $(R^q f_* cal(F))_(ol(x)) = 0$. 
 
@@ -334,7 +334,7 @@ Once we are done with Artin vanishing, Grothendieck vanishing is merely a formal
   $
     (R^q epsilon (cal(F)))_x = dirlim_(x in U subset X \ U #[affine open]) H^q_et (U, cal(F)|_U) = 0
   $
-  for all $q > cd(K) + d$, since each $U$ is an affine scheme of dimension $d$ of finite type over $K$, making Artin vanishing @artin-vanishing applicable. In other words, $R^q epsilon (cal(F)) = 0$ whenever $q > cd(K) + d$. Furthermore, $H^p_#[Zar] (X, R^q epsilon (cal(F))) = 0$ for $p > d$, since Zariski cohomology vanishes above the dimension. 
+  for all $q > cd(K) + d$, since each $U$ is an affine scheme of dimension $<=d$ of finite type over $K$, making Artin vanishing @artin-vanishing applicable. In other words, $R^q epsilon (cal(F)) = 0$ whenever $q > cd(K) + d$. Furthermore, $H^p_#[Zar] (X, R^q epsilon (cal(F))) = 0$ for $p > d$, since Zariski cohomology vanishes above the dimension. 
 
   Therefore, the spectral sequence above is supported on $0 <= p <= d, 0 <= q <= cd(K) + d$. Hence, 
   $
@@ -415,7 +415,7 @@ Finally, we prove a relative version of Grothendieck and Artin vanishing.
     &cong H^q (X' times_(Y') Spec(cal(O)_(Y',y')^#[sh]), cal(F)|_(X' times_(Y') Spec(cal(O)_(Y',y')^#[sh]))) \
     &cong (R^q f'_* (cal(F)|_(X')))_(ol(y'))
   $
-  Now $f': X' -> Y'$ is a morphism between finite type $K(t_1,dots.c,t_a)^sep$-schemes, that is affine if $f$ is affine. Furthermore, for any $x' in X'$, $x'$ lies over $x in X$, which lies over the generic point $eta in AA^a_K$. Thus, 
+  Now $f': X' -> Y'$ is a morphism between finite type $K(t_1,dots.c,t_a)^sep$-schemes and is affine if $f$ is affine. Furthermore, for any $x' in X'$, $x'$ lies over $x in X$, which lies over the generic point $eta in AA^a_K$. Thus, 
   $
     cal(O)_(X_eta,x) = cal(O)_(X,x)
   $

@@ -99,7 +99,7 @@
   $
   where $#[pr]_k: U_(i_0,dots.c,i_(p+1)) -> U_(i_0,dots.c,cancel(i_k),dots.c,i_(p+1))$ omits the $k$-th factor.
 
-  We recognize this complex from topology - it is essentially the simplicial chain complex of a simplex. We thus admits its exactness, where a homotopy to zero is constructed in the same way as in topology./*More explicitly, fix $V in Et_X$ and, for each $a: V -> U$, put:
+  We recognize this complex from topology - it is essentially the simplicial chain complex of a simplex. We thus admit its exactness, where a contracting homotopy in positive degrees is constructed in the same way as in topology./*More explicitly, fix $V in Et_X$ and, for each $a: V -> U$, put:
   $
     S_a = union.sq.big_(i in I) {t in Hom_X (V, U_i): u_i compose t = a},
   $

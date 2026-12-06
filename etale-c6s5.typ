@@ -63,6 +63,7 @@ Firstly, we establish a version of the composite limit formula @limit-formula-co
     $
       psi_(i,k) = psi_(i,j) compose u_(i,j,cPSh)^(-1) psi_(j,k)
     $
+    and $psi_(i,i) = id$.
   
   The *limit presheaf* of this system of presheaves is defined as:
   $
@@ -246,7 +247,7 @@ Next, we establish a limit formula for base change, involving passage to limit o
 
   By @pbc-etale-bc, base change holds for the lower square since $i$ is an open immersion, hence etale. Thus, by (Comp) @pbc-comp (2), it suffices to show that base change holds for the upper square. Since $f_1$ is a base change of $f$, every base change of $f_1$ along some $Spec(A) -> Y_1$, $A$ noetherian strict henselian, is also the base change of $f$ along $Spec(A) -> Y_1 -> Y$. Therefore, the hypothesis still holds for $f_1$. Thus, replacing $f$ with $f_1$, $g$ with $g_1$, we may assume that: 
 
-  - $Y' = Spec(B'), Y = Spec(B)$ are affine, so that $B'$ is a $B$-algebra, and that $B, B'$ are noetherian (since originally $Y, Y'$ are noetherian). 
+  - $Y' = Spec(B'), Y = Spec(B)$ are affine, so that $B'$ is a $B$-algebra, and that $B, B'$ are noetherian (since originally $Y, Y'$ are locally noetherian). 
 
   We claim that if (Reduce) holds whenever $g: Spec(B') = Y' -> Y = Spec(B)$ is of finite type, then (Reduce) holds in the general case. 
 

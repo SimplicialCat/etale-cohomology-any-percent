@@ -12,9 +12,9 @@ $
   bold("Cov")(X) &-> GSet(pi_1^"top" (X, x)) \
   (p: X' -> X) &|-> p^(-1) (x)
 $
-between the covering spaces of $X$ under which the finite covering spaces correspond to finite $pi_1^"top" (X)$-sets. 
+under which the finite covering spaces correspond to finite $pi_1^"top" (X)$-sets. 
 
-In the same way, for a suitable scheme $X$, we hope to define the etale fundamental group $pi_1^et (X)$ as the automorphism of _something_. There is no universal etale covering space, so we need to get creative. It turns out that the finite etale covering spaces of $X$ form a filtered system. This allows us to define $pi_1^et (X)$ as the projective limit of automorphism groups of various etale covering spaces, a profinite group. 
+In the same way, for a suitable scheme $X$, we hope to define the etale fundamental group $pi_1^et (X)$ as the automorphism group of _something_. There need not be a universal finite etale covering space, so we need to get creative. It turns out that after choosing a geometric base point, the pointed Galois finite etale covering spaces of $X$ form a projective system. This allows us to define $pi_1^et (X)$ as the projective limit of their opposite automorphism groups, a profinite group. 
 
 We would then hope to obtain a classification: 
 $
@@ -25,12 +25,12 @@ $
 
 One might imagine what the group $pi_1^et (X, ol(x))$ could possibly look like. The intuition comes from the case where $X = Spec(K)$ is the spectrum of a field. 
 #example(name: <pi1et-motivation-eg>)[
-  When $X = Spec(K)$ is a field, any object $Z in FEt_X$ is a disjoint union $union.sq.big_i Spec(L_i)$, where $L_i\/K$ is a finite separable extension. From Galois theory, a finite separable extension $L\/K$ corresponds to the open subgroup $Gal(K^sep\/L)$ of the absolute Galois group $Gal(K^sep\/K)$. Thus, 
+  When $X = Spec(K)$ is a field, any object $Z in FEt_X$ is a disjoint union $union.sq.big_i Spec(L_i)$, where $L_i\/K$ is a finite separable extension. From Galois theory, a finite separable extension $L\/K$ with a chosen embedding $L -> K^sep$ corresponds to the open subgroup $Gal(K^sep\/L)$ of the absolute Galois group $Gal(K^sep\/K)$. With $L\/K$ as an abstract field extension, this open subgroup is only determined up to conjugacy. Therefore, the connected objects of $FEt_X$ are equivalent to conjugacy classes of open subgroups of $Gal(K^sep\/K)$, which are further equivalent to finite discrete transitive $Gal(K^sep\/K)$-sets.   Taking the disjoint union of the various $Spec(L_i)$'s corresponds to taking the disjoint union of the corresponding $Gal(K^sep\/K)$-sets, so in summary, we may conclude that 
   $
     FEt_X &-> GSet(Gal(K^sep\/K))^#[fin,cont] \
     union.sq.big_i Spec(L_i) &|-> union.sq.big_i Gal(K^sep\/K)\/Gal(K^sep\/L_i)
   $
-  is an equivalence of categories. In other words, we would expect $pi_1^et (Spec(K)) = Gal(K^sep\/K)$, to be the absolute Galois group. 
+  is an equivalence of categories. In other words, we would expect $pi_1^et (Spec(K))$ to be the absolute Galois group $Gal(K^sep\/K)$. 
 ]
 This example suggests that we should establish the theory of the etale fundamental group in a Galois-theoretic way, by establishing suitable generalizations of Galois theory for finite etale coverings. 
 
@@ -128,7 +128,7 @@ The theory of etale fundamental groups can still be developed in a non-noetheria
         edge((0, -1), (0, 0), [$ol(z)$], label-side: center, "->")
         edge((0, -1), (2, 0), [$(ol(z), ol(z'))$], label-side: center, "->")
       }, crossing-fill: thm-box-curr-color()))
-      $Gamma_g$ is the base change of the diagonal $Delta_(Z'\/X): Z' -> Z' times_X Z'$ along $g: Z -> Z'$, hence locally an open immersion since $Z' -> X$ is etale. Since $"pr"_Z compose Gamma_g = id_Z$, $Gamma_g$ is injective, hence it must be an open immersion. It is also a closed immersion since $Z' -> X$ is separated. 
+      $Gamma_g$ is the base change of the diagonal $Delta_(Z'\/X): Z' -> Z' times_X Z'$ along $g times id_(Z'): Z times_X Z' -> Z' times_X Z'$, hence locally an open immersion since $Z' -> X$ is etale. Since $"pr"_Z compose Gamma_g = id_Z$, $Gamma_g$ is injective, hence it must be an open immersion. It is also a closed immersion since $Z' -> X$ is separated. 
       
       As such, $Gamma_g: Z -> Z times_X Z'$ must be the inclusion of $Z$ as a connected component of $Z times_X Z'$. There is only one connected component of $Z times_X Z'$ containing $(ol(z), ol(z'))$, so $Gamma_g$ is unique if it exists. Then $g = "pr"_(Z') compose Gamma_g$ is unique if it exists. 
     ]
@@ -175,6 +175,6 @@ The theory of etale fundamental groups can still be developed in a non-noetheria
     $
       Aut(Spec(K^sep)\/Spec(K))^opp cong Gal(K^sep\/K)
     $
-    ($K^sep$ is not _finite_ etale over $K$. However, this relation holds whenever you replace $K^sep$ with a finite Galois extension $L\/K$.) We mentally want the absolute Galois group, since in @pi1et-motivation-eg, we expect $pi_1^et (Spec(K)) = Gal(K^sep\/K)$ to be the absolute Galois group. 
+    ($K^sep$ is not _finite_ etale over $K$. However, this relation holds whenever you replace $K^sep$ with a finite Galois extension $L\/K$.) We mentally want the absolute Galois group, since in @pi1et-motivation-eg, we expect $pi_1^et (Spec(K))$ to be the absolute Galois group $Gal(K^sep\/K)$. 
   ]
 ]

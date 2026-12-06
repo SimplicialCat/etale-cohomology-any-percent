@@ -25,7 +25,7 @@ It is thus up to us to generalize what $Open_X$ and $Et_X$ have in common to est
 Before we start our exposition on the etale site, we will define the general notion of an abstract site. 
 
 #definition(name: <defn-site>)[
-  A *site* $cal(T)$ is a category $cal(C)$ together with a distinguished set of sets of morphisms ${X_i -> X}$ associated with each object $X in cal(C)$, called the *covers* of $X$ in $cal(T)$, satisfying the following axioms: 
+  A *site* $cal(T)$ is a category $cal(C)$ together with a distinguished collection of set-indexed families of morphisms ${X_i -> X}$ associated with each object $X in cal(C)$, called the *covers* of $X$ in $cal(T)$, satisfying the following axioms: 
 
   + A single isomorphism ${V ->^tilde U}$ is a cover of $U$ in $cal(T)$; 
 
@@ -139,7 +139,7 @@ Before we start our exposition on the etale site, we will define the general not
   This setup is an example of sites. More formally, a site is some category together with some notion of covering in this category, satisfying certain axioms. 
 ]*/
 
-Although the general notion of sites, and #furi[toposes][sheaves on a general site] are of considerable importance to some mathematicians, in a first course in etale cohomology we won't need this point of view. There will be few occurrences of the word "site" outside the phrase "etale site" in the rest of this document. You can forget about most of the abstract notions we introduced in the last 2 pages as we proceed to introduce the etale site. 
+Although the general notion of sites, and #furi[toposes][categories of sheaves on sites] are of considerable importance to some mathematicians, in a first course in etale cohomology we won't need this point of view. There will be few occurrences of the word "site" outside the phrase "etale site" in the rest of this document. You can forget about most of the abstract notions we introduced in the last 2 pages as we proceed to introduce the etale site. 
 
 // We are now ready to define $Et_X$, the etale site category: 
 #definition(name: <defn-etale-site>)[

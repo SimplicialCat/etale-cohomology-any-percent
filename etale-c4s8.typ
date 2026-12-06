@@ -59,7 +59,7 @@ We also need a short discussion about the category of $n$-torsion sheaves for a 
 #definition(name: <defn-zn-module-sheaf>)[
   Given a natural number $n>=1$, an abelian presheaf/sheaf $cal(F)$ is called a *presheaf/sheaf of $ZZ\/n$-modules*, if it is $n$-torsion.
   
-  The category of presheaves/sheaves of $ZZ\/n$ on $X$, denoted $cPAb(X_et, ZZ\/n)$ and $cAb(X_et, ZZ\/n)$, is the full subcategory of $cPAb(X_et)$ and $cAb(X_et)$ consisting of presheaves/sheaves of $ZZ\/n$-modules.
+  The category of presheaves/sheaves of $ZZ\/n$-modules on $X$, denoted $cPAb(X_et, ZZ\/n)$ and $cAb(X_et, ZZ\/n)$, is the full subcategory of $cPAb(X_et)$ and $cAb(X_et)$ consisting of presheaves/sheaves of $ZZ\/n$-modules.
 ]
 
 #properties(name: <etale-zn-sheaves-first-props>)[
@@ -82,7 +82,7 @@ We also need a short discussion about the category of $n$-torsion sheaves for a 
   $
     Hom_cAb (cal(G), cal(F)) = Hom_cAb (cal(G), cal(F)[n])
   $
-  since $cal(G)$ is $n$-torsion, hence having $n$-torsion image. In other words, $[n]$ has the forgetful functor $cAb(X_et, ZZ\/n) -> cAb(X_et)$ as its left adjoint. Since this left adjoint is exact, $[n]$ preserves injective objects.
+  since every morphism from the $n$-torsion sheaf $cal(G)$ has $n$-torsion image. In other words, $[n]$ has the forgetful functor $cAb(X_et, ZZ\/n) -> cAb(X_et)$ as its left adjoint. Since this left adjoint is exact, $[n]$ preserves injective objects.
   
   Now for any $cal(G) in cAb(X_et, ZZ\/n)$, $cal(G) arrow.hook cal(I)$ embeds into an injective $cal(I) in cAb(X_et)$. Now $cal(G) arrow.hook cal(I)[n]$ embeds into the $n$-torsion part of $cal(I)$, with $cal(I)[n] in cAb(X_et, ZZ\/n)$ being an injective object.
   

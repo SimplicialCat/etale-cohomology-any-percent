@@ -8,7 +8,7 @@
   $
 ]
 #proof[
-  We first prove this for Cech cohomology, i.e: 
+  We first prove this for Cech cohomology, i.e.: 
   $
     caron(H)^q (U, cal(M)_et) = 0, forall q >= 1
   $
@@ -68,7 +68,7 @@
   For this, we need to show that $epsilon$ sends injectives to ${H^q_#[Zar] (X, -)}_(q>=0)$-acyclics. 
 
   #lemma[
-    Consider additive functors $F: cal(A) -> cal(B), G: cal(B) -> cal(C)$ between abelian categories, where $cal(A), cal(B)$ have enough injectives. Suppose that there exists a collection $cal(I)$ of injectives of $cal(A)$ s.t:
+    Consider additive functors $F: cal(A) -> cal(B), G: cal(B) -> cal(C)$ between abelian categories, where $cal(A), cal(B)$ have enough injectives. Suppose that there exists a collection $cal(I)$ of injectives of $cal(A)$ s.t.:
     
     - Every object of $cal(A)$ embeds into an object in the collection $cal(I)$; 
 
@@ -93,7 +93,7 @@
   $
   After applying the forgetful functor, this sheaf goes to the Zariski sheaf $product_(x in X) x_* I_x$, a direct product of skyscraper sheaves. Such a sheaf is flasque, hence ${H^q_#[Zar] (X, -)}_(q>=0)$-acyclic. 
   #remark[
-    If we resort to general topos theory, we see that there is a pair of maps between sites $X_et arrows.rl X_#[Zar]$, inducing an exact left adjoint to $epsilon$, making it send injectives to injectives. However, I prefer to use a simple readable ad hoc argument, instead of introducing general topoi just to get a technical condition. 
+    If we resort to general topos theory, we see that the inclusion of Zariski opens into the etale site induces an exact left adjoint to $epsilon$, making it send injectives to injectives. However, I prefer to use a simple readable ad hoc argument, instead of introducing general topoi just to get a technical condition. 
   ]
   
   By the Grothendieck-Leray spectral sequence, we get a spectral sequence: 

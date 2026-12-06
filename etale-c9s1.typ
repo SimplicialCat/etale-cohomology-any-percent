@@ -7,7 +7,7 @@ $
 
 For etale cohomology, the correct analog of an orientable $d$-manifold is a scheme $X$ smooth over $k$ of relative dimension $d$. The coefficient ring $QQ$ will be replaced by a constant torsion sheaf, say $ZZ\/n$ with $n in k^times$, since etale cohomology in non-torsion coefficients, and in coefficients with torsion not invertible in the base field, is very much ill-behaved. 
 
-But even with these seemingly natural modifications done, there is still no trace map $H^(2d)_c (X, ul(ZZ\/n)) -> ZZ\/n$ in this shape. A hint lies in the cohomology of curves. 
+But even with these seemingly natural modifications done, there is still no canonical trace map $H^(2d)_c (X, ul(ZZ\/n)) -> ZZ\/n$ in this shape. A hint lies in the cohomology of curves. 
 
 - For a smooth projective curve $X$ over an algebraically closed field $k$, Kummer theory gives a canonical isomorphism: #h(1fr)
   $
@@ -21,7 +21,7 @@ As such, a modification to the shape of the trace morphism is necessary. Instead
 $
   Tr_(X\/k): H^(2d)_c (X, mu_n^(otimes d)) -> ZZ\/n
 $
-as suggested by the curve case. In fact, the trace morphism has a relative version: Given a smooth morphism $f: X -> Y$ of relative dimension $d$ with nonempty connected geometric fibers, there exists a canonical isomorphism: 
+as suggested by the curve case. In fact, the trace morphism has a relative version: Given a separated smooth morphism $f: X -> Y$ of relative dimension $d$ between noetherian $ZZ[n^(-1)]$-schemes with nonempty connected geometric fibers, there exists a canonical isomorphism: 
 $
   R^(2d) f_! mu_n^(otimes d) -> ul(ZZ\/n)
 $
@@ -289,7 +289,7 @@ Only the third construction is not known, so we construct it first.
         edge((3, 0), (3, 1), "->")
       }, crossing-fill: thm-box-curr-color()))
 
-      (We have seen this at the end of this proof of proper base change.)
+      (We have seen this at the end of the proof of proper base change.)
     
     Thus, the diagram that we want to prove to be commutative factors as: 
     // https://q.uiver.app/#r=typst&q=WzAsMTEsWzAsMCwiWlpcXC9uIl0sWzEsMCwiSF4xKFBQXjFfWSwgR0dfbSkiXSxbMCwyLCJaWlxcL24iXSxbMSwyLCJIXjEoUFBeMV8oWScpLCBHR19tKSJdLFsyLDAsIkheMiAoUFBeMV9ZLCBtdV9uKSJdLFsyLDIsIkheMiAoUFBeMV8oWScpLCBtdV9uKSJdLFszLDAsIkdhbW1hKFksIFJeMiBvbChwXzEpXyogbXVfbikiXSxbMywyLCJHYW1tYShZJywgUl4yIG9sKHAnXzEpXyogbXVfbikiXSxbMywxLCJHYW1tYShZLCBnXigtMSkgUl4yIG9sKHBfMSlfKiBtdV9uKSJdLFsxLDEsIkheMShQUF4xXyhZJyksIG9sKGcpJ14oLTEpIEdHX20pIl0sWzIsMSwiSF4yIChQUF4xXyhZJyksIG11X24pIl0sWzAsMSwiY2FsKE8pKDEpIl0sWzIsMywiY2FsKE8pKDEpIl0sWzEsNF0sWzMsNV0sWzQsNl0sWzUsN10sWzYsOCwicmVzIl0sWzgsNywiQkMiLDFdLFsxLDksInJlcyJdLFs5LDNdLFswLDIsIiIsMSx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRvdWJsZSBiYXJyZWQifX19XSxbNCwxMCwicmVzIl0sWzEwLDUsIiIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRvdWJsZSBiYXJyZWQifX19XSxbOSwxMF1d
@@ -423,7 +423,7 @@ Only the third construction is not known, so we construct it first.
 
     - The first map is induced by the extension by zero triangle, and is an isomorphism since $ol(X) - X$ is a finite set of closed points over $k$, and has no $H^1_c, H^2_c$; 
 
-    - The isomorphism $H^2 (ol(X), mu_n) cong Pic(ol(X))\/n Pic(ol(X)) ->^deg_tilde$ is as in @cohom-of-proj-curve. 
+    - The isomorphism $H^2 (ol(X), mu_n) cong Pic(ol(X))\/n Pic(ol(X)) ->^deg_tilde ZZ\/n$ is as in @cohom-of-proj-curve. 
 
   - For a projection $p: AA^d_Y -> Y$ from affine space, the map: 
     $
@@ -557,10 +557,11 @@ We now start to glue these constructions by proving compatibility lemmas.
       det(f_* cal(O)_X) cong det(f_* cal(L)_X (-D)) otimes cal(L)_Y (f_* D)
     $
 
-    Now for any divisor $E in Div(X)$, any effective divisor $D$, applying the same argument to the sequence: 
+    Now for any divisor $E in Div(X)$ and any effective divisor $D$, apply the same argument to the sequence:
     $
-      0 -> f_* cal(L)_X (E - D) -> f_* cal(L)_X (E) -> f_* cal(O)_D -> 0
+      0 -> f_* cal(L)_X (E - D) -> f_* cal(L)_X (E) -> f_* (cal(L)_X (E)|_D) -> 0
     $
+    The restriction $cal(L)_X (E)|_D$ is invertible over $D$, so its stalk lengths agree with those of $cal(O)_D$ and the pushforward lengths agree by (1). Then
     we see that: 
     $
       det(f_* cal(L)_X (E)) cong det(f_* cal(L)_X (E - D)) otimes cal(L)_Y (f_* D)
@@ -568,7 +569,7 @@ We now start to glue these constructions by proving compatibility lemmas.
     Hence, for any divisor $D in Div(X)$, write $D = D_+ - D_-$ for $D_(plus.minus)$ effective, and so: 
     $
       det(f_* cal(L)_X (D)) &cong det(f_* cal(L)_X (-D_-)) otimes cal(L)_Y (f_* D_+) \
-      &cong det(f_* cal(O)_X) otimes cal(L)_Y (f_* D_-)^(otimes -1) cal(L)_Y (f_* D_+) \
+      &cong det(f_* cal(O)_X) otimes cal(L)_Y (f_* D_-)^(otimes -1) otimes cal(L)_Y (f_* D_+) \
       &cong det(f_* cal(O)_X) otimes cal(L)_Y (f_* D)
     $
     Thus, 
@@ -742,7 +743,7 @@ We now start to glue these constructions by proving compatibility lemmas.
 
   - The middle square commutes by the commutative diagram of the Kummer sequence and $Nm_(ol(f))$; 
 
-  - The right square commutes since $ol(f)_* (sum_(u in ol(U)) n_u u) = sum_(u in ol(U)) n_u ol(f)(u)$, so on the divisor level $ol(f): Div(ol(U)) -> Div(X)$ preserves degrees. Thus $Nm_(ol(f)): Pic(ol(U)) -> Pic(X)$ preserves degrees. 
+  - The right square commutes since $ol(f)_* (sum_(u in ol(U)) n_u u) = sum_(u in ol(U)) n_u ol(f)(u)$, so on the divisor level $ol(f)_*: Div(ol(U)) -> Div(X)$ preserves degrees. Thus $Nm_(ol(f)): Pic(ol(U)) -> Pic(X)$ preserves degrees. 
 
   - To show that the left square commutes, it suffices to show that the composition: 
     $
@@ -805,7 +806,7 @@ We now start to glue these constructions by proving compatibility lemmas.
 ]
 
 #lemma(name: <pd-trace-curve-affine-compat>)[
-  Let $p: AA^1_k -> Spec(k)$, where $k$ is an algebraically closed field. Then: 
+  Let $p: AA^1_k -> Spec(k)$, where $k$ is an algebraically closed field with $n in k^times$. Then: 
   $
     Tr^tilde_(AA^1_k\/k) = Tr^square_(AA^1_k\/k)
   $
@@ -893,7 +894,8 @@ We now start to glue these constructions by proving compatibility lemmas.
     $
     and so it suffices to prove that $Tr^square_(AA^d_k\/AA^(d-1)_k) diamond.small Tr^compose_(j_(s_1,dots.c,s_(d-1),s_d)) = Tr^square_(AA^d_k\/AA^(d-1)_k) diamond.small Tr^compose_(j_(s_1,dots.c,s_(d-1),s'_d))$. By base changing to stalks, it suffices to show that: 
 
-    - Let $K$ be an algebraically closed field and $j, j': U -> AA^1_K$ be etale morphisms, s.t. $g = p_1 compose j = p_1 compose j': U -> Spec(K)$ for $p_1: AA^1_K -> Spec(K)$. Then: #h(1fr)
+    // Reviewer: Keep the hypothesis that n is invertible in K. The affine-curve trace lemma invoked in the proof uses it.
+    - Let $K$ be an algebraically closed field with $n in K^times$, $U$ a separated finite type $K$-scheme, and $j, j': U -> AA^1_K$ etale morphisms, s.t. $g = p_1 compose j = p_1 compose j': U -> Spec(K)$ for $p_1: AA^1_K -> Spec(K)$. Then: #h(1fr)
       $
         Tr^square_(AA^1_K\/K) diamond.small Tr^compose_j = Tr^square_(AA^1_K\/K) diamond.small Tr^compose_(j')
       $
@@ -975,7 +977,7 @@ We now start to glue these constructions by proving compatibility lemmas.
 
   - For every $1<=t<=T+d$, $s_1^((t-1)), dots.c, s_d^((t-1))$ and $s_1^((t)), dots.c, s_d^((t))$ differ in at most one element. 
 
-  By the previous lemma, each $j_(s_1^((t)), dots.c, s_d^((t))): X -> AA^d_k$ is etale at $x$. Since the etale locus is open, by replacing $X$ with a suitable Zariski open around $x$, we may assume that each $j_(s_1^((t)), dots.c, s_d^((t))): X -> AA^d_k$ is etale. Now by observation (2) and that $s_1^((t-1)), dots.c, s_d^((t-1))$ and $s_1^((t)), dots.c, s_d^((t))$ differ in at most one element, 
+  By the previous lemma, each $j_(s_1^((t)), dots.c, s_d^((t))): X -> AA^d_k$ is etale at $x$. Since the etale locus is open, by replacing $X$ with a suitable Zariski open around $x$, we may assume that each $j_(s_1^((t)), dots.c, s_d^((t))): X -> AA^d_k$ is etale. Now by observation (2) and the fact that $s_1^((t-1)), dots.c, s_d^((t-1))$ and $s_1^((t)), dots.c, s_d^((t))$ differ in at most one element, 
   $
     Tr^square_(AA^d_k\/k) diamond.small Tr^compose_(j_(s_1^((t-1)),dots.c,s_d^((t-1)))) = Tr^square_(AA^d_k\/k) diamond.small Tr^compose_(j_(s_1^((t)),dots.c,s_d^((t)))), forall 1<=t<=T+d
   $
@@ -1072,7 +1074,7 @@ We are now ready to glue ${Tr^((1))_(X\/Y)}$ to finally obtain the trace map.
 #proof[
   Uniqueness follows from @pd-trace-uniqueness, so we prove existence only. 
 
-  Take any separated smooth morphism $f: X -> Y$ of relative dimension $d$ between noetherian $ZZ[n^(-1)]$-schemes. By the local structure of smooth maps, for every geometric point $ol(x)$ of $X$ there is an etale neighborhood $(U, ol(u)) -> (X, ol(x))$ (in fact, a Zariski neighborhood is possible) s.t. $U -> Y$ factors as $U ->^j AA^d_Y -> Y$ with $j$ etale. Thus, taking a finite subcover and a disjoint union over selected $U$'s, there exists a surjective etale map $q: X' -> X$ s.t. $f compose q: X' -> Y$ factors as $X' ->^j AA^d_Y -> Y$. Let $X'' = X' times_X X'$, let $q': X'' -> X$ be the induced map, and let $q_1, q_2: X'' -> X'$ be the two projections. Form the base changes: 
+  Take any separated smooth morphism $f: X -> Y$ of relative dimension $d$ between noetherian $ZZ[n^(-1)]$-schemes. By the local structure of smooth maps, for every geometric point $ol(x)$ of $X$ there is an etale neighborhood $(U, ol(u)) -> (X, ol(x))$ (in fact, a Zariski neighborhood is possible) s.t. $U -> Y$ factors as $U ->^j AA^d_Y -> Y$ with $j$ etale. Thus, taking a finite subcover and a disjoint union over selected $U$'s, there exists a surjective etale map $q: X' -> X$ s.t. $f compose q: X' -> Y$ factors as $X' ->^j AA^d_Y -> Y$. Let $X'' = X' times_X X'$, let $q': X'' -> X$ be the induced map, and let $q_1, q_2: X'' -> X'$ be the two projections. 
 
   Note that for any sheaf $cal(F)$ on $X$, there is a right exact sequence: 
   $
@@ -1135,7 +1137,7 @@ We are now ready to glue ${Tr^((1))_(X\/Y)}$ to finally obtain the trace map.
     $
     By uniqueness, $Tr^((q))_(X\/Y) = Tr^((tilde(q)))_(X\/Y)$. 
 
-    Now for general different etale covers $q, tilde(q)'$, we may pick their fiber product as a common refinement, and compare $Tr^((q))_(X\/Y), Tr^((tilde(q)))_(X\/Y)$ both against this common refinement. 
+    Now for general different etale covers $q, tilde(q)$, we may pick their fiber product as a common refinement, and compare $Tr^((q))_(X\/Y), Tr^((tilde(q)))_(X\/Y)$ both against this common refinement. 
 
   Now that $Tr^((q))_(X\/Y)$ is independent from the choice of $q$, we may define: 
   $
@@ -1158,7 +1160,7 @@ We are now ready to glue ${Tr^((1))_(X\/Y)}$ to finally obtain the trace map.
     }))
     We intend to show that $Tr_(X'\/Y')$ is exactly the composition: 
     $
-      Phi: R^(2d) f'_! mu_n^(otimes d) -->^(BC^(-1)) g^(-1) R^(2d) f_! mu_n^(otimes d) -->^(Tr_(X\/Y)) ul(ZZ\/n)
+      Phi: R^(2d) f'_! mu_n^(otimes d) -->^(BC^(-1)) g^(-1) R^(2d) f_! mu_n^(otimes d) -->^(g^(-1) Tr_(X\/Y)) ul(ZZ\/n)
     $
     Indeed, pick an etale cover $q: Z -> X$ s.t. $f compose q in cal(S)^((1))$, and base change to $q': Z' -> X'$. Then $f' compose q' in cal(S)^((1))$ too. By base changing the equality $Tr^((1))_(Z\/Y) = Tr_(X\/Y) diamond.small Tr_q^compose$, we get: 
     $

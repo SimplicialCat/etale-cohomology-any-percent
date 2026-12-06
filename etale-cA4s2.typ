@@ -90,7 +90,7 @@ We first introduce the setup of this section.
   $
 ]
 
-The purpose of the affine Neron blowup is that, after finitely many Neron blowups, we can make $D$ smooth over $V$ at $frak(p)$. To this end, we show that each blowup strictly decreases a defect measure taking values in the natural numbers. 
+The purpose of the affine Neron blowup is that, whenever $D$ is smooth over $V$ at $frak(q)$, after finitely many Neron blowups, we can make $D$ smooth over $V$ at $frak(p)$. To this end, we show that each blowup strictly decreases a defect measure taking values in the natural numbers, until $D$ becomes smooth at $frak(p)$. 
 
 #construction[
   Assume that $D$ is smooth of relative dimension $d$ over $V$ at $frak(q)$. Now $Omega_(D\/V)$ is a finite $D$-module. Thus $Omega_(D\/V) otimes_D V'$ is a finite $V'$-module, and hence has a free part and a $pi.alt^oo$-torsion part. Put $Q_D = Omega_(D\/V) otimes_D V'$ and define: 
@@ -154,7 +154,7 @@ The purpose of the affine Neron blowup is that, after finitely many Neron blowup
     $
       "diag"(pi.alt I_c, I_(r-c))
     $
-    under a suitable choice of basis, where $c = dim_(k(frak(p))) (D_(frak(p))\/pi.alt D_(frak(p)))$. 
+    under a suitable choice of basis, where $c = dim(D_(frak(p))\/pi.alt D_(frak(p)))$. 
     
     Consequently, we may identify $pi.alt Q_(D^+) subset Q_D subset Q_(D^+)$ and $Q_(D^+)\/Q_D cong k(V')^(oplus c)$. 
 ]
@@ -206,7 +206,7 @@ The purpose of the affine Neron blowup is that, after finitely many Neron blowup
 
   - Now consider another second exact sequence: 
     $
-      (I\/I^2)_(frak(p)^+) -> (Omega_(D[Z_1,dots.c,Z_c]\/V))_(frak(p)^+) -> (Omega_(D^+\/V))_(frak(p)^+) -> 0
+      (I\/I^2)_(frak(p)^+) -> Omega_(D[Z_1,dots.c,Z_c]\/V) otimes_(D[Z_1,dots.c,Z_c]) D^+_(frak(p)^+) -> (Omega_(D^+\/V))_(frak(p)^+) -> 0
     $
     By splitting a first exact sequence, we may identify: 
     $
@@ -284,7 +284,7 @@ The purpose of the affine Neron blowup is that, after finitely many Neron blowup
 
   Put $K = Frac(V), K' = Frac(V')$. Now: 
 
-  - If $h in J$, then $h in frak(p)_E$ and so $pi.alt^(-1) h in pi.alt^(-1) frak(p)_E subset E^+$. Also $pi.alt^(-1) h in (J E^+: pi.alt^oo) in J^+$. Furthermore, $d(pi.alt^(-1) h) = pi.alt^(-1) d h$. Thus, we have shown that $N subset pi.alt N^+$, and in particular: 
+  - If $h in J$, then $h in frak(p)_E$ and so $pi.alt^(-1) h in pi.alt^(-1) frak(p)_E subset E^+$. Also $pi.alt^(-1) h in (J E^+: pi.alt^oo) = J^+$. Furthermore, $d(pi.alt^(-1) h) = pi.alt^(-1) d h$. Thus, we have shown that $N subset pi.alt N^+$, and in particular: 
     $
       N_(K') = N^+_(K')
     $
@@ -329,7 +329,7 @@ The purpose of the affine Neron blowup is that, after finitely many Neron blowup
   $
   Thus for $i>r-s$, since the image of $d h_i$ vanishes in $oplus.big_(i=1)^r k(frak(p)) d T_i$, $d h_i$ must vanish in $Omega_(E\/V) otimes_E k(frak(p)_E)$. Thus, 
   $
-    h_i = pi.alt b_i + u_i, b_i in E_(frak(p)), u_i in frak(p)_E^2 E_(frak(p)_E)
+    h_i = pi.alt b_i + u_i, b_i in E_(frak(p)_E), u_i in frak(p)_E^2 E_(frak(p)_E)
   $
   By shrinking $E$ around $frak(p)_E$, we may assume $b_i in E, u_i in frak(p)_E^2 E$. Now $h_i$ maps to $0$ in $V'$, and $u_i$ maps to an element of $pi.alt^2 V'$. Thus $b_i$ maps to an element of $pi.alt V'$, and so $b_i in frak(p)_E$ too. 
 
@@ -362,7 +362,7 @@ The purpose of the affine Neron blowup is that, after finitely many Neron blowup
   $
     D = D_0 -> D_1 -> dots.c -> D_m -> D_(m+1) -> dots.c -> V'
   $
-  where $D_(m+1) := D_m^+$. If none of $D_m$ is smooth at $frak(p)_m$, @neron-blowup-defect-drop may be applied indefinitely, giving a strictly descending chain of natural numbers: 
+  where $D_(m+1) := D_m^+$. If no $D_m$ is smooth at $frak(p)_m$, @neron-blowup-defect-drop may be applied indefinitely, giving a strictly descending chain of natural numbers: 
   $
     e(D_0, phi_0) > e(D_1, phi_1) > dots.c > e(D_m, phi_m) > e(D_(m+1), phi_(m+1)) > dots.c
   $
@@ -391,7 +391,7 @@ The purpose of the affine Neron blowup is that, after finitely many Neron blowup
     $
       (f_1, dots.c, f_r) = ker(phi)
     $
-    and that $D = R[arrow(X), arrow(Y)]\/ker(phi) = im(phi)$ is smooth over $R[arrow(X)]$ at the prime $phi^(-1) (pi.alt hat(A_n)) in Spec(D)$. 
+    and that $D = R[arrow(X), arrow(Y)]\/ker(phi) = im(phi)$ is smooth over $R[arrow(X)]$ at the prime $pi.alt hat(A_n) inter D in Spec(D)$. 
 ]
 #proof[
   (1)$==>$(2) is tautological, so we only prove (2)$==>$(1). Firstly, we may harmlessly add finitely many equations to the system, so that: 
@@ -453,13 +453,13 @@ The purpose of the affine Neron blowup is that, after finitely many Neron blowup
     
     Now put $C_V := C otimes_(R[arrow(X)]) R[arrow(X)]_((pi.alt)) = C otimes_(R[arrow(X)]) V$, a finite type $V$-algebra. It is flat since $C$ as a subring of $hat(A_n)$ is free of $pi.alt$-torsion. 
     
-    We have the local evaluation map:  
+    We have the evaluation map:  
     $
       phi_V: C_V -> V', c otimes v |-> c v
     $
-    This map is $C_V -> hat(A_n) otimes_(R[arrow(X)]) V$, the base change of $phi$, followed by the map $(hat(A_n))_(pi.alt R[arrow(X)]) = hat(A_n) otimes_(R[arrow(X)]) V -> V' = (hat(A_n))_(pi.alt hat(A_n))$. The second map is a localization of domains, hence injective. The first map is a localization of an injection, hence injective. Thus $phi_V$ is injective. 
+    This map is $C_V -> hat(A_n) otimes_(R[arrow(X)]) V$, the localization of the inclusion $C arrow.hook hat(A_n)$, followed by the map $(hat(A_n))_(pi.alt R[arrow(X)]) = hat(A_n) otimes_(R[arrow(X)]) V -> V' = (hat(A_n))_(pi.alt hat(A_n))$. The second map is a localization of domains, hence injective. The first map is a localization of an injection, hence injective. Thus $phi_V$ is injective. 
 
-    - If $c in C, f in R[arrow(X)] - pi.alt R[arrow(X)]$ has $c\/f in pi.alt V'$, then: #h(1fr)
+    - If $c in C$ and $f in R[arrow(X)] - pi.alt R[arrow(X)]$ satisfy $c\/f in pi.alt V'$, then: #h(1fr)
       $
         c in pi.alt f V' inter C subset (pi.alt V' inter hat(A_n)) inter C = pi.alt hat(A_n) inter C = frak(p)
       $
@@ -475,6 +475,7 @@ The purpose of the affine Neron blowup is that, after finitely many Neron blowup
     - $Spec(C) -> Spec(R[arrow(X)])$ is smooth on a dense open. Thus $Spec(C_V) -> Spec(V)$, as a localization of this map, is also generically smooth. Since $ker(phi_V) = 0$, the "smooth at $frak(q)$" assumption of @classical-neron-smoothing is satisfied. 
   ]
 
+  // Reviewer: Localize D at the contraction of πÂₙ to D, the image of the polynomial-ring prime. Check the comparison of local rings at that prime when descending smoothness.
   Summarizing the discussion above, we may apply $C |-> C'$ finitely many times with only harmless extensions to the polynomial system. By @classical-neron-smoothing and the discussion above, we may assume that $Spec(D_V) -> Spec(V)$ is smooth at $frak(p)_V = phi^(-1) (pi.alt hat(A_n)) otimes_(R[arrow(X)]) V$. Now $(D_V)_(frak(p)_V) cong D_(phi^(-1) (pi.alt hat(A_n)))$ by comparing localizations, so $Spec(D) -> Spec(R[arrow(X)])$ is smooth at $phi^(-1) (pi.alt hat(A_n))$. We've thus reduced to the hypothesis. 
 ]
 
@@ -489,7 +490,7 @@ We continue the setup to turn @artin-approx-smoothing-reduction into a more usab
   $
     frak(p) = ker(phi) = (f_1, dots.c, f_r)
   $
-  and $D = im(phi)$ is smooth over $R[arrow(X)]$ at $frak(r) = phi^(-1) (pi.alt hat(A_n))$. Let $d$ be the relative dimension of smoothness at this point. @equiv-defns-of-smooth (4) gives a second exact sequence: 
+  and $D = im(phi)$ is smooth over $R[arrow(X)]$ at $frak(r)\/frak(p)$, where $frak(r) = phi^(-1) (pi.alt hat(A_n))$. Let $d$ be the relative dimension of smoothness at this point. @equiv-defns-of-smooth (4) gives a second exact sequence: 
   $
     frak(p)\/frak(p)^2 -> oplus.big_(i=1)^m D d Y_i -> Omega_(D\/R[arrow(X)]) -> 0
   $
@@ -503,7 +504,7 @@ We continue the setup to turn @artin-approx-smoothing-reduction into a more usab
   $
   We claim that it is safe to replace the equations $(f_1, dots.c, f_r)$ by just $(f_1, dots.c, f_(m-d))$. We aim to find $h in R[arrow(X), arrow(Y)] - frak(r)$ s.t. $h frak(p) subset (f_1, dots.c, f_(m-d))$. 
 
-  - Put $C = R[arrow(X), arrow(Y)]_(frak(r))$. Recall that $D cong R[arrow(X), arrow(Y)]\/frak(p)$, and since $D$ is smooth over $R[arrow(X)]$ at $frak(r)$, by @equiv-defns-of-smooth (4), the localized second exact sequence
+  - Put $C = R[arrow(X), arrow(Y)]_(frak(r))$. Recall that $D cong R[arrow(X), arrow(Y)]\/frak(p)$, and since $D$ is smooth over $R[arrow(X)]$ at $ol(frak(r))$, by @equiv-defns-of-smooth (4), the localized second exact sequence
     $
       0 -> frak(p) C\/frak(p)^2 C -> oplus.big_(j=1)^m D_(ol(frak(r))) d Y_j -> Omega_(D\/R[arrow(X)]) otimes_D D_(ol(frak(r))) -> 0
     $

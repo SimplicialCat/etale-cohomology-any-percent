@@ -47,7 +47,7 @@ The first problem to answer is approximation of schemes. It turns out that the c
   in the category of schemes, in which all transition maps are affine, and every $X_i$ is of finite type over $ZZ$. 
 ]
 #proof[
-  See #cite-stacks("01ZA")[Lemma 32.5.4]. 
+  See #cite-stacks("01ZA")[Proposition 32.5.4]. 
 ]
 
 #theorem(name: <relative-approx>)[
@@ -140,7 +140,7 @@ Finally, we study properties on the limit that pass to some finite stage.
 
   For (3c), by @equiv-defns-of-smooth (3), locally around every point of $X$, $f$ factors as $U ->^j AA^d_Y -> Y$ for $j$ etale. We may take $U$ to be an affine open. 
 
-  The open immersion $U -> X$ is of finite presentation. Thus, by @passage-to-limit-of-morphisms (2), there exists some finite stage $i$ s.t. $U -> X$ comes from base changing $U_i -> X_i$ for an $S_i$-scheme $U_i$. By increasing $i$, we may assume that $U_i -> X_i$ is an open immersion by (3f). 
+  The open immersion $U -> X$ is of finite presentation. Thus, by @passage-to-limit-of-morphisms (1), applied to $X = invlim_i X_i$, there exists some finite stage $i$ s.t. $U -> X$ comes from base changing a morphism of finite presentation $U_i -> X_i$. By increasing $i$, we may assume that $U_i -> X_i$ is an open immersion by (3f). 
   
   Now $j$ is a morphism of finite presentation. Thus, by increasing $i$, we may assume that $j$ comes from base changing an $S_i$-morphism $j_i: U_i -> AA^d_(Y_i)$. By (3d), $j_i$ is etale for sufficiently large $i$. Now: 
   $

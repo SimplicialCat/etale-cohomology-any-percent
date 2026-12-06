@@ -107,7 +107,7 @@ From facts on etale cohomology, we may derive facts on continuous Galois cohomol
         colim_i H^q_"cont" (G, M_i) overset(->, tilde) H^q_"cont" (G, M)
       $
 
-    + For a separable algebraic extension $K\/K_0$, $Gal_K$ is a closed subgroup of $Gal_(K_0) = Gal(K^sep\/K_0)$, and for $N in AMod(Gal(K^sep\/K_0))$, we have: 
+    + For a separable algebraic extension $K\/K_0$, $Gal_K$ is a closed subgroup of $Gal_(K_0) = Gal(K^sep\/K_0)$, and for $N in AMod(Gal(K^sep\/K_0))^"disc,cont"$, we have: 
       $
         colim_(K\/K_i\/K_0 \ K_i\/K_0 #[finite]) H^q_"cont" (Gal(K^sep\/K_i), N) overset(->, tilde) H^q_"cont" (Gal_K, N)
       $

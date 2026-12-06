@@ -38,6 +38,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
   #notation[
     An open subset $U subset S$ for which the theorem above holds will be called an *$(f, cal(K), S)$-good* open for the duration of this proof. It can be seen that: 
 
+    // Reviewer: Goodness quantifies over arbitrary base changes. Check that the proper base-change theorem cited here covers the new base, or supply an approximation argument.
     - When $f$ is proper, $S$ itself is $(f, cal(K), S)$-good. (This is due to proper base change and finiteness of $R f_*$ (@finiteness-of-lower-shriek).)
 
     - For $X ->^f Y ->^g Z$, if $U subset S$ is $(f, cal(K), S)$ good, then $U$ is $(g_U, R f_(U,*) (cal(K)|_(X_U)), S)$-good if and only if it is $(g compose f, cal(K), S)$-good. One can check this from the definition. 
@@ -56,19 +57,19 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
   #lemma[
     TFAE: 
 
-    - For every morphism $f: X -> Y$ of finite type $S$-schemes in which $dim(X_sigma) <= d$ and every $cal(K) in D^b_c (X_et, Lambda)$, there is an $(f, cal(K), S)$-good open dense of $S$; 
+    - For every morphism $f: X -> Y$ of finite type $S$-schemes in which $dim(X_sigma) <= d$ and every $cal(K) in D^b_c (X_et, Lambda)$, there is an $(f, cal(K), S)$-good dense open of $S$; 
 
-    - For every open immersion $f: X -> Y$ of finite type $S$-schemes in which $dim(X_sigma) <= d$, $Y$ is affine and $f$ dominant, and every $cal(K) in D^b_c (X_et, Lambda)$, there is an $(f, cal(K), S)$-good open dense of $S$. 
+    - For every open immersion $f: X -> Y$ of finite type $S$-schemes in which $dim(X_sigma) <= d$, $Y$ is affine and $f$ dominant, and every $cal(K) in D^b_c (X_et, Lambda)$, there is an $(f, cal(K), S)$-good dense open of $S$. 
   ]
   #proof[
     ($==>$) is tautological, so we only prove ($<==$). 
     We reduce to the case that $X$ is affine first. Suppose that the case where $X$ and $Y$ are both affine has been dealt with, and so has the case where $f$ is an open immersion. Put: 
     $
-      cal(S) = {Z subset X #[closed]: #[there exists an $(f, i_(Z,*) cal(K)_Z, S)$-good open dense of $S$ for all $cal(K)_Z in D^b_c (Z_et, Lambda)$]}
+      cal(S) = {Z subset X #[closed]: #[there exists an $(f, i_(Z,*) cal(K)_Z, S)$-good dense open of $S$ for all $cal(K)_Z in D^b_c (Z_et, Lambda)$]}
     $
     where $i_Z: Z -> X$ is the closed immersion where $Z$ is given the reduced substructure. We want to perform noetherian induction with $cal(S)$ to show that $X in cal(S)$. Suppose that $Z subset X$ is closed and for any proper closed $W subset.neq Z$, $W in cal(S)$. We aim to show that $Z in cal(S)$ as well. 
     
-    - Note that an $(f, i_(Z,*) cal(K)_Z, S)$-good open of $S$ is just an $(f compose i_Z, cal(K)_Z, S)$-good open dense. Thus we may assume that $Z = X$ itself by replacing $f$ with $f compose i_Z$. Take an affine open $V subset X$ with complementary closed $W subset X$, and immersions $j: V -> X, i: W -> X$. For $cal(K) in D^b_c (X_et, Lambda)$, consider the sections with support triangle: 
+    - Note that an $(f, i_(Z,*) cal(K)_Z, S)$-good open of $S$ is just an $(f compose i_Z, cal(K)_Z, S)$-good open. Thus we may assume that $Z = X$ itself by replacing $f$ with $f compose i_Z$. Take an affine open $V subset X$ with complementary closed $W subset X$, and immersions $j: V -> X, i: W -> X$. For $cal(K) in D^b_c (X_et, Lambda)$, consider the sections with support triangle: 
       $
         i_* R i^! cal(K) -> cal(K) -> R j_* j^(-1) cal(K) ->^(+1)
       $
@@ -103,9 +104,9 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
   In the $d <= 0$ case, we claim that $X_sigma = Y_sigma$. 
   
-  - Indeed, generic points of $Y_sigma$ correspond to generic points of $Y$ of those irreducible components that dominate $S$, and are thus contained in $X$ since $X -> Y$ is dominant. Thus, the inclusion $X_sigma -> Y_sigma$ is dominant. But $dim(X_sigma) = 0$, so $X_sigma$ must be finitely many closed points of $Y_sigma$; hence $Y_sigma = X_sigma$. 
+  - Indeed, generic points of $Y_sigma$ correspond to generic points of $Y$ of those irreducible components that dominate $S$, and are thus contained in $X$ since $X -> Y$ is dominant. Thus, the inclusion $X_sigma -> Y_sigma$ is dominant. But $dim(X_sigma) <= 0$, so $X_sigma$ must be finitely many closed points of $Y_sigma$; hence $Y_sigma = X_sigma$. 
 
-  Now applying @passage-to-limit-of-morphisms (3), we see that there exists a dense open $U subset S$ s.t. $X_U = Y_U$. Shrinking $S$ to this dense open, $f$ becomes $id$ and the problem becomes trivial. 
+  Now applying @passage-to-limit-of-properties (3e), we see that there exists a dense open $U subset S$ s.t. $X_U = Y_U$. Shrinking $S$ to this dense open, $f$ becomes $id$ and the problem becomes trivial. 
 
   The base step is now dealt with, and we may assume $d >= 1$ and we are in a genuine inductive step. We claim that it suffices to deal with the case that $X$ has a dense open that is smooth over $S$. 
 
@@ -140,11 +141,11 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
     Now shrinking $S$ to $S_lambda$, we may assume that $T_lambda -> S$ is surjective. It is also finite radicial, hence a universal homeomorphism. By topological invariance, we may further base change $S$ to $T_lambda$ and replace $X_lambda$ with $X'_lambda$ without changing the problem. That is, we replace $S$ with $T_lambda$ and $f: X -> Y$ with $X'_lambda -> Y'_lambda$ (and note that $W_lambda$ is a dense open of $X'_lambda$ smooth over $T_lambda$), and we are done. 
   ]
-  Let $W subset X$ be a dense open s.t. $W -> S$ is smooth. Let $cal(K) in D^b_c (X_et, Lambda)$ and we aim to find an $(f, cal(K), S)$-good open dense of $S$. By truncating $cal(K)$, it suffices to show that for any constructible sheaf $cal(F)$ of $Lambda$-modules on $X$, there is an $(f, cal(F), S)$-good open dense of $S$. 
+  Let $W subset X$ be a dense open s.t. $W -> S$ is smooth. Let $cal(K) in D^b_c (X_et, Lambda)$ and we aim to find an $(f, cal(K), S)$-good dense open of $S$. By truncating $cal(K)$, it suffices to show that for any constructible sheaf $cal(F)$ of $Lambda$-modules on $X$, there is an $(f, cal(F), S)$-good dense open of $S$. 
 
-  By shrinking $W$ further, we may assume that $W subset X$ is a dense open s.t. $cal(F)|_W$ is locally constant. (This can be done, say, by picking an open around every generic point on each stratum of $X$ over which $cal(F)$ is l.c.c.) Thus there exists an etale cover $pi: W_1 -> W$ s.t. $cal(F)|_(W_1)$ is constant on each connected component. 
+  By shrinking $W$ further, we may assume that $W subset X$ is a dense open s.t. $cal(F)|_W$ is locally constant. (Apply @constructible-sheaves-first-props (2) to each reduced irreducible component of $X$, and remove the closed subset of points that belong to more than one component.) Thus there exists a quasi-compact etale cover $pi: W_1 -> W$ s.t. $cal(F)|_(W_1)$ is constant on each connected component. 
 
-  The local ring at every generic point of $W$ is an artinian local ring, hence has its reduction a field. Every quasi-compact etale map to a field is finite etale, so by topological invariance (@top-invariance-sheaves (3)), $W_1 -> W$ has finite etale fibers over generic points of $W$. Thus by @passage-to-limit-of-properties (2a), upon replacing $W$ with a dense open, we may assume that $pi: W_1 -> W$ is a finite etale covering. 
+  The local ring at every generic point of $W$ is an artinian local ring, and so its reduction is a field. Every quasi-compact etale map to a field is finite etale, so by topological invariance (@top-invariance-sheaves (3)), $W_1 -> W$ has finite etale fibers over generic points of $W$. Thus by @passage-to-limit-of-properties (2a), upon replacing $W$ with a dense open, we may assume that $pi: W_1 -> W$ is a finite etale covering. 
 
   Let $j: W -> X$ be the open immersion and $i: X - W -> X$ be the complementary closed immersion, and take the sections with support triangle: 
   $
@@ -183,8 +184,8 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
       node((3, 1), [$S$])
       node((3, 0), [$S'$])
       node((2, 0), [$ol(Y)'$])
-      node((1, 0), [$Y$])
-      node((0, 0), [$X$])
+      node((1, 0), [$Y'$])
+      node((0, 0), [$X'$])
       edge((0, 1), (1, 1), [$f$], label-side: right, "->")
       edge((1, 1), (2, 1), [$j$], label-side: right, "->")
       edge((2, 1), (3, 1), "->")
@@ -456,9 +457,9 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
   - If $f: X -> S$ is a separated smooth morphism, and $cal(F) in cAb(X_et, Lambda)$ is an l.c.c. sheaf of $Lambda$-modules trivialized by a finite etale covering $pi: X_1 -> X$, then there exists an $(f, cal(F), S)$-good dense open of $S$. 
 
-  By taking each connected component of $X$, we may assume that $X$ is connected. Then any connected component of $X_1$ maps surjectively to $X$, so we may take $X_1$ to be surjective as well. By taking a Galois closure, we may assume that $pi: X_1 -> X$ is a Galois covering. Since $X$ is assumed to be connected, the smooth map $X -> S$ is of some pure relative dimension $d$ (being the rank of the locally free coherent sheaf $Omega_(X\/S)$ on $X$). 
+  By taking each connected component of $X$, we may assume that $X$ is connected. Then any connected component of $X_1$ maps surjectively to $X$, so we may replace $X_1$ by a connected component as well. By taking a Galois closure, we may assume that $pi: X_1 -> X$ is a Galois covering. Since $X$ is assumed to be connected, the smooth map $X -> S$ is of some pure relative dimension $d$ (being the rank of the locally free coherent sheaf $Omega_(X\/S)$ on $X$). 
 
-  By the filtrations $0 -> ell cal(F) -> cal(F) -> cal(F)\/ell cal(F) -> 0$, we see that it suffices to show for those $cal(F)$ that are $ell$-torsion for a prime number $ell in cal(O)_S^times$. By replacing $Lambda$ with $Lambda\/ell Lambda$, we may assume that $Lambda$ is $ell$-torsion too. Put $f_1=f compose pi$. Now by @finiteness-of-lower-shriek, $R f_(1,!) ul(ZZ\/ell) in D^b_c (S_et, ZZ\/ell)$. Thus by shrinking $S$, we may further assume that:
+  By the filtrations $0 -> ell cal(F) -> cal(F) -> cal(F)\/ell cal(F) -> 0$, we see that it suffices to show this for those $cal(F)$ that are $ell$-torsion for a prime number $ell in cal(O)_S^times$. By replacing $Lambda$ with $Lambda\/ell Lambda$, we may assume that $Lambda$ is $ell$-torsion too. Put $f_1=f compose pi$. Now by @finiteness-of-lower-shriek, $R f_(1,!) ul(ZZ\/ell) in D^b_c (S_et, ZZ\/ell)$. Thus by shrinking $S$, we may further assume that:
 
   - Every $R^q f_(1,!) ul(ZZ\/ell)$ is an l.c.c. sheaf of $ZZ\/ell$-modules. 
 
@@ -486,7 +487,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
     $
       R^q f_* ul(ZZ\/ell) cong HHom_(ZZ\/ell)(R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) (-d)
     $
-    Thus $R^q f_* ul(ZZ\/ell)$ vanishes unless $0<=q<=2d$, and is l.c.c. (since $R^(2d-q) f_! ul(ZZ\/ell)$ is l.c.c, so any etale cover trivializing $R^(2d-q) f_! ul(ZZ\/ell)$ also trivializes $R^q f_* ul(ZZ\/ell)$). Furthermore, for any $g: S' -> S$, the canonical map $g^(-1) HHom_(ZZ\/ell) (R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) -> HHom_(ZZ\/ell) (g^(-1) R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell))$ is an isomorphism. (This is not in general true, but in this case we can check by pulling back along a trivializing etale cover, after which everything is constant, and then apply @surjective-pullback-conservative.) Thus the base change map: 
+    Thus $R^q f_* ul(ZZ\/ell)$ vanishes unless $0<=q<=2d$, and is l.c.c. (since $R^(2d-q) f_! ul(ZZ\/ell)$ is l.c.c. and a common etale cover trivializing $R^(2d-q) f_! ul(ZZ\/ell)$ and the Tate twist $ul(ZZ\/ell)(-d)$ also trivializes $R^q f_* ul(ZZ\/ell)$). Furthermore, for any $g: S' -> S$, the canonical map $g^(-1) HHom_(ZZ\/ell) (R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) -> HHom_(ZZ\/ell) (g^(-1) R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell))$ is an isomorphism. (This is not in general true, but in this case we can check by pulling back along a trivializing etale cover, after which everything is constant, and then apply @surjective-pullback-conservative.) Thus the base change map: 
     $
       g^(-1) R f_* ul(ZZ\/ell) -> R f'_* ul(ZZ\/ell)
     $
@@ -498,7 +499,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
   ]
   Now put $f_1: X_1 ->^pi X -> S$, and let $pi^(-1) cal(F) = ul(M)$ for a finite $Lambda$-module $M$. Then we have a projection map (where since $ZZ\/ell$ is a field, tensors are exact and don't need to be left derived): 
   $
-    R f_(1,*) pi^(-1) cal(F) = R f_(1,*) (ul(ZZ\/ell) otimes_(ZZ\/ell) ul(M)) -> R f_(1,*) ul(ZZ\/ell) otimes_(ZZ\/ell) ul(M)
+    R f_(1,*) ul(ZZ\/ell) otimes_(ZZ\/ell) ul(M) -> R f_(1,*) (ul(ZZ\/ell) otimes_(ZZ\/ell) ul(M)) = R f_(1,*) pi^(-1) cal(F)
   $
   This projection map is an isomorphism. /*Indeed, by picking a basis we may assume that $ul(M) = ul(ZZ\/ell)^(oplus I)$. Then by @limit-formula-for-sheaves, 
   $
@@ -909,6 +910,7 @@ Finally, as an application, we prove the preservation of $D^b_#[ctf]$ under the 
 
     - If $cal(F), cal(G) in cAb(X_et, Lambda)$ are constructible flat with $cal(F)$ l.c.c, then $RHHom_Lambda (cal(F), cal(G)) in D^b_#[ctf]$. 
 
+    // Reviewer: Check the choice of constant module componentwise. On a disconnected base, stalks may have different ranks on different components.
     Pick an etale cover $j: U -> X$ with $U$ affine s.t. $j^(-1) cal(F)$ is constant. Now suppose that we can show that $j^(-1) RHHom_Lambda (cal(F), cal(G)) in D^b_#[ctf]$. Then: 
 
     - $j^(-1) EExt^q_Lambda (cal(F), cal(G))$ are constructible and vanish outside finitely many values of $q$. 
@@ -934,7 +936,7 @@ Finally, as an application, we prove the preservation of $D^b_#[ctf]$ under the 
     #proof[
       We first prove this for $N$ injective. That is, we need to show that for all $q >= 1$, $EExt^q_Lambda (ul(M)_X, ul(N)_X) = 0$. Pick a resolution $dots.c -> P^(-1) -> P^0 -> M -> 0$ by finite free $Lambda$-modules. Then $HHom_Lambda (ul(P^(-p)), -)$ is exact, and so $EExt^q_Lambda (ul(M)_X, -)$ may be computed as: 
       $
-        EExt^q_Lambda (ul(M)_X, -) &cong h^q (0 -> HHom_Lambda (ul(P^0)_X, ul(N)_X) -> HHom_Lambda (ul(P^(-1))_X, ul(N)_X) -> dots.c) \
+        EExt^q_Lambda (ul(M)_X, ul(N)_X) &cong h^q (0 -> HHom_Lambda (ul(P^0)_X, ul(N)_X) -> HHom_Lambda (ul(P^(-1))_X, ul(N)_X) -> dots.c) \
         &cong h^q (0 -> ul(Hom_Lambda (P^0, N))_X -> ul(Hom_Lambda (P^(-1), N))_X -> dots.c) \
         &cong ul(h^q (0 -> Hom_Lambda (P^0, N) -> Hom_Lambda (P^(-1), N) -> dots.c))_X \
         &= 0
@@ -971,7 +973,7 @@ Finally, as an application, we prove the preservation of $D^b_#[ctf]$ under the 
     $
     For $q >= 1$, $oplus.big_(ol(x_(q-1)) in r_(q-1)^(-1) (ol(x))) N^(q-1) -> oplus.big_(ol(x_(q)) in r_(q)^(-1) (ol(x))) N^(q) -> oplus.big_(ol(x_(q+1)) in r_(q+1)^(-1) (ol(x))) N^(q+1)$ is exact as the stalks of the resolution of $cal(G)$. Since $M$ is projective, the complex above is thus exact at $q$. This proves that: 
     $
-      RHHom_Lambda (ul(M), cal(G)) = HHom_Lambda (ul(M), cal(G)) = ker(r_(0,*) Hom_Lambda (M, N^0) -> r_(1,*) Hom_Lambda (M, N^1))
+      RHHom_Lambda (ul(M), cal(G)) = HHom_Lambda (ul(M), cal(G)) = ker(r_(0,*) ul(Hom_Lambda (M, N^0))_(X_0) -> r_(1,*) ul(Hom_Lambda (M, N^1))_(X_1))
     $
     is constructible. Checking stalks as above, we see that: 
     $
@@ -979,5 +981,5 @@ Finally, as an application, we prove the preservation of $D^b_#[ctf]$ under the 
     $
     Since $M$ is locally free, $M$ is dualizable with dual $caron(M)$ locally free too. Thus $Hom_Lambda (M, cal(G)_(ol(x))) cong caron(M) otimes_Lambda cal(G)_(ol(x))$ is flat. 
 
-    In summary, $RHHom_Lambda (ul(M), cal(G)) = Hom_Lambda (ul(M), cal(G))$ is constructible flat, and we are done. 
+    In summary, $RHHom_Lambda (ul(M), cal(G)) = HHom_Lambda (ul(M), cal(G))$ is constructible flat, and we are done. 
 ]

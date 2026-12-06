@@ -108,7 +108,7 @@ In this section, we will establish:
 ]
 
 #lemma[
-  $f_(cPSh)^(-1)$ is the left adjoint to $f_*$ on $cPSh(X_et)$ and $cPAb(X_et)$, i.e:
+  $f_(cPSh)^(-1)$ is the left adjoint to $f_*$ on $cPSh(X_et)$ and $cPAb(X_et)$, i.e.:
   $
     Hom_cPSh (f_cPSh^(-1) cal(G), cal(F)) = Hom_cPSh (cal(G), f_* cal(F))
   $
@@ -183,7 +183,7 @@ In this section, we will establish:
   $
     f^(-1) ul(M)_Y = f^(-1) ul(M)_(Y,0)^\# cong (f^(-1)_cPSh ul(M)_(Y,0))^\#
   $
-  However, $f^(-1)_cPSh ul(M)_(Y,0)$ is trivial to describe, since every term in the colimit defining its sections is $M$, and so $f^(-1)_cPSh ul(M)_(Y,0) cong ul(M)_(X,0)$ canonically. 
+  However, $f^(-1)_cPSh ul(M)_(Y,0)$ is trivial to describe, since every term indexed by a nonempty scheme in the colimit defining its sections is $M$, and so $f^(-1)_cPSh ul(M)_(Y,0) cong ul(M)_(X,0)$ canonically. 
 ]
 
 // The same constructions and properties continue to hold for $cPAb, cAb$. 

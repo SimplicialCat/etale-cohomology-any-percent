@@ -12,6 +12,10 @@ For each finding in the file:
 
 Keep Typst syntax sound, and don't touch parts irrelevant to the requested change. Do not touch irrelevant indentation or blank lines. If `old` no longer matches the file, or a comment is ambiguous, skip it and report why. Apply the smallest change that resolves the finding; make no unrelated improvements.
 
+When the author requests only part of a proposal, apply that part in the original sentence. Preserve its wording, including abbreviations and punctuation outside the requested fix. Preserve an equation used as a sentence or a noun phrase unless the author specifically approved changing it.
+
+Preserve formula spaces unless their removal is necessary for the requested correction. When writing Typst, use `$a_b (c)$` to keep `(c)` at normal size after subscript `b`. In `$a_b(c)$`, the entire `b(c)` is subscripted. Use the same separation after superscripts when the argument belongs on the baseline.
+
 Do not commit. Do not run the full build.
 
 Return JSON:

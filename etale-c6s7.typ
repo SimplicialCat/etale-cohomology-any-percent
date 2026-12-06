@@ -155,14 +155,14 @@ We now prove precursors for degrees 0, 1 and 2 of (Seed) separately, since we ex
 
       In summary, $Spec(C_(frak(q))) -> Spec(B_(frak(q)))$ is finite free and unramified, hence finite etale. By @passage-to-limit-of-properties (2a)(3d), for each $y in Y_0$, there exists some open neighborhood $y in U subset Y$ s.t. $f: f^(-1) (U) -> U$ is finite etale. 
 
-      Therefore, there exists some open neighborhood $Y_0 subset U subset Y$ s.t. $f: f^(-1) (U) -> U$ is finite etale. Let $E subset X$ be the etale locus of $f$, which is open. Since $X$ is proper over $Spec(A)$, the image of the closed subset of $X - E$ is closed in $Spec(A)$. Meanwhile, since $X_0 subset f^(-1) (U) subset E$, this image of $X - E$ does not contain $frak(m) in Spec(A)$. A closed subset of $Spec(A)$ not containing $frak(m)$ has to be empty. Therefore, the image of $X - E$ in $Spec(A)$ is empty, and so $X = E$. Thus, $f$ is etale. 
+      Therefore, there exists some open neighborhood $Y_0 subset U subset Y$ s.t. $f: f^(-1) (U) -> U$ is finite etale. Let $E subset X$ be the etale locus of $f$, which is open. Since $X$ is proper over $Spec(A)$, the image of the closed subset $X - E$ is closed in $Spec(A)$. Meanwhile, since $X_0 subset f^(-1) (U) subset E$, this image of $X - E$ does not contain $frak(m) in Spec(A)$. A closed subset of $Spec(A)$ not containing $frak(m)$ has to be empty. Therefore, the image of $X - E$ in $Spec(A)$ is empty, and so $X = E$. Thus, $f$ is etale. 
     ]
 
   Now that $FEt_(hat(X)) -> FEt_(X_0)$ is essentially surjective, we are ready to complete the proof by Artin approximation. Consider the functor: 
   $
     F: AAlg(A) -> cSet, B |-> FEt_(X otimes_A B)\/cong
   $
-  sending $B$ to the isomorphism classes of finite etale coverings of $X otimes_A B$. By @passage-to-limit-of-morphisms (2)(3) and @passage-to-limit-of-properties (2a)(3d), $F$ commutes with directed limits. Since $FEt_(hat(X)) -> FEt_(X_0)$ is essentially surjective, any $Y_0 in F(A\/frak(m))$ lifts to some $hat(Y) in F(hat(A))$. 
+  sending $B$ to the isomorphism classes of finite etale coverings of $X otimes_A B$. By @passage-to-limit-of-morphisms (1)(2)(3) and @passage-to-limit-of-properties (2a)(3d), $F$ commutes with directed limits. Since $FEt_(hat(X)) -> FEt_(X_0)$ is essentially surjective, any $Y_0 in F(A\/frak(m))$ lifts to some $hat(Y) in F(hat(A))$. 
   
   Now $A$ is the henselization of a finite type $ZZ$-algebra at a prime, so it is the henselization of a finite type algebra over either $QQ$ or $ZZ_((p))$ at a prime, depending on which prime of $ZZ$ the maximal ideal of $A$ lies above. Now $QQ$ is a field and $ZZ_((p))$ is an excellent DVR, so Artin approximation applies. 
   
@@ -178,7 +178,7 @@ Next, we deal with degree 2.
   is surjective. 
 ]
 #proof[
-  Similar to the proof of the claim in the proof of @pbc-seed-precursor-1, we may write $A = dirlim_lambda A_lambda$ where $A_lambda$ is the henselization of a finite type $ZZ$-algebra at a prime ideal, with all transition maps local. Let $X -> Spec(A)$ come from some proper $X_lambda -> Spec(A_lambda)$ by @passage-to-limit-of-morphisms (2) and @passage-to-limit-of-properties (2e). 
+  Similar to the proof of the claim in the proof of @pbc-seed-precursor-1, we may write $A = dirlim_lambda A_lambda$ where $A_lambda$ is the henselization of a finite type $ZZ$-algebra at a prime ideal, with all transition maps local. Let $X -> Spec(A)$ come from some proper $X_lambda -> Spec(A_lambda)$ by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2e). 
 
   #lemma(name: <passage-of-limit-of-picard-group>)[
     Let $X = invlim_lambda X_lambda$ be a projective limit of qcqs schemes with affine transition maps. Then: 
@@ -187,11 +187,7 @@ Next, we deal with degree 2.
     $
   ]
   #proof[
-    @passage-to-limit-of-sheaves (1)(2)(3) really says that: 
-    $
-      Coh(X)/cong cong dirlim_lambda Coh(X_lambda)/cong
-    $
-    That is, isomorphism classes of finitely presented sheaves of $cal(O)_X$-modules are the same as the direct limit of isomorphism classes of finitely presented sheaves of $cal(O)_(X_lambda)$-modules. The transition maps are also monoidal, i.e. respect tensor products. Thus the same limit formula holds for invertible elements, and so: 
+    By @passage-to-limit-of-sheaves (1)(2)(3), isomorphism classes of finitely presented quasi-coherent sheaves of $cal(O)_X$-modules are the same as the direct limit of isomorphism classes of finitely presented sheaves of $cal(O)_(X_lambda)$-modules. The transition maps are also monoidal, i.e. respect tensor products. Thus the same limit formula holds for invertible elements, and so: 
     $
       Pic(X) cong dirlim_lambda Pic(X_lambda)
     $
@@ -394,7 +390,7 @@ Finally, we deal with degree $>=3$, which boils down to a vanishing result.
   
   - The middle arrow is bijective by topological invariance.
   
-  - The left arrow is surjective. Indeed, when $"char"(k) = 0$ it is an isomorphism. When $"char"(k) = p > 0$, we have shown that $coker(f^*: Pic(X) -> Pic(ol(X)))$ is $p^oo$-torsion. Thus, $coker(f^*: Pic(X)\/n Pic(X) -> Pic(ol(X))\/n Pic(ol(X))))$ is both $n$-torsion and $p^oo$-torsion. However $p divides.not n$, so this cokernel must vanish. 
+  - The left arrow is surjective. Indeed, when $"char"(k) = 0$ it is an isomorphism. When $"char"(k) = p > 0$, we have shown that $coker(f^*: Pic(X) -> Pic(ol(X)))$ is $p^oo$-torsion. Thus, $coker(f^*: Pic(X)\/n Pic(X) -> Pic(ol(X))\/n Pic(ol(X)))$ is both $n$-torsion and $p^oo$-torsion. However $p divides.not n$, so this cokernel must vanish. 
 
   By the injective four lemma, the right arrow is injective. Thus, to show that $H^2 (X, GG_m)[n] = 0$, it suffices to show that $H^2 (ol(X), GG_m)[n] = 0$. Replacing $k$ with $ol(k)$ and $X$ with $ol(X)$, we may thus assume that $k$ is algebraically closed. 
 
@@ -412,13 +408,13 @@ Finally, we deal with degree $>=3$, which boils down to a vanishing result.
   $
     X_#[red] = SPec(cal(O)_X\/cal(N)) -> SPec(cal(O)_X\/cal(N)^2) -> dots.c -> SPec(cal(O)_X\/cal(N)^(2^(r-1))) -> SPec(cal(O)_X\/cal(N)^(2^r)) = X
   $
-  By the square-zero argument, each step is has a surjective pullback map on Picard groups. Thus, $Pic(X) -> Pic(X_#[red])$ is surjective. By the same argument as passing from $k$ to $ol(k)$, we may conclude that there $H^2 (X, GG_m)[n] -> H^2 (X_#[red], GG_m)[n]$ is injective. 
+  By the square-zero argument, each step has a surjective pullback map on Picard groups. Thus, $Pic(X) -> Pic(X_#[red])$ is surjective. By the same argument as passing from $k$ to $ol(k)$, we may conclude that $H^2 (X, GG_m)[n] -> H^2 (X_#[red], GG_m)[n]$ is injective. 
 
-  Thus, we may replace $X$ with $X_#[red]$ and assumed that $X$ is reduced. Finally, we reduce to the case that $X$ is integral. Now that $X$ is reduced, let $X_1, dots.c, X_r$ be the irreducible components of $X$ each equipped with the reduced induced substructure, hence integral. Let $i_j: X_j -> X$ be the closed immersions, and $U$ be the open subset of $X$ consisting of points belonging to a unique irreducible component. Then consider the natural map: 
+  Thus, we may replace $X$ with $X_#[red]$ and assume that $X$ is reduced. Finally, we reduce to the case that $X$ is integral. Now that $X$ is reduced, let $X_1, dots.c, X_r$ be the irreducible components of $X$ each equipped with the reduced induced substructure, hence integral. Let $i_j: X_j -> X$ be the closed immersions, and $U$ be the open subset of $X$ consisting of points belonging to a unique irreducible component. Then consider the natural map: 
   $
     GG_(m,X) -> oplus.big_(j=1)^r i_(j,*) GG_(m,X_j)
   $
-  When pulled back to $U$, it is an isomorphism. Thus, its kernel and cokernel are supported on $X - U$, a finite set of closed points. Thus by @struct-of-spec-omega-et, the kernel and cokernel of this map is acyclic, and so: 
+  When pulled back to $U$, it is an isomorphism. Thus, its kernel and cokernel are supported on $X - U$, a finite set of closed points. Thus by @pushforward-by-closed-immersion (2), @pushforward-by-finite-morphism and @struct-of-spec-omega-et, the kernel and cokernel of this map are acyclic, and so: 
   $
     H^2 (X, GG_m) cong oplus.big_(j=1)^r H^2 (X_j, GG_m)
   $

@@ -2,6 +2,12 @@
 
 This directory contains the review protocol for the English source. The goal is to find typos, English errors, and mathematical errors without editing the source during review.
 
+Preserve the author's voice. Flag language only when it is clearly incorrect or materially misstates the intended meaning. A correction should leave sound wording intact, including when it accompanies a mathematical fix.
+
+An inline or displayed equation can supply a sentence's verb or stand for the object it identifies. Both `Thus $A=0$.` and `Thus $A=0$ vanishes.` are intentional. In the second sentence, read the subject as “A, which is equal to zero”.
+
+Preserve the author's spaces inside formulas. Remove a space only when you can explain the specific error its removal fixes. In Typst, `$a_b(c)$` puts all of `b(c)` in the subscript. Write `$a_b (c)$` to put only `b` in the subscript and keep `(c)` at normal size on the baseline. Apply the same rule when writing superscripts, as in `$f^2 (x)$`.
+
 ## Scope
 
 Only Git-tracked Typst chapter sources are eligible. Enumerate them with `git ls-files -z -- 'etale-c*.typ'`, and review their current working-tree contents. Do not use a filesystem glob as the review list. Untracked files, including ignored `*-defunct*.typ` copies, must not be reviewed or retained in QA findings or state. `CONTROL.md` defines the corresponding cleanup and eligibility checks.

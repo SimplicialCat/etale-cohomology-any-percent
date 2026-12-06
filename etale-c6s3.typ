@@ -72,7 +72,7 @@ In this section, we use devissage arguments with constructible sheaves to prove 
   $
     g^(-1) (R^p h_* (R^q f_* cal(F))) cong R^p h'_* (g'^(-1) (R^q f_* cal(F))) cong R^p h'_* (R^q f'_* (g''^(-1) cal(F)))
   $
-  where since $times n: cal(F) -> cal(F)$ is zero, so are $times n: R^q f_* cal(F) -> R^q f_* cal(F)$, and so $cal(F)$ and $R^q f_* cal(F)$ are both $n$-torsion, and base change theorems are applicable. By @base-change-naturality, the Leray spectral sequence is compatible with base change maps, so this spectral sequence turns via base change isomorphisms into: 
+  where since $times n: cal(F) -> cal(F)$ is zero, so is $times n: R^q f_* cal(F) -> R^q f_* cal(F)$, and so $cal(F)$ and $R^q f_* cal(F)$ are both $n$-torsion, and base change theorems are applicable. By @base-change-naturality, the Leray spectral sequence is compatible with base change maps, so this spectral sequence turns via base change isomorphisms into: 
   $
     R^p h'_* (R^q f'_* (g''^(-1) cal(F))) ==> g^(-1) (R^(p+q) (h compose f)_* cal(F))
   $
@@ -109,7 +109,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
 #lemma(name: <abstract-devissage>)[
   (Abstract devissage) Let $cal(A), cal(B)$ be abelian categories, so that $cal(B)$ has (Ab5). 
   
-  Let $S^q,T^q: cal(A) -> cal(B)$ be two $delta$-functors defined for all degrees $q in ZZ$ defined for all $cal(R)$, with a natural transformation $eta^q: S^q -> T^q$ of $delta$-functors. Suppose that: 
+  Let $S^q,T^q: cal(A) -> cal(B)$ be two $delta$-functors defined for all degrees $q in ZZ$, with a natural transformation $eta^q: S^q -> T^q$ of $delta$-functors. Suppose that: 
 
   - $S^q, T^q$ commute with directed limits. 
 
@@ -117,7 +117,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
 
   - Every object in $cal(A)$ can be written as a directed limit of objects in a certain subset of objects $cal(A)_0 subset cal(A)$. 
 
-  - For every $q >= a$, every object $A in cal(A)_0$ admits embeddings $A arrow.hook C, D$ into objects $C, D in cal(A)$ so tha $eta^q_C: S^q (C) -> T^q (C)$ is injective, and $eta^q_D: S^q (D) -> T^q (D)$ is surjective. 
+  - For every $q >= a$, every object $A in cal(A)_0$ admits embeddings $A arrow.hook C, D$ into objects $C, D in cal(A)$ so that $eta^q_C: S^q (C) -> T^q (C)$ is injective, and $eta^q_D: S^q (D) -> T^q (D)$ is surjective. 
 
   Then $eta^q: S^q -> T^q$ is a natural isomorphism of $delta$-functors.
 
@@ -130,7 +130,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
 
   Then the vanishing below degree $a$ gives the base case $P(a-1)$ automatically. We now perform induction, assuming $P(n-1)$ and aiming to prove $P(n)$. 
 
-  - For every $A in cal(A)_0$, embed it as $A arrow.hook C$ so that $eta^q_C$ is injective, and form the cokernel $0 -> A -> C -> R -> 0$. Now consider the commutative diagram with exact rows: 
+  - For every $A in cal(A)_0$, embed it as $A arrow.hook C$ so that $eta^n_C$ is injective, and form the cokernel $0 -> A -> C -> R -> 0$. Now consider the commutative diagram with exact rows: 
     // https://q.uiver.app/#r=typst&q=WzAsMTIsWzAsMCwiZG90cy5jIl0sWzEsMCwiU14obi0xKSAoQykiXSxbMiwwLCJTXihuLTEpIChSKSJdLFszLDAsIlNebiAoQSkiXSxbNCwwLCJTXm4gKEMpIl0sWzUsMCwiZG90cy5jIl0sWzAsMSwiZG90cy5jIl0sWzUsMSwiZG90cy5jIl0sWzEsMSwiVF4obi0xKSAoQykiXSxbMiwxLCJUXihuLTEpIChSKSJdLFszLDEsIlRebiAoQSkiXSxbNCwxLCJUXm4gKEMpIl0sWzAsMV0sWzEsMl0sWzIsM10sWzMsNF0sWzQsNV0sWzYsOF0sWzgsOV0sWzksMTBdLFsxMCwxMV0sWzExLDddLFsxLDgsImV0YV4obi0xKV9DIiwxLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifSwiaGVhZCI6eyJuYW1lIjoiZXBpIn19fV0sWzIsOSwiZXRhXihuLTEpX1IiLDEseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9LCJoZWFkIjp7Im5hbWUiOiJlcGkifX19XSxbMywxMCwiZXRhXm5fQSIsMV0sWzQsMTEsImV0YV5uX0MiLDEseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX1dXQ==
     #context align(center, diagram({
       node((0, 0), [$dots.c$])
@@ -168,7 +168,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
     $
     is the directed limit of the $eta^n_lambda$'s, which are injective maps. By (Ab5) of $cal(B)$, $eta^n_A$ is injective. 
 
-  - For every $A in cal(A)_0$, embed it as $A arrow.hook D$ so that $eta^q_D$ is surjective, and form the cokernel $0 -> A -> D -> R -> 0$. Now consider the commutative diagram with exact rows: 
+  - For every $A in cal(A)_0$, embed it as $A arrow.hook D$ so that $eta^n_D$ is surjective, and form the cokernel $0 -> A -> D -> R -> 0$. Now consider the commutative diagram with exact rows: 
     // https://q.uiver.app/#r=typst&q=WzAsMTIsWzAsMCwiZG90cy5jIl0sWzEsMCwiU14obi0xKSAoUikiXSxbMiwwLCJTXm4gKEEpIl0sWzMsMCwiU15uIChDKSJdLFs0LDAsIlNebiAoUikiXSxbNCwxLCJTXm4gKFIpIl0sWzAsMSwiZG90cy5jIl0sWzEsMSwiVF4obi0xKSAoUikiXSxbMiwxLCJUXm4gKEEpIl0sWzMsMSwiVF5uIChDKSJdLFs1LDAsImRvdHMuYyJdLFs1LDEsImRvdHMuYyJdLFswLDFdLFsxLDJdLFsyLDNdLFszLDRdLFs2LDddLFs3LDhdLFs4LDldLFs5LDVdLFsxLDcsImV0YV4obi0xKV9SIiwxLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifSwiaGVhZCI6eyJuYW1lIjoiZXBpIn19fV0sWzIsOCwiZXRhXm5fQSIsMSx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Imhvb2siLCJzaWRlIjoidG9wIn19fV0sWzMsOSwiZXRhXm5fQyIsMSx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Imhvb2siLCJzaWRlIjoidG9wIn0sImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFs0LDUsImV0YV5uX1IiLDEseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX1dLFs0LDEwXSxbNSwxMV1d
     #context align(center, diagram({
       node((1, 0), [$dots.c$])
@@ -176,7 +176,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
       node((3, 0), [$S^n (A)$])
       node((4, 0), [$S^n (D)$])
       node((5, 0), [$S^n (R)$])
-      node((5, 1), [$S^n (R)$])
+      node((5, 1), [$T^n (R)$])
       node((1, 1), [$dots.c$])
       node((2, 1), [$T^(n-1) (R)$])
       node((3, 1), [$T^n (A)$])
@@ -208,7 +208,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
 
   We have thus shown $P(n)$. We may conclude the proof by induction.
 
-  If take $cal(A)_0 = cal(A)$, the two directed limit parts in the proof may be dropped. Thus, the assumptions on commuting with directed limits and (Ab5) of $cal(B)$ may be dropped.
+  If we take $cal(A)_0 = cal(A)$, the two directed limit parts in the proof may be dropped. Thus, the assumptions on commuting with directed limits and (Ab5) of $cal(B)$ may be dropped.
 ]
 
 #theorem(name: <pbc-dev>)[
@@ -241,17 +241,17 @@ First, we prove an abstract lemma that serves as the framework of devissage.
   $
     H^q (X_0, (h_* ul(ZZ\/n))|_(X_0)) cong H^q (X_0, h_(0,*) ul(ZZ\/n)) cong H^q (tilde(X)_0, ul(ZZ\/n))
   $
-  Under these identifications, we may check that the restriction map $H^q (X, h_* ul(ZZ\/n)) -> H^q (X_0, (h_* ul(ZZ\/n))|_(X_0))$ is identified with the restriction map $H^q (tilde(X), ul(ZZ\/n)) -> H^q (X, ul(ZZ\/n))$. Thus, we may conclude that: 
+  Under these identifications, we may check that the restriction map $H^q (X, h_* ul(ZZ\/n)) -> H^q (X_0, (h_* ul(ZZ\/n))|_(X_0))$ is identified with the restriction map $H^q (tilde(X), ul(ZZ\/n)) -> H^q (tilde(X)_0, ul(ZZ\/n))$. Thus, we may conclude that: 
 
   - For every finite $h: tilde(X) -> X$, the restriction maps: 
     $
       res_(h_* ul(ZZ\/n))^(q,X): H^q (X, h_* ul(ZZ\/n)) -> H^q (X_0, (h_* ul(ZZ\/n))|_(X_0))
     $
-    is bijective for $q = 0$ and surjective for $q >= 1$. 
+    are bijective for $q = 0$ and surjective for $q >= 1$. 
 
   We now apply the abstract devissage @abstract-devissage to the restriction map $res^(q,X): H^q (X, -) -> H^q (X_0, (-)|_(X_0))$, defined on torsion sheaves on $X$. 
 
-  - By @limit-formula-for-sheaves, both functors commute with directed limits. Both functors vanishes for $q < 0$. 
+  - By @limit-formula-for-sheaves, both functors commute with directed limits. Both functors vanish for $q < 0$. 
 
   - Every torsion abelian sheaf is the directed limit of its constructible subsheaves by @constructible-sheaves-first-props (6). 
 

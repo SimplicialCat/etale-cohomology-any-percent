@@ -120,7 +120,7 @@
 
   For the degree $2$, $"char"(k) = ell > 0$ and $cal(F) = ul(ZZ\/ell^a)$ case: 
 
-  - $H^2 (X, ul(ZZ\/ell^a)) = 0$ for a projective smooth curve $X$, by @cohom-of-proj-curve and short exact sequences that writes $ul(ZZ\/ell^a)$ as extensions of copies of $ul(ZZ\/ell)$.
+  - $H^2 (X, ul(ZZ\/ell^a)) = 0$ for a projective smooth curve $X$, by @cohom-of-proj-curve and short exact sequences that write $ul(ZZ\/ell^a)$ as extensions of copies of $ul(ZZ\/ell)$.
 
   - $H^2 (X, ul(ZZ\/ell^a)) = 0$ for an affine smooth curve $X$, by @h2-zn-of-affine-smooth-curve.
 ]
@@ -128,7 +128,7 @@
 We are now ready to prove Grothendieck vanishing in dimension 1. 
 
 #theorem(name: <grothendieck-vanishing-in-dim-1>)[
-  Let $X$ be any separated of finite type scheme over a separably closed field $k$ of dimension $<=1$, and $cal(F) in cAb(X_et)$ be a torsion sheaf. Then for all $q >= 3$, 
+  Let $X$ be any separated scheme of dimension $<=1$ that is of finite type over a separably closed field $k$, and $cal(F) in cAb(X_et)$ be a torsion sheaf. Then for all $q >= 3$, 
   $
     H^q (X, cal(F)) = 0
   $
@@ -199,7 +199,7 @@ Next, we deal with Artin vanishing in dimension 1.
 #proof[
   The case $q >= 3$ is dealt with in @grothendieck-vanishing-in-dim-1, so we may take $q = 2$. 
 
-  By the same induction on the number of irreducible components as in the proof of @grothendieck-vanishing-in-dim-1, we may assume that $X$ is irreducible. By replacing $X$ with its reduction according to topological invariance, we may assume that $X$ is integral, i.e. a curve. By the limit formula @limit-formula-for-sheaves, and constructible sheaf devissage @constructible-sheaves-first-props (6), we may assume that $cal(F)$ is a constructible sheaf. 
+  By the same induction on the number of irreducible components as in the proof of @grothendieck-vanishing-in-dim-1, we may assume that $X$ is irreducible. If $dim(X) = 0$, the vanishing follows from @supp-of-torsion-sheaf-dim-0. Otherwise, by replacing $X$ with its reduction according to topological invariance, we may assume that $X$ is an integral curve. By the limit formula @limit-formula-for-sheaves, and constructible sheaf devissage @constructible-sheaves-first-props (6), we may assume that $cal(F)$ is a constructible sheaf. 
 
   By @constructible-sheaves-first-props (2), there exists a dense open $j: U -> X$ s.t. $cal(F)|_U$ is l.c.c. Take the complement $i: Z -> X$ where $Z$ is a finite set of closed points with reduced induced subscheme structure. Now in the exact sequence from @etale-lower-shriek-first-props (3): 
   $
@@ -276,7 +276,7 @@ Next, we deal with Artin vanishing in dimension 1.
   $
   Now: 
 
-  - $H^1 (Z, g'_* ul(G)_Y) = H^1 (Y, ul(G)_Y)$ since $Y$ is a finite set of closed points; 
+  - $H^1 (Z, g'_* ul(G)_Y) = H^1 (Y, ul(G)_Y) = 0$ since $Y$ is a finite set of closed points; 
 
   - $H^2 (Z, ul(G)_Z) = 0$ by @artin-vanishing-of-zn, since $G$ is a finite abelian group, and $Z ->^i W ->^(pi.alt) X$ is finite, making $Z$ a finite type affine scheme over $k$ of dimension $<=1$. 
 

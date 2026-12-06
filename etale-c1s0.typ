@@ -7,11 +7,11 @@ In this introduction, we briefly give motivation for developing the theory of et
   - Metrics;
 
   - "Linearize" $M$ via cohomology theories: 
-    + Betti cohomology $H_B^bullet (M, ZZ)$ can be defined either as singular cohomology, or as a sheaf cohomology of a constant sheaf. 
+    + Betti cohomology $H_B^bullet (M, ZZ)$ can be defined either as singular cohomology, or as the sheaf cohomology of a constant sheaf. 
 
       This is a topological invariant, and it doesn't care about differential structure and so on. 
 
-    + de Rham cohomology $H^bullet_"dR" (M)$. You can define it as the cohomology of either $C^oo$ or analytic differential forms. On a complex manifold, both definitions agree. 
+    + de Rham cohomology $H^bullet_"dR" (M)$. On a complex manifold, you can define it from either $C^oo$ or analytic differential forms. 
 
       These cohomology theories enjoy good properties such as:  
 
@@ -95,7 +95,7 @@ In this introduction, we briefly give motivation for developing the theory of et
 #question[
   How to define $H^bullet_et$ and $pi_1^et$? 
 
-  Note that $pi_1 (M) = Aut(tilde(M)\/M)$ where $tilde(M) -> M$ is the universal covering. This is Galois theory of covering spaces. Thus, we need to perform Galois theory on suitable notions of covering spaces of algebraic varieties. 
+  Note that for connected $M$, $pi_1 (M,m) = Aut(tilde(M)\/M)$ after choosing a lift of the base point $m$ to the universal covering $tilde(M) -> M$. This is Galois theory of covering spaces. Thus, we need to perform Galois theory on suitable notions of covering spaces of algebraic varieties. 
 
   - The first step to algebraize this theory is to define algebraic notions for local isomorphisms. This is the notion of *etale morphisms*. 
 
@@ -135,7 +135,7 @@ The construction of etale cohomology defines a good cohomology theory for algebr
   $
     exp(sum_(n>=1) (alpha^n t^n)/n) = 1/(1-alpha t)
   $
-  RHS exponentiates to: 
+  the RHS exponentiates to: 
   $
     product_(m=0)^(2 dim(X)) det(1-t F^*\;H^m_et (X, QQ_ell))^((-1)^(m+1))
   $
@@ -161,7 +161,7 @@ The construction of etale cohomology defines a good cohomology theory for algebr
     $
     lands in $1 + t ZZ[t]$ and is independent of $ell$. 
 
-    Moreover, if we write $P_m (t) = product_i (1 - alpha_(m, i) t)$ in $CC[t]$, then every $abs(alpha_(m,i)) =q^(m\/2)$. 
+    Moreover, if we write $P_m (t) = product_i (1 - alpha_(m, i) t)$ in $CC[t]$, then $abs(alpha_(m,i)) = q^(m\/2)$ for every $i$. 
   ]
 
   The Weil conjectures should really be thought of as the Riemann hypothesis over a function field, and form a solved analog of the Riemann hypothesis! They have profound applications in analytic number theory, giving optimal cancellation and uncorrelation for families of algebraic exponential sums. Such techniques, known as _applied $ell$-adic cohomology_, have far-reaching uses, such as in Yitang Zhang's proof of bounded prime gaps.#footnote[This use case has been optimized away though, according to my knowledge.]   
