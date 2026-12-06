@@ -14,7 +14,7 @@ Guidelines:
 - Range length is not fixed; follow the material. However, it is discouraged to have a range longer than a page of rendered text.
 - If a logical unit is too large, splitting inside the proof is acceptable.
 
-Return only JSON:
+Return only JSON matching `prompts/typo/schemas/allocate.json`:
 
 ```json
 {
@@ -30,4 +30,4 @@ Return only JSON:
 }
 ```
 
-If the orchestrator specifies an output file path under `qa/raw/`, write only this JSON to that path (do not edit any `.typ` source file) and reply on the board with a one-line status and the path.
+Do not edit any file.

@@ -1,1 +1,1 @@
-Read `.agents/skills/typo-review/SKILL.md` and `prompts/typo/CONTROL.md`, then run a full typo review of Git-tracked Typst chapter sources only using Antigravity Swarm; exclude untracked files and report the GUI URL when it is ready.
+Read `.agents/skills/typo-review/SKILL.md` and `prompts/typo/CONTROL.md`, then run a full typo review of Git-tracked Typst chapter sources only on Antigravity (using `codex` CLI for GPT 6.2 Astra reading/verification and Antigravity Swarm for Gemini 4 Neon writing); exclude untracked files and report the GUI URL when it is ready.

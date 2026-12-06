@@ -21,11 +21,11 @@ Preserve the author's language and voice. Report a wording change only when you 
 
 Read an inline or displayed equation in either of its grammatical roles. In `Thus $A=0$.`, the equality supplies the assertion. In `Thus $A=0$ vanishes.`, the subject is “A, which is equal to zero”, and “vanishes” is its verb. Both are valid, even when the words repeat information in the formula. The same readings apply to a chain of equalities or an identification by isomorphism. Preserve the equation and its surrounding prose whenever either reading works. If there is a separate typo, correct only that typo.
 
-Preserve spaces inside formulas, including when quoting a formula in a prose correction. Typst renders all of `b(c)` as the subscript in `$a_b(c)$`. In `$a_b (c)$`, only `b` is subscripted and `(c)` stays at normal size on the baseline. Superscripts follow the same rule. Remove a formula space only when you can name the specific error its removal fixes.
+Preserve spaces inside formulas. Typst renders all of `b(c)` as the subscript in `$a_b(c)$`. In `$a_b (c)$`, only `b` is subscripted and `(c)` stays at normal size on the baseline. Superscripts follow the same rule. Flag a formula space only when you can name the specific error its removal fixes.
 
-For each finding, quote the exact `old` text and make the smallest correction in `new`. For example, change “Picking a compatification” to “Picking a compactification” and keep “Picking”. Give a one-line reason naming the error or the inaccurate reading. Leave mathematical issues to the math pass.
+For each finding, quote the exact `old` text and give a one-line `reason` naming the error or the inaccurate reading. Do **not** write replacement text (`new`) — a separate writing subagent will decide how to rewrite each faulty passage. Leave mathematical issues to the math pass.
 
-Return only JSON:
+Return only JSON matching `prompts/typo/schemas/surface.json`:
 
 ```json
 {
@@ -36,7 +36,6 @@ Return only JSON:
       "severity": "grammar",
       "category": "subject-verb",
       "old": "the sheaves is",
-      "new": "the sheaves are",
       "reason": "Plural subject requires a plural verb.",
       "confidence": "high"
     }
@@ -44,4 +43,4 @@ Return only JSON:
 }
 ```
 
-Return `{"findings": []}` if the range is clean. If the orchestrator specifies an output file path under `qa/raw/`, write only this JSON to that path and reply on the board with a one-line status and the path. Do not edit any `.typ` source file.
+Return `{"findings": []}` if the range is clean. Do not write replacement text and do not edit any file.

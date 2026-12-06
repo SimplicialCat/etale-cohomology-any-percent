@@ -20,6 +20,7 @@ tmp/*
 
 # QA intermediate state
 qa/*
+qa-old*/*
 
 # Python
 __pycache__/

@@ -14,11 +14,13 @@ Only Git-tracked Typst chapter sources are eligible. Enumerate them with `git ls
 
 ## Files
 
-- `allocate.md` — partition a file into logical review ranges.
-- `surface.md` — spelling, grammar, punctuation.
-- `math.md` — mathematical errors, both minor and serious.
-- `verify-math.md` — independent check of math findings; may veto false positives.
+- `allocate.md` — partition a file into logical review ranges (read-only).
+- `surface.md` — find spelling, grammar, and punctuation errors with reasons (read-only; no replacement text).
+- `math.md` — find mathematical errors, both minor and serious, with reasons (read-only; no replacement text).
+- `verify-math.md` — independent read-only check of math findings and drafted math replacements.
+- `draft.md` — decide how to replace each faulty passage and write `new` (without editing `.typ` files).
 - `apply.md` — apply reviewed decisions after the author has seen every finding.
+- `schemas/` — strict JSON Schemas passed to `codex exec --output-schema`.
 - `CONTROL.md` — the orchestrator's control flow.
 - `START.md` — one-line entry point for a complete review.
 
@@ -37,23 +39,24 @@ or explicitly in Swarm mode (to open the Swarm UI directly):
 
 > `/swarm` Read `prompts/typo/START.md` and follow it.
 
-`START.md` loads the workspace skill `.agents/skills/typo-review/SKILL.md` (which authorizes Antigravity's `swarm` tool for exact per-worker model pinning) and sends the orchestrator to `CONTROL.md`, which owns the review flow.
+`START.md` loads the workspace skill `.agents/skills/typo-review/SKILL.md` (which authorizes Antigravity's `swarm` tool for Gemini writing workers and routes all GPT reading/verification calls through `codex` on the command line) and sends the orchestrator to `CONTROL.md`, which owns the review flow.
 
 ## Models
 
-Use Antigravity Swarm workers (`swarm` tool — not `invoke_subagent` or `run_workflow`, which only support coarse model tiers) with Gemini 4 Neon models:
+Antigravity is the orchestrator harness, with a strict reading/writing split:
 
-- `allocate`, `math`, `verify-math`: **Gemini 4 Neon (High)**
-- `surface`: **Gemini 4 Neon (Medium)**
-- `apply`: **Gemini 4 Neon (Medium)** for surface-only changes; **Gemini 4 Neon (High)** if any math is involved
+- **Reading, finding, attaching reasons, and verification** (`allocate`, `surface`, `math`, `verify-math`): **GPT 6.2 Astra (High)** invoked exclusively via the `codex` CLI (`codex exec -m gpt-6.2-astra -c 'model_reasoning_effort="high"' -s read-only --ephemeral`). Never dispatch GPT models via Antigravity's own GPT subagent or Swarm model feature.
+- **Writing replacements and applying edits** (`draft`, `apply`): **Gemini 4 Neon (High)** invoked via Antigravity Swarm (`swarm` tool — not `invoke_subagent` or `run_workflow`, which only support coarse model tiers).
 
 ## Review flow
 
-1. `allocate` reads the whole file and returns logical line ranges.
-2. `surface` and `math` each read the **whole file**, but report only inside their assigned range.
-3. `verify-math` reads the whole file, confirms or vetoes each math candidate.
-4. The author reviews every surviving finding in the GUI.
-5. `apply` applies accepted changes and comments.
+1. `allocate` (GPT 6.2 Astra, High via `codex`) reads the whole file and returns logical line ranges.
+2. `surface` and `math` (GPT 6.2 Astra, High via `codex`) each read the **whole file**, report errors only inside their assigned range, and output `old` + `reason` without writing replacement prose.
+3. `verify-math` Mode 1 (GPT 6.2 Astra, High via `codex`) reads the whole file and confirms or vetoes each math candidate.
+4. `draft` (Gemini 4 Neon, High via Antigravity Swarm) reads the whole file and all surviving findings, decides how to replace each faulty passage, and writes `new` without editing source files.
+5. `verify-math` Mode 2 (GPT 6.2 Astra, High via `codex`) verifies each drafted math replacement (`confirm`, `revise` with reason, or `veto`); any `revise` item is sent back to Gemini `draft` to rewrite `new`.
+6. The author reviews every surviving finding in the GUI.
+7. `apply` (Gemini 4 Neon, High via Antigravity Swarm) applies accepted changes and comments.
 
 ## Review UI
 
@@ -63,7 +66,7 @@ python3 tools/qa_gui.py --findings qa/findings.json --decisions qa/decisions.jso
 
 `F` accepts, `J` rejects. Findings can be filtered and sorted by pass or severity. Rendered `old` / `new` crops are served from `qa/renders/` when the runner was called with `--render`.
 
-Do not edit source files during steps 1–4. Do not run a separate mechanical spellcheck pass; these prompts are the review.
+Do not edit source files during steps 1–6. Do not run a separate mechanical spellcheck pass; these prompts are the review.
 
 ## Finding format
 
@@ -81,8 +84,10 @@ Do not edit source files during steps 1–4. Do not run a separate mechanical sp
   "new": "Pick a primitive element $alpha$ so that $L = k(alpha)$",
   "reason": "The primitive element is alpha, not the field L.",
   "confidence": "high",
-  "model": "Gemini 4 Neon",
-  "effort": "high"
+  "model": "GPT 6.2 Astra",
+  "effort": "high",
+  "writer_model": "Gemini 4 Neon",
+  "writer_effort": "high"
 }
 ```
 
