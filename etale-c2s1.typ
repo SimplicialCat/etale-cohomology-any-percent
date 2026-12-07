@@ -256,9 +256,11 @@ Next, we prove the permanence of many desirable properties under etale morphisms
   #lemma(name: <noetherianity-normality-descends-along-faithfully-flat-map>)[
     Let $A -> B$ be a faithfully flat morphism. Then: 
 
-    + $A$ is noetherian if $B$ is noetherian; 
+    + $A$ is noetherian if $B$ is noetherian;
 
-    + $A$ is normal if $B$ is normal. 
+    + $A$ is normal if $B$ is normal;
+
+    + $A$ is reduced if $B$ is reduced.
   ]
   #proof[
     (1) For any ideal $I subset A$, $I B subset B$ is finitely generated, say by $a_1, dots.c, a_n in I$. Then by faithful flatness, 
@@ -267,7 +269,7 @@ Next, we prove the permanence of many desirable properties under etale morphisms
     $
     and so $I$ is finitely generated. 
 
-    (2) It suffices to show that for each prime $frak(p) in Spec(A)$, $A_(frak(p))$ is a normal local domain. Choose $frak(q) in Spec(B)$ above it. Then the local map $A_(frak(p)) -> B_(frak(q))$ is faithfully flat and $B_(frak(q))$ is a normal domain. Replacing $A, B$ with $A_(frak(p)), B_(frak(q))$, we may thus assume that $B$ is a normal domain. Since $A -> B$ is injective, $A$ is at least integral. Now for any $a\/b in Frac(A)$ integral over $A$, it is integral over $B$ as an element of $Frac(B)$, and so $a\/b in B$. Thus $a in A inter b B$. But by faithful flatness, $A inter b B = b A$, and so $a\/b in A$. Thus $A$ is normal. 
+    (2) It suffices to show that for each prime $frak(p) in Spec(A)$, $A_(frak(p))$ is a normal local domain. Choose $frak(q) in Spec(B)$ above it. Then the local map $A_(frak(p)) -> B_(frak(q))$ is faithfully flat and $B_(frak(q))$ is a normal domain. Replacing $A, B$ with $A_(frak(p)), B_(frak(q))$, we may thus assume that $B$ is a normal domain. Since $A -> B$ is injective, $A$ is at least integral. Now for any $a\/b in Frac(A)$ integral over $A$, it is integral over $B$ as an element of $Frac(B)$, and so $a\/b in B$. Thus $a in A inter b B$. But by faithful flatness, $A inter b B = b A$, and so $a\/b in A$. Thus $A$ is normal.
   ]
 
   Base changing $f$ along $Spec(cal(O)_(Y,y)) -> Y$ does not affect local rings at $x$ and $y$. Thus performing this base change and then shrinking $X$ around $x$, we may assume that $f: Spec(B) = X -> Y = Spec(A)$ is etale between two affine schemes, with $A$ local and $y$ the closed point of $Spec(A)$. 

@@ -149,10 +149,21 @@ Mimicking the topological case, we define the etale fundamental group:
   $
     F_(ol(x)): FEt_X -> GSet(pi_1^et (X, ol(x)))^#[fin,cont]
   $
-  from $FEt_X$ to the category of finite sets with a continuous $pi_1^et (X, ol(x))$-action. 
+  from $FEt_X$ to the category of finite sets with a continuous $pi_1^et (X, ol(x))$-action.
 ]
 #proof[
   If $Z$ is empty, the action is trivially continuous. Otherwise, choose a geometric point above $ol(x)$ in each connected component of $Z$, take its pointed Galois closure, and choose a common pointed Galois covering $X_i$ dominating these finitely many closures. By the construction of $pi_1^et (X, ol(x)) = invlim_(i in I) Aut(X_i\/X)^opp$, the action on the fiber of every connected component of $Z$ is determined by the $i$-th coordinate. Thus the open normal kernel of the projection to $Aut(X_i\/X)^opp$ fixes the entire fiber, proving continuity.
+
+  Finally, the fact that the given $pi_1^et (X, ol(x))$-action is functorial follows from unfolding the definition of the identification $pi_1^et (X, ol(x)) = invlim_(i in I) Aut(X_i\/X)^opp$.
+]
+
+#lemma(name: <connected-fet-covering-is-transitive-fiber>)[
+  A nonempty $Z in FEt_X$ is connected if and only if $F_(ol(x)) (Z)$ is a transitive $pi_1^et (X, ol(x))$-set.
+]
+#proof[
+  ($==>$) Suppose that $Z in FEt_X$ is connected. Fix a geometric point $ol(z) in F_(ol(x)) (Z)$, and take a pointed Galois closure $(Y, ol(y)) ->> (Z, ol(z))$ over $(X, ol(x))$. Then $pi_1^et (X, ol(x))$ acts transitively on $F_(ol(x)) (Y)$ via its finite quotient $Aut(Y\/X)^opp$. Thus for every $ol(z') in F_(ol(x)) (Z)$, pick $ol(y') in F_(ol(x)) (Y)$ mapping to $ol(z')$, and pick $sigma in pi_1^et (X, ol(x))$ s.t. $sigma(ol(y)) = ol(y')$. Applying $Y -> Z$ to this equation then yields $sigma(ol(z)) = ol(z')$. Thus $pi_1^et (X, ol(x))$ acts transitively on $F_(ol(x)) (Z)$.
+
+  ($<==$) Suppose that $Z = union.sq.big_(j=1)^r Z_r$ has $r >= 2$ connected components. Then unfolding the definitions, $F_(ol(x)) (Z) = union.sq.big_(j=1)^r F_(ol(x)) (Z_j)$ as $pi_1^et (X, ol(x))$-sets. In particular, $F_(ol(x)) (Z)$ is not a transitive $pi_1^et (X, ol(x))$-set.
 ]
 
 #theorem[
@@ -195,7 +206,7 @@ Mimicking the topological case, we define the etale fundamental group:
     $
       F_(ol(x)): Hom_X (Z, Y) -> Hom_(pi_1^et (X, ol(x))) (F_(ol(x)) (Z), F_(ol(x)) (Y))
     $
-    We want to show that this map is bijective. Write $Z, Y$ as a union of their connected components: $Z = union.sq.big_t Z_t, Y = union.sq.big_s Y_s$. As $pi_1^et (X, ol(x))$-sets, $F_(ol(x)) (Z) = union.sq.big_t F_(ol(x)) (Z_t)$ and $F_(ol(x)) (Y) = union.sq.big_s F_(ol(x)) (Y_s)$, since by definition of their $pi_1^et (X, ol(x))$-action, $pi_1^et (X, ol(x))$ acts on each connected component individually. Thus, the given map is equivalent to: 
+    We want to show that this map is bijective. Write $Z, Y$ as a union of their connected components: $Z = union.sq.big_t Z_t, Y = union.sq.big_s Y_s$. As $pi_1^et (X, ol(x))$-sets, $F_(ol(x)) (Z) = union.sq.big_t F_(ol(x)) (Z_t)$ and $F_(ol(x)) (Y) = union.sq.big_s F_(ol(x)) (Y_s)$, with each $F_(ol(x)) (Z_t)$ and $F_(ol(x)) (Y_s)$ transitive by @connected-fet-covering-is-transitive-fiber. Thus, the given map is equivalent to: 
     $
       Hom_X (Z, Y) = product_t union.sq.big_s Hom_X (Z_t, Y_s) -> Hom_(pi_1^et (X, ol(x))) (F_(ol(x)) (Z), F_(ol(x)) (Y)) = product_t union.sq.big_s Hom_(pi_1^et (X, ol(x))) (F_(ol(x)) (Z_t), F_(ol(x)) (Y_s))
     $
@@ -207,7 +218,7 @@ Mimicking the topological case, we define the etale fundamental group:
       $
         F_(ol(x)) (Y times_X Z) = F_(ol(x)) (Y) times F_(ol(x)) (Z)
       $
-      Given any element $phi in Hom_(pi_1^et (X, ol(x))) (F_(ol(x)) (Z), F_(ol(x)) (Y))$, consider its graph $Gamma_phi subset F_(ol(x)) (Y) times F_(ol(x)) (Z) = F_(ol(x)) (Y times_X Z)$. Since $phi$ is $pi_1^et (X, ol(x))$-equivariant, the subset $Gamma_phi$ is $pi_1^et (X, ol(x))$-invariant. As shown above, the fibers of the connected components of $Y times_X Z in FEt_X$ partition $F_(ol(x)) (Y times_X Z)$ into its $pi_1^et (X, ol(x))$-orbits. Hence the $pi_1^et (X, ol(x))$-invariant subset $Gamma_phi$ is a union of these component fibers. Letting $W subset Y times_X Z$ be the union of the corresponding connected components gives an open-and-closed subscheme $W in FEt_X$ s.t. the inclusion $W arrow.r.hook Y times_X Z$ identifies $F_(ol(x)) (W)$ with $Gamma_phi subset F_(ol(x)) (Y times_X Z)$. 
+      Given any element $phi in Hom_(pi_1^et (X, ol(x))) (F_(ol(x)) (Z), F_(ol(x)) (Y))$, consider its graph $Gamma_phi subset F_(ol(x)) (Y) times F_(ol(x)) (Z) = F_(ol(x)) (Y times_X Z)$. Since $phi$ is $pi_1^et (X, ol(x))$-equivariant, $Gamma_phi$ is a $pi_1^et (X, ol(x))$-invariant subset. By @connected-fet-covering-is-transitive-fiber, the fibers of the connected components of $Y times_X Z$ partition $F_(ol(x)) (Y times_X Z)$ into its $pi_1^et (X, ol(x))$-orbits. Hence $Gamma_phi$ is a union of these component fibers, and taking $W subset Y times_X Z$ to be the union of the corresponding connected components gives an open and closed subscheme $W in FEt_X$ s.t. $W arrow.r.hook Y times_X Z$ identifies $F_(ol(x)) (W)$ with $Gamma_phi$.
 
       Consider the projection map $p_Z: W -> Z$. Then by definition, $F_(ol(x)) (p_Z): Gamma_phi -> F_(ol(x)) (Z)$ is the projection of a graph to the second factor, hence a bijection. By @fet-first-props (3), $p_Z$ is an isomorphism. Then the morphism: 
       $

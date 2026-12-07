@@ -67,13 +67,13 @@ The arguments in this section mostly follow the Stacks Project.
 
     - $B_(frak(r))$ is finite over $D_(frak(r))$ and has going-up. Thus, maximal ideals of $B_(frak(r))$ lie above maximal ideals of $D_(frak(r))$. Since only one prime of $B$ lies above $frak(r) subset D$, this forces $B_(frak(r))$ to be local with maximal ideal $frak(q) B_(frak(r))$. Thus every element of $B - frak(q)$ is already invertible in $B_(frak(r))$, and $B_(frak(r)) = B_(frak(q))$. 
 
-    - Consider $D_(frak(r)) -> B_(frak(r)) -> k(x)$. Its image contains $k(y)$, and also contains the image of $b$ in $k(x)$, which is $alpha$. Thus this map is surjective. It shows that $k(frak(r)) = k(x)$. Now we have seen $B_(frak(r)) = B_(frak(q))$, which says: 
-      $
-        D_(frak(r))\/frak(r) D_(frak(r)) = k(D_(frak(r))) = k(x) = B_(frak(q))\/frak(q) B_(frak(q)) = B_(frak(r))\/frak(r) B_(frak(r))
-      $
-      under the injective finite map $D_(frak(r)) -> B_(frak(r))$. This says that $B_(frak(r)) = D_(frak(r)) + frak(r) B_(frak(r))$, and Nakayama's lemma applied to $B_(frak(r))\/D_(frak(r))$ gives $D_(frak(r)) = B_(frak(r)) = B_(frak(q))$. 
+    - Since $B_(frak(r)) = B_(frak(q))$, localizing $B otimes_A k(y) = product_(i=1)^m T_i$ at $frak(q)$ gives $B_(frak(r))\/frak(p) B_(frak(r)) = T_1 = k(x)$, as the only prime of $B$ above $frak(r)$ is $x = frak(q)$. 
+    
+      Because $frak(p) B_(frak(r)) subset frak(r) B_(frak(r)) subset frak(q) B_(frak(r)) != B_(frak(r))$, the nonzero quotient $B_(frak(r))\/frak(r) B_(frak(r))$ of the field $k(x)$ must equal $k(x)$.
 
-    - Since $D_(frak(r)) = B_(frak(r))$, by spreading out (maybe @passage-to-limit-of-morphisms (3)), there exists a function $u in D$ s.t. $D_u = B_u$. 
+      Now consider $D_(frak(r)) -> B_(frak(r)) -> B_(frak(r))\/frak(r) B_(frak(r)) = k(x)$. Its image contains $k(y)$ and the image $alpha$ of $b$, so it is surjective. Thus $B_(frak(r)) = D_(frak(r)) + frak(r) B_(frak(r))$, and Nakayama's lemma applied to the finite $D_(frak(r))$-module $B_(frak(r))\/D_(frak(r))$ gives $D_(frak(r)) = B_(frak(r)) = B_(frak(q))$.
+
+    - Since $D_(frak(r)) = B_(frak(r))$, by spreading out (say by @passage-to-limit-of-morphisms (3)), there exists a function $u in D$ s.t. $D_u = B_u$. 
 
     Thus, shrinking $Spec(B)$ to $Spec(B_u)$, we have an open immersion $Spec(B) -> Spec(A[T]\/I)$. By shrinking $B$ further, we may assume that $B$ is a principal affine open of $Spec(A[T]\/I)$. That is, there exists a polynomial $h(T) in A[T]$ s.t.: 
     $

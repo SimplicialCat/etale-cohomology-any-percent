@@ -668,23 +668,35 @@ We now develop the algebraic engine required for spreading the finite etale cove
   is an isomorphism for all $q >= 0$. 
 ]
 #proof[
+  // todo: make this proof less idiotic by moving passage to limit to the theorem of local acyclicity
   By restricting scalars along $ZZ\/n -> Lambda$, we may assume that $Lambda = ZZ\/n$, since the forgetful functor commutes with pullback and $R f_*$, and reflects isomorphisms. Note that $ZZ\/n$ is a torsion noetherian ring in which every finite module embeds into a finite free module.
 
-  - Indeed, every finite $ZZ\/n$-module is a finite direct sum of $ZZ\/d_i$ with $d_i | n$, and each $ZZ\/d_i$ embeds into $ZZ\/n$ via $1 |-> n\/d_i$.
+  Base change holds along any etale morphism and is compatible with vertical concatenation of diagrams, so the statement is etale local on both $S$ and $S'$. Base changing the whole diagram to each element of an affine cover of $S$, we may assume that $S$ is affine. Then base changing $X' -> S'$ further to each element of an affine cover of $S'$, we may assume that $S'$ is affine too. Thus $S' -> S$ is qcqs smooth, and in particular of finite presentation.
 
-  By @pbc-etale-bc and the way-out lemma, base change holds along any etale morphism (in particular, any open immersion) for all bounded below complexes of $ZZ\/n$-modules. Combining this with compatibility of base change under composition (@bcbc-vertical-concat), the statement is Zariski local on both $S$ and $S'$.
+  Write $S = invlim_lambda S_lambda$ where each $S_lambda$ is an affine scheme of finite type over $ZZ$. By @passage-to-limit-of-morphisms and @passage-to-limit-of-properties (3), there exists some index $mu$ and a smooth morphism $S'_lambda -> S_lambda$ that base changes to $S' -> S$.
 
-  Thus we may replace $S$ by an affine open $U subset S$, so that $U$ and $X_U := X times_S U$ are qcqs over $Spec(ZZ[n^(-1)])$. Cover $S'_U := S' times_S U$ by Zariski opens $V$ admitting a factorization:
+  Now apply @loc-acyc-and-base-change (2)$==>$(1) to the Cartesian diagram:
+  // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJYJyJdLFsxLDAsIlMnIl0sWzIsMCwiUydfbXUiXSxbMiwxLCJTX211Il0sWzEsMSwiUyJdLFswLDEsIlgiXSxbNSw0LCJmIiwyXSxbMCwxLCJmJyJdLFsxLDQsImciXSxbMCw1LCJnJyIsMl0sWzEsMl0sWzQsM10sWzIsM11d
+  #align(center, diagram({
+    node((0, 0), [$X'$])
+    node((1, 0), [$S'$])
+    node((2, 0), [$S'_mu$])
+    node((2, 1), [$S_mu$])
+    node((1, 1), [$S$])
+    node((0, 1), [$X$])
+    edge((0, 1), (1, 1), [$f$], label-side: right, "->")
+    edge((0, 0), (1, 0), [$f'$], label-side: left, "->")
+    edge((1, 0), (1, 1), [$g$], label-side: left, "->")
+    edge((0, 0), (0, 1), [$g'$], label-side: right, "->")
+    edge((1, 0), (2, 0), "->")
+    edge((1, 1), (2, 1), "->")
+    edge((2, 0), (2, 1), "->")
+  }))
+  in which $S_mu$ is noetherian, every scheme is qcqs, and most importantly, $S'_mu -> S_mu$ is universally locally acyclic relative to $ul(ZZ\/n)$ by @loc-acyc-of-smooth-maps. We may thus conclude that for all $cal(K) in D^+ (X_et, Lambda)$, the base change map: 
   $
-    V ->^j AA^d_U ->^p U
+    g^(-1) R f_* cal(K) -> R f'_* g'^(-1) cal(K)
   $
-  with $j$ etale. Using etale base change for $j$ and @bcbc-vertical-concat again, it suffices to prove base change for $X_U -> U$ along $AA^d_U -> U$.
-
-  Now the smooth morphism over the noetherian base $Spec(ZZ[n^(-1)])$:
-  $
-    AA^d_(ZZ[n^(-1)]) -> Spec(ZZ[n^(-1)])
-  $
-  is universally locally acyclic relative to $ul(ZZ\/n)$ by @loc-acyc-of-smooth-maps. Applying @loc-acyc-and-base-change to this morphism with $Lambda = ZZ\/n$ and constant sheaf $ul(ZZ\/n)$ yields the desired base change isomorphism for the morphism $X_U -> U$ of qcqs $Spec(ZZ[n^(-1)])$-schemes. 
+  is an isomorphism. 
 ]
 
 As a consequence of smooth base change, we show that etale cohomology of torsion sheaves over a separably closed field, with torsion orders invertible in the base field, is inert to base change along an extension of separably closed fields. 
