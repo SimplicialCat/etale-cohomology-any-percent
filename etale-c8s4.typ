@@ -2,7 +2,7 @@
 
 == Finiteness of $R f_!$
 
-In this section, we establish the smooth proper base change theorem and finiteness of $R f_!$, that: 
+In this section, we establish the smooth proper base change theorem and finiteness of $R f_!$, namely that: 
 
 - $R f_*$ for $f$ proper smooth preserves l.c.c. sheaves; 
 
@@ -45,13 +45,13 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
     and an isomorphism $H^2 (X', ul(ZZ\/n)) cong H^2 (X, ul(ZZ\/n))$. Thus, we may replace $X$ with $X'$ and assume that $X$ is a smooth projective curve. Now $H^q (X, ul(ZZ\/n))$ are finite abelian groups by @cohom-of-proj-curve. 
   ]
 
-  Now that $R^q f_* ul(ZZ\/n)$ has finite stalks, to show that these sheaves are l.c.c, it suffices to show that all specialization maps are isomorphisms by @descs-of-lcc-sheaves. This follows from @loc-acyc-of-smooth-maps (local acyclicity of smooth morphisms) and @proper-loc-acyc-bc. 
+  Now that $R^q f_* ul(ZZ\/n)$ has finite stalks, to show that these sheaves are l.c.c., it suffices to show that all specialization maps are isomorphisms by @descs-of-lcc-sheaves. This follows from @loc-acyc-of-smooth-maps (local acyclicity of smooth morphisms) and @proper-loc-acyc-bc. 
 ]
 
 #theorem(name: <finiteness-of-lower-shriek>)[
   (Finiteness of $R f_!$) Let $f: X -> Y$ be a separated morphism of finite type between noetherian schemes, and let $Lambda$ be an $n$-torsion noetherian ring s.t. $n in cal(O)_Y^times$. 
   
-  Then for any constructible sheaf $cal(F)$ of $Lambda$-modules on $X$, $R^q f_! cal(F)$ are constructible sheaves of $Lambda$-modules on $Y$. Together with Grothendieck vanishing, this gives the derived statement, that $R f_!: D(X_et, Lambda) -> D(Y_et, Lambda)$ restricts to a functor: 
+  Then for any constructible sheaf $cal(F)$ of $Lambda$-modules on $X$, every $R^q f_! cal(F)$ is a constructible sheaf of $Lambda$-modules on $Y$. Together with Grothendieck vanishing, this gives the derived statement, that $R f_!: D(X_et, Lambda) -> D(Y_et, Lambda)$ restricts to a functor: 
   $
     R f_!: D^b_c (X_et, Lambda) -> D^b_c (Y_et, Lambda)
   $
@@ -152,7 +152,7 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
   $
     R^q f_! j_! ul(ZZ\/n)
   $
-  are all constructible. For every integral closed subscheme $Z subset Y$, $(R^q f_! j_! ul(ZZ\/n))|_Z = R^q f_(Z,!) j_(Z,!) ul(ZZ\/n)$ by proper base change, where $f_Z: AA^1_Z -> Z$, and $j_Z: U_Z -> AA^1_Z$ remains affine etale. Thus by @constructible-sheaves-first-props (2), (upon replacing $f, j$ with $f_Z, j_Z$,) we only need to show that there exists an affine open $V subset Y$ s.t: 
+  are all constructible. For every integral closed subscheme $Z subset Y$, $(R^q f_! j_! ul(ZZ\/n))|_Z = R^q f_(Z,!) j_(Z,!) ul(ZZ\/n)$ by proper base change, where $f_Z: AA^1_Z -> Z$, and $j_Z: U_Z -> AA^1_Z$ remains affine etale. Thus by @constructible-sheaves-first-props (2), (upon replacing $f, j$ with $f_Z, j_Z$) we only need to show that there exists an affine open $V subset Y$ s.t.: 
   $
     (R^q f_! j_! ul(ZZ\/n))|_V = R^q f_(V,!) j_(V,!) ul(ZZ\/n)
   $
@@ -185,7 +185,7 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
     in which $ol(X)$ is normal and of dimension 1. Now for every finite field extension $L\/K$, since $K$ is perfect, $L\/K$ is separable, and $Spec(L) -> Spec(K)$ is etale. Thus the base change $ol(X)_L -> ol(X)$ is etale. Since $ol(X)$ is normal, by @etale-local-properties (5), $ol(X)_L$ is normal. Since $ol(X)_L$ is of dimension 1, it must be regular. Hence we have shown that $ol(X)$ is geometrically regular over $K$, thus smooth over $K$. Hence $ol(f)$ is proper smooth. Furthermore, $ol(X) - X$ is finite over $X_1 - X$ since $nu$ is finite. Thus $ol(X) - X$ is finite over $K$. 
   ]
 
-  Applying the previous lemma to each connected component, $g_L$ has a compactification: 
+  Applying the previous lemma to each connected component, we see that $g_L$ has a compactification: 
   $
     g_L: U_L ->^(h_L) U'_L ->^(r_L) Spec(L)
   $
@@ -205,7 +205,7 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
 
   - When $"char"(K) = 0$, $L = K = dirlim_(0 != u in A) A_u$, so the same conclusion as in characteristic $p$ still holds. 
 
-  Applying @passage-to-limit-of-morphisms and @passage-to-limit-of-properties (2e)(3f), we see that there exists $0 != u in A$ and a finite surjective radicial $A_u$-algebra $R$ s.t. $g_R: U_R -> Spec(R)$ admits a compactification: 
+  Applying @passage-to-limit-of-morphisms and @passage-to-limit-of-properties (2e)(3f), we see that there exist $0 != u in A$ and a finite surjective radicial $A_u$-algebra $R$ s.t. $g_R: U_R -> Spec(R)$ admits a compactification: 
   $
     g_R: U_R ->^(h_R) U'_R ->^(r_R) Spec(R)
   $
@@ -234,7 +234,7 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
   
   We are thereby done. This concludes the proof for $Lambda = ZZ\/n$. 
 
-  For general $n$-torsion noetherian $Lambda$, the same argument as in $Lambda = ZZ\/n$ allows us to assume $cal(F) = ul(Lambda)$. Then by the projection formula, 
+  For general $n$-torsion noetherian $Lambda$, the same argument as in the case $Lambda = ZZ\/n$ allows us to assume $cal(F) = ul(Lambda)$. Then by the projection formula, 
   $
     R f_! ul(Lambda) = R f_! ul(ZZ\/n) Lotimes_(ZZ\/n) ul(Lambda)
   $
@@ -249,5 +249,5 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
   (Proper smooth base change) Let $f: X -> Y$ be a smooth proper morphism between noetherian schemes, and $Lambda$ be an $n$-torsion noetherian ring s.t. $n in cal(O)_Y^times$. Let $cal(F) in cAb(X_et, Lambda)$ be an l.c.c. sheaf of $Lambda$-modules on $X$. Then every $R^q f_* cal(F)$ is an l.c.c. sheaf of $Lambda$-modules on $Y$. 
 ]
 #proof[
-  By @loc-acyc-of-smooth-maps, $f$ is locally acyclic relative to $cal(F)$ as a smooth map. Thus by @proper-loc-acyc-bc, the sheaves $R^q f_* cal(F)$ have all specialization maps being isomorphisms. By @finiteness-of-lower-shriek, the $R^q f_* cal(F)$ are constructible sheaves of $Lambda$-modules, hence have finite $Lambda$-module stalks. Thus by @descs-of-lcc-sheaves, the $R^q f_* cal(F)$ are all l.c.c. sheaves. 
+  By @loc-acyc-of-smooth-maps, $f$ is locally acyclic relative to $cal(F)$ as a smooth map. Thus by @proper-loc-acyc-bc, all specialization maps of the sheaves $R^q f_* cal(F)$ are isomorphisms. By @finiteness-of-lower-shriek, the $R^q f_* cal(F)$ are constructible sheaves of $Lambda$-modules, hence have finite $Lambda$-module stalks. Thus by @descs-of-lcc-sheaves, the $R^q f_* cal(F)$ are all l.c.c. sheaves. 
 ]

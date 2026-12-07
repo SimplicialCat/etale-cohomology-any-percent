@@ -2,7 +2,7 @@
 
 We are now ready to enter the realm of base change theorems in etale cohomology. 
 
-As always, we attempt to give motivations to each piece of theory we introduce. 
+As always, we attempt to give motivations for each piece of theory we introduce. 
 
 The motivation of etale cohomology is a cohomology theory for algebraic varieties, analogous to Betti cohomology for CW complexes.
 
@@ -60,7 +60,7 @@ Thus, we have several large theorems that we need to establish:
   $
   so that LHS has a $Gal_(QQ_p)$-action, and RHS has a $Gal_(FF_p)$-action. 
 
-  The fact that the morphisms (a), (b), and (c) are isomorphisms is a consequence of various base change theorems, namely the proper base change and smooth base change theorems. 
+  When the integral model $X_(ZZ_p) -> Spec(ZZ_p)$ is smooth and proper, the morphisms (a), (b), and (c) are indeed isomorphisms, as a consequence of various base change theorems, namely the proper base change and smooth base change theorems. 
   
   More specifically, (a) needs smooth base change, (c) needs proper base change, and (b) needs both. 
   
@@ -174,7 +174,7 @@ The base change morphism is natural, in the sense that it is compatible with con
       (g compose k)^(-1) R f_* cal(K) = k^(-1) g^(-1) R f_* cal(K) -> k^(-1) R f'_* g'^(-1) cal(K) -> R f''_* k'^(-1) g'^(-1) cal(K) = R f''_* (g' compose k')^(-1) cal(K) 
     $
     of base change morphisms along the two small squares is simply the base change morphism along the right rectangle. 
-    Taking cohomologies, the composition: 
+    Taking cohomologies, we see that the composition: 
     $
       (g compose k)^(-1) R^q f_* cal(F) = k^(-1) g^(-1) R^q f_* cal(F) -> k^(-1) R^q f'_* g'^(-1) cal(F) -> R^q f''_* k'^(-1) g'^(-1) cal(F) = R^q f''_* (g' compose k')^(-1) cal(F) 
     $
@@ -186,7 +186,7 @@ The base change morphism is natural, in the sense that it is compatible with con
     $
     of base change morphisms along the two small squares is simply the base change morphism along the bottom rectangle. 
 
-    Taking homologies, there is a morphism of Leray spectral sequences $E_2^(p,q) -> tilde(E)_2^(p,q)$, in which: 
+    Taking cohomologies, we obtain a morphism of Leray spectral sequences $E_2^(p,q) -> tilde(E)_2^(p,q)$, in which: 
     $
       E_2^(p,q) = g^(-1) R^p f_* R^q h_* cal(F) => g^(-1) R^(p+q) (f compose h)_* cal(F) = H^(p+q) \
 
@@ -280,13 +280,13 @@ This is the general setup for base change theorems. The proper base change theor
 The locally noetherian hypothesis here is not necessary, and is merely a technical artifact of our methods which can be removed upon some mild strengthening of the results used in the proof. However, the proof in the locally noetherian case captures the spirit of the proof, so we'll stick with it. 
 
 #construction[
-  We will consider the case of proper base change, where $Y = Spec(A), Y' = ol(y) = Spec(k)$, where $(A, frak(m), k)$ is a strict henselian local ring. In this case, $X -> Spec(A)$ is proper, and $X' = X_0$ is its special fiber. Then the base change morphism is a morphism in $cAb(Spec(k)_et)$, where $k$ is separably closed, so it is really a morphism on stalks. 
+  We will consider the case of proper base change, where $Y = Spec(A), Y' = ol(y) = Spec(k)$, where $(A, frak(m), k)$ is a strictly henselian local ring. In this case, $X -> Spec(A)$ is proper, and $X' = X_0$ is its special fiber. Then the base change morphism is a morphism in $cAb(Spec(k)_et)$, where $k$ is separably closed, so it is really a morphism on stalks. 
   
   In other words, the base change morphism in this case is: 
   $
     (g^(-1) R^q f_* cal(F))_(ol(y)) = (R^q f_* cal(F))_(ol(y)) = H^q (X times_A tilde(Spec(A))_(ol(y)), cal(F)|_(X times_A tilde(Spec(A))_(ol(y)))) = H^q (X, cal(F))
   $
-  since $A$ is already strict henselian, so $tilde(Spec(A))_(ol(y)) = Spec(A)$. On the other hand, 
+  since $A$ is already strictly henselian, so $tilde(Spec(A))_(ol(y)) = Spec(A)$. On the other hand, 
   $
     (R^q f'_* g'^(-1) cal(F))_(ol(y)) = H^q (X_0, cal(F)|_(X_0))
   $
@@ -304,7 +304,7 @@ The locally noetherian hypothesis here is not necessary, and is merely a technic
       #[The base change morphism $g^(-1)R^q f_* cal(F) -> R^q f'_* g'^(-1) cal(F)$ is an isomorphism.]
     $
 
-  - For a strict henselian local ring $A$, $BC^q_* (X ->^f Spec(A), cal(F))$ denotes the proposition: 
+  - For a strictly henselian local ring $A$, $BC^q_* (X ->^f Spec(A), cal(F))$ denotes the proposition: 
     $
       #[The restriction $H^q (X, cal(F)) -> H^q (X_0, cal(F)|_(X_0))$ is an isomorphism.]
     $
@@ -335,7 +335,7 @@ There are a few big steps in the proofs of proper base change, each requiring dr
   + /*For any noetherian strict henselian $A$, any $f: X -->^#[finite] PP^1_A -> Spec(A)$, #h(1fr)
 
     - $BC^0_* (X ->^f Spec(A), ul(ZZ\/n))$ holds, and for all $q >= 1$, $BC^q_(*,#[surj]) (X ->^f Spec(A), ul(ZZ\/n))$ holds. */
-    For any noetherian strict henselian $A$, #h(1fr)
+    For any noetherian strictly henselian $A$, #h(1fr)
     $
       forall & f: X -->^#[finite] PP^1_A -> Spec(A), forall n>=1, \
       &BC^0_* (f, ul(ZZ\/n)) and (forall q>=1, BC^q_(*,#[surj]) (f, ul(ZZ\/n)))
@@ -348,7 +348,7 @@ There are a few big steps in the proofs of proper base change, each requiring dr
     Then: 
 
     - $BC^q_* (tilde(X) ->^g Spec(A), cal(F))$ holds for all $g: tilde(X) ->^#[finite] X ->^f A$, all $q >= 0$ and all torsion $cal(F) in cAb(tilde(X)_et)$. */
-    Whenever $A$ is strict henselian noetherian and $X -> Spec(A)$ is noetherian,
+    Whenever $A$ is strictly henselian noetherian and $X -> Spec(A)$ is noetherian,
     $
       (&forall tilde(X) -> X #[finite], forall n >= 1, \
       & BC^0_* (tilde(X) -> X -> Spec(A), ul(ZZ\/n)) and (forall q>=1, BC^q_(*,#[surj]) (tilde(X) -> X -> Spec(A), ul(ZZ\/n)))) \
@@ -377,7 +377,7 @@ There are a few big steps in the proofs of proper base change, each requiring dr
       }))
       we have:
       $
-        BC (f, g) and BC (h, g') ==> BC (h compose f, g)
+        BC (f, g') and BC (h, g) ==> BC (h compose f, g)
       $
       i.e. if the base change theorem holds for the left and right small squares, then it holds for the large rectangle. 
 
@@ -404,7 +404,7 @@ There are a few big steps in the proofs of proper base change, each requiring dr
       $
       i.e. if the base change theorem holds for the upper and lower small squares, then it holds for the large rectangle. 
 
-  + In a diagram of successive base changes in which all schemes are noetherian with $A$ strict henselian local of residue field $k$, $X', X$ proper over $Spec(A)$ and $X' ->> X$ surjective: 
+  + In a diagram of successive base changes in which all schemes are noetherian with $A$ strictly henselian local of residue field $k$, $X', X$ proper over $Spec(A)$ and $X' ->> X$ surjective: 
     // https://q.uiver.app/#r=typst&q=WzAsNixbMCwxLCJYJyJdLFsxLDEsIlgiXSxbMiwxLCJTcGVjKEEpIl0sWzIsMCwiU3BlYyhrKSJdLFsxLDAsIlhfMCJdLFswLDAsIlgnXzAiXSxbMCwxLCJwaSIsMl0sWzEsMl0sWzMsMl0sWzUsNCwicGlfMCJdLFs0LDEsImkiXSxbNSwwLCJpJyIsMl0sWzQsM11d
     #align(center, diagram({
       node((-1, 0), [$X'$])
@@ -430,7 +430,7 @@ There are a few big steps in the proofs of proper base change, each requiring dr
   + When $f$ is qcqs and $Y', Y$ are locally noetherian, 
     $
       & BC(X ->^f Y, Y' ->^g Y) \
-      <==& (BC_* (X times_Y Spec(A) -> Spec(A)), forall Spec(A) -> Y, forall A #[noetherian strict henselian])
+      <==& (BC_* (X times_Y Spec(A) -> Spec(A)), forall Spec(A) -> Y, forall A #[noetherian strictly henselian])
     $
 
   + $BC(X ->^f Y, Y' ->^g Y)$ holds whenever $f$ is finite. 
@@ -442,9 +442,9 @@ We first state the last part of the proof, to demonstrate how the six points sta
   The proper base change theorem holds as long as the six points (Seed)(Dev)(Comp)(Shift)(Reduce)(Finite) stated above hold. 
 ]
 #proof[
-  By (Seed) and (Dev), $BC_* (PP^1_A -> Spec(A))$ holds for any noetherian strict henselian $A$. 
+  By (Seed) and (Dev), $BC_* (PP^1_A -> Spec(A))$ holds for any noetherian strictly henselian $A$. 
 
-  Our first step is showing that $BC(PP^n_Y -> Y, Y' ->^g Y)$ holds for all $n >= 1$ and locally noetherian $Y, Y'$. That is, proper base change holds for projective spaces. By (Reduce), it suffices to prove $BC_* (PP^n_A -> Spec(A))$ for all noetherian strict henselian $A$. Now there is a finite surjection:
+  Our first step is showing that $BC(PP^n_Y -> Y, Y' ->^g Y)$ holds for all $n >= 1$ and locally noetherian $Y, Y'$. That is, proper base change holds for projective spaces. By (Reduce), it suffices to prove $BC_* (PP^n_A -> Spec(A))$ for all noetherian strictly henselian $A$. Now there is a finite surjection:
   $
     underbrace(PP^1_A times_A dots.c times_A PP^1_A, #[$n$ copies]) -> PP^n_A, ((X_1:Y_1), dots.c, (X_n:Y_n)) |-> (F_0:F_1:dots.c:F_n)
   $
@@ -452,15 +452,15 @@ We first state the last part of the proof, to demonstrate how the six points sta
 
   Base change along this finite surjective morphism holds by (Finite). Suppose that base change holds for $PP^1_A times_A dots.c times_A PP^1_A -> Spec(A)$ too. Then by (Shift), we see that base change holds for $PP^n_A -> Spec(A)$. 
   
-  Thus, it suffices to show that for all noetherian strict henselian $A$, base change holds along $PP^1_A times_A dots.c times_A PP^1_A -> Spec(A)$. This morphism factors as: 
+  Thus, it suffices to show that for all noetherian strictly henselian $A$, base change holds along $PP^1_A times_A dots.c times_A PP^1_A -> Spec(A)$. This morphism factors as: 
   $
     underbrace(PP^1_A times_A dots.c times_A PP^1_A, #[$n$ copies]) -> underbrace(PP^1_A times_A dots.c times_A PP^1_A, #[$n-1$ copies]) -> dots.c -> PP^1_A -> Spec(A)
   $
-  in which every step is of the shape $PP^1_(tilde(Y)) -> tilde(Y)$ for some noetherian $tilde(Y)$. By (Comp), we are allowed to assume $n = 1$ and we want to show that base change holds along $PP^1_Y -> Y$, i.e. $BC(PP^1_Y -> Y, Y' ->^g Y)$. However, by (Reduce), it suffices to show that $BC_* (PP^1_A -> Spec(A))$ holds for all noetherian strict henselian $A$, which is what we already have.
+  in which every step is of the shape $PP^1_(tilde(Y)) -> tilde(Y)$ for some noetherian $tilde(Y)$. By (Comp), we are allowed to assume $n = 1$ and we want to show that base change holds along $PP^1_Y -> Y$, i.e. $BC(PP^1_Y -> Y, Y' ->^g Y)$. However, by (Reduce), it suffices to show that $BC_* (PP^1_A -> Spec(A))$ holds for all noetherian strictly henselian $A$, which is what we already have.
 
-  Next, for any projective#footnote[Our notion of a morphism $f: X -> Y$ being *projective* means that $f$ factors as $X -> PP^n_Y -> Y$ where $X -> PP^n_Y$ is a closed immersion. This notion agrees with the notion in @cite-hartshorne-ag, and is referred to as *H-projective* in the Stacks Project.] $f: X ->^i PP^n_Y -> Y$, where $i$ is a closed immersion, to show that base change holds for $f$, it suffices to show that for all noetherian strictly henselian $A$, any closed immersion $i: X -> PP^n_A$, $BC_* (X ->^i PP^n_A -> Spec(A))$ holds. Now $BC(i, PP^n_k -> PP^n_A)$ holds from (Finite), and we just proved that $BC_* (PP^n_A -> Spec(A))$ holds, and all schemes involved are noetherian, so by (Comp) $BC_* (X -> Spec(A))$ holds. Therefore, $BC(X ->^f Y, Y' ->^g Y)$ holds whenever $f$ is projective and $Y, Y'$ are locally noetherian.
+  Next, for any projective#footnote[Our notion of a morphism $f: X -> Y$ being *projective* means that $f$ factors as $X -> PP^n_Y -> Y$ where $X -> PP^n_Y$ is a closed immersion. This notion agrees with the notion in @cite-hartshorne-ag, and is referred to as *H-projective* in the Stacks Project.] $f: X ->^i PP^n_Y -> Y$, where $i$ is a closed immersion, to show that base change holds for $f$, it suffices to show that for all noetherian strictly henselian $A$ and any closed immersion $i: X -> PP^n_A$, $BC_* (X ->^i PP^n_A -> Spec(A))$ holds. Now $BC(i, PP^n_k -> PP^n_A)$ holds from (Finite), and we just proved that $BC_* (PP^n_A -> Spec(A))$ holds, and all schemes involved are noetherian, so by (Comp) $BC_* (X -> Spec(A))$ holds. Therefore, $BC(X ->^f Y, Y' ->^g Y)$ holds whenever $f$ is projective and $Y, Y'$ are locally noetherian.
 
-  We now deal with the general case $BC(X ->^f Y, Y' ->^g Y)$ for $f$ proper. By (Reduce), it suffices to prove $BC_* (X -> Spec(A))$ for all $X -> Spec(A)$ proper and all noetherian strict henselian local rings $A$. For this, we invoke Chow's lemma. 
+  We now deal with the general case $BC(X ->^f Y, Y' ->^g Y)$ for $f$ proper. By (Reduce), it suffices to prove $BC_* (X -> Spec(A))$ for all $X -> Spec(A)$ proper and all noetherian strictly henselian local rings $A$. For this, we invoke Chow's lemma. 
 
   #lemma[
     (Chow's lemma) Let $S$ be a noetherian scheme, and $f: X -> S$ be separated of finite type. Then there exists a commutative diagram: 

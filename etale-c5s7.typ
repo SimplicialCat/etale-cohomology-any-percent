@@ -124,7 +124,7 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
     $
       H^q (eta times_X tilde(X)_x, GG_(m,eta)|_(eta times_X tilde(X)_x)) = 0
     $
-    By our arguments in @divisor-exact-sequence, every connected $U in Et_X$ is nonsingular of dimension $1$, and $eta times_X U = eta_U = Spec(K(U))$ the generic point of $U$. Such $U$ are also cofinal among etale neighborhoods of $(X, x)$. As such, 
+    By our arguments in @divisor-exact-sequence, every connected $U in Et_X$ is nonsingular of dimension $1$, and $eta times_X U = eta_U = Spec(K(U))$, the generic point of $U$. Such $U$ are also cofinal among etale neighborhoods of $(X, x)$. As such, 
     $
       eta times_X tilde(X)_x &= lim_((U,ol(u)) -> (X,x) \ #[connected]) eta times_X U = lim_((U,ol(u)) -> (X,x) \ #[connected]) Spec(K(U)) \
       &= Spec(dircolim_((U,ol(u)) -> (X,x) \ #[connected])K(U))
@@ -141,7 +141,7 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
       $
     ]
     #proof[
-      Taking stalks at $Spec(L^sep) = Spec(K^sep)$, both sides result in the $Gal_L$-module $(K^sep)^times$. We are thereby done by @struct-of-spec-k-et. 
+      Taking stalks at $Spec(L^sep) = Spec(K^sep)$, we obtain the $Gal_L$-module $(K^sep)^times$ on both sides. We are thereby done by @struct-of-spec-k-et. 
     ]
 
     Since $L\/K(X)$ is algebraic separable, 
@@ -191,7 +191,7 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
   $
     0 -> GG_m -> nu_* GG_(m,tilde(X)) -> cal(R) -> 0
   $
-  Since $nu$ induces an isomorphism $nu^(-1) (V) -> V$, $GG_m -> nu_* GG_(m,tilde(X))$ is an isomorphism on all sections on $U in Et_X$ whose image lies in $V$. Thus, passing to the stalks, $GG_m -> nu_* GG_(m,tilde(X))$ is an isomorphism on all geometric points above $V$. In other words, $cal(R)$ has zero stalks on all geometric points above $V$, so its pullback to $V$ is zero. Take $Z = X - V$, a finite set of closed points, and the closed immersion $i: Z -> X$. Then by @pushforward-by-closed-immersion (2), there exists $cal(R)_0 in cAb(Z_et)$ s.t: 
+  Since $nu$ induces an isomorphism $nu^(-1) (V) -> V$, $GG_m -> nu_* GG_(m,tilde(X))$ is an isomorphism on all sections on $U in Et_X$ whose image lies in $V$. Thus, passing to the stalks, we see that $GG_m -> nu_* GG_(m,tilde(X))$ is an isomorphism on all geometric points above $V$. In other words, $cal(R)$ has zero stalks on all geometric points above $V$, so its pullback to $V$ is zero. Take $Z = X - V$, a finite set of closed points, and the closed immersion $i: Z -> X$. Then by @pushforward-by-closed-immersion (2), there exists $cal(R)_0 in cAb(Z_et)$ s.t.: 
   $
     cal(R) cong i_* cal(R)_0
   $
@@ -209,7 +209,7 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
 ]
 
 #lemma(name: <mu-n-is-zn>)[
-  Let $X$ be a scheme over a strict henselian local ring $(A, frak(m), k)$, and $n>=1$ be a natural number s.t. $n in k^times$. Then for any choice of a primitive $n$-th root of unity $zeta in k$, there is an isomorphism: 
+  Let $X$ be a scheme over a strictly henselian local ring $(A, frak(m), k)$, and $n>=1$ be a natural number s.t. $n in k^times$. Then for any choice of a primitive $n$-th root of unity $zeta in k$, there is an isomorphism: 
   $
     mu_n cong ul(ZZ\/n) in cAb(X_et)
   $
@@ -284,7 +284,7 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
   $
     0 -> mu_n -> GG_m ->^((-)^n) GG_m -> 0
   $
-  inducing a long exact sequence. In low degrees, using $H^1_et (X, GG_m) = Pic(X)$, this is: 
+  inducing a long exact sequence. In low degrees, using $H^1_et (X, GG_m) = Pic(X)$, we obtain: 
   $
     0 &-> H^0_et (X, mu_n) -> cal(O)_X (X)^times ->^((-)^n) cal(O)_X (X)^times \
     &-> H^1_et (X, mu_n) -> Pic(X) ->^((-)^(otimes n)) Pic(X) \
@@ -331,9 +331,9 @@ We start with the cohomology of $GG_m$, and the vanishing of cohomology of $ZZ\/
 Next, we explicitly compute the cohomology for a projective smooth curve. 
 
 #theorem(name: <cohom-of-proj-curve>)[
-  If $X$ is a projective curve over an algebraically closed field $k$ and $"char"(k) divides.not n$ (which includes the case $"char"(k) = 0$), then: #h(1fr)
+  If $X$ is a smooth projective curve over an algebraically closed field $k$, then: #h(1fr)
 
-  + There are canonical isomorphisms: #h(1fr)
+  + Let $n in k^times$ be a natural number.  Then there are canonical isomorphisms: #h(1fr)
     $
       H^q_et (X, mu_n) cong cases(
         mu_n (k) & \, q = 0,
@@ -342,7 +342,7 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
         0 & \, q >= 3
       )
     $
-    and whenever $X$ is smooth, non-canonical isomorphisms: 
+    and non-canonical isomorphisms: 
     $
       H^q_et (X, ZZ\/n) cong cases(
         ZZ\/n & \, q = 0,
@@ -360,7 +360,7 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
         0 &\, q >= 2
       )
     $
-    for an invariant $0 <= gamma(X) <= g(X)$, called the *Hasse-Witt invariant* associated with the curve $X$. Here, $g(X)$ is the genus of curve $X$. 
+    for an invariant $0 <= gamma(X) <= g(X)$, called the *Hasse-Witt invariant* associated with the curve $X$. Here, $g(X)$ is the genus of the curve $X$. 
 
   + If $p = "char"(k) > 0$, then $H^q_et (X, ZZ\/p^a) = 0$ for all $q >= 2$. 
 ]
@@ -383,7 +383,7 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
   $
     H^2_et (X, mu_n) = coker(Pic(X) ->^((-)^(otimes n)) Pic(X)) = Pic(X)\/n Pic(X)
   $
-  Next, we explicitly compute these cohomology groups in the case that $X$ is a smooth curve over $k$. From the theory of abelian varieties: 
+  Finally, $H^q_et (X, mu_n) = 0$ for $q >= 3$ by @cohom-of-general-curve. Next, we explicitly compute these cohomology groups from the theory of abelian varieties: 
   #fact[
     If $X$ is a smooth projective curve over an algebraically closed field $k$, there exists an exact sequence: 
     $
@@ -395,10 +395,11 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
   $
     H^1_et (X, mu_n) = Pic(X)[n] cong Pic^0 (X)[n] cong (ZZ\/n)^(oplus 2g(X))
   $
+  non-canonically, and:
   $
-    H^2_et (X, mu_n) = Pic(X)\/n Pic(X) cong ZZ\/n
+    H^2_et (X, mu_n) = Pic(X)\/n Pic(X) -->_tilde^deg ZZ\/n
   $
-  and we are done. 
+  canonically. To obtain the non-canonical isomorphisms for the cohomology of $ul(ZZ\/n)$ instead of $mu_n$, we take a non-canonical isomorphism $ul(ZZ\/n) cong mu_n$ on $X$ by @mu-n-is-zn, and we are done. 
 
   (2) From the Artin-Schreier sequence:
   $
@@ -451,7 +452,7 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
         $
           w = phi (sum_i c_i u_i) = sum_i c_i^(p^m) phi(u_i)
         $
-        is spanned by ${phi(u_i)}$. 
+        lies in the span of ${phi(u_i)}$. 
 
       - If $sum_i c_i phi(u_i) = 0$, then: 
         $
@@ -467,13 +468,13 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
     $
       dim_k (V_#[ss]) + dim_k (V_#[nil]) = dim_k (V)
     $
-    Furthermore, if $v in V_#[ss] ∩ V_#[nil]$, then $v in im(F^N)$ and so $v = F^N x$ for some $x$. Since $v in ker(F^N)$, $F^(2N) x = F^N v = 0$. Thus $x in ker(F^(2N)) = ker(F^N)$ (since ${ker(F^m)}$ stabilizes after stage $N$) and so $v = F^N x = 0$. Therefore, $V_#[ss] ∩ V_#[nil] = 0$. Combined with the equation on dimensions above, we see that: 
+    Furthermore, if $v in V_#[ss] ∩ V_#[nil]$, then $v in im(F^N)$ and so $v = F^N x$ for some $x$. Since $v in ker(F^N)$, $F^(2N) x = F^N v = 0$. Thus $x in ker(F^(2N)) = ker(F^N)$ (since ${ker(F^m)}$ stabilizes after stage $N$) and so $v = F^N x = 0$. Therefore, $V_#[ss] ∩ V_#[nil] = 0$. Combining this with the equation on dimensions above, we see that: 
     $
       V = V_#[ss] oplus V_#[nil]
     $
     On $V_#[nil]$ we already have $F^N = 0$. On $V_#[ss]$, $F$ is surjective by definition, so we have a $p$-linear isomorphism $V_#[ss]\/ker(F|_(V_#[ss])) -> V_#[ss]$. By our claim this gives $dim_k (ker(F|_(V_#[ss]))) = 0$, so $F$ is injective on $V_#[ss]$ too. Since all fixed points of $F$ are obviously in $V_#[ss]$, it remains to show that $V_#[ss]$ is spanned by the fixed points of $F$. 
 
-    For this, we replace $V$ with $V_#[ss]$ and $F$ with $F|_(V_#[ss])$, and assume that $F$ is bijective. Let $n = dim(V_#[ss])$. Pick an arbitrary basis $e_1, dots.c, e_n in V$, and suppose $F e_j = sum_(i=1)^n m_(i,j) e_i$, and form the matrix $M = mat(m_(i,j))_(i,j) in GL_n (k)$. Then: 
+    For this, we replace $V$ with $V_#[ss]$ and $F$ with $F|_(V_#[ss])$, and assume that $F$ is bijective. Let $n = dim(V_#[ss])$. Pick an arbitrary basis $e_1, dots.c, e_n in V$, and suppose $F e_j = sum_(i=1)^n m_(i,j) e_i$, and form the matrix $M = display(mat(m_(i,j))_(i,j)) in GL_n (k)$. Then: 
     $
       F(sum_i x_i e_i) = sum_(i,j) m_(i,j) x_j^p e_i
     $
@@ -481,16 +482,38 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
     $
       x_i = sum_(j=1)^n m_(i,j) x_j^p, forall 1<=i<=n
     $
-    They correspond bijectively to the closed points of $Spec(A)$, where: 
+    Its solutions correspond bijectively to the closed points of $Spec(A)$, where: 
     $
       A = k[X_1, dots.c, X_n]/(({X_i - sum_(j=1)^n m_(i,j) X_j^p, forall 1<=i<=n}))
     $
-    // Reviewer: Power reduction gives spanning. For independence, check that the defining relations have pairwise coprime leading monomials in a graded monomial order.
-    Since $M$ is an invertible matrix, these equations are equivalent to writing each $X_i^p$ as a linear combination of the $X_i$'s. Thus, $A$ is a $p^n$-dimensional finite $k$-algebra. Thus, every element of $A$ has a unique representative by a polynomial in $X_1, dots.c, X_n$ with degree $<p$ in every variable. Hence $A$ is a $p^n$-dimensional finite $k$-algebra. Now: 
+    Since $M$ is an invertible matrix, these equations are equivalent to writing each $X_i^p$ as a linear combination of the $X_i$'s. That is: 
+    $
+      ({X_i - sum_(j=1)^n m_(i,j) X_j^p, forall 1<=i<=n}) = ({X_i^p - sum_(j=1)^n r_(i,j) X_j, forall 1<=i<=n})
+    $
+    for some matrix $R = display(mat(r_(i,j))_(i,j)) in GL_n (k)$. Thus every element of $A$ has a representative by a polynomial in $X_1, dots.c, X_n$ with degree $<p$ in every variable.
+
+    - Such a representative is unique. Indeed, put $f_i = X_i^p - sum_(j=1)^n r_(i,j) X_j$, and suppose for contradiction that a nonzero polynomial $g$ with degree $< p$ in every variable lies in $(f_1, dots.c, f_n)$. Write:
+      $
+        g = sum_(i=1)^n g_i f_i
+      $
+      choosing $(g_1, dots.c, g_n)$ s.t. $(D, m)$ is lexicographically minimal, where $D = max_(g_i != 0) (deg(g_i) + p)$ (for total degree) and $m$ is the largest index with $deg(g_m) = D - p$.
+
+      Let $h_i$ be the degree-$(D-p)$ homogeneous part of $g_i$, so $h_m != 0$ and $h_i = 0$ for $i > m$. Since $p >= 2$, the degree-$p$ part of $f_i$ is $X_i^p$, so the degree-$D$ homogeneous part of $g$ equals $sum_(i=1)^m h_i X_i^p$. No monomial of $g$ is divisible by any $X_i^p$, forcing both sides to vanish, and hence:
+      $
+        h_m X_m^p = - sum_(i=1)^(m-1) h_i X_i^p
+      $
+      Thus every monomial of $h_m X_m^p$ is divisible by $X_i^p$ for some $i < m$ (in particular $m >= 2$). Since $X_m^p$ is coprime to $X_i^p$ for $i < m$, every monomial of $h_m$ is divisible by some $X_i^p$ ($i < m$), so we may write $h_m = sum_(i=1)^(m-1) q_i X_i^p$ with each $q_i$ homogeneous of degree $D - 2p$ (or $0$). Replacing:
+      $
+        g_m &|-> g_m - sum_(i=1)^(m-1) q_i f_i \
+        g_i &|-> g_i + q_i f_m, forall 1 <= i < m
+      $
+      preserves $g = sum_(i=1)^n g_i f_i$ and keeps $deg(g_i) <= D - p$ for $i < m$ (and $< D - p$ for $i > m$), while canceling the degree-$(D-p)$ part $h_m$ of $g_m$. This strictly lowers $(D, m)$, a contradiction.
+    
+    Thus $A$ is a $p^n$-dimensional finite $k$-algebra. Now: 
     $
       Omega_(A\/k) = (oplus.big_(i=1)^n A d X_i)/(({d(X_i - sum_(j=1)^n m_(i,j) X_j^p), forall 1<=i<=n}))
     $
-    However, $d(X_i - sum_(j=1)^n m_(i,j) X_j^p) = d X_i$ by characteristic $p$, so the submodule on the denominator is really just $(d X_1, dots.c, d X_n)$, i.e. the whole $oplus.big_(i=1)^n A d X_i$. In other words, $Omega_(A\/k) = 0$, so $A$ is an etale $k$-algebra. Since $k$ is algebraically closed, $A$ is a direct product of copies of $k$, which must be $p^n$ copies since $dim_k (A) = p^n$. Thus, $Spec(A)$ has $p^n$ closed points, or $F$ has $p^n$ fixed points. 
+    However, $d(X_i - sum_(j=1)^n m_(i,j) X_j^p) = d X_i$ by characteristic $p$, so the submodule in the denominator is really just $(d X_1, dots.c, d X_n)$, i.e. the whole $oplus.big_(i=1)^n A d X_i$. In other words, $Omega_(A\/k) = 0$, so $A$ is an etale $k$-algebra. Since $k$ is algebraically closed, $A$ is a direct product of copies of $k$, which must be $p^n$ copies since $dim_k (A) = p^n$. Thus, $Spec(A)$ has $p^n$ closed points, or $F$ has $p^n$ fixed points. 
 
     Let $V^F$ denote the fixed points of $F$. Since $F$ is $FF_p$-linear, $V^F$ is an $FF_p$-vector space of cardinality $p^n$, hence dimension $n$. Now pick $v_1, dots.c, v_n in V^F$ to be an $FF_p$-basis of $V^F$. We claim that these vectors are indeed $k$-linearly independent. If not, pick a smallest $1<=m<=n$ s.t. $v_1, dots.c, v_m$ admit a nontrivial linear relation over $k$. The coefficient of $v_m$ must be nonzero, since otherwise we have a nontrivial linear relation of $v_1, dots.c, v_(m-1)$. Normalize this coefficient to $1$, and we obtain a linear relation: 
     $
@@ -520,14 +543,14 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
     $
       wp(sum_(i=1)^gamma x_i v_i) = sum_(i=1)^gamma (x_i^p - x_i) v_i
     $
-    Since $k$ is algebraically closed, every equation of the shape $X^p - X - c, c in k$ has a root in $k$. Thus, $wp$ is surjective on $V_#[ss]$. The kernel consists of those coefficients $x_i$ s.t. $x_i^p - x_i = 0$, i.e. $x_i in FF_p$. In other words, $ker(wp)$ is a $gamma$-dimensional $FF_p$-vector space. 
+    Since $k$ is algebraically closed, every polynomial of the shape $X^p - X - c, c in k$ has a root in $k$. Thus, $wp$ is surjective on $V_#[ss]$. The kernel consists of those vectors $sum_(i=1)^gamma x_i v_i$ with coefficients $x_i$ s.t. $x_i^p - x_i = 0$, i.e. $x_i in FF_p$. In other words, $ker(wp)$ is a $gamma$-dimensional $FF_p$-vector space. 
 
   As such, 
   $
     H^1_et (X, ZZ\/p) = ker(wp\: V -> V) cong (ZZ\/p)^(oplus gamma(X)) \
     H^2_et (X, ZZ\/p) = coker(wp\: V -> V) = 0
   $
-  Combined with vanishing in degrees $>=3$, we are done. 
+  Combining this with vanishing in degrees $>=3$, we are done. 
 
   (3) This follows from the exact sequence $0 -> ZZ\/n -> ZZ\/m n -> ZZ\/m -> 0$ and the vanishing $H^q_et (X, ZZ\/p) = 0$ for $q >= 2$. 
 ]
@@ -558,7 +581,7 @@ Next, we prove vanishing for an affine smooth curve:
   $
     oplus.big_(z in ol(X)-X) ZZ -> Pic(ol(X)) -> Pic(X) -> 0
   $
-  By picking a point $z in ol(X)-X$, a divisor $D$ in $Pic(ol(X))$ may be shifted by $-deg(D)z$ to have degree $0$, while keeping its image in $Pic(X)$ unchanged. In other words, we have a surjection $Pic^0 (ol(X)) -> Pic(X)$. 
+  By picking a point $z in ol(X)-X$, we may shift a divisor $D$ in $Pic(ol(X))$ by $-deg(D)z$ to have degree $0$, while keeping its image in $Pic(X)$ unchanged. In other words, we have a surjection $Pic^0 (ol(X)) -> Pic(X)$. 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJQaWMob2woWCkpXjAiXSxbMSwwLCJQaWMoWCkiXSxbMSwxLCJQaWMoWCkiXSxbMCwxLCJQaWMob2woWCkpXjAiXSxbMCwxLCIiLDAseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJlcGkifX19XSxbMywyLCIiLDAseyJzdHlsZSI6eyJoZWFkIjp7Im5hbWUiOiJlcGkifX19XSxbMCwzLCJ0aW1lcyBuIiwxXSxbMSwyLCJ0aW1lcyBuIiwxXV0=
   #context align(center, diagram({
     node((-1, -1), [$Pic^0 (ol(X))$])
@@ -590,7 +613,7 @@ With explicit computations involving constant sheaves done, we dedicate the rema
 
   - (Grothendieck vanishing) Let $X$ be a scheme of finite type of dimension $d$ over a separably closed field $k$. Then $H^q_et (X, cal(F)) = 0$ for $q > 2d$ for all torsion $cal(F) in cAb(X_et)$. 
 
-  This is demonstrated for a curve over an algebraically closed field with constant finite coefficients, that we just showed to have vanishing cohomology beyond degree $2$. 
+  This is demonstrated for a curve over an algebraically closed field, which we just showed to have vanishing cohomology with constant finite coefficients beyond degree $2$. 
 
   We also saw that affine smooth curves over such a field have vanishing cohomology with constant finite coefficients beyond degree $1$. This is an example of a stronger vanishing theorem for affine schemes: 
 

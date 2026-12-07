@@ -53,7 +53,7 @@ For proper base change (@proper-base-change):
 
   + $g$ is etale;
 
-  + (Proper base change) $f$ is proper, $Y,Y'$ are locally noetherian, $cal(K) in D_#[tor] (X_et, Lambda)$; 
+  + (Proper base change) $f$ is proper, $Y,Y'$ are locally noetherian, $cal(K) in D_#[tor] (X_et, Lambda)$. 
 ]
 #proof[
   (1) can be checked termwise, and (2) can be checked by picking a K-injective resolution. 

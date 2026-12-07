@@ -16,7 +16,7 @@ In this section, we introduce the notion of torsion sheaves and establish some p
 
   + $cal(F)$ is a torsion sheaf; 
 
-  + Given any $U in Et_X$, any section $s in cal(F)(U)$, there exists an etale cover $cal(U) = {U_i -> U}_i$ s.t. each $s|_(U_i)$ is a torsion element of $cal(F)(U_i)$; 
+  + Given any $U in Et_X$ and any section $s in cal(F)(U)$, there exists an etale cover $cal(U) = {U_i -> U}_i$ s.t. each $s|_(U_i)$ is a torsion element of $cal(F)(U_i)$; 
 
   + For any geometric point $ol(x)$ of $X$, $cal(F)_(ol(x))$ is a torsion abelian group. 
 ]
@@ -59,7 +59,7 @@ We also need a short discussion about the category of $n$-torsion sheaves for a 
 #definition(name: <defn-zn-module-sheaf>)[
   Given a natural number $n>=1$, an abelian presheaf/sheaf $cal(F)$ is called a *presheaf/sheaf of $ZZ\/n$-modules*, if it is $n$-torsion.
   
-  The category of presheaves/sheaves of $ZZ\/n$-modules on $X$, denoted $cPAb(X_et, ZZ\/n)$ and $cAb(X_et, ZZ\/n)$, is the full subcategory of $cPAb(X_et)$ and $cAb(X_et)$ consisting of presheaves/sheaves of $ZZ\/n$-modules.
+  The categories of presheaves and sheaves of $ZZ\/n$-modules on $X$, denoted $cPAb(X_et, ZZ\/n)$ and $cAb(X_et, ZZ\/n)$, are the full subcategories of $cPAb(X_et)$ and $cAb(X_et)$ consisting of presheaves and sheaves of $ZZ\/n$-modules, respectively.
 ]
 
 #properties(name: <etale-zn-sheaves-first-props>)[
@@ -74,7 +74,7 @@ We also need a short discussion about the category of $n$-torsion sheaves for a 
 #proof[
   (1) Any additive functor sends the morphism $times n$ to $times n$, hence preserves objects on which $times n$ is the zero morphism.
   
-  (2) All but enough injectives follow from the corresponding properties on $cAb(X_et)$. Now consider the $n$-torsion functor:
+  (2) All but the existence of enough injectives follow from the corresponding properties on $cAb(X_et)$. Now consider the $n$-torsion functor:
   $
     [n]: cAb(X_et) -> cAb(X_et, ZZ\/n), cal(F) |-> cal(F)[n]
   $
@@ -84,7 +84,7 @@ We also need a short discussion about the category of $n$-torsion sheaves for a 
   $
   since every morphism from the $n$-torsion sheaf $cal(G)$ has $n$-torsion image. In other words, $[n]$ has the forgetful functor $cAb(X_et, ZZ\/n) -> cAb(X_et)$ as its left adjoint. Since this left adjoint is exact, $[n]$ preserves injective objects.
   
-  Now for any $cal(G) in cAb(X_et, ZZ\/n)$, $cal(G) arrow.hook cal(I)$ embeds into an injective $cal(I) in cAb(X_et)$. Now $cal(G) arrow.hook cal(I)[n]$ embeds into the $n$-torsion part of $cal(I)$, with $cal(I)[n] in cAb(X_et, ZZ\/n)$ being an injective object.
+  Now for any $cal(G) in cAb(X_et, ZZ\/n)$, there is an embedding $cal(G) arrow.hook cal(I)$ into an injective $cal(I) in cAb(X_et)$. Now this gives an embedding $cal(G) arrow.hook cal(I)[n]$ into the $n$-torsion part of $cal(I)$, with $cal(I)[n] in cAb(X_et, ZZ\/n)$ being an injective object.
   
   (3) Pick an injective $cal(J) in cAb(X_et)$ with an embedding $cal(I) arrow.hook cal(J)$. Since $cal(I)$ is $n$-torsion, there is an embedding $cal(I) arrow.hook cal(J)[n]$ in $cAb(X_et, ZZ\/n)$. Since $cal(I)$ is injective in $cAb(X_et, ZZ\/n)$, $cal(I)$ is a direct summand of $cal(J)[n]$. It suffices to prove the acyclicity of $cal(J)[n]$.
   

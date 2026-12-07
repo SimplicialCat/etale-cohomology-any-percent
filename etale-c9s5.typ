@@ -29,7 +29,7 @@ In this section, we write down the six functor formalism, a set of axioms that e
       f^(-1) compose g^(-1) cong (g compose f)^(-1), R f^! compose R g^! cong R (g compose f)^!
     $
 
-  + $f^(-1)$ is monoidal, that is, there are canonical isomorphisms: 
+  + $f^(-1)$ is monoidal. That is, there are canonical isomorphisms: 
     $
       f^(-1) (cal(K)_1 Lotimes_Lambda cal(K)_2) cong f^(-1) cal(K)_1 Lotimes_Lambda f^(-1) cal(K)_2
     $
@@ -63,7 +63,7 @@ In this section, we write down the six functor formalism, a set of axioms that e
 
       The most precise formulation of this compatibility statement requires the language of $oo$-categories. For now, don't think too much about it. Just take this statement as a claim that "if you have two maps between two objects constructed purely formally, then they should agree". 
       
-      (Now of course there are two formal maps from $cal(K) Lotimes_Lambda cal(K)$ to itself, namely $id$ and symmetry. They are of course not equal. Thus the statement "if you have two maps between two objects constructed purely formally, then they should agree" should not be taken too literally, as there are formal automorphisms in the structures. However you should vaguely get what I mean.)
+      (Now of course there are two formal maps from $cal(K) Lotimes_Lambda cal(K)$ to itself, namely $id$ and symmetry. They are of course not equal. Thus the statement "if you have two maps between two objects constructed purely formally, then they should agree" should not be taken too literally, as there are formal automorphisms in the structures. However, you should vaguely get what I mean.)
     ]
 
   In addition, there are the following etale-geometric properties: 
@@ -129,7 +129,7 @@ In this section, we write down the six functor formalism, a set of axioms that e
   + Add more statements here as you wish. 
 ]
 #proof[
-  Everything here has been proved in previous sections. It is a healthy exercise for you to look them up and review their proofs! 
+  Everything here has been proved in previous sections. It is a healthy exercise for you to look up these results and review their proofs! 
 ]
 
 This marks the end of our journey in etale cohomology. Thank you very much for making it here, and see you in the second part of the book, dedicated to the application of etale cohomology, namely the Weil conjectures. 

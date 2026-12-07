@@ -1,6 +1,6 @@
 #import "void-import.typ": *
 
-In this final chapter, we establish Poincare duality. We continue our analogy between etale cohomology and singular cohomology. For a connected closed orientable $n$-manifold $X$, classical Poincare duality states that there exists a cup product pairing $smile$ and a trace isomorphism $Tr: H^n_c (X, QQ) ->^tilde QQ$, s.t. the following pairing is a perfect pairing: 
+In this final chapter, we establish Poincare duality. We continue our analogy between etale cohomology and singular cohomology. For a connected closed orientable $n$-manifold $X$, classical Poincare duality states that there exist a cup product pairing $smile$ and a trace isomorphism $Tr: H^n_c (X, QQ) ->^tilde QQ$, s.t. the following pairing is a perfect pairing: 
 $
   H^q_c (X, QQ) times H^(n-q) (X, QQ) ->^smile H^n_c (X, QQ) ->^Tr QQ
 $
@@ -33,7 +33,7 @@ for each complex $cal(K) in D(Y_et, ZZ\/n)$. We will then prove the etale analog
 $
   H^q_c (X, mu_n^(otimes d)) times H^(2d-q) (X, ul(ZZ\/n)) ->^smile H^(2d)_c (X, mu_n^(otimes d)) ->^Tr ZZ\/n
 $
-is a perfect pairing, whenever $X$ is smooth of relative dimension $d$ over an algebraically closed field $k$. 
+is a perfect pairing, whenever $X$ is quasi-compact separated and smooth of relative dimension $d$ over an algebraically closed field $k$ with $n in k^times$. 
 
 However, we will not only prove this statement. In fact, upon abstractly inspecting the desired statements, we will see evidence for a right adjoint $R f^!$ of $R f_!$ whenever $f$ is separated of finite type. We will then see that Poincare duality is implied by the following purity statement: 
 
@@ -42,7 +42,7 @@ However, we will not only prove this statement. In fact, upon abstractly inspect
     R f^! ul(ZZ\/n) = mu_n^(otimes d)[2d]
   $
 
-Not only is the functor $R f^!$ useful for Poincare duality, but its introduction allows us to put etale cohomology into a very elegant axiomatic framework, namely Grothendieck's _six functor formalism_. In later sections of this chapter, we will prove a very strong base change result called generic base change by bootstrapping a chain of reductions using Poincare duality, and then use it to devise necessary finiteness results needed to state the six functor formalism. 
+Not only is the functor $R f^!$ useful for Poincare duality, but its introduction allows us to put etale cohomology into a very elegant axiomatic framework, namely Grothendieck's _six functor formalism_. In later sections of this chapter, we will prove a very strong base change result called generic base change by bootstrapping a chain of reductions using Poincare duality, and then use it to derive necessary finiteness results needed to state the six functor formalism. 
 
 == Trace map of a smooth morphism
 
@@ -97,7 +97,7 @@ The axiomatic approach to the trace map in this section is inspired by the treat
       edge((1, 0), (1, 1), "=")
     }))
 
-  - *compatible with composition*, if for $f: X -> Y, g: Y -> Z$ in the family $cal(S)$, smooth of relative dimension $d,e$ respectively, the composition: 
+  - *compatible with composition*, if for $f: X -> Y, g: Y -> Z$ in the family $cal(S)$, smooth of relative dimensions $d,e$ respectively, the composition: 
     $
       R g_! R f_! mu_n^(otimes (d+e)) [2(d+e)] -->^P R g_! (R f_! mu_n^(otimes d)[2d] Lotimes_(ZZ\/n) mu_n^(otimes e)[2e]) -->^(S_(X\/Y)) R g_! mu_n^(otimes e)[2e] -->^(S_(Y\/Z)) ul(ZZ\/n)
     $
@@ -112,7 +112,7 @@ The axiomatic approach to the trace map in this section is inspired by the treat
     By naturality of the projection map, $diamond.small$ is associative. 
 ]
 
-We now axiomatically characterize the uniqueness of the trace map. 
+We now axiomatically characterize the trace map and prove its uniqueness. 
 
 #proposition(name: <pd-trace-uniqueness>)[
   Suppose that there exists a family of trace-like maps ${Tr_(X\/Y)}$ on the family of all separated smooth morphisms of pure relative dimension between noetherian $ZZ[n^(-1)]$-schemes s.t: 
@@ -321,7 +321,7 @@ Only the third construction is not known, so we construct it first.
       edge((1, 1), (2, 1), "->")
     }))
 
-    The left square commutes since $ol(g)'^* cal(O)(1) cong cal(O)(1)$. The middle two squares commute by naturality. Thus it remains to show that the right square commutes. Factoring out a naturality square for $ol(g)'^(-1) mu_n cong mu_n$, it reduces to the following lemma: 
+    The left square commutes since $ol(g)'^* cal(O)(1) cong cal(O)(1)$. The middle two squares commute by naturality. Thus it remains to show that the right square commutes. Factoring out a naturality square for $ol(g)'^(-1) mu_n cong mu_n$, we reduce this to the following lemma: 
 
     #lemma[
       Given a Cartesian diagram: 
@@ -352,7 +352,7 @@ Only the third construction is not known, so we construct it first.
       }))
     ]
     #proof[
-      Both paths are natural transformations $H^q (X, -) -> Gamma(Y', R^q f'_* g'^(-1) (-))$ compatible with connecting homomorphisms. Since $H^q (X, -)$ is effaceable for $q > 0$, dimension shifting shows that it suffices to prove equality for $q = 0$: embed $cal(F)$ in an injective $cal(I)$, put $cal(C) = cal(I)\/cal(F)$, and induct using the surjection $H^(q-1) (X, cal(C)) -> H^q (X, cal(F))$. Now everything in this diagram is a space of global sections. Pushing every sheaf to $Y$, it suffices to show the commutativity of: 
+      Both paths are natural transformations $H^q (X, -) -> Gamma(Y', R^q f'_* g'^(-1) (-))$ compatible with connecting homomorphisms. Since $H^q (X, -)$ is effaceable for $q > 0$, dimension shifting shows that it suffices to prove equality for $q = 0$: embed $cal(F)$ in an injective $cal(I)$, put $cal(C) = cal(I)\/cal(F)$, and induct using the surjection $H^(q-1) (X, cal(C)) -> H^q (X, cal(F))$. Now everything in this diagram is a space of global sections. Pushing every sheaf to $Y$, we see that it suffices to show the commutativity of: 
       // https://q.uiver.app/#r=typst&q=WzAsNSxbMCwwLCJmXyogY2FsKEYpIl0sWzEsMCwiZl8qIGNhbChGKSJdLFswLDIsImZfKiBnJ18qIGcnXigtMSkiXSxbMSwyLCJnXyogZidfKiBnJ14oLTEpIl0sWzEsMSwiZ18qIGdeKC0xKSBmXyogY2FsKEYpIl0sWzAsMSwiIiwwLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZG91YmxlIGJhcnJlZCJ9fX1dLFsyLDMsInRpbGRlIiwyXSxbMCwyLCIjW3VuaXRdIiwyXSxbMSw0LCIjW3VuaXRdIl0sWzQsMywiQkMiXV0=
       #align(center, diagram({
         node((0, 0), [$f_* cal(F)$])
@@ -375,7 +375,7 @@ Only the third construction is not known, so we construct it first.
   $
     Tr_(AA^1_Y\/Y)^square: R^2 p_(1,!) mu_n -> R^2 ol(p_1)_* mu_n ->^(alpha_Y^(-1)) ul(ZZ\/n)
   $
-  where the first map is induced from the extension by zero triangle (and an isomorphism as its complement is $Y ->^id Y$, whose pushforward has no $R^1$ or $R^2$). Since both the extension by zero triangle and $alpha_Y$ are compatible with base change, so is $Tr_(AA^1_Y\/Y)^square$. 
+  where the first map is induced from the extension by zero triangle (and an isomorphism as the complement of $AA^1_Y$ in $PP^1_Y$ is $Y ->^id Y$, whose pushforward has no $R^1$ or $R^2$). Since both the extension by zero triangle and $alpha_Y$ are compatible with base change, so is $Tr_(AA^1_Y\/Y)^square$. 
 
   By our computation in @cohom-with-proper-supp-of-Ad-and-Pd and proper base change, $R p_(1,!) mu_n$ is concentrated in degree 2. Thus, we have constructed an isomorphism: 
   $
@@ -473,7 +473,7 @@ We now start to glue these constructions by proving compatibility lemmas.
   For this some preparation is needed. 
 
   #lemma[
-    Let $f: X -> Y$ be a finite morphism between smooth projective curves over an algebraically closed field $k$, which is automatically flat of degree $r$. Then: 
+    Let $f: X -> Y$ be a finite morphism between smooth projective curves over an algebraically closed field $k$. Such $f$ is automatically flat of degree $r$. Then: 
 
     + $f_*: Div(X) -> Div(Y), sum_x n_x x |-> sum_x n_x f(x)$ preserves principal divisors, and induces a homomorphism: #h(1fr)
       $
@@ -527,7 +527,7 @@ We now start to glue these constructions by proving compatibility lemmas.
       $
       is a principal divisor. 
 
-    (2) Firstly, note that for every $cal(L) in Pic(X)$, $f_* cal(L)$ is locally free of rank $r$. Indeed, each $cal(O)_(Y,y) -> cal(O)_(X,x)$ is injective, so $f_* cal(L)$ is torsion-free. Since $f$ is finite, $f_* cal(L)$ is coherent. Now the stalks of $f_* cal(L)$ are finite torsion-free modules over local rings of $Y$, which are fields or DVRs. They are thus free. Thus $f_* cal(L)$ is locally free. Finally, the generic stalk of $f_* cal(L)$ is $K(X)$, which has dimension $r = [K(X):K(Y)]$ over $K(Y)$. Thus $f_* cal(L)$ is locally free of dimension $r$. 
+    (2) Firstly, note that for every $cal(L) in Pic(X)$, $f_* cal(L)$ is locally free of rank $r$. Indeed, each $cal(O)_(Y,y) -> cal(O)_(X,x)$ is injective, so $f_* cal(L)$ is torsion-free. Since $f$ is finite, $f_* cal(L)$ is coherent. Now the stalks of $f_* cal(L)$ are finite torsion-free modules over local rings of $Y$, which are fields or DVRs. They are thus free. Thus $f_* cal(L)$ is locally free. Finally, the generic stalk of $f_* cal(L)$ is $K(X)$, which has dimension $r = [K(X):K(Y)]$ over $K(Y)$. Thus $f_* cal(L)$ is locally free of rank $r$. 
     
     By @cite-hartshorne-ag[Exercise II.6.11(b)], we have the following fact:
 
@@ -582,7 +582,7 @@ We now start to glue these constructions by proving compatibility lemmas.
     $
       Nm_f: f_* cal(O)_X^times -> cal(O)_Y^times
     $
-    Note that $f_* cal(O)_X$ is a locally free sheaf of $cal(O)_Y$-modules. Thus, taking norms locally, there is a map: 
+    Note that $f_* cal(O)_X$ is a locally free sheaf of $cal(O)_Y$-modules. Thus, taking norms locally, we obtain a map: 
     $
       Nm_f: f_* cal(O)_X -> cal(O)_Y
     $
@@ -606,7 +606,7 @@ We now start to glue these constructions by proving compatibility lemmas.
       edge((1, 1), (1, 0), "->")
       edge((0, 1), (0, 0), "->")
     }))
-    This can be checked locally by replacing $U, V$ by their affine opens. Thus, we may assume that $U, V$ are affine. Then this reduces to showing that: Given a finite locally free $A$-algebra $B$ of rank $r$, any $A$-algebra $A'$ with $B' = B otimes_A A'$, 
+    This can be checked locally by replacing $U, V$ by their affine opens. Thus, we may assume that $U, V$ are affine. Then this reduces to showing that: Given a finite locally free $A$-algebra $B$ of rank $r$ and any $A$-algebra $A'$ with $B' = B otimes_A A'$, 
     // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJCJyJdLFswLDEsIkIiXSxbMSwxLCJBIl0sWzEsMCwiQSciXSxbMSwwXSxbMiwzXSxbMSwyLCJObSIsMl0sWzAsMywiTm0iXV0=
     #align(center, diagram({
       node((0, 0), [$B'$])
@@ -648,7 +648,7 @@ We now start to glue these constructions by proving compatibility lemmas.
     $
       chi_i: Nm_f (cal(L))|_(Y_i) -> cal(O)_(Y_i)
     $
-    We thus need to compare the trivialization on overlaps $Y_(i,j)$. Now by definition, 
+    We thus need to compare the trivializations on overlaps $Y_(i,j)$. Now by definition, 
     $
       phi_j = s_(i,j) compose phi_i: cal(L)_(X_(i,j)) -> cal(O)_(X_(i,j))
     $
@@ -690,7 +690,7 @@ We now start to glue these constructions by proving compatibility lemmas.
     edge((1, 1), (2, 1), [$tilde$], label-side: right, "->")
     edge((2, 1), (3, 1), [$deg$], label-side: right, "->")
   }))
-  Note that using the Kummer sequence, there exists a unique $Nm_(ol(f)): ol(f)_* mu_n -> mu_n$ fitting in the commutative diagram: 
+  Note that by the Kummer sequence, there exists a unique $Nm_(ol(f)): ol(f)_* mu_n -> mu_n$ fitting in the commutative diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsMTAsWzAsMCwiMCJdLFsxLDAsIm9sKGYpXyogbXVfKG4sb2woVSkpIl0sWzIsMCwib2woZilfKiBHR18obSxvbChVKSkiXSxbMywwLCJvbChmKV8qIEdHXyhtLG9sKFUpKSJdLFs0LDAsIjAiXSxbMCwxLCIwIl0sWzEsMSwibXVfKG4sWCkiXSxbMiwxLCJHR18obSxYKSJdLFszLDEsIkdHXyhtLFgpIl0sWzQsMSwiMCJdLFswLDFdLFsxLDJdLFsyLDMsIigtKV5uIl0sWzMsNF0sWzUsNl0sWzYsN10sWzcsOCwiKC0pXm4iLDJdLFs4LDldLFsxLDYsIk5tXyhvbChmKSkiLDJdLFsyLDcsIk5tXyhvbChmKSkiXSxbMyw4LCJObV8ob2woZikpIl1d
   #align(center, diagram({
     node((0, 0), [$0$])
@@ -760,18 +760,18 @@ We now start to glue these constructions by proving compatibility lemmas.
     a product over all factors.*/ 
 
     #lemma[
-      Let $f: X -> Y$ be a finite morphism between smooth projective curves over an algebraically closed field $k$, which is automatically flat of degree $r$. Then $Nm_f: f_* GG_(m,X) -> GG_(m,Y)$ has its stalks at $y in abs(Y)$ identified as: 
+      Let $f: X -> Y$ be a finite morphism between smooth projective curves over an algebraically closed field $k$. Such $f$ is automatically flat of degree $r$. Then $Nm_f: f_* GG_(m,X) -> GG_(m,Y)$ has its stalks at $y in abs(Y)$ identified as: 
       $
         oplus.big_(x in f^(-1)(y)) (cal(O)_(X,x)^#[sh])^times -> (cal(O)_(Y,y)^#[sh])^times, (a_x)_x |-> product_(x in f^(-1)(y)) Nm_(cal(O)_(X,x)^#[sh]\/cal(O)_(Y,y)^#[sh]) (a_x)
       $ 
-      where $cal(O)_(X,x)^#[sh]\/cal(O)_(Y,y)^#[sh]$ are extensions of DVRs. (Here, the closed points of $X$ and $Y$ are algebraically closed, hence automatically geometric points.)
+      where $cal(O)_(X,x)^#[sh]\/cal(O)_(Y,y)^#[sh]$ are extensions of DVRs. (Here, the closed points of $X$ and $Y$ have algebraically closed residue fields, hence are automatically geometric points.)
     ]
     #proof[
       Consider the norm map: 
       $
         Nm_f: f_* cal(O)_X -> cal(O)_Y
       $
-      of the locally free sheaf $f_* cal(O)_X$ over $cal(O)_Y$. Locally this construction is $Nm_(B\/A): B -> A$ for a locally free finite $A$-algebra $B$, and is preserved under arbitrary base change in $A$ and also limits in $A$. Thus, taking a limit over all affine etale neighborhoods of $y in Y$, the stalk of $Nm_f: f_* GG_(m,X) -> GG_(m,Y)$ at $y$ is: 
+      of the locally free sheaf $f_* cal(O)_X$ over $cal(O)_Y$. Locally this construction is $Nm_(B\/A): B -> A$ for a locally free finite $A$-algebra $B$, and is preserved under arbitrary base change in $A$ and also limits in $A$. Thus, taking a limit over all affine etale neighborhoods of $y in Y$, we see that the stalk of $Nm_f: f_* GG_(m,X) -> GG_(m,Y)$ at $y$ is: 
       $
         Nm: Gamma(X times_Y tilde(Y)_y, cal(O)_(X times_Y tilde(Y)_y))^times -> (cal(O)_(Y,y)^#[sh])^times
       $
@@ -793,7 +793,7 @@ We now start to glue these constructions by proving compatibility lemmas.
     $
       oplus.big_(u in f^(-1)(x)) mu_n cong oplus.big_(u in ol(f)^(-1)(x) \ u in U) mu_n -> oplus.big_(u in ol(f)^(-1)(x)) mu_n -> mu_n
     $
-    where the first map fills the missing entries by 1, and the second map is a stalk of $Nm_(ol(f))$. Thus as described above, this composition is: 
+    where the first map fills the missing entries with 1, and the second map is a stalk of $Nm_(ol(f))$. Thus as described above, this composition is: 
     $
       (a_u)_(u in f^(-1)(x)) &|-> (a'_u)_(u in ol(f)^(-1)(x)) #[where] a'_u = cases(a_u &\, u in abs(U), 1 &\, u in ol(U) - U) \
       &|-> product_(u in ol(f)^(-1)(x)) (a'_u)^(r_u) \
@@ -846,7 +846,7 @@ We now start to glue these constructions by proving compatibility lemmas.
     $
       Tr^square_(AA^d_Y\/Y) diamond.small Tr^compose_(j_(s_1,dots.c,s_d)) diamond.small Tr^compose_(U\/X) = Tr^square_(AA^d_Y\/Y) diamond.small Tr^compose_(j_(s'_1,dots.c,s'_d)) diamond.small Tr^compose_(U\/X)
     $
-    Taking a disjoint union of an open cover obtained this way, there exists a surjective etale $ell: U -> X$ s.t. the above relation holds. Now: 
+    Taking a disjoint union of an open cover obtained this way, we obtain a surjective etale $ell: U -> X$ s.t. the above relation holds. Now: 
     $
       Tr_(U\/X)^compose: R^(2d) f_! ell_! mu_n^(otimes d) -> R^(2d) f_! mu_n^(otimes d) 
     $
@@ -881,7 +881,7 @@ We now start to glue these constructions by proving compatibility lemmas.
       Tr^square_(AA^d_k\/k) diamond.small Tr^compose_(j_(s_1,dots.c,s_d)) = Tr^square_(AA^d_k\/k) diamond.small Tr^compose_(j_(s_1-c_1,dots.c,s_d-c_d))
     $
     Indeed, by subtracting on one section at a time, we may assume that we are only replacing $s_i$ with $s_i - c_i$ for a single $i$. By the permutation invariance in the previous bullet, we may assume that $i=d$, i.e. we are modifying the last bullet. */
-    Suppose that $s_i = s'_i$ for all $i!=i_0$, i.e. the two lists of sections differ only by one element. By permutation invariance as in (1), we may assume that $i_0 = d$, i.e. the two lists of sections differ only at the last element. 
+    Suppose that $s_i = s'_i$ for all $i!=i_0$, i.e. the two lists of sections differ in at most one element. By permutation invariance as in (1), we may assume that $i_0 = d$, i.e. the two lists of sections differ only at the last element. 
     
     Now let $pi_d: AA^d_k -> AA^(d-1)_k$ be the projection onto the first $(d-1)$ components, and so: 
     $
@@ -969,7 +969,7 @@ We now start to glue these constructions by proving compatibility lemmas.
     $
     so all $[s_i^((T+alpha))] = [s_i^((T))] = [s'_i]$. 
 
-  Then this chain of lists of sections $s_i^((t)) in frak(m)_x, 0 <= t <= T+d$ has the following property: 
+  Then this chain of lists of sections $s_i^((t)) in frak(m)_x, 0 <= t <= T+d$ has the following properties: 
   
   - For every $t$, $[s_1^((t))], dots.c, [s_d^((t))] in frak(m)_x\/frak(m)_x^2$ is a basis; 
 
@@ -1032,7 +1032,7 @@ As a corollary, a family of trace maps can now be defined on those separated smo
   $
     Tr^compose_ell diamond.small Tr^square_(AA^d_Y\/Y) = Tr^square_(AA^(d+e)_Z\/AA^e_Z) diamond.small Tr^compose_(ell_d)
   $
-  where $ell: Y -> AA^e_Z$ is etale, and $ell_d: AA^d_Y -> AA^(d+e)_Z$ is its base change along $AA^(d+e)_Z -> AA^e_Z$ the projection onto first $e$ coordinates. Suppose that we are done with the case $d=1$. By factoring: 
+  where $ell: Y -> AA^e_Z$ is etale, and $ell_d: AA^d_Y -> AA^(d+e)_Z$ is its base change along $AA^(d+e)_Z -> AA^e_Z$, the projection onto the first $e$ coordinates. Suppose that we are done with the case $d=1$. By factoring: 
   $
     Tr^square_(AA^d_Y\/Y) = Tr^square_(AA^1_Y\/Y) diamond.small dots.c diamond.small Tr^square_(AA^d_Y\/AA^(d-1)_Y)
   $
@@ -1040,7 +1040,7 @@ As a corollary, a family of trace maps can now be defined on those separated smo
   $
     Tr^compose_ell diamond.small Tr^square_(AA^1_Y\/Y) = Tr^square_(AA^(e+1)_Z\/AA^e_Z) diamond.small Tr^compose_(ell_1)
   $
-  After base changing to an algebraically closed geometric point $Spec(K) -> AA^e_Z$, $ell: Y -> Spec(K)$ becomes a finite disjoint union of $Spec(K)$'s. Then it suffices to prove: 
+  After base changing to an algebraically closed geometric point $Spec(K) -> AA^e_Z$, the source $Y$ of $ell: Y -> Spec(K)$ becomes a finite disjoint union of $Spec(K)$'s. Then it suffices to prove: 
   $
     Tr^compose_ell diamond.small Tr^square_(AA^1_Y\/Y) = Tr^square_(AA^1_K\/K) diamond.small Tr^compose_(ell_1)
   $
@@ -1074,7 +1074,7 @@ We are now ready to glue ${Tr^((1))_(X\/Y)}$ to finally obtain the trace map.
 #proof[
   Uniqueness follows from @pd-trace-uniqueness, so we prove existence only. 
 
-  Take any separated smooth morphism $f: X -> Y$ of relative dimension $d$ between noetherian $ZZ[n^(-1)]$-schemes. By the local structure of smooth maps, for every geometric point $ol(x)$ of $X$ there is an etale neighborhood $(U, ol(u)) -> (X, ol(x))$ (in fact, a Zariski neighborhood is possible) s.t. $U -> Y$ factors as $U ->^j AA^d_Y -> Y$ with $j$ etale. Thus, taking a finite subcover and a disjoint union over selected $U$'s, there exists a surjective etale map $q: X' -> X$ s.t. $f compose q: X' -> Y$ factors as $X' ->^j AA^d_Y -> Y$. Let $X'' = X' times_X X'$, let $q': X'' -> X$ be the induced map, and let $q_1, q_2: X'' -> X'$ be the two projections. 
+  Take any separated smooth morphism $f: X -> Y$ of relative dimension $d$ between noetherian $ZZ[n^(-1)]$-schemes. By the local structure of smooth maps, for every geometric point $ol(x)$ of $X$ there is an etale neighborhood $(U, ol(u)) -> (X, ol(x))$ (in fact, a Zariski neighborhood is possible) s.t. $U -> Y$ factors as $U ->^j AA^d_Y -> Y$ with $j$ etale. Thus, taking a finite subcover and a disjoint union over selected $U$'s, we obtain a surjective etale map $q: X' -> X$ s.t. $f compose q: X' -> Y$ factors as $X' ->^j AA^d_Y -> Y$. Let $X'' = X' times_X X'$, let $q': X'' -> X$ be the induced map, and let $q_1, q_2: X'' -> X'$ be the two projections. 
 
   Note that for any sheaf $cal(F)$ on $X$, there is a right exact sequence: 
   $
@@ -1193,7 +1193,7 @@ We are now ready to glue ${Tr^((1))_(X\/Y)}$ to finally obtain the trace map.
     $
       g compose f compose r compose tilde(q') = g compose q compose f' compose r' in cal(S)^((1))
     $
-    Hence, $r compose tilde(q'): tilde(X)' -> X$ is a suitable etale cover of $X$ for defining $Tr_(X\/Z)$. $Tr_(X\/Z)$ is the unique map in: 
+    Hence, $r compose tilde(q'): tilde(X)' -> X$ is a suitable etale cover of $X$ for defining $Tr_(X\/Z)$. $Tr_(X\/Z)$ is the unique trace-like map satisfying: 
     $
       Tr_(tilde(X)'\/Z)^((1)) = Tr_(X\/Z) diamond.small Tr^compose_(r compose tilde(q')) = Tr_(X\/Z) diamond.small Tr^compose_(q' compose r') = Tr_(X\/Z) diamond.small Tr^compose_(q') diamond.small Tr^compose_(r')
     $
@@ -1233,12 +1233,12 @@ We are now ready to glue ${Tr^((1))_(X\/Y)}$ to finally obtain the trace map.
 The trace map can now be extended to arbitrary torsion coefficient rings. 
 
 #definition(name: <defn-tate-twists>)[
-  Let $Lambda$ be an $n$-torsion coefficient ring. Then as etale sheaves on some $ZZ[n^(-1)]$-scheme, we define *Tate twists* of $Lambda$ to be: 
+  Let $Lambda$ be an $n$-torsion coefficient ring. Then we define *Tate twists* of $Lambda$, as etale sheaves on some $ZZ[n^(-1)]$-scheme, to be: 
   $
     ul(Lambda)(m) = cases(
       Lambda otimes_(ZZ\/n) mu_n^(otimes m) &\, m > 0, 
       Lambda &\, m = 0, 
-      Hom_(ZZ\/n) (mu_n^(otimes -m), Lambda) &\, m < 0
+      HHom_(ZZ\/n) (mu_n^(otimes -m), ul(Lambda)) &\, m < 0
     )
   $
   When the underlying scheme is over $ZZ[n^(-1),zeta_n]$ (i.e. admits a primitive $n$-th root of unity), this is a sheaf non-canonically isomorphic to $ul(Lambda)$ by an artificial choice of a primitive $n$-th root of unity. 
@@ -1273,7 +1273,7 @@ The trace map can now be extended to arbitrary torsion coefficient rings.
   $
     Tr_(X\/Y): R f_! ul(ZZ\/n)(d)[2d] -> ul(ZZ\/n)
   $
-  Thus, for any $n$-torsion coefficient ring and any complex $cal(K) in D(Y_et, Lambda)$, applying $- Lotimes_(ZZ\/n) cal(K)$ and the projection formula to the trace map above gives a canonical map: 
+  Thus, for any $n$-torsion coefficient ring $Lambda$ and any complex $cal(K) in D(Y_et, Lambda)$, applying $- Lotimes_(ZZ\/n) cal(K)$ and the projection formula to the trace map above gives a canonical map: 
   $
     Tr_(X\/Y): R f_! f^(-1) cal(K)(d)[2d] -> cal(K)
   $

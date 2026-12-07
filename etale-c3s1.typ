@@ -14,7 +14,7 @@ $
 $
 under which the finite covering spaces correspond to finite $pi_1^"top" (X)$-sets. 
 
-In the same way, for a suitable scheme $X$, we hope to define the etale fundamental group $pi_1^et (X)$ as the automorphism group of _something_. There need not be a universal finite etale covering space, so we need to get creative. It turns out that after choosing a geometric base point, the pointed Galois finite etale covering spaces of $X$ form a projective system. This allows us to define $pi_1^et (X)$ as the projective limit of their opposite automorphism groups, a profinite group. 
+In the same way, for a suitable scheme $X$, we hope to define the etale fundamental group $pi_1^et (X)$ as the automorphism group of _something_. There need not be a universal finite etale covering space, so we need to get creative. It turns out that after we choose a geometric base point, the pointed Galois finite etale covering spaces of $X$ form a projective system. This allows us to define $pi_1^et (X)$ as a profinite group, via the projective limit of the opposite automorphism groups of these covering spaces over $X$. 
 
 We would then hope to obtain a classification: 
 $
@@ -36,13 +36,13 @@ This example suggests that we should establish the theory of the etale fundament
 
 In this chapter, we assume that $X$ is a connected noetherian scheme, and all schemes appearing are assumed to be noetherian. The noetherian hypothesis is here because without it, connected components may behave pathologically. 
 
-The theory of etale fundamental groups can still be developed in a non-noetherian context. However we try to keep this material concise and self-contained, so we won't bother. 
+The theory of etale fundamental groups can still be developed in a non-noetherian context. However, we try to keep this material concise and self-contained, so we won't bother. 
 
 #notation(name: <terminology-etale-coverings>)[
   The French words for the #furi[recouvrement][cover] and the #furi[revêtement][covering] look very different, but unfortunately they look similar in English. Try to distinguish between these notions. In this document, we will use the following notation for disambiguation:
   - An _etale cover_ refers to a jointly surjective family of etale morphisms ${f_i: Z_i -> X}$
   - A _finite etale covering space_ refers to a finite etale morphism $f: Z -> X$.
-  However I am not perfect and may forget whether to use 'cover' and 'covering' every now and then. 'Finite etale covering spaces' is 4 words and I won't bother to write all 4 words in most cases. The rule of thumb is that whenever you see 'finite' or 'covering space', I am referring to the second concept. If you see 'etale cover', I am referring to the first. If you see 'etale covering' without the word 'finite' or 'space', you need to use the context to disambiguate, and you should probably contact me. 
+  However I am not perfect and may forget whether to use 'cover' or 'covering' every now and then. 'Finite etale covering spaces' is 4 words and I won't bother to write all 4 words in most cases. The rule of thumb is that whenever you see 'finite' or 'covering space', I am referring to the second concept. If you see 'etale cover', I am referring to the first. If you see 'etale covering' without the word 'finite' or 'space', you need to use the context to disambiguate, and you should probably contact me. 
 ]
 
 == Etale covering spaces
@@ -78,7 +78,7 @@ The theory of etale fundamental groups can still be developed in a non-noetheria
 
     - For a general scheme $X$, a geometric point $ol(x)$ above $x in X$ is also simply an inclusion $k(x) -> Omega$ of the residue field into a separably closed field. We also usually take $Omega = k(x)^sep$ or $ol(k(x))$ to be a separable/algebraic closure. 
 
-    It will turn out that the choice of $Omega$ is not of much importance, and simply picking $Omega = k(x)^sep$ or $ol(k(x))$ will capture all essential information. However, we will not make a precise meaning out of it until much later in the course. 
+    It will turn out that the choice of $Omega$ is not of much importance, and simply picking $Omega = k(x)^sep$ or $ol(k(x))$ will capture all essential information. However, we will not make this precise until much later in the course. 
   ]
 ]
 
@@ -88,7 +88,7 @@ The theory of etale fundamental groups can still be developed in a non-noetheria
     F_(ol(x)): FEt_X &-> cSet^"fin" \
     (p: Z -> X) &|-> p^(-1)(ol(x))
   $
-  sending an etale covering space to the fiber of the geometric point $ol(x)$, a finite set. 
+  sending an etale covering space to the fiber over the geometric point $ol(x)$, a finite set. 
   
   In other words, this is equivalent to the set of pairs $(z, psi)$, where $z in p^(-1)(x)$ is a usual point and $psi: k(z) -> Omega$ is an inclusion compatible with $k(x) -> Omega$. In particular, 
   $
@@ -128,7 +128,7 @@ The theory of etale fundamental groups can still be developed in a non-noetheria
         edge((0, -1), (0, 0), [$ol(z)$], label-side: center, "->")
         edge((0, -1), (2, 0), [$(ol(z), ol(z'))$], label-side: center, "->")
       }, crossing-fill: thm-box-curr-color()))
-      $Gamma_g$ is the base change of the diagonal $Delta_(Z'\/X): Z' -> Z' times_X Z'$ along $g times id_(Z'): Z times_X Z' -> Z' times_X Z'$, hence locally an open immersion since $Z' -> X$ is etale. Since $"pr"_Z compose Gamma_g = id_Z$, $Gamma_g$ is injective, hence it must be an open immersion. It is also a closed immersion since $Z' -> X$ is separated. 
+      $Gamma_g$ is the base change of the diagonal $Delta_(Z'\/X): Z' -> Z' times_X Z'$ along $g times id_(Z'): Z times_X Z' -> Z' times_X Z'$, hence locally an open immersion since $Z' -> X$ is etale. Since $"pr"_Z compose Gamma_g = id_Z$, $Gamma_g$ is injective. Thus $Gamma_g$ must be an open immersion. It is also a closed immersion since $Z' -> X$ is separated. 
       
       As such, $Gamma_g: Z -> Z times_X Z'$ must be the inclusion of $Z$ as a connected component of $Z times_X Z'$. There is only one connected component of $Z times_X Z'$ containing $(ol(z), ol(z'))$, so $Gamma_g$ is unique if it exists. Then $g = "pr"_(Z') compose Gamma_g$ is unique if it exists. 
     ]
@@ -147,7 +147,7 @@ The theory of etale fundamental groups can still be developed in a non-noetheria
     }, crossing-fill: thm-box-curr-color(), spacing: 2em))
     This is to be seen as the generalization of the existence of a composite field. 
     #proof[
-      Take a connected component of $Z times_X Z'$ containing the image of $(ol(z), ol(z')))$
+      Take a connected component of $Z times_X Z'$ containing the image of $(ol(z), ol(z'))$.
     ]
   
   + Fix a geometric point $ol(x)$ of $X$. For a morphism $g: Z -> Z'$ in $FEt_X$, if $F_(ol(x)) (g): F_(ol(x)) (Z) -> F_(ol(x)) (Z')$ is a bijection, then $g$ is an isomorphism. 

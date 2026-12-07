@@ -86,9 +86,9 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   
   + $cal(F) cong h_Y$ is represented by a finite etale covering $Y in Et_X$;
   
-  + $cal(F)$ is l.c.c; //There exists an etale cover ${U_i -> X}_i$ s.t. $cal(F)|_(U_i) cong h_(U_i times G_i) = ul(G_i)_(U_i)$ for some finite sets $G_i$.
+  + $cal(F)$ is l.c.c.; //There exists an etale cover ${U_i -> X}_i$ s.t. $cal(F)|_(U_i) cong h_(U_i times G_i) = ul(G_i)_(U_i)$ for some finite sets $G_i$.
   
-  + For each connected component $X_0$ of $X$, there exists a finite etale covering space $U_0 -> X_0$ and a finite set $G$ s.t. $cal(F)|_(U_0) cong ul(G)_(U_0)$.
+  + For each connected component $X_0$ of $X$, there exists a finite etale covering space $U_0 ->> X_0$ and a finite set $G$ s.t. $cal(F)|_(U_0) cong ul(G)_(U_0)$.
 ]
 #proof[
   By arguing on each connected component of $X$, we may assume that $X$ is connected. 
@@ -104,7 +104,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   $
   satisfying the cocycle condition. 
 
-  In other words, $union.sq.big_i (U_i times G_i)$ is a finite etale covering over $union.sq.big_i U_i -> X$, equipped with a transition isomorphism satisfying the cocycle condition. By fpqc descent of relatively affine schemes (@fpqc-descent-of-relatively-affine-schemes), it comes from base changing a scheme $X' -> X$ along $union.sq.big_i U_i -> X$, which is finite and etale by @fpqc-descent-of-properties (2)(6). 
+  In other words, $union.sq.big_i (U_i times G_i)$ is a finite etale covering over $union.sq.big_i U_i -> X$, equipped with a transition isomorphism satisfying the cocycle condition. By fpqc descent of relatively affine schemes (@fpqc-descent-of-relatively-affine-schemes), it comes from base changing a scheme $X' -> X$ along $union.sq.big_i U_i -> X$, where $X' -> X$ is finite and etale by @fpqc-descent-of-properties (2)(6). 
 
   Now that we have compatible isomorphisms $cal(F)|_(U_i) cong h_(X' times_X U_i)$, we have obtained an isomorphism: 
   $
@@ -123,7 +123,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   #set enum(numbering: "(a)")
   Let $Lambda$ be a noetherian ring. For an etale sheaf $cal(F)$ of $Lambda$-modules (resp. abelian groups) whose stalks are finite $Lambda$-modules (resp. finite abelian groups), TFAE:
   
-  + $cal(F)$ is locally constant, hence l.c.c;
+  + $cal(F)$ is locally constant, hence l.c.c.;
 
   + All specialization morphisms of $cal(F)$ are isomorphisms; 
   
@@ -180,7 +180,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   $
   However, $cal(F)|_U$ is a constant sheaf, and the specialization map in a constant sheaf is always an isomorphism. We are thereby done. 
 
-  (b)$==>$(a): For a geometric point $ol(x)$ of $X$, we need to find an etale neighborhood $(U, ol(u)) -> (X, ol(x))$ s.t. $cal(F)|_U cong ul(M)_U$ for a finite $Lambda$-module $M$. Put $M = cal(F)_(ol(x))$ which is known to be a finite $Lambda$-module. Since $Lambda$ is noetherian, we may choose a presentation: 
+  (b)$==>$(a): For a geometric point $ol(x)$ of $X$, we need to find an etale neighborhood $(U, ol(u)) -> (X, ol(x))$ s.t. $cal(F)|_U cong ul(M)_U$ for a finite $Lambda$-module $M$. Put $M = cal(F)_(ol(x))$, which is known to be a finite $Lambda$-module. Since $Lambda$ is noetherian, we may choose a presentation: 
   $
     Lambda^r ->^A Lambda^m -> M -> 0
   $
@@ -198,7 +198,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   $
     E = {v in U : exists#[geometric point $ol(v)$ above $v$ s.t. $phi_(ol(v)): M -> (cal(F)|_U)_(ol(v))$ is an isomorphism]}
   $
-  By @stalks-detects-properties (0), the property defining $E$ is independent from the choice of a geometric point above $v$. Furthermore, for $v, w in U$ s.t. $w$ generalizes $v$, pick a geometric point $ol(v)$ above $v$, and we may arbitrarily lift $w$ to a geometric point $ol(w)$ of $tilde(U)_(ol(v))$. 
+  By @stalks-detects-properties (0), the property defining $E$ is independent of the choice of a geometric point above $v$. Furthermore, for $v, w in U$ s.t. $w$ generalizes $v$, pick a geometric point $ol(v)$ above $v$, and we may arbitrarily lift $w$ to a geometric point $ol(w)$ of $tilde(U)_(ol(v))$. 
 
   Since the specialization maps of $cal(F)$ are isomorphisms, so are those of $cal(F)|_U$. We now have a commutative diagram by naturality of specialization: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJNIl0sWzAsMSwiTSJdLFsxLDAsIihjYWwoRil8X1UpXyhvbCh2KSkiXSxbMSwxLCIoY2FsKEYpfF9VKV8ob2wodykpIl0sWzIsMywic3AiXSxbMCwxLCIiLDAseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkb3VibGUgYmFycmVkIn19fV0sWzAsMiwicGhpXyhvbCh2KSkiXSxbMSwzLCJwaGlfKG9sKHcpKSIsMV1d
@@ -229,7 +229,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 ]
 
 #definition(name: <defn-constructible-sheaf>)[
-  An etale sheaf $cal(F)$ on $X$ of $Lambda$-modules (resp. abelian groups) is called a *constructible sheaf* if there exists a stratification $X = union.sq.big_i X_i$ by finitely many locally closed subschemes $X_i subset X$ s.t. each $cal(F)|_(X_i)$ is an l.c.c. sheaf of $Lambda$-modules (resp. abelian groups) for each $i$. 
+  An etale sheaf $cal(F)$ on $X$ of $Lambda$-modules (resp. abelian groups) is called a *constructible sheaf* if there exists a stratification $X = union.sq.big_i X_i$ by finitely many locally closed subschemes $X_i subset X$ s.t. each $cal(F)|_(X_i)$ is an l.c.c. sheaf of $Lambda$-modules (resp. abelian groups). 
 
   When we simply say a *constructible sheaf*, we refer to a constructible sheaf of abelian groups. 
 ]
@@ -243,7 +243,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   + TFAE: 
     + $cal(F)$ is constructible; 
     
-    + For any $Y subset X$ an irreducible closed subset with the reduced subscheme structure, there exists $emptyset != V subset Y$ open with $cal(F)|_V$ l.c.c; 
+    + For any $Y subset X$ an irreducible closed subset with the reduced subscheme structure, there exists $emptyset != V subset Y$ open with $cal(F)|_V$ l.c.c.; 
 
     + For any $Y subset X$ an irreducible closed subset with the reduced subscheme structure, there exists $emptyset != V subset Y$ open with $cal(F)|_V$ constructible. 
   
@@ -280,7 +280,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 
   (1)
   #proof[
-    Pick a stratification $X = union.sq.big_i X_i$ by locally closed subschemes s.t. $cal(F)|_(X_i)$ is l.c.c. Then $X' = union.sq.big X'_i$ where $X'_i = X_i times_X X'$ is a stratification of $X'$ by locally closed subschemes. As such, it suffices to show that each $cal(F)|_(X'_i)$ is l.c.c, i.e. to prove the statement for l.c.c. sheaves.
+    Pick a stratification $X = union.sq.big_i X_i$ by locally closed subschemes s.t. $cal(F)|_(X_i)$ is l.c.c. Then $X' = union.sq.big X'_i$, where $X'_i = X_i times_X X'$, is a stratification of $X'$ by locally closed subschemes. As such, it suffices to show that each $cal(F)|_(X'_i)$ is l.c.c., i.e. to prove the statement for l.c.c. sheaves.
     
     Working componentwise on $X$, we may assume that $X$ is connected. Suppose that for some etale cover $f: U -> X$, $f^(-1) cal(F) cong ul(G)_U$ for a finite $Lambda$-module $G$. Form the base change:
     // https://q.uiver.app/#r=typst&q=WzAsNCxbMSwxLCJYIl0sWzEsMCwiVSJdLFswLDEsIlgnIl0sWzAsMCwiVSciXSxbMiwwLCJnIiwyXSxbMSwwLCJmIl0sWzMsMSwiZyciXSxbMywyLCJmJyIsMl1d
@@ -308,7 +308,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   #proof[
     (a)$==>$(b): By (1), $cal(F)|_Z$ is constructible. In the locally closed stratification $Z = union.sq.big_i Z_i$, pick the stratum containing the generic point of $Z$, say $Z_1$. Then $Z_1$ is a nonempty open of $Z$ s.t. $cal(F)|_(Z_1)$ is l.c.c.
     
-    (b)$==>$(a): By noetherian induction, there exists a maximal open subset $U subset X$ s.t. $cal(F)|_U$ is constructible. If $U != X$, we may take an irreducible component $Z$ of the nonempty closed subset $X - U$. By hypothesis, there exists an open subset $V subset Z$ s.t. $cal(F)|_V$ is l.c.c. $V$ is a locally closed subset of $X$. Pick a finite stratification $U = union.sq.big_i U_i$ s.t. each $cal(F)|_(U_i)$ is l.c.c. After shrinking $V$ to avoid the other irreducible components of $X-U$, it is a nonempty open subset of $X-U$. Thus $U union V$ is an open subset of $X$ with a finite locally closed stratification $(union.sq.big_i U_i) union.sq V$, s.t. $cal(F)$ restricted to each stratum is l.c.c. Thus, $cal(F)|_(U union V)$ is constructible, a contradiction to the maximality of $U$. Thus $U = X$ and $cal(F)$ is constructible. 
+    (b)$==>$(a): By noetherian induction, there exists a maximal open subset $U subset X$ s.t. $cal(F)|_U$ is constructible. If $U != X$, we may take an irreducible component $Z$ of the nonempty closed subset $X - U$. By hypothesis, there exists an open subset $V subset Z$ s.t. $cal(F)|_V$ is l.c.c. $V$ is a locally closed subset of $X$. Pick a finite stratification $U = union.sq.big_i U_i$ s.t. each $cal(F)|_(U_i)$ is l.c.c. After we shrink $V$ to avoid the other irreducible components of $X-U$, it is a nonempty open subset of $X-U$. Thus $U union V$ is an open subset of $X$ with a finite locally closed stratification $(union.sq.big_i U_i) union.sq V$, s.t. $cal(F)$ restricted to each stratum is l.c.c. Thus, $cal(F)|_(U union V)$ is constructible, a contradiction to the maximality of $U$. Thus $U = X$ and $cal(F)$ is constructible. 
 
     (b)$==>$(c) is tautological. 
     
@@ -334,7 +334,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
     $
     by @etale-lower-shriek-first-props (4). Thus, it suffices to prove the following lemma:
     #lemma[
-      If $X$ is connected noetherian and $f: U -> X$ is a finite etale covering, then $f_! ul(Lambda)$ is an l.c.c sheaf of $Lambda$-modules.
+      If $X$ is connected noetherian and $f: U -> X$ is a finite etale covering, then $f_! ul(Lambda)$ is an l.c.c. sheaf of $Lambda$-modules.
     ]
     #proof[
       By @fet-trivializes-fet-locally, we may pick a connected $Z in FEt_X$ s.t. the finite etale covering $f_Z: U times_X Z -> Z$ is trivial. Now:
@@ -354,7 +354,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
     $
     We want to show $cal(S) = emptyset$. Otherwise, since $X$ is noetherian, there exists $Y in cal(S)$ minimal. By pulling back the chain of inclusions $0 = cal(F)_0 subset cal(F)_1 subset dots.c subset cal(F)$ along the closed immersion $Y -> X$ (where $Y$ is given the reduced induced subscheme structure) and using (1) and exactness of inverse images, we may assume that:
     
-    - $X$ is a reduced noetherian scheme, $0 = cal(F)_0 subset cal(F)_1 subset dots.c subset cal(F)$ does not stabilize on $X$ but does stabilize when pulled back to any proper closed subscheme of $X$.
+    - $X$ is a reduced noetherian scheme, and $0 = cal(F)_0 subset cal(F)_1 subset dots.c subset cal(F)$ does not stabilize on $X$ but does stabilize when pulled back to any proper closed subscheme of $X$.
     
     Suppose that $X$ is not irreducible. Since $X$ is noetherian, it has finitely many irreducible components $Z_1, dots.c, Z_m subset X$, which are proper closed subschemes of $X$ (equipped with reduced induced subscheme structure). Thus, each:
     $
@@ -362,7 +362,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
     $
     does stabilize, say after stage $N_i$. Take $N = max(N_1, dots.c, N_m)$. Now for all $n > N$, consider the inclusion $cal(F)_N arrow.hook cal(F)_n$. It is an isomorphism when pulled back along $union.sq.big_(i=1)^m Z_i -> X$ by our hypothesis. Thus $cal(F)_N -> cal(F)_n$ is an isomorphism by @surjective-pullback-conservative.
     
-    As such, we may assume that $X$ is irreducible, hence integral. By (2), there exists a nonempty open $V subset X$ s.t. $cal(F)|_V$ is l.c.c, hence an etale cover $U -> V$ s.t. $cal(F)|_U cong ul(G)_U$ for some finite $Lambda$-module $G$. Pulling back the chain of inclusions to $U$:
+    As such, we may assume that $X$ is irreducible, hence integral. By (2), there exists a nonempty open $V subset X$ s.t. $cal(F)|_V$ is l.c.c., hence an etale cover $U -> V$ s.t. $cal(F)|_U cong ul(G)_U$ for some finite $Lambda$-module $G$. Pulling back the chain of inclusions to $U$:
     $
       0 = cal(F)_0|_U subset cal(F)_1|_U subset dots.c subset ul(G)_U
     $
@@ -388,7 +388,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
       $
         dircolim_((U,ol(u)) -> (X,ol(eta)) #[etale] \ U #[connected]) cal(G)_m (U) -> H
       $
-      has LHS being a filtered colimit with injective transition morphisms. Thus each $cal(G)_m (U) -> dircolim_((U,ol(u)) -> (X,ol(eta)) #[etale] \ U #[connected]) cal(G)_m (U) -> H$ is injective.
+      has the LHS being a filtered colimit with injective transition morphisms. Thus each $cal(G)_m (U) -> dircolim_((U,ol(u)) -> (X,ol(eta)) #[etale] \ U #[connected]) cal(G)_m (U) -> H$ is injective.
       
       - Take $m = N$, and since $H$ is a finite $Lambda$-module, there exists a fixed connected etale open $U$ s.t. $cal(G)_N (U) = H$ (by finding a common etale neighborhood of representative sections of a finite set of generators of $(cal(G)_N)_(ol(eta)) = H$).
       
@@ -396,19 +396,19 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
         $
           H = cal(G)_N (U) arrow.hook cal(G)_m (U) arrow.hook cal(G)_m (V) arrow.hook (cal(G)_m)_(ol(eta)) = H
         $
-        whose composition is bijective. Thus every step in this chain is bijective, and in particular $cal(G)_N (U) -> cal(G)_m (V)$ is bijective. Taking $m = N$, $cal(G)_N (U) -> cal(G)_N (V)$ is also bijective. As such, for all such $V$, $cal(G)_N (V) -> cal(G)_m (V)$ is bijective.
+        whose composition is bijective. Thus every step in this chain is bijective, and in particular $cal(G)_N (U) -> cal(G)_m (V)$ is bijective. Taking $m = N$, we see that $cal(G)_N (U) -> cal(G)_N (V)$ is also bijective. As such, for all such $V$, $cal(G)_N (V) -> cal(G)_m (V)$ is bijective.
       
       As such, there exists a nonempty etale open $phi: U -> X$ s.t. for all $m >= N$, $cal(G)_N|_U -> cal(G)_m|_U$ is an isomorphism. Let $Z = X - phi(U)$, a closed subscheme of $X$ equipped with reduced induced subscheme structure. Now by the inductive hypothesis, upon enlarging $N$ if necessary, for all $m >= N$, $cal(G)_N|_U -> cal(G)_m|_U$ and $cal(G)_N|_Z -> cal(G)_m|_Z$ are both isomorphisms. Applying @surjective-pullback-conservative to $U union.sq Z -> X$, we see that the chain of inclusions stabilizes at stage $N$.
     ]
-    By the lemma, our chain $0 = cal(F)_0|_U subset cal(F)_1|_U subset dots.c subset ul(G)_U$ stabilizes at some stage $N$. Enlarging $N$ if necessary, by the inductive hypothesis, $0 = cal(F)_0|_Z subset cal(F)_1|_Z subset dots.c subset cal(F)|_Z$ stabilizes at stage $N$ for $Z = X - V$. Now applying @surjective-pullback-conservative to $U union.sq Z -> X$, we see that $0 = cal(F)_0 subset cal(F)_1 subset dots.c subset cal(F)$ stabilizes at stage $N$.
+    By the lemma, our chain $0 = cal(F)_0|_U subset cal(F)_1|_U subset dots.c subset ul(G)_U$ stabilizes at some stage $N$. Enlarging $N$ if necessary, we see by the inductive hypothesis that $0 = cal(F)_0|_Z subset cal(F)_1|_Z subset dots.c subset cal(F)|_Z$ stabilizes at stage $N$ for $Z = X - V$. Now applying @surjective-pullback-conservative to $U union.sq Z -> X$, we see that $0 = cal(F)_0 subset cal(F)_1 subset dots.c subset cal(F)$ stabilizes at stage $N$.
     
     (b)$==>$(c): Assume that $cal(F)$ is noetherian. Now consider the canonical map:
     $
       gamma: oplus.big_(f_alpha: U_alpha -> X "etale" \ U_alpha "affine") oplus.big_(s_alpha in cal(F)(U_alpha)) f_(alpha,!) underline(Lambda) -> cal(F)
     $
-    where the morphism $f_(alpha,!) underline(Lambda) -> cal(F)$ corresponding to $f_alpha, s_alpha$ is obtained by adjunction from $underline(Lambda) -> f_alpha^(-1) cal(F)$, sending $1 |-> s_alpha$. By unfolding definitions, this morphism contains $s_alpha$ in its image. Thus by construction, $im(gamma)$ contains every section in $cal(F)(U)$ for affine $U in Et_X$. Every $U in Et_X$ can be covered by affine objects of $Et_X$, so $gamma$ is surjective. 
+    where the morphism $f_(alpha,!) underline(Lambda) -> cal(F)$ corresponding to $f_alpha, s_alpha$ is obtained by adjunction from $underline(Lambda) -> f_alpha^(-1) cal(F)$, sending $1 |-> s_alpha$. By unfolding definitions, we see that this morphism contains $s_alpha$ in its image. Thus by construction, $im(gamma)$ contains every section in $cal(F)(U)$ for affine $U in Et_X$. Every $U in Et_X$ can be covered by affine objects of $Et_X$, so $gamma$ is surjective. 
     
-    Since $cal(F)$ is noetherian, the direct sum on LHS of $gamma$ over all $f_alpha, s_alpha$ can be replaced with a finite one and $gamma$ will still be surjective. We thus obtain a surjection:
+    Since $cal(F)$ is noetherian, the direct sum on the LHS of $gamma$ over all $f_alpha, s_alpha$ can be replaced with a finite one and $gamma$ will still be surjective. We thus obtain a surjection:
     $
       gamma_0: oplus.big_(i=1)^N f_(i,!) ul(Lambda) -> cal(F)
     $
@@ -453,7 +453,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 
   (5)
   #proof[
-    Use (4) that constructible = noetherian.
+    Use (4), which says that constructible = noetherian.
   ]
 
   (6)
@@ -512,7 +512,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   
   ($==>$) We may check for $Lambda$-modules only, since if $cal(F)$ is a constructible sheaf of abelian groups, it is a constructible sheaf of $ZZ\/n$-modules for some $n$. 
   
-  We want to invoke @constructible-sheaves-first-props (2). Let $Y' subset Y$ be an irreducible closed subscheme of $Y$ equipped with reduced induced subscheme structure, and we want to show that $(f_* cal(F))|_(Y')$ is l.c.c. on an open subset of $Y'$. Now $(f_* cal(F))|_(Y') = f'_* (cal(F)|_(X'))$ by (Finite) (@pbc-finite), which says that base change holds along finite morphisms, where we form the Cartesian square: 
+  We want to invoke @constructible-sheaves-first-props (2). Let $Y' subset Y$ be an irreducible closed subscheme of $Y$ equipped with reduced induced subscheme structure, and we want to show that $(f_* cal(F))|_(Y')$ is l.c.c. on an open subset of $Y'$. Now $(f_* cal(F))|_(Y') = f'_* (cal(F)|_(X'))$ by (Finite) (@pbc-finite), which says that base change holds for finite morphisms, where we form the Cartesian square: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwxLCJYIl0sWzEsMSwiWSJdLFsxLDAsIlknIl0sWzAsMCwiWCciXSxbMCwxLCJmIiwyXSxbMywyLCJmJyJdLFsyLDFdLFszLDBdXQ==
   #align(center, diagram({
     node((-1, 0), [$X$])
@@ -526,7 +526,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   }))
   Since $cal(F)|_(X')$ is constructible and $f'$ is finite, we may assume that $Y$ is integral with generic point $eta$, and check that $f_* cal(F)$ is l.c.c. on an open subset of $Y$. 
   
-  By generic flatness (see @generic-flatness) and using (Finite) (@pbc-finite) in the same way as above, we may assume that $f$ is finite flat, upon passing to an open subset of $Y$. By topological invariance, we may assume that $X$ is reduced by passing to its reduction. Now let $eta in Y$ be the generic point, and consider the generic fiber $X_eta -> eta = Spec(K(Y))$, which is finite with $X_eta$ reduced. This forces $X_eta = Spec(A)$, where $A = product_(i=1)^m L_i$, and also forces each $L_i\/K(Y)$ to be a finite field extension. Now for each $i$, $L_i\/K(Y)$ factors as $L_i\/L'_i\/K(Y)$, with $L_i\/L'_i$ purely inseparable and $L'_i\/K(Y)$ etale. Thus, taking $A' = product_(i=1)^m L'_i$, $f_eta: X_eta -> eta$ factors as: 
+  By generic flatness (see @generic-flatness) and using (Finite) (@pbc-finite) in the same way as above, we may assume that $f$ is finite flat, upon passing to an open subset of $Y$. By topological invariance, we may assume that $X$ is reduced by passing to its reduction. Now let $eta in Y$ be the generic point, and consider the generic fiber $X_eta -> eta = Spec(K(Y))$, which is finite with $X_eta$ reduced. This forces $X_eta = Spec(A)$, where $A = product_(i=1)^m L_i$, and also forces each $L_i\/K(Y)$ to be a finite field extension. Now for each $i$, $L_i\/K(Y)$ factors as $L_i\/L'_i\/K(Y)$, with $L_i\/L'_i$ purely inseparable and $L'_i\/K(Y)$ etale. Thus, with $A' = product_(i=1)^m L'_i$, $f_eta: X_eta -> eta$ factors as: 
   $
     underbrace(X_eta, Spec(A)) ->^(g_eta) underbrace(X'_eta, Spec(A')) ->^(h_eta) underbrace(eta, Spec(K(Y)))
   $
@@ -544,12 +544,12 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 
   As such, $f_* cal(F)$ is now constructible, hence l.c.c. when restricted to some nonempty open of $V$. We are thereby done.  
   
-  (2) The abelian group case follows from the $Lambda$-module case, by first resolving $cal(F) arrow.r.hook g_* ul(M)$ for a finite $ZZ\/n$-module $M$, and then noting that every finite $ZZ\/n$-module $M$ can be embedded into some $(ZZ\/n)^(oplus m)$. We first claim that: 
+  (2) The abelian group case follows from the $Lambda$-module case, by first obtaining an injection $cal(F) arrow.r.hook g_* ul(M)$ for a finite $ZZ\/n$-module $M$, and then noting that every finite $ZZ\/n$-module $M$ can be embedded into some $(ZZ\/n)^(oplus m)$. We first claim that: 
 
   - If for each geometric point $ol(x)$ of $X$, we can find a finite $Lambda$-module $G$, a finite morphism $g: Z -> X$ and a morphism $phi: cal(F) -> g_* ul(G)_Z$ s.t. $phi$ induces an injection on stalks $cal(F)_(ol(x)) -> (g_* ul(G)_Z)_(ol(x))$ at $x$, then we are done. 
 
   #proof_[Proof of claim][
-    Fix a finite stratification by locally closed subschemes $X = union.sq.big_i X_i$ s.t. each $cal(F)|_(X_i)$ is l.c.c, and for each stratum $X_i$ there are finitely many irreducible components, with finitely many generic points $eta_(i,j)$. Now for each $eta_(i,j)$, pick: 
+    Fix a finite stratification by locally closed subschemes $X = union.sq.big_i X_i$ s.t. each $cal(F)|_(X_i)$ is l.c.c., and for each stratum $X_i$ there are finitely many irreducible components, with finitely many generic points $eta_(i,j)$. Now for each $eta_(i,j)$, pick: 
     $
       phi_(i,j): cal(F) -> g_(i,j,*) ul(G_(i,j))_(Z_(i,j))
     $
@@ -560,7 +560,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
     and so $ker(phi)_(ol(eta_(i,j))) = 0$ for each $i,j$. Furthermore, $ker(phi) subset cal(F)$ and so $ker(phi)|_(X_i) subset cal(F)|_(X_i)$. 
 
     #lemma[
-      Let $X$ be a noetherian scheme, $cal(F) in cAb(X_et, Lambda)$ be an l.c.c sheaf of $Lambda$-modules, and $cal(G) subset cal(F)$ be a subsheaf s.t. $cal(G)_(ol(eta)) = 0$ for all $eta in X$ being the generic point of an irreducible component of $X$. Then $cal(G) = 0$. 
+      Let $X$ be a noetherian scheme, $cal(F) in cAb(X_et, Lambda)$ be an l.c.c. sheaf of $Lambda$-modules, and $cal(G) subset cal(F)$ be a subsheaf s.t. $cal(G)_(ol(eta)) = 0$ for all $eta in X$ being the generic point of an irreducible component of $X$. Then $cal(G) = 0$. 
     ]
     #proof[
       For any geometric point $ol(x)$ of $X$, pick $eta$ the generic point of some irreducible component of $X$ containing $x$, and $ol(eta)$ any geometric point above $eta$ generalizing $ol(x)$. We have a commutative diagram: 
@@ -575,7 +575,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
         edge((1, 1), (1, 0), "hook'->")
         edge((0, 1), (1, 1), [$sp$], label-side: right, "->")
       }))
-      Since $cal(F)$ is l.c.c, $sp: cal(F)_(ol(x)) -> cal(F)_(ol(eta))$ is an isomorphism. Thus $cal(G)_(ol(x)) -> cal(G)_(ol(eta))$ is injective. But $cal(G)_(ol(eta)) = 0$, so $cal(G)_(ol(x)) = 0$, and this concludes the proof that $cal(G) = 0$. 
+      Since $cal(F)$ is l.c.c., $sp: cal(F)_(ol(x)) -> cal(F)_(ol(eta))$ is an isomorphism. Thus $cal(G)_(ol(x)) -> cal(G)_(ol(eta))$ is injective. But $cal(G)_(ol(eta)) = 0$, so $cal(G)_(ol(x)) = 0$, and this concludes the proof that $cal(G) = 0$. 
       /*
       Let $X$ have irreducible components $X_1, dots.c, X_m$ equipped with reduced substructure. Each $cal(F)|_(X_i)$ is l.c.c. with vanishing stalks on the generic point. If we can prove that each $cal(G)|_(X_i) = 0$, we may conclude by @surjective-pullback-conservative applied to $union.sq.big_(i=1)^m X_i -> X$. 
 
@@ -589,7 +589,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
       $
       is just the identity. Thus, since $s_(ol(u)) in cal(G)_(ol(eta)) = 0$, $s = 0$. */
     ]
-    By the lemma, $ker(phi)|_(X_i) = 0$ for each $i$. Applying @surjective-pullback-conservative to $union.sq.big_i X_i -> X$ concludes that $ker(phi) = 0$ and $phi$ is injective. /*Finally, we embed each finite group $G_(i,j)$ into a finite direct sum $(ZZ\/n)^(oplus m_(i,j))$ for some uniform $n$, we replace $G_(i,j)$ with $ZZ\/n$, and we have found finitely many finite morphisms $g_k: Z_k -> X$ and an injection $cal(F) arrow.r.hook oplus.big_k g_(k,*) ul(ZZ\/n)$. Finally, we form the disjoint union $g: Z := union.sq.big_k Z_k -> X$, and so we have an injection $cal(F) -> g_* ul(ZZ\/n)$. */Finally, we take $M = oplus.big_(i,j) G_(i,j)$ and so we have found a finite $Lambda$-module $M$, and finitely many finite morphisms $g_k: Z_k -> X$, with an injection: 
+    By the lemma, $ker(phi)|_(X_i) = 0$ for each $i$. Applying @surjective-pullback-conservative to $union.sq.big_i X_i -> X$, we conclude that $ker(phi) = 0$ and $phi$ is injective. /*Finally, we embed each finite group $G_(i,j)$ into a finite direct sum $(ZZ\/n)^(oplus m_(i,j))$ for some uniform $n$, we replace $G_(i,j)$ with $ZZ\/n$, and we have found finitely many finite morphisms $g_k: Z_k -> X$ and an injection $cal(F) arrow.r.hook oplus.big_k g_(k,*) ul(ZZ\/n)$. Finally, we form the disjoint union $g: Z := union.sq.big_k Z_k -> X$, and so we have an injection $cal(F) -> g_* ul(ZZ\/n)$. */Finally, we take $M = oplus.big_(i,j) G_(i,j)$ and so we have found a finite $Lambda$-module $M$, and finitely many finite morphisms $g_k: Z_k -> X$, with an injection: 
     $
       cal(F) arrow.r.hook oplus.big_k g_(k,*) ul(M)
     $
@@ -615,7 +615,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
     $
     Since $cal(O)_(X,x)$ is a normal local domain, so is the strict henselization $cal(O)_(X,x)^#[sh]$ by @permanence-of-properties-under-henselization (3). Thus $eta times_X Spec(cal(O)_(X,x)^#[sh])$ is the spectrum of a localization of $cal(O)_(X,x)^#[sh]$ by checking locally, i.e. the spectrum of an integral domain, which is irreducible. Thus $Gamma(eta times_X tilde(X)_(ol(x)), ul(G)_(eta times_X tilde(X)_(ol(x)))) = G$, and so the canonical map $ul(G)_X -> eta_* ul(G)_eta$ is an isomorphism. 
   ]
-  As such, we have defined a morphism $phi: cal(F) -> f_* ul(G)_Y$, where $f: Y ->^nu Z arrow.r.hook X$ is integral. This is our desired morphism, since taking stalks at $ol(x)$, we get a commutative diagram by unfolding the adjunction: 
+  As such, we have defined a morphism $phi: cal(F) -> f_* ul(G)_Y$, where $f: Y ->^nu Z arrow.r.hook X$ is integral. This is almost our desired morphism, since taking stalks at $ol(x)$, we get a commutative diagram by unfolding the adjunction: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJjYWwoRilfKG9sKHgpKSJdLFsxLDAsIihjYWwoRil8X1kpXyhvbCh4KSkiXSxbMSwxLCIodWwoRylfWSlfKG9sKHkpKSJdLFswLDEsIihmXyp1bChHKSlfKG9sKHgpKSJdLFswLDNdLFszLDJdLFswLDFdLFsxLDJdXQ==
   #align(center, diagram({
     node((-1, -1), [$cal(F)_(ol(x))$])
@@ -676,7 +676,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 Finally, we note that the constructible sheaves define a thick subcategory of $cAb(X_et, Lambda)$, hence triangulated subcategories of $D^bullet (X_et, Lambda)$: 
 
 #construction(name: <constructible-derived-categories>)[
-  Let $X$ be a noetherian scheme and $Lambda$ be a noetherian ring. By @constructible-sheaves-first-props (5), the full subcategory $cAb_c (X_et, Lambda)$ of $cAb(X_et, Lambda)$ consisting of constructible sheaves of $Lambda$-modules, and the full subcategory $cAb_c (X_et)$ of $cAb(X_et)$ consisting of constructible sheaves of abelian groups, are thick subcategories. Thus, for $bullet in {#`blank`, -, +, b}$, we have: 
+  Let $X$ be a noetherian scheme and $Lambda$ be a noetherian ring. By @constructible-sheaves-first-props (5), the full subcategory $cAb_c (X_et, Lambda)$ of $cAb(X_et, Lambda)$ consisting of constructible sheaves of $Lambda$-modules, and the full subcategory $cAb_c (X_et)$ of $cAb(X_et)$ consisting of constructible sheaves of abelian groups are thick subcategories. Thus, for $bullet in {#`blank`, -, +, b}$, we have: 
 
   - $D^bullet_c (X_et, Lambda)$ is a triangulated subcategory of $D^bullet (X_et, Lambda)$; 
 

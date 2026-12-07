@@ -2,7 +2,7 @@
 
 == Derived category statements
 
-The notion of derived categories is an abstract mechanism, that makes the notion of derived functors more natural. Derived categories are, in some sense, the natural categories in which derived functors belong. 
+The notion of derived categories is an abstract mechanism that makes the notion of derived functors more natural. Derived categories are, in some sense, the natural categories in which derived functors belong. 
 
 In later sections and onwards, we will cover: 
 
@@ -239,7 +239,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
       $
 ]
 #proof[
-  (1) Among these functors, $R f_*, RHom_Lambda, RHHom_Lambda, R Gamma(U, -), R i^!$ can be defined as right derived functors using K-injective resolutions, as we have discussed. $j_!$ and $f^(-1)$ are exact and so can be applied termwise. The only functor requiring some explanation is $Lotimes_Lambda$. For this, we need to show that every possibly unbounded complex in $D(X_et, Lambda)$ can be replaced by a K-flat complex. This is done by forming the filtered colimit of compatible flat resolutions, starting with its bounded above truncations, see: #cite-stacks("06YS")[Lemma 21.17.11], which tells us that every complex in $D(X_et, Lambda)$ admits a termwise surjective quasi-isomorphism from a K-flat complex consisting of flat objects. 
+  (1) Among these functors, $R f_*, RHom_Lambda, RHHom_Lambda, R Gamma(U, -), R i^!$ can be defined as right derived functors using K-injective resolutions, as we have discussed. $j_!$ and $f^(-1)$ are exact and so can be applied termwise. The only functor requiring some explanation is $Lotimes_Lambda$. For this, we need to show that every possibly unbounded complex in $D(X_et, Lambda)$ can be replaced by a K-flat complex. This is done by forming the filtered colimit of compatible flat resolutions, starting with its bounded above truncations. (See #cite-stacks("06YS")[Lemma 21.17.11], which tells us that every complex in $D(X_et, Lambda)$ admits a termwise surjective quasi-isomorphism from a K-flat complex consisting of flat objects.) 
 
   (2) The adjunctions follow from their respective counterparts on abelian categories, namely: 
 
@@ -279,11 +279,11 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
 
   (5)
   #remark[
-    Recall for left exact functors: 
+    Recall that if we have left exact functors: 
     $
       cal(A) ->^F cal(B) ->^G cal(C)
     $
-    between abelian categories in which $cal(A)$ and $cal(B)$ have enough injectives, s.t. $F$ sends injectives in $cal(A)$ to $G$-acyclics in $cal(B)$. Then the Grothendieck-Leray spectral sequence gives a natural spectral sequence: 
+    between abelian categories in which $cal(A)$ and $cal(B)$ have enough injectives, s.t. $F$ sends injectives in $cal(A)$ to $G$-acyclics in $cal(B)$, then the Grothendieck-Leray spectral sequence gives a natural spectral sequence: 
     $
       E_2^(p,q) = R^p G (R^q F (X)) ==> R^(p+q) (G compose F) (X)
     $
@@ -342,7 +342,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
     $
       h^q (cal(M)) cong h^q (cal(I)^bullet) = (U |-> h^q (R Gamma(U, cal(I)^bullet)))^\# cong (U |-> h^q (R Gamma(U, cal(M))))^\#
     $
-    If each $R Gamma(U, cal(M)) = 0$ is exact, then each $(U |-> h^q (R Gamma(U, cal(M))))^\# = 0$ and so each $h^q (cal(M)) = 0$.Thus $cal(M)$ is exact. 
+    If each $R Gamma(U, cal(M)) = 0$ is exact, then each $(U |-> h^q (R Gamma(U, cal(M))))^\# = 0$ and so each $h^q (cal(M)) = 0$. Thus $cal(M)$ is exact. 
   ]
   Note that $R f_*, j_!, R i^!$ and $RHHom$ all commute with etale base change. By (5d), $R Gamma(U, RHHom_Lambda (cal(K), cal(L))) = RHom_Lambda (cal(K)|_U, cal(L)|_U)$. Thus, it suffices to prove the $RHom$ version of (3a)(3c). Now: 
   $
@@ -368,7 +368,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
     &= Hom_D (f_! cal(K) Lotimes_Lambda cal(L), cal(M))
   $
 
-  (6) For (6a) the extension by zero triangle: 
+  (6) For (6a), the extension by zero triangle: 
   $
     j_! j^(-1) cal(K) -> cal(K) -> i_* i^(-1) cal(K) ->^(+1)
   $
@@ -390,11 +390,11 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
 #remark[
   There is one more compatibility result that has to be established. There are two ways to define $R f_*$ and $R Gamma(U, -)$. We take $R f_*$ as an example: 
 
-  - As right derived functors to $f_*: cAb(X_et, Lambda) -> cAb(Y_et, Lambda)$; 
+  - As the right derived functor of $f_*: cAb(X_et, Lambda) -> cAb(Y_et, Lambda)$; 
 
-  - By first forgetting to sheaves of abelian groups, then right deriving $f_*: cAb(X_et) -> cAb(Y_et)$, and finally equipping with a $Lambda$-module structure by functoriality. 
+  - By first forgetting to sheaves of abelian groups, then right deriving $f_*: cAb(X_et) -> cAb(Y_et)$, and finally equipping the result with a $Lambda$-module structure by functoriality. 
 
-  Why do these two approaches commute? In other words, why do we have diagrams 
+  Why do these two approaches agree? In other words, why do we have diagrams 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJEKFhfZXQsIExhbWJkYSkiXSxbMCwxLCJEKFhfZXQpIl0sWzEsMCwiRChMYW1iZGEpIl0sWzEsMSwiRChaWikiXSxbMSwzLCJSIEdhbW1hXlpaIChVLCAtKSIsMl0sWzAsMiwiUiBHYW1tYV5MYW1iZGEgKFUsIC0pIl0sWzAsMSwiaW90YSIsMl0sWzIsMywiaW90YSJdXQ==
   #align(center, diagram({
     node((-1, -1), [$D(X_et, Lambda)$])
@@ -501,7 +501,7 @@ Next, we translate @sect-stalks, the theory of stalks.
       $
       is a quasi-isomorphism in $D(Lambda)$. 
 
-    + There exists a subset $E subset X$ intersecting every nonempty locally closed subset of $X$, and for each $x in E$ some geometric point $ol(x)$ of $X$ lying above $x$ s.t: 
+    + There exists a subset $E subset X$ intersecting every nonempty locally closed subset of $X$, and for each $x in E$ some geometric point $ol(x)$ of $X$ lying above $x$ s.t.: 
       $
         cal(K)_(ol(x)) -> cal(L)_(ol(x))
       $

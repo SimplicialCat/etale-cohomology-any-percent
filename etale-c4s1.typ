@@ -16,9 +16,9 @@ In algebraic topology, a cohomology theory is defined using sheaf cohomology. A 
 
 However, this does not provide a satisfactory cohomology theory for schemes. On a typical scheme, say an irreducible one, a constant sheaf is flasque, and all of its higher cohomologies vanish. 
 
-It turns out that, it is to blame that the Zariski topology is too coarse. The correct way to solve this problem is to generalize the notion of a sheaf, by replacing the category of open sets $Open_X$ in $Open_X^opp -> cAb$ with $Et_X$, the category of etale morphisms over $X$. Intuitively, every open immersion is etale, so etale neighborhoods are finer in the way that they capture more information about the scheme. 
+It turns out that the coarseness of the Zariski topology is to blame. The correct way to solve this problem is to generalize the notion of a sheaf, by replacing the category of open sets $Open_X$ in $Open_X^opp -> cAb$ with $Et_X$, the category of etale morphisms over $X$. Intuitively, every open immersion is etale, so etale neighborhoods are finer in the way that they capture more information about the scheme. 
 
-It is thus up to us to generalize what $Open_X$ and $Et_X$ have in common to establish an abstract notion of sites and sheaves, define the etale site and etale sheaves, and introduce the basic sheaf operations to etale sheaves. 
+It is thus up to us to generalize what $Open_X$ and $Et_X$ have in common to establish an abstract notion of sites and sheaves, define the etale site and etale sheaves, and introduce the basic sheaf operations on etale sheaves. 
 
 == Sites and the etale site
 
@@ -57,11 +57,11 @@ Before we start our exposition on the etale site, we will define the general not
       $
       In other words, every family of sections $(u_i)_(i in I) in product_(i in I) cal(F)(U_i)$ compatible on every $U_i times_X U_j$ glues to a unique section $u in cal(F)(X)$. 
 
-    A morphism between sheaves of sets/abelian groups is just a morphism between them as presheaves. The category of sheaves of sets/abelian groups on $cal(T)$ is denoted $cSh(cal(T))$ and $cAb(cal(T))$, respectively. 
+    A morphism between sheaves of sets/abelian groups is just a morphism between them as presheaves. The categories of sheaves of sets/abelian groups on $cal(T)$ are denoted $cSh(cal(T))$ and $cAb(cal(T))$, respectively. 
 ]
 
 #example[
-  The prototypical example of a site is the *topological site* $X_topp$. Let $Open_X$ be the category whose objects are open sets of $X$, and whose morphisms are inclusions of open sets. Then $X_topp = (Open_X, #[open covers])$ is a site. (The fiber product is just intersections of open sets. Open covers are stable under intersections and are transitive.)
+  The prototypical example of a site is the *topological site* $X_topp$. Let $Open_X$ be the category whose objects are open sets of $X$, and whose morphisms are inclusions of open sets. Then $X_topp = (Open_X, #[open covers])$ is a site. (The fiber product is just the intersection of open sets. Open covers are stable under intersections and are transitive.)
 
   In this case, a presheaf $cal(F)$ (of abelian groups) on $X$ is nothing but a functor $Open_X^opp -> cAb$, where $Open_X$ is the category whose objects are open sets of $X$ and morphisms are inclusions of open sets. The sheaf condition is that given $U subset X$ and an open cover ${U_i}$, we have an exact sequence:
   $
@@ -69,7 +69,7 @@ Before we start our exposition on the etale site, we will define the general not
   $
   where the morphisms are your familiar ones. 
 
-  A slight variant of $X_#[top]$ is to take $LIsom_X$ to be the category of local homeomorphisms $f: Y -> X$, and we say a family of morphisms ${h_i: Y_i -> X}$ is a covering if $X = union.big_i h_i (Y_i)$. Then fiber products exist in $LIsom_X$, and $Open_X$ embeds fully faithfully into $LIsom_X$. We denote this site by $X_LIsom$. 
+  A slight variant of $X_#[top]$ is to take $LIsom_X$ to be the category of local homeomorphisms $f: Y -> X$, and for any $(Y -> X) in LIsom_X$, we say a family of morphisms ${h_i: Y_i -> Y}$ in $LIsom_X$ is a covering of $Y$ if $Y = union.big_i h_i (Y_i)$. Then fiber products exist in $LIsom_X$, and $Open_X$ embeds fully faithfully into $LIsom_X$. We denote this site by $X_LIsom$. 
   
   A presheaf on $LIsom_X$ is a contravariant functor $cal(G): LIsom_X^opp -> cSet$. We say $cal(G)$ is a sheaf if given any covering ${h_i: Y_i -> Y}$,
   $
@@ -84,7 +84,7 @@ Before we start our exposition on the etale site, we will define the general not
     $
   ]
 
-  Thus $X_LIsom$ is really just a new perspective of $X_topp$. One new feature is that we can glue sheaves w.r.t. coverings in $LIsom_X$. Let ${g_i : X_i -> X}$ be a covering of $id: X -> X$ in $LIsom_X$. Suppose we are given $cal(F)_i in cSh(LIsom_(X_i))$ and isomorphisms $eta_(i,j) : p_1^* cal(F)_i -> p_2^* cal(F)_j$ of sheaves on $LIsom_(X_i times_X X_j)$ s.t. the cocycle condition:
+  Thus $X_LIsom$ is really just a new perspective on $X_topp$. One new feature is that we can glue sheaves w.r.t. coverings in $LIsom_X$. Let ${g_i : X_i -> X}$ be a covering of $id: X -> X$ in $LIsom_X$. Suppose we are given $cal(F)_i in cSh(LIsom_(X_i))$ and isomorphisms $eta_(i,j) : p_1^* cal(F)_i -> p_2^* cal(F)_j$ of sheaves on $LIsom_(X_i times_X X_j)$ s.t. the cocycle condition:
   $
     p_(13)^* eta_(i,k) = p_(23)^* eta_(j,k) compose p_(12)^* eta_(i,j)
   $
@@ -92,7 +92,7 @@ Before we start our exposition on the etale site, we will define the general not
   $
     cSh(X_topp) cong cSh(X_LIsom) cong "DD"(g_i) = {(cal(F)_i, eta_(i,j)) "s.t." dots.c}
   $
-  where RHS is the category of descent data. 
+  where the RHS is the category of descent data. 
 ]
 
 /*
@@ -149,7 +149,7 @@ Although the general notion of sites, and #furi[toposes][categories of sheaves o
   
     The morphisms in this category are a priori arbitrary morphisms $h: Y -> Z$ that commute with $Y -> X$ and $Z -> X$, but they are necessarily etale by properties of etale morphisms. 
 
-  - Given $(h: Y -> X) in Et_X$, a family of morphisms ${h_i: Y_i -> Y}_(i in I)$ in $Et_X$ is called a *covering* of $Y$ if $Y = union.big_i h_i (Y_i)$. This condition is called *jointly surjective*. 
+  - Given $(h: Y -> X) in Et_X$, a family of morphisms ${h_i: Y_i -> Y}_(i in I)$ in $Et_X$ is called a *covering* of $Y$ if $Y = union.big_i h_i (Y_i)$. This condition is called *joint surjectivity*. 
 
   The category $Et_X$ has fiber products given by base changes; compositions of etale morphisms are etale; isomorphisms are surjective; and joint surjectivity is stable under base change and transitive. Therefore, 
   $
@@ -159,5 +159,5 @@ Although the general notion of sites, and #furi[toposes][categories of sheaves o
 
   Note that notationally, we use $X_et$ to denote this site, and use $Et_X$ to denote its underlying category. 
 
-  An *etale presheaf/sheaf of sets/abelian groups* on $X$, is just a presheaf/sheaf of sets/abelian groups on $X_et$ as we defined for a general site. These categories are denoted $cPSh(X_et)$, $cSh(X_et)$, $cPAb(X_et)$, $cAb(X_et)$, as in the general case. 
+  An *etale presheaf/sheaf of sets/abelian groups* on $X$ is just a presheaf/sheaf of sets/abelian groups on $X_et$ as we defined for a general site. These categories are denoted $cPSh(X_et)$, $cSh(X_et)$, $cPAb(X_et)$, $cAb(X_et)$, as in the general case. 
 ]

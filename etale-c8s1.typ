@@ -34,14 +34,13 @@ The theory of local acyclicity, roughly speaking, consists of the following stat
 
 + (Proper smooth base change) Suppose that $f: X -> S$ is proper and smooth between noetherian schemes. Then for any $n$-torsion l.c.c. sheaf $cal(F) in cAb(X_et, ZZ\/n)$ where $n in cal(O)_S (S)^times$, $R^q f_* cal(F)$ is l.c.c. 
 
-// Reviewer: The lower-shriek finiteness theorem in §8.4 assumes Λ is noetherian and killed by an integer invertible on the base. Check both coefficient statements here.
-+ (Finiteness of $R f_!$) Suppose that $f: X -> S$ is separated of finite type between noetherian schemes. Then for any constructible sheaf $cal(F) in cAb(X_et, ZZ\/n)$, $R^q f_! cal(F)$ is constructible. In other words, $R f_!$ is a functor $D^b_c (X_et, Lambda) -> D^b_c (S_et, Lambda)$. 
++ (Finiteness of $R f_!$) Suppose that $f: X -> S$ is separated of finite type between noetherian schemes. Then for any constructible sheaf $cal(F) in cAb(X_et, ZZ\/n)$ with $n in cal(O)_S (S)^times$, $R^q f_! cal(F)$ is constructible. In other words, for $n$-torsion noetherian $Lambda$, $R f_!$ is a functor $D^b_c (X_et, Lambda) -> D^b_c (S_et, Lambda)$.
 
 Logically, (1) smooth base change is equivalent to (2) local acyclicity of smooth morphisms, with (3) smooth proper base change and (4) finiteness of $R f_!$ depending on (1)(2). The motivation to develop this theory lies in (3) and the sheaf-theoretic result @descs-of-lcc-sheaves (a)$<==>$(b): 
 
-- A sheaf $cal(F) in cAb(X_et)$ with finite stalks is l.c.c. if and only if for every pair $t succ s$ in $X$, the specialization map $cal(F)_(ol(s)) -> cal(F)_(ol(t))$ is an isomorphism. 
+- On noetherian $X$, a sheaf $cal(F) in cAb(X_et)$ with finite stalks is l.c.c. if and only if for every pair of geometric point specialization $ol(t) succ ol(s)$ in $X$, the specialization map $cal(F)_(ol(s)) -> cal(F)_(ol(t))$ is an isomorphism.
 
-This allows us to ask the question: For a proper morphism $f: X -> S$, when is $R^q f_* ul(ZZ\/n)$ l.c.c? The finiteness of stalks may be established by reduction to curves, so all that is required is to establish the specialization maps as isomorphisms. By proper base change, this amounts to an isomorphism: 
+This allows us to ask the question: For a proper morphism $f: X -> S$, when is $R^q f_* ul(ZZ\/n)$ l.c.c.? The finiteness of stalks may be established by reduction to curves, so all that is required is to establish the specialization maps as isomorphisms. By proper base change, this amounts to an isomorphism: 
 $
   H^q (X_(ol(s)), ul(ZZ\/n)) ->^tilde H^q (X_(ol(t)), ul(ZZ\/n))
 $
@@ -54,7 +53,7 @@ There is a final side remark regarding coefficient rings.
 
   Thus, the most important coefficient rings, and a class of coefficient rings enough for application, are the rings $Lambda = cal(O)_E\/frak(m)_E^N$ for a finite extension $E\/QQ_ell$ with $ell in cal(O)_X^times$. (This includes the rings $ZZ\/ell^N$.) These $Lambda$ together with $Lambda = ZZ\/n, n in cal(O)_X^times$ have the following desirable properties: 
 
-  - $Lambda$ is a torsion ring with torsion coefficient in $cal(O)_X^times$; 
+  - $Lambda$ is a torsion ring with torsion order $n in cal(O)_X^times$;
 
   - $Lambda$ is a finite ring, so constructible sheaves of $Lambda$-modules are just sheaves of $Lambda$-modules constructible as sheaves of abelian groups; 
 
@@ -74,10 +73,10 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
 ]
 
 #definition(name: <constructible-finite-tor-derived-category>)[
-  We use $D^b_#[ctf] (X_et, Lambda)$ to denote the triangulated category of bounded complexes of etale sheaves of $Lambda$-modules on $X$ with constructible cohomology sheaves, and with finite Tor-dimension (i.e. the functor $cal(K) Lotimes_Lambda -$ is bounded above and below). Equivalently, such a complex is in $D^b_c$ and has a bounded flat resolution. 
+  Let $Lambda$ be noetherian. We use $D^b_#[ctf] (X_et, Lambda)$ to denote the triangulated category of bounded complexes of etale sheaves of $Lambda$-modules on $X$ with constructible cohomology sheaves, and with finite Tor-dimension (i.e. the functor $cal(K) Lotimes_Lambda -$ is bounded above and below). Equivalently, such a complex is in $D^b_c$ and has a bounded flat resolution. 
 
   #lemma(name: <resolution-of-ctf-complexes>)[
-    (#cite-stacks("03TT")[Lemma 59.77.3]) Let $Lambda$ be noetherian and $X$ be a noetherian scheme, and let $cal(K) in D^b_#[ctf] (X_et, Lambda)$ satisfy that $cal(K) Lotimes_Lambda cal(G) in D_([a,b]) (X_et, Lambda)$ for all sheaves $cal(G) in cAb(X_et, Lambda)$. Then $cal(K)$ can be represented by a complex: 
+    (#cite-stacks("03TT")[Lemma 59.77.3]) Let $Lambda$ be noetherian and $X$ be a noetherian scheme, and let $cal(K) in D^b_#[ctf] (X_et, Lambda)$ be such that $cal(K) Lotimes_Lambda cal(G) in D_([a,b]) (X_et, Lambda)$ for all sheaves $cal(G) in cAb(X_et, Lambda)$. Then $cal(K)$ can be represented by a complex: 
     $
       0 -> cal(F)^a -> cal(F)^(a+1) -> dots.c -> cal(F)^b -> 0
     $ 
@@ -129,7 +128,7 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
 
   The bounded flat resolutions of complexes in $D^b_#[ctf]$ are especially useful, since tensoring with them commutes with homotopy directed limits, as stated in the following lemma. 
   #lemma(name: <dirhlim-and-bounded-flat-resln>)[
-    Let $T$ be a scheme, and ${cal(M)_i}_(i in I)$ be a directed system in $D_(>=a) (T_et, Lambda)$, with compatible maps to $cal(M) in D_(>=a) (T_et, Lambda)$ s.t: 
+    Let $T$ be a scheme, and ${cal(M)_i}_(i in I)$ be a directed system in $D_(>=a) (T_et, Lambda)$, with compatible maps to $cal(M) in D_(>=a) (T_et, Lambda)$ s.t.: 
     $
       dirhlim_(i in I) cal(M)_i cong cal(M)
     $
@@ -156,7 +155,7 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
     $
       dirlim_i h^q (cal(M)_i Lotimes_Lambda cal(P)^(b_2) [-b_2]) cong dirlim_i (h^(q-b_2) (cal(M)_i) otimes_Lambda cal(P)^(b_2)) cong h^(q-b_2) (cal(M)) otimes_Lambda cal(P)^(b_2) cong h^q (cal(M) Lotimes_Lambda cal(P)^(b_2) [-b_2])
     $
-    by assumption. By applying five lemma to the map between the long exact sequences obtained by applying both $dirlim_i h^q (cal(M)_i Lotimes_Lambda -)$ and $h^q (cal(M) Lotimes_Lambda -)$ to the stupid truncation triangle, we may conclude that: 
+    by assumption. By applying the five lemma to the map between the long exact sequences obtained by applying both $dirlim_i h^q (cal(M)_i Lotimes_Lambda -)$ and $h^q (cal(M) Lotimes_Lambda -)$ to the stupid truncation triangle, we may conclude that: 
     $
       dirlim_i h^q (cal(M)_i Lotimes_Lambda cal(P)^bullet) cong h^q (cal(M) Lotimes_Lambda cal(P)^bullet)
     $
@@ -208,7 +207,7 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
       edge((1, -1), (1, 0), [$h$], label-side: left, "->")
       edge((0, -1), (0, 0), [$h'$], label-side: right, "->")
     }))
-    the relative base change $h^(-1) g^(-1) R f_* cal(K) Lotimes_Lambda h^(-1) cal(L) -> R f''_* (h'^(-1) g'^(-1) cal(K) Lotimes_Lambda f''^(-1) h^(-1) cal(L))$ relative to $h^(-1) cal(L)$, is the composition: 
+    the relative base change $h^(-1) g^(-1) R f_* cal(K) Lotimes_Lambda h^(-1) cal(L) -> R f''_* (h'^(-1) g'^(-1) cal(K) Lotimes_Lambda f''^(-1) h^(-1) cal(L))$ relative to $h^(-1) cal(L)$ is the composition: 
     $
       h^(-1) g^(-1) R f_* cal(K) Lotimes_Lambda h^(-1) cal(L) &cong h^(-1) (g^(-1) R f_* cal(K) Lotimes_Lambda cal(L)) \
       &-> h^(-1) R f'_* (g'^(-1) cal(K) Lotimes_Lambda f'^(-1) cal(L)) \
@@ -234,7 +233,7 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
       edge((-1, 0), (0, 0), [$h'$], label-side: left, "->")
       edge((-1, 0), (-1, 1), [$g''$], label-side: right, "->")
     }))
-    the relative base change $g^(-1) R f_* R h_* cal(K) Lotimes_Lambda cal(L) -> R f'_* R h'_* (g''^(-1) cal(K) Lotimes_Lambda h'^(-1) f'^(-1) cal(L))$, is the composition: 
+    the relative base change $g^(-1) R f_* R h_* cal(K) Lotimes_Lambda cal(L) -> R f'_* R h'_* (g''^(-1) cal(K) Lotimes_Lambda h'^(-1) f'^(-1) cal(L))$ is the composition: 
     $
       g^(-1) R f_* R h_* cal(K) Lotimes_Lambda cal(L) -> R f'_* (g'^(-1) R h_* cal(K) Lotimes_Lambda f'^(-1) cal(L)) -> R f'_* R h'_* (g''^(-1) cal(K) Lotimes_Lambda h'^(-1) f'^(-1) cal(L))
     $
@@ -341,7 +340,7 @@ The main reduction result is now stated in the following theorem.
 #theorem(name: <rel-bc-reductions>)[
   Let $Lambda$ be a torsion noetherian ring. Suppose that $g: S' -> S$ is a morphism for $S$ noetherian, and $cal(L)_S in D^b_#[ctf] (S'_et, Lambda)$. Then TFAE: 
 
-  + For every morphism $f: X -> Y$ of qcqs $S$-schemes, base change to the following Cartesian square: 
+  + For every morphism $f: X -> Y$ of qcqs $S$-schemes, base change along $g$ to form the following Cartesian square: 
     $
       // http://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJYJyJdLFsxLDAsIlknIl0sWzAsMSwiWCJdLFsxLDEsIlkiXSxbMiwzLCJmIiwyXSxbMCwxLCJmJyJdLFsxLDMsImciXSxbMCwyLCJnJyIsMl1d
       #align(center, diagram({
@@ -366,7 +365,7 @@ The main reduction result is now stated in the following theorem.
 
     - $X$ is the normalization of a finite type affine integral $S$-scheme in the algebraic closure of its function field;
     
-    - $xi$ is the generic point of $X$ and has algebraically closed residue field; 
+    - $xi$ is the generic point of $X$ and has its residue field algebraically closed;
 
     and $cal(K) = ul(M)$ for a finite $Lambda$-module $M$. Furthermore, if every finite $Lambda$-module admits an injection into a finite free $Lambda$-module, then this condition is only required to hold for $cal(K) = ul(Lambda)$. 
 ]
@@ -410,7 +409,7 @@ The main reduction result is now stated in the following theorem.
       $
         dirhlim_lambda h'_lambda^(-1) (g_lambda^(-1) cal(F)_lambda Lotimes_Lambda f'_lambda^(-1) cal(L)_Y) cong dirhlim_lambda (g_X^(-1) h_lambda^(-1) cal(F)_lambda Lotimes_Lambda f'^(-1) cal(L)_Y)
       $
-      By $dirlim_lambda h_lambda^(-1) cal(F)_lambda cong cal(F)$, exactness of $g_X^(-1)$ and @dirhlim-and-bounded-flat-resln, we may conclude that: 
+      by $dirlim_lambda h_lambda^(-1) cal(F)_lambda cong cal(F)$, exactness of $g_X^(-1)$ and @dirhlim-and-bounded-flat-resln, we may conclude that: 
       $
         dirhlim_lambda h'_lambda^(-1) (g_lambda^(-1) cal(F)_lambda Lotimes_Lambda f'_lambda^(-1) cal(L)_Y) cong g_X^(-1) cal(F) Lotimes_Lambda f'^(-1) cal(L)_Y
       $
@@ -494,7 +493,7 @@ The main reduction result is now stated in the following theorem.
   #proof_[Proof of Step 3][
     By Step 2, we may assume that $f: X -> Y$ is between finite type $S$-schemes. 
 
-    Suppose that $f$ is additionally separated. Since $S$ is noetherian, so are $X$ and $Y$. Thus we may pick a compactification $X ->^j ol(X) ->^(ol(f)) Y$. Now the relative base change for $cal(L)_(ol(X))$ along $j$ is an isomorphism by hypotheses, and that for $cal(L)_Y$ along $ol(f)$ is an isomorphism by proper base change. Thus the relative base change along $f$ for $cal(L)_Y$ is an isomorphism, and we are done. 
+    Suppose that $f$ is additionally separated. Since $S$ is noetherian, so are $X$ and $Y$. Thus we may pick a compactification $X ->^j ol(X) ->^(ol(f)) Y$. Now the relative base change for $cal(L)_(ol(X))$ along $j$ is an isomorphism by hypothesis, and that for $cal(L)_Y$ along $ol(f)$ is an isomorphism by proper base change. Thus the relative base change along $f$ for $cal(L)_Y$ is an isomorphism, and we are done. 
 
     For the general case, we use noetherian induction to patch together cases for affine $X$. For a closed subset $Z subset X$ equipped with the reduced substructure, let $i_Z: Z -> X$ be its inclusion, and $P(Z)$ denote the statement: 
 
@@ -506,7 +505,7 @@ The main reduction result is now stated in the following theorem.
 
     Now the RHS above is always isomorphic to $R f'_* (i'_(Z,*) g_Z^(-1) cal(K) Lotimes_Lambda cal(L)_X)$ (where $g_Z: Z' -> Z$, $i'_Z: Z' -> X'$ are the base changes of $g_X$ and $i_Z$). Thus, the statement $P(Z)$ is equivalent to the relative base change being an isomorphism along $f compose i_Z: Z -> Y$. Hence, we may replace $X$ with $Z$, and aim to prove $P(X)$ assuming $P(Z)$ for every proper closed subset $Z subset X$. 
 
-    Pick an affine open $U subset X$, and form the complement $Z = X - U subset X$, equipped with reduced induced substructure. Let $j: U -> X, i: Z -> X$ be the complementary immersions. Now consider the sections with support triangle @derived-functoriality-etale (6b): 
+    Pick an affine open $U subset X$, and form the complement $Z = X - U subset X$, equipped with the reduced induced substructure. Let $j: U -> X, i: Z -> X$ be the complementary immersions. Now consider the sections with support triangle @derived-functoriality-etale (6b): 
     $
       i_* R i^! cal(K) -> cal(K) -> R j_* j^(-1) cal(K) ->^(+1)
     $
@@ -533,7 +532,7 @@ The main reduction result is now stated in the following theorem.
 
     Let $j: ol(x) -> X$ be the inclusion of an algebraic geometric point $ol(x)$ above $x in X$. Let $T$ be the normalization of $ol({x}) subset X$ (equipped with its reduced induced substructure) in the algebraic closure of its function field. Then $T$ is an integral normal scheme with function field $ol(k(x)) = k(ol(x))$. Then $j$ factors as $ol(x) ->^q T ->^i X$, where $i$ is integral, and $q$ is the inclusion of the generic point of the normalization of a finite type integral $S$-scheme in the algebraic closure of its function field. By the case assumed in this step, relative base change for the sheaf $ul(Lambda)$ along $q$ is an isomorphism. 
 
-    Forming the Cartesian diagram: 
+    Form the Cartesian diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsOCxbMCwwLCJQJyJdLFswLDEsIm9sKHgpIl0sWzEsMSwiVCJdLFsyLDEsIlgiXSxbMywxLCJZIl0sWzEsMCwiVCciXSxbMiwwLCJYJyJdLFszLDAsIlknIl0sWzIsMywiaSIsMl0sWzMsNCwiZiIsMl0sWzEsMiwicSIsMl0sWzAsNSwicSciXSxbNSw2LCJpJyJdLFs2LDcsImYnIl0sWzcsNCwiZ19ZIl0sWzYsMywiZ19YIl0sWzUsMiwiZ19UIl0sWzAsMSwiZ19QIiwyXV0=
     #align(center, diagram({
       node((0, 0), [$P'$])
@@ -604,7 +603,7 @@ The main reduction result is now stated in the following theorem.
 
     - By @constructible-godement-resolution, every constructible sheaf $cal(F)$ of $Lambda$-modules on $X$ admits an embedding $cal(F) arrow.hook oplus.big_(i=1)^r ol(x_i)_* ul(Lambda)$ for geometric points $ol(x_1), dots.c, ol(x_r)$, which may be taken to be algebraic. We have shown that the relative base change map is an isomorphism for sheaves of the shape $oplus.big_(i=1)^r ol(x_i)_* ul(Lambda)$. 
 
-    Thus applying the abstract devissage @abstract-devissage concludes the proof in the case that every finite $Lambda$-module embeds into a finite free one. In case that we don't have this assumption, the proof is identical - use the same argument to show that the relative base change is an isomorphism for sheaves of the shape $ol(x)_* ul(M)$ for finite $Lambda$-modules $M$, then apply @constructible-godement-resolution for @abstract-devissage. 
+    Thus applying the abstract devissage @abstract-devissage concludes the proof in the case that every finite $Lambda$-module embeds into a finite free one. In the case that we don't have this assumption, the proof is identical - use the same argument to show that the relative base change is an isomorphism for sheaves of the shape $ol(x)_* ul(M)$ for finite $Lambda$-modules $M$, then apply @constructible-godement-resolution for @abstract-devissage. 
   ]
 
   Step 5. Concluding the proof. 

@@ -14,7 +14,7 @@ We now introduce first properties of etale fundamental groups.
       $
         eta' compose delta compose (eta')^(-1) = eta compose (gamma delta gamma^(-1)) compose eta^(-1)
       $
-      which differs from the one defined by $eta$ by an inner automorphism of $pi_1^et (X, ol(x))$. 
+      so the isomorphism defined by $eta'$ differs from the one defined by $eta$ by an inner automorphism of $pi_1^et (X, ol(x))$. 
 
       It remains to show that there indeed exists a path, i.e. a natural isomorphism $eta: F_(ol(x)) -> F_(ol(x'))$. We first construct $eta$ on the full subcategory of $FEt_X$ consisting of the Galois covering spaces. 
       
@@ -114,14 +114,14 @@ We now introduce first properties of etale fundamental groups.
         $
         and naturality is verified. 
 
-      Finally, we need to verify continuity of the isomorphism $pi_1^et (X, ol(x)) -> pi_1^et (X, ol(x'))$ arising from such $eta$. However, our construction of $eta$ realized ${(X_i, ol(x'_i))}_(i in I)$ as the directed system of pointed Galois coverings of $(X, ol(x'))$, so the isomorphism constructed is essentially: 
+      Finally, we need to verify continuity of the isomorphism $pi_1^et (X, ol(x)) -> pi_1^et (X, ol(x'))$ arising from such an $eta$. However, our construction of $eta$ realized ${(X_i, ol(x'_i))}_(i in I)$ as the directed system of pointed Galois coverings of $(X, ol(x'))$, so the isomorphism constructed is essentially: 
       $
         pi_1^et (X, ol(x)) cong invlim_(i in I) Aut(X_i\/X)^opp cong pi_1^et (X, ol(x')) 
       $
-      In other words, by Theorem @pi1et-as-invlim, the topologies on $pi_1^et (X, ol(x))$ and $pi_1^et (X, ol(x'))$ are both defined by $invlim_(i in I) Aut(X_i\/X)^opp$. This gives the continuity of the isomorphism. 
+      In other words, by @pi1et-as-invlim, the topologies on $pi_1^et (X, ol(x))$ and $pi_1^et (X, ol(x'))$ are both defined by $invlim_(i in I) Aut(X_i\/X)^opp$. This gives the continuity of the isomorphism. 
     ]
   
-  + (Functoriality) Given $alpha: (X, ol(x)) -> (Y, ol(y))$ a morphism between pointed connected noetherian schemes, there is a canonical continuous group homomorphism:
+  + (Functoriality) Given $alpha: (X, ol(x)) -> (Y, ol(y))$, a morphism between pointed connected noetherian schemes, there is a canonical continuous group homomorphism:
     $
       alpha_*: pi_1^et (X, ol(x)) -> pi_1^et (Y, ol(y))
     $
@@ -184,7 +184,7 @@ Next, we answer the question:
 
 - How much information about $alpha_*: pi_1^et (X, ol(x)) -> pi_1^et (Y, ol(y))$ can be read off from $alpha^(-1): FEt_Y -> FEt_X$? 
 
-Note that $FEt_X cong GSet(pi_1^et (X, ol(x)))^#[fin,cont]$. As such, this is really asking what information about a group homomorphism can be read off from its induced morphism on the category of finite sets under group actions. 
+Note that $FEt_X cong GSet(pi_1^et (X, ol(x)))^#[fin,cont]$. As such, this is really asking what information about a group homomorphism can be read off from its induced morphism between the categories of finite sets under group actions. 
 
 #construction[
   Let $alpha: G -> H$ be a homomorphism between finite groups. Then we may construct the map $alpha^(-1): GSet(H)^#[fin] -> GSet(G)^#[fin]$. Then from elementary arguments:
@@ -213,7 +213,7 @@ With this toy example in mind, we propose the following results on profinite gro
 
   + $alpha$ is trivial if and only if $alpha^(-1)$ sends every $H$-set to a $G$-set with trivial action; 
 
-  + $alpha$ is injective if and only if $forall T in GSet(G)^#[fin,cont]$,  $exists S in GSet(H)^#[fin,cont]$ and a $G$-equivariant map $S_0 -> T$ where $S_0$ is a $G$-orbit of $alpha^(-1)(S)$. 
+  + $alpha$ is injective if and only if $forall emptyset != T in GSet(G)^#[fin,cont]$,  $exists S in GSet(H)^#[fin,cont]$ and a $G$-equivariant map $S_0 -> T$ where $S_0$ is a $G$-orbit of $alpha^(-1)(S)$. 
 
   + Consider a third profinite group $K$ and a continuous surjective homomorphism $beta: H -> K$. Then:
   $
@@ -230,7 +230,7 @@ With this toy example in mind, we propose the following results on profinite gro
 
   - $alpha^(-1) (S)$ having a fixed point $h H_1$ means that $h^(-1) I h subset H_1$. 
 
-  - We claim that the existence of $Q in GSet(K)^#[fin,cont]$ s.t. $S cong beta^(-1) (Q)$ is equivalent to $H_0 subset ker(rho_S)$. Indeed, for $S cong beta^(-1) (Q)$, $Q$ must be bijective to $S$ as a set. Then the existence of a $K$-action on $S$ compatible with its given $H$-action is equivalent to $rho_S: H -> Sym(S)$ factoring through $beta: H -> K$. 
+  - We claim that the existence of $Q in GSet(K)^#[fin,cont]$ s.t. $S cong beta^(-1) (Q)$ is equivalent to $H_0 subset ker(rho_S)$. Indeed, for $S cong beta^(-1) (Q)$, $Q$ must be in bijection with $S$ as a set. Then the existence of a $K$-action on $S$ compatible with its given $H$-action is equivalent to $rho_S: H -> Sym(S)$ factoring through $beta: H -> K$. 
 
     If $rho_S$ factors as $H ->^beta K -> Sym(S)$, then $H_0 = ker(beta) subset ker(rho_S)$. Conversely, if $H_0 subset ker(rho_S)$, since $beta: H ->> K$ is surjective, we may identify $K cong H\/H_0$, and then $rho_S$ factors through $beta$ from the first isomorphism theorem. 
 
@@ -248,7 +248,7 @@ With this toy example in mind, we propose the following results on profinite gro
   
   Next, we may restrict the view to open normal subgroups $H_1$. Then we have the condition that for any open normal subgroup $H_1$ of $H$, $H_0 subset H_1 ==> I subset H_1$. In a profinite group, a closed normal subgroup is the intersection of the open normal subgroups containing it. Thus taking an intersection yields $H_0 supset I$. 
 
-  (3)($==>$) Suppose that $alpha$ is injective, identifying $G$ as a closed subgroup of $H$ (equipped with the subspace topology). For every $T in GSet(G)^#[fin,cont]$, we'll replace $T$ with a $G$-orbit to assume that $T$ is transitive under $G$. Then picking the stabilizer of an element of $T$, we may assume that $T cong G\/G_0$ as $G$-sets, where the stabilizer $G_0$ is open by continuity of the action and is therefore also closed. 
+  (3)($==>$) Suppose that $alpha$ is injective, identifying $G$ as a closed subgroup of $H$ (equipped with the subspace topology). For every nonempty $T in GSet(G)^#[fin,cont]$, we'll replace $T$ with a $G$-orbit to assume that $T$ is transitive under $G$. Then picking the stabilizer of an element of $T$, we may assume that $T cong G\/G_0$ as $G$-sets, where the stabilizer $G_0$ is open by continuity of the action and is therefore also closed. 
 
   Since $G_0 <= G$ is open and closed, there exists an open and closed subgroup $H_0 <= H$ s.t. $G_0 = H_0 ∩ G$. $H_0$ is necessarily of finite index, so we may pick the $H$-set $S = H\/H_0 in GSet(H)^#[fin,cont]$. Consider the $G$-orbit of the class $[1] in S = H\/H_0$, and by the orbit-stabilizer correspondence, 
   $
@@ -290,7 +290,7 @@ By translating these algebraic results into the language of etale covering space
   + $alpha_*$ is injective if and only if for any $T in GSet(pi_1 (X))^"f.c"$, there exists $S in GSet(pi_1 (Y))^"f.c"$ transitive, and a $pi_1 (X)$-equivariant map from a $pi_1 (X)$-orbit in $alpha_*^(-1) (S) -> T$. This is equivalent to the following: for any $(Z -> X) in FEt_X$, there exists a connected $(W -> Y) in FEt_Y$ and a morphism in $FEt_X$ from a connected component of $X times_Y W$ to $Z$.*/
 ]
 #proof[
-  This is a simple translation of @profin-grp-action-props (1)(2)(3)(4), where finite continuous $pi_1^et (X, ol(x))$-sets are translated into elements of $FEt_X$ under the equivalence $F_(ol(x)): FEt_X -> GSet(pi_1^et (X, ol(x)))^#[fin,cont]$. The translations are: 
+  This is a simple translation of @profin-grp-action-props (1)(2)(3)(4), where finite continuous $pi_1^et (X, ol(x))$-sets are translated into objects of $FEt_X$ under the equivalence $F_(ol(x)): FEt_X -> GSet(pi_1^et (X, ol(x)))^#[fin,cont]$. The translations are: 
 
   - $Z in FEt_X$ is connected if and only if $F_(ol(x)) (Z)$ is transitive; 
 
@@ -322,11 +322,11 @@ Using the functoriality for $pi_1^et$, we may obtain various methods to obtain i
 
     Given $Spec(L) in FEt_(Spec(k))$, i.e. $L\/k$ a finite separable extension, the base change $X_L times_X X_(k^sep) cong X times_k Spec(L) times_k Spec(k^sep) = X times_k union.sq.big_([L:k]) Spec(k^sep) = union.sq.big_([L:k]) X_(k^sep)$ is just a disjoint union of copies of $X_(k^sep)$. 
 
-    Conversely, suppose that $X' in FEt_X$ is connected, such that $X'_(k^sep) = X' otimes_k k^sep = X' times_X X_(k^sep) in FEt_(X_(k^sep))$ has a connected component that is just $X_(k^sep)$. 
+    Conversely, suppose that $X' in FEt_X$ is connected and $X'_(k^sep) = X' otimes_k k^sep = X' times_X X_(k^sep) in FEt_(X_(k^sep))$ has a connected component that is just $X_(k^sep)$. 
 
     Let $C$ be such a connected component of $X'_(k^sep)$, so $C cong X_(k^sep)$ over $X_(k^sep)$. The natural action of $Gal(k^sep\/k)$ on $X'_(k^sep)$ permutes its connected components, and since $X'$ is connected, this action is transitive. Hence every connected component of $X'_(k^sep)$ is again a copy of $X_(k^sep)$ over $X_(k^sep)$.
 
-    Let $H <= Gal(k^sep\/k)$ be the stabilizer of $C$. Since there are only finitely many connected components, $H$ is of finite index. Meanwhile by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2b)(3f) applied to the open and closed immersion $C -> X'_(k^sep)$, there exists a finite Galois extension $M\/k$ s.t. $C$ is base changed from a connected component of $X'_M$. Thus $Gal(k^sep\/M) subset H$, and so $H$ is finite index open. Thus, $L := (k^sep)^H$ is a finite separable extension of $k$. We claim that $X' cong X_L$ over $X$. Indeed, 
+    Let $H <= Gal(k^sep\/k)$ be the stabilizer of $C$. Since there are only finitely many connected components, $H$ is of finite index. Meanwhile by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2b)(3f) applied to the open and closed immersion $C -> X'_(k^sep)$, there exists a finite Galois extension $M\/k$ s.t. $C$ is base changed from a connected component of $X'_M$. Thus $Gal(k^sep\/M) subset H$, and so $H$ is open and of finite index. Thus, $L := (k^sep)^H$ is a finite separable extension of $k$. We claim that $X' cong X_L$ over $X$. Indeed, 
     $
       X' otimes_k k^sep = X'_(k^sep) = union.sq.big_(Gal(k^sep\/k)\/H) X_(k^sep) cong X_L otimes_k k^sep
     $
@@ -335,7 +335,7 @@ Using the functoriality for $pi_1^et$, we may obtain various methods to obtain i
     #suppress-qed
   ]
 
-  To show that $pi_1^et (X_(k^sep), ol(x)) -> pi_1^et (X, ol(x))$ is injective, we use @pi1et-mor-props (3). We may check (3) for only connected covering spaces $Z in FEt_(X_(k^sep))$. We then need to show that there exists some $W in FEt_X$ and a connected component $V$ of $X_(k^sep) times_X W$, with a morphism $V -> Z$. 
+  To show that $pi_1^et (X_(k^sep), ol(x)) -> pi_1^et (X, ol(x))$ is injective, we use @pi1et-mor-props (3). We may check (3) for only connected covering spaces $Z in FEt_(X_(k^sep))$. We then need to show that there exist some $W in FEt_X$ and a connected component $V$ of $X_(k^sep) times_X W$, with a morphism $V -> Z$. 
    
   Since $Z -> X_(k^sep)$ is finite etale, hence of finite presentation, it descends to some finite separable extension $L\/k$ inside $k^sep$: there exists $Z_L in FEt_(X_L)$ such that
   $
@@ -369,7 +369,7 @@ The next case we'll deal with is computing $pi_1^et$ for a normal scheme.
   $
     eta_*: underbrace(Gal(K^sep\/K), pi_1^et (Spec(K), Spec(K^sep))) -> pi_1^et (X, ol(eta))
   $
-  is surjective with kernel $Gal(K^sep\/K^"ur" (X))$. Here $K^sep\/K^"ur" (X)\/K$ is an intermediate field characterized in two equivalent ways: 
+  is surjective with kernel $Gal(K^sep\/K^"ur" (X))$. Here $K^"ur" (X)$ is an intermediate field of $K^sep\/K$ characterized in two equivalent ways: 
 
   - $K^"ur" (X)$ is the union of all finite separable $L\/K$ s.t. the normalization $X_L$ of $X$ in $L$ (a priori finite over $X$ due to #cite-stacks("032L")[Lemma 10.161.8]) is etale over $X$; 
 
@@ -384,11 +384,21 @@ This proposition gives a method to compute $pi_1^et (X)$ in principle, but often
 #proof[
   $eta_*$ is surjective by @pi1et-mor-props (1): For any $Z in FEt_X$ connected, since $X$ is normal and $Z\/X$ is etale, $Z$ is normal (by @etale-local-properties (5)). Since $Z$ is normal and connected, $Z$ is integral. Then the generic fiber $Z_K := Z times_X Spec(K)$ of $Z$ over $X$ is also integral, hence connected. In this case since $Z_K$ is also etale over $Spec(K)$, it must be that $Z_K = Spec(L)$ for $L = K(Z)\/K$ a finite separable extension. 
 
-  Next, we prove that the two characterizations of $K^"ur" (X)$ are equivalent. It suffices to show that if $M\/L\/K$ are finite separable extensions s.t. $X_M -> X$ is finite etale, $X_L -> X$ is necessarily finite etale. 
+  Next, we prove that the two characterizations of $K^"ur" (X)$ are equivalent. It suffices to show that the collection of finite separable extensions $L\/K$ in $K^sep$ s.t. $X_L -> X$ is finite etale is closed under composite fields and under subextensions. Indeed, this collection contains $K$, so closure under composite fields ensures that their union is a field and that every finite subextension of it is contained in some qualifying $M\/K$.
+
+  - For composite fields, let $L_1, L_2$ be finite separable extensions of $K$ in $K^sep$ s.t. $X_(L_1), X_(L_2)$ are finite etale over $X$, and set $E = L_1 L_2 subset K^sep$. Then $X_(L_1) times_X X_(L_2)$ is finite etale over $X$, hence normal (by @etale-local-properties (5)).
+
+    Picking a finite Galois extension $N'\/K$ containing $E$, we have:
+    $
+      (L_1 otimes_K L_2) otimes_K N' cong (L_1 otimes_K N') otimes_(N') (L_2 otimes_K N') cong (N')^([L_1:K][L_2:K])
+    $
+    This ring is reduced and etale over $L_1 otimes_K L_2$. Thus by @etale-local-properties (4), $L_1 otimes_K L_2$ is reduced, and it is also artinian. Since $E$ is a field quotient of $L_1 otimes_K L_2$, $Spec(E)$ is a connected component of $Spec(L_1 otimes_K L_2)$. The corresponding connected component of $X_(L_1) times_X X_(L_2)$ is normal and finite over $X$ with function field $E$, so it equals $X_E$. Hence $X_E$ is finite etale over $X$.
+
+  For subextensions, suppose $M\/L\/K$ are finite separable extensions s.t. $X_M -> X$ is finite etale. We show that $X_L -> X$ is finite etale: 
 
   - Let $N$ be the Galois closure of $M$. If we can show that $X_N -> X$ is finite etale, then $X_L = X_N\/Gal(N\/L)$, and so by @galois-theory-of-coverings (2), $X_L -> X$ is finite etale. 
   
-    Let $M_1, dots, M_r$ be the Galois conjugates of $M$ in $K^sep$. Each $X_(M_i)$ is isomorphic over $X$ to $X_M$, hence is finite etale over $X$. Therefore $X_(M_1) times_X dots times_X X_(M_r)$ is finite etale over $X$. Since $N = M_1 dots.c M_r$ as subfields of $K^sep$, $N$ is a quotient of $M_1 otimes_K dots.c otimes_K M_r$, which is artinian. 
+    Let $M_1, dots, M_r$ be the Galois conjugates of $M$ in $K^sep$. Each $X_(M_i)$ is isomorphic over $X$ to $X_M$, hence is finite etale over $X$. Therefore $X_(M_1) times_X dots times_X X_(M_r)$ is finite etale over $X$. Since $N = M_1 dots.c M_r$ as subfields of $K^sep$, $N$ is a quotient of $M_1 otimes_K dots.c otimes_K M_r$, which is artinian.
     
     Now $M_1 otimes_K dots.c otimes_K M_r$ is reduced. Indeed, tensoring it with $N$ yields: 
     $
@@ -479,11 +489,11 @@ Finally, we consider one more case: the etale fundamental group of the two simpl
 
     The deck transformations of $[n]$ are translations by points of $E[n](k)$. If $m = n s$, the morphism from $[m]$ to $[n]$ is $[s]: E -> E$, and the induced transition map $E[m](k) -> E[n](k)$ is multiplication by $s$. Therefore, @pi1et-as-invlim gives a canonical isomorphism:
     $
-      pi_1^et (E, 0) cong invlim_(n>=1) E[n](k) cong product_(ell) T_ell (E),
+      pi_1^et (E, 0) cong invlim_(n>=1) E[n](k) cong product_(ell) T_ell (E)
     $
     where $ell$ ranges over the primes and:
     $
-      T_ell (E) := invlim_(r>=1) E[ell^r](k).
+      T_ell (E) := invlim_(r>=1) E[ell^r](k)
     $
     is the Tate module. Since $k$ has characteristic $0$, each $T_ell (E)$ is (non-canonically) a free $ZZ_ell$-module of rank $2$. Hence, non-canonically:
     $

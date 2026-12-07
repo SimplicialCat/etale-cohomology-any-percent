@@ -5,7 +5,7 @@
 In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X_et)$ when $X = Spec(K)$ is the spectrum of a field $K$. 
 
 #theorem(name: <struct-of-spec-k-et>)[
-  The stalk at $overline(x)$, i.e. $cal(F) |-> cal(F)_(overline(x)) = dirlim_(L\/K #[finite Galois]) cal(F)(Spec(L))$ induces an equivalence of categories: 
+  The stalk at $overline(x)$, i.e. $cal(F) |-> cal(F)_(overline(x)) = dirlim_(L\/K #[finite Galois]) cal(F)(Spec(L))$, induces an equivalence of categories: 
   $
     (-)_(ol(x)): cSh(Spec(K)_et) overset(->, tilde) GSet(Gal_K)^("disc,cont"), cAb(Spec(K)_et) overset(->, tilde) AMod(Gal_K)^("disc,cont")
   $
@@ -24,26 +24,28 @@ In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X
   $
   in which every $k(x)\/K$ is a finite separable extension. Conversely, every scheme of this shape is etale over $Spec(K)$, so we have classified $Et_(Spec(K))$. 
 
-  To show that $(-)_(ol(x)): cSh(Spec(K)_et) -> GSet(Gal_K)^("disc,cont")$ is an equivalence, we directly construct its quasi-inverse: 
+    To show that $(-)_(ol(x)): cSh(Spec(K)_et) -> GSet(Gal_K)^("disc,cont")$ is an equivalence, we directly construct its quasi-inverse $Phi$.
+
+  By @defn-fiber-functor and @pi1et-as-invlim, the fiber functor $F_(ol(x)) (U) = Hom_(Spec(K)) (ol(x), U)$ carries a natural continuous left action of $Gal_K = pi_1^et (Spec(K), ol(x))$ on $FEt_(Spec(K))$. Since every $U in Et_(Spec(K))$ is a disjoint union $U = union.sq.big_i Spec(L_i)$ of connected objects in $FEt_(Spec(K))$ and $ol(x) = Spec(K^sep)$ is connected, $F_(ol(x)) (U) = union.sq.big_i F_(ol(x)) (Spec(L_i))$ extends $F_(ol(x))$ to a functor from $Et_(Spec(K))$ to $GSet(Gal_K)^#[disc,cont]$.
+
+  For $M in GSet(Gal_K)^#[disc,cont]$, we define a presheaf $Phi(M)$ on $Et_(Spec(K))$ by:
   $
-    Phi: GSet(Gal_K)^#[disc,cont] -> cSh(Spec(K)_et), M |-> (Phi(M): union.sq.big_i Spec(L_i) |-> product_i M^(Gal_(L_i)))
+    Phi(M)(U) := Hom_(Gal_K) (F_(ol(x)) (U), M)
+  $
+  with restriction along $f: V -> U$ given by pre-composition $alpha |-> alpha compose F_(ol(x)) (f)$. For each finite separable $L\/K$, $F_(ol(x)) (Spec(L)) = Hom_K (L, K^sep)$ is transitive under $Gal_K$, so fixing a $K$-embedding $iota_L: L arrow.r.hook K^sep$ (with stabilizer $Gal_L$) identifies $Phi(M)(Spec(L)) cong M^(Gal_L)$ via evaluation at $iota_L$. In particular:
+  $
+    Phi(M)(union.sq.big_i Spec(L_i)) = product_i Hom_(Gal_K) (F_(ol(x)) (Spec(L_i)), M) cong product_i M^(Gal_(L_i))
   $
 
-  To show that $Phi_M$ is a sheaf, since it respects disjoint unions, it suffices to verify the sheaf conditions on every ${Spec(L) -> Spec(K)}$. If $N\/L\/K$ is the Galois closure of $L\/K$, then we have a refinement $Spec(N) -> Spec(K)$ of $Spec(L) -> Spec(K)$. 
+  We now verify that $Phi(M)$ is a sheaf. Let ${f_i: U_i -> U}_i$ be any etale cover in $Et_(Spec(K))$. Since $F_(ol(x)) = Hom_(Spec(K)) (ol(x), -)$ preserves fiber products, we have $F_(ol(x)) (U_i times_U U_j) = F_(ol(x)) (U_i) times_(F_(ol(x)) (U)) F_(ol(x)) (U_j)$. Moreover, the maps ${F_(ol(x)) (f_i): F_(ol(x)) (U_i) -> F_(ol(x)) (U)}_i$ are jointly surjective, since every component $Spec(E) subset U$ is hit by some component $Spec(L) subset U_i$ and every $K$-embedding $E arrow.r.hook K^sep$ extends to $L$.
 
-  By the nine lemma diagram tracing like in the proof of @etale-cover-equiv-conds, it suffices to verify the sheaf conditions for those $N\/K$. Now: 
+  Hence in the sheaf sequence:
   $
-    N otimes_K N = product_(sigma in Gal(N\/K)) N
+    Hom_(Gal_K) (F_(ol(x)) (U), M) -> product_i Hom_(Gal_K) (F_(ol(x)) (U_i), M) arrows.rr product_(i,j) Hom_(Gal_K) (F_(ol(x)) (U_i) times_(F_(ol(x)) (U)) F_(ol(x)) (U_j), M)
   $
-  Let the factor corresponding to $sigma$ be denoted $N_sigma$. The two scheme projections are
-  $
-    p_(1,2): Spec(N otimes_K N) -> Spec(N).
-  $
-  On the component $Spec(N_sigma)$, the first is the identity and the second is induced by the field automorphism $sigma$. The sheaf equalizer is therefore
-  $
-    {m in M^(Gal_N) : sigma(m)=m, forall sigma in Gal(N/K)} = inter.big_(sigma in Gal(N/K)) (M^(Gal_N))^sigma = M^(Gal_K)
-  $
-  Hence, the sheaf conditions are verified for $Phi(M)$. It now remains to show that $Phi$ and $(-)_(ol(x))$ are quasi-inverses: 
+  injectivity is immediate from joint surjectivity. For gluing, any compatible family ${alpha_i: F_(ol(x)) (U_i) -> M}_i$ defines a unique map $alpha: F_(ol(x)) (U) -> M$ s.t. $alpha compose F_(ol(x)) (f_i) = alpha_i$ for all $i$. This $alpha$ is automatically $Gal_K$-equivariant because every $ol(u) in F_(ol(x)) (U)$ lifts to some $ol(u)_i in F_(ol(x)) (U_i)$, and both $F_(ol(x)) (f_i)$ and $alpha_i$ are $Gal_K$-equivariant.
+
+  Thus $Phi(M)$ is a sheaf. It now remains to show that $Phi$ and $(-)_(ol(x))$ are quasi-inverses:
 
   - #h(1fr)
     $
@@ -55,7 +57,7 @@ In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X
     $
       M = cal(F)_(ol(x)) = dirlim_(L\/K #[finite separable]) cal(F)(Spec(L))
     $
-    Since all restriction maps are injective, we may regard $cal(F)(Spec(L)) subset M$ as subsets. Now for a fixed finite separable $T\/K$: 
+    Since all restriction maps are injective, we may regard each $cal(F)(Spec(L)) subset M$ as a subset. Now for a fixed finite separable $T\/K$: 
     $
       M^(Gal_T) &= union.big_(L\/T #[finite separable]) cal(F)(Spec(L))^(Gal_T) = union.big_(L\/T #[finite Galois]) cal(F)(Spec(L))^(Gal_T) \
       &= union.big_(L\/T #[finite Galois]) cal(F)(Spec(L))^(Gal(L\/T)) = cal(F)(Spec(T))
@@ -81,7 +83,7 @@ In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X
     edge((-1, -1), (1, -1), [$tilde$], label-side: left, "->")
   }))
 
-  Hence an isomorphism of $delta$-functors: 
+  Hence there is an isomorphism of $delta$-functors: 
   $
     H^q_et (Spec(K), cal(F)) cong H^q_"cont" (G, cal(F)_(overline(x)))// =: H^q (K, cal(F)_(overline(x)))
   $

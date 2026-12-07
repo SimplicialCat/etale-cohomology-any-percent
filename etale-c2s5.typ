@@ -12,7 +12,7 @@ Later we will see that the correct notion of a point of $X$ in the etale topolog
 $
   dirlim_((U,ol(u))->(X,ol(x)) #[etale]) cal(O)_U (U)
 $
-It will turn out that such rings are a special type of local rings characterized by the familiar Hensel's lemma. They are called (strict) henselian local rings, and will play a critical role in the development of etale cohomology. 
+It will turn out that such rings are a special type of local rings characterized by the familiar Hensel's lemma. They are called (strictly) henselian local rings, and will play a critical role in the development of etale cohomology. 
 
 #proposition(name: <equiv-defns-of-henselian>)[
   For a local ring $(A, frak(m))$ with residue field $k$, the following conditions are equivalent: 
@@ -76,7 +76,7 @@ It will turn out that such rings are a special type of local rings characterized
     $
       {a in A : h(a) in A^times, g(a) = 0} -> {a_0 in k: ol(h)(a_0) in k^times, ol(g)(a_0) = 0}
     $
-    is bijective. Now for $a_0$ in RHS, since $(ol(g)(T), ol(g)'(T)) = (1) subset k[T]_(ol(h)(T))$, it must be that $ol(g)'(a_0) != 0$. Thus by Hensel's lemma, there exists a lift $a in A$ s.t. $g(a) = 0$. Factoring $g(T) = (T-a) q(T)$ gives $ol(q)(a_0) = ol(g)'(a_0) != 0$, so for any lift $b$ of $a_0$, $q(b)$ is a unit and $g(b) = 0$ forces $b = a$. Therefore such a lift $a$ is unique. Such a lift necessarily has $h(a) in A^times$ (since it reduces to $ol(h)(a_0) in k^times$). We are thereby done. 
+    is bijective. Now for $a_0$ in the RHS, since $(ol(g)(T), ol(g)'(T)) = (1) subset k[T]_(ol(h)(T))$, it must be that $ol(g)'(a_0) != 0$. Thus by Hensel's lemma, there exists a lift $a in A$ s.t. $g(a) = 0$. Factoring $g(T) = (T-a) q(T)$ gives $ol(q)(a_0) = ol(g)'(a_0) != 0$, so for any lift $b$ of $a_0$, $q(b)$ is a unit and $g(b) = 0$ forces $b = a$. Therefore such a lift $a$ is unique. Such a lift necessarily has $h(a) in A^times$ (since it reduces to $ol(h)(a_0) in k^times$). We are thereby done. 
     #suppress-qed
   ]
 
@@ -86,7 +86,7 @@ It will turn out that such rings are a special type of local rings characterized
     $
       C = (A[T_1, dots.c, T_n])/((f_1 (T_1), dots.c, f_n (T_n))) ->> B
     $
-    in which $C$ is a finite free $A$-algebra. Thus by the free case, $C$ factors as $C = product_i C_i$ a finite product of local $A$-algebras. Then as a quotient of $C$, $B$ must factor as $product_i C_i\/I_i$, also a finite product of local $A$-algebras. 
+    in which $C$ is a finite free $A$-algebra. Thus by the free case, $C$ factors as $C = product_i C_i$, a finite product of local $A$-algebras. Then as a quotient of $C$, $B$ must factor as $product_i C_i\/I_i$, also a finite product of local $A$-algebras. 
 
     We may now assume that $B$ is finite free over $A$. Pick a basis $B = oplus.big_(i=1)^n A e_i$, and so there are structure constants: 
     $
@@ -99,7 +99,7 @@ It will turn out that such rings are a special type of local rings characterized
     $
     and so for each $t$, $sum_(s=1)^n a_(i,j,s) a_(s,k,t) = sum_(s=1)^n a_(j,k,s) a_(i,s,t)$. 
 
-    Put indeterminates $T_1, dots.c, T_n$. Then: 
+    Introduce indeterminates $T_1, dots.c, T_n$. Then: 
     $
       (T_1 e_1 + dots.c + T_n e_n)^2 = sum_(k=1)^n (sum_(1<=i,j<=n) a_(i,j,k) T_i T_j) e_k
     $
@@ -176,7 +176,7 @@ It will turn out that such rings are a special type of local rings characterized
       g(X) = det(X id - T : B_1 times dots.c times B_ell) \
       h(X) = det(X id - T : B_(ell+1) times dots.c times B_m)
     $
-    These are the characteristic polynomials of $T$ on these factors. Then $g(X) h(X) = det(X id - T : B) = f(X)$, and taking the reductions, $g_0 = g mod frak(m), h_0 = h mod frak(m)$. (In this step, we use the assumption that $g_0, h_0$ are monic.)
+    These are the characteristic polynomials of $T$ on these factors. Then $g(X) h(X) = det(X id - T : B) = f(X)$, and taking the reductions gives $g_0 = g mod frak(m), h_0 = h mod frak(m)$. (In this step, we use the assumption that $g_0, h_0$ are monic.)
     #suppress-qed
   ]
 
@@ -197,14 +197,14 @@ It will turn out that such rings are a special type of local rings characterized
 ]
 
 #corollary(name: <finite-over-henselian-is-henselian>)[
-  For a (strict) henselian local ring $A$, any finite local $A$-algebra $B$ must be (strict) henselian. 
+  For a (strictly) henselian local ring $A$, any finite local $A$-algebra $B$ must be (strictly) henselian. 
 
-  Consequently, in @equiv-defns-of-henselian (1), every finite $A$-algebra factors into a finite product of finite local (strict) henselian $A$-algebras. 
+  Consequently, in @equiv-defns-of-henselian (1), every finite $A$-algebra factors into a finite product of finite local (strictly) henselian $A$-algebras. 
 ]
 #proof[
   Suppose that $A$ is henselian. Any finite $B$-algebra must be a finite $A$-algebra, hence splits into a direct product of local rings. Thus @equiv-defns-of-henselian (1) is satisfied. Thus $B$ is henselian. 
 
-  Furthermore, if $A$ is strict henselian, then note that $k(B)\/k(A)$ is a finite extension. Since $k(A)$ is separably closed, $k(B)\/k(A)$ must be purely inseparable, making $k(B)$ separably closed too. Thus $B$ is strict henselian. 
+  Furthermore, if $A$ is strictly henselian, then note that $k(B)\/k(A)$ is a finite extension. Since $k(A)$ is separably closed, $k(B)\/k(A)$ must be purely inseparable, making $k(B)$ separably closed too. Thus $B$ is strictly henselian. 
 ]
 
 Now that we have characterized henselian local rings, we need to construct the henselization. 
@@ -290,12 +290,12 @@ We now prove the first properties of (strict) henselizations.
 
   + (Fix a separable closure $k^sep$ and define $A^#[sh]$ with respect to this separable closure.) The strict henselization $A^#[sh]$ has the following properties: 
 
-    + $A^#[sh]$ is a strict henselian local ring;
+    + $A^#[sh]$ is a strictly henselian local ring;
     + $A^#[sh]$ is a filtered colimit of etale $A$-algebras;
     + $A -> A^#[sh]$ is a faithfully flat local homomorphism;
     + $frak(m)_(A^#[sh]) = frak(m) A^#[sh]$; 
     + $k(A^#[sh]) = k^sep$; 
-    + For every strict henselian local ring $R$ and a fixed inclusion $iota: k^sep -> k(R)$, any local homomorphism $A -> R$ whose residue-field map equals $k -> k^sep ->^iota k(R)$ factors uniquely as local homomorphisms $A -> A^#[sh] -> R$ with $A^#[sh] -> R$ inducing $iota$ on residue fields. 
+    + For every strictly henselian local ring $R$ and a fixed inclusion $iota: k^sep -> k(R)$, any local homomorphism $A -> R$ whose residue-field map equals $k -> k^sep ->^iota k(R)$ factors uniquely as local homomorphisms $A -> A^#[sh] -> R$ with $A^#[sh] -> R$ inducing $iota$ on residue fields. 
 
 ]
 #proof[
@@ -319,7 +319,7 @@ We now prove the first properties of (strict) henselizations.
   $
   In the first limit, every $k(frak(q)) = k$, so $k(A^#[h]) = k$. In the second limit, $k(A^#[sh])$ is the union of the $k(frak(q))$'s in $k^sep$. Thus, to show that $k(A^#[sh]) = k^sep$, it remains to show that every finite separable extension $L\/k$ occurs as the residue field of an etale $A$-algebra at a prime above $frak(m)$. 
 
-  - Pick a primitive element $alpha$ so that $L = k(alpha)$, and $alpha$ has a monic minimal polynomial $ol(p)(T) in k[T]$. Lift $ol(p)(T)$ arbitrarily to a monic $p(T) in A[T]$ of the same degree. Now since $ol(p)(T) in k[T]$ is separable, we may pick $ol(a_0)(T), ol(a_1)(T) in k[T]$ s.t: 
+  - Pick a primitive element $alpha$ so that $L = k(alpha)$, and $alpha$ has a monic minimal polynomial $ol(p)(T) in k[T]$. Lift $ol(p)(T)$ arbitrarily to a monic $p(T) in A[T]$ of the same degree. Now since $ol(p)(T) in k[T]$ is separable, we may pick $ol(a_0)(T), ol(a_1)(T) in k[T]$ s.t.: 
     $
       ol(p)(T) ol(a_0)(T) + ol(p)'(T) ol(a_1) (T) = 1 in k[T]
     $
@@ -344,12 +344,12 @@ We now prove the first properties of (strict) henselizations.
   (1a) To prove henselianity of $A^#[h]$, consider an etale $A^#[h]$-algebra $R$ with a prime $frak(q)$ above $frak(m)A^#[h]$ s.t. $k(frak(q)) = k$. $R$ is necessarily of finite presentation over $A^#[h]$. Now our passage to limit theorems are stated using directed sets, so we need an abstract categorical lemma to change filtered categories into directed sets. This is the Artin-Mazur construction: 
 
   #lemma(name: <artin-mazur-construction>)[
-    (Artin-Mazur construction, #cite-stacks("0032", [Lemma 4.21.5])) Let $J$ be a cofiltered category/* with a final object*/. Then there exists a directed poset $P$ /*with a minimum element, */with a cofinal functor $P -> J^opp$. 
+    (Artin-Mazur construction, #cite-stacks("0032", [Lemma 4.21.5])) Let $J$ be an essentially small cofiltered category/* with a final object*/. Then there exists a directed poset $P$ /*with a minimum element, */with a cofinal functor $P -> J^opp$. 
   ]
 
   Now by @passage-to-limit-of-morphisms and @passage-to-limit-of-properties (3d), there exists an etale neighborhood $(B, frak(q)) -> (A, frak(m))$ with $k(frak(q)) = k$, and an etale $B$-algebra $C$ s.t. $R = C otimes_B A^#[h]$. Since $R\/A^#[h]$ has a $k$-point, so does $C\/B$. Thus there exists $frak(r) in Spec(C)$ lying above $frak(q)$ s.t. $k(frak(r)) = k$. Thus, $(Spec(C), frak(r)) -> (Spec(B), frak(q)) -> (Spec(A), frak(m))$ is a chain of etale neighborhoods. 
 
-  Now base change $Spec(C) -> Spec(B)$ along itself, and the projection $p_1: Spec(C otimes_B C) -> Spec(C)$ admits the diagonal map as a section. Thus base changing further to $A^#[h]$, $Spec(R) -> Spec(A^#[h])$ admits a section. Thus $A^#[h]$ is henselian by @equiv-defns-of-henselian (5). 
+  Now base change $Spec(C) -> Spec(B)$ along itself, and the projection $p_1: Spec(C otimes_B C) -> Spec(C)$ admits the diagonal map as a section. Thus base changing further to $A^#[h]$, we see that $Spec(R) -> Spec(A^#[h])$ admits a section. Thus $A^#[h]$ is henselian by @equiv-defns-of-henselian (5). 
 
   (2a) Similarly, for any etale $A^#[sh]$-algebra $R$ with a prime $frak(q)$ above $frak(m) A^#[sh]$, by @passage-to-limit-of-morphisms and @passage-to-limit-of-properties (3d), there exists an etale neighborhood $(B, frak(q)) -> (A, frak(m))$ and a compatible inclusion $phi: k(frak(q)) -> k^sep$ and an etale $B$-algebra $C$ s.t. $R = C otimes_B A^#[sh]$. There also exists a prime $frak(r) in Spec(C)$ above $frak(q)$. 
   
@@ -365,7 +365,7 @@ We now prove the first properties of (strict) henselizations.
     and any etale neighborhood $(Spec(B), frak(q)) -> (Spec(A), frak(m))$, given any inclusion $iota: k(frak(q)) -> k(R)$ compatible with the inclusion $k(A) -> k(R)$, there is a unique local homomorphism $(B_(frak(q)), frak(q) B_(frak(q))) -> (R, frak(n))$ extending $phi$ and inducing $iota$. 
   ]
   #proof[
-    Put $C = B otimes_A R$, being an etale $R$-algebra, and define a $k(R)$-point of $C$ as: 
+    Put $C = B otimes_A R$, which is an etale $R$-algebra, and define a $k(R)$-point of $C$ as: 
     $
       sigma: C = B otimes_A R -> k(R), b otimes r |-> iota([b]) dot [r]
     $
@@ -481,7 +481,7 @@ An important feature of (strict) henselization is permanence of various desirabl
   (4) A local ring is a DVR if and only if it is noetherian $1$-dimensional and regular. Thus (4) follows from (0)(1). 
 ]
 
-Next, we prove some miscellaneous properties on henselizations and strict henselizations. They will be used from time to time throughout this document. 
+Next, we prove some miscellaneous properties of henselizations and strict henselizations. They will be used from time to time throughout this document. 
 
 #proposition(name: <henselization-and-directed-limits>)[
   Henselization and strict henselization commute with directed limits: Let $(A_lambda, frak(m)_lambda)$ be a directed system of local rings with transition maps being local homomorphisms. Then the natural maps: 
@@ -492,7 +492,7 @@ Next, we prove some miscellaneous properties on henselizations and strict hensel
   are isomorphisms. (Technically, for strict henselizations, a compatible system of inclusions of separable closures of residue fields must be chosen.)
 ]
 #proof[
-  This is formal from the universal properties of henselian local rings. Indeed, for any henselian local ring $(R, frak(n))$, 
+  This is formal from the universal properties of (strict) henselizations. Indeed, for any henselian local ring $(R, frak(n))$, 
   $
     &{dirlim_lambda A_lambda^#[h] -> R #[local homomorphism]} \
     =& invlim_lambda {A_lambda^#[h] -> R #[local homomorphism]} \
@@ -514,7 +514,7 @@ Next, we prove some miscellaneous properties on henselizations and strict hensel
   $
 ]
 #proof[
-  This is formal from the universal properties. Indeed, $A^#[h]\/I A^#[h]$ remains henselian since every finite $A^#[h]\/I A^#[h]$-algebra is a finite $A^#[h]$-algebra, thus splits into a finite product of local rings. Now for a henselian local ring $R$, 
+  This is formal from the universal properties. Indeed, $A^#[h]\/I A^#[h]$ remains henselian since every finite $A^#[h]\/I A^#[h]$-algebra is a finite $A^#[h]$-algebra and thus splits into a finite product of local rings. Now for a henselian local ring $R$, 
   $
     & {A\/I -> R #[local homomorphism]} \
     =& {A -> R #[local homomorphism killing $I$]} \
@@ -532,14 +532,14 @@ Next, we prove some miscellaneous properties on henselizations and strict hensel
   is an isomorphism (with the choice of $k arrow.hook k^sep$ fixed). 
 ]
 #proof[
-  This is formal. For any strict henselian local ring $(R, frak(n))$ and a fixed inclusion $iota: k^sep -> k(R)$: 
+  This is formal. For any strictly henselian local ring $(R, frak(n))$ and a fixed inclusion $iota: k^sep -> k(R)$: 
   $
     &{(A^#[h])^#[sh] -> R #[local homomorphism compatible with] iota} \
     =& {A^#[h] -> R #[local homomorphism inducing] iota|_k} \
     =& {A -> R #[local homomorphism inducing] iota|_k} \
     =& {A^#[sh] -> R #[local homomorphism compatible with] iota}
   $
-  Both $(A^#[h])^#[sh]$ and $A^#[sh]$ are strict henselian. Thus $(A^#[h])^#[sh] cong A^#[sh]$. 
+  Both $(A^#[h])^#[sh]$ and $A^#[sh]$ are strictly henselian. Thus $(A^#[h])^#[sh] cong A^#[sh]$. 
 ]
 
 #lemma[
@@ -577,7 +577,7 @@ Next, we prove some miscellaneous properties on henselizations and strict hensel
     are both inclusions. 
 ]
 #proof[
-  (1) Since localization commutes with directed limits, for the limit part, it suffices to show that $S^(-1) B_(frak(q)) = Frac(B_(frak(q)))$ for every pointed etale $(Spec(B), frak(q)) -> (Spec(A), frak(m))$. 
+  (1) Since localization commutes with directed limits, for the limit part, it suffices to show that $S^(-1) B_(frak(q)) = Frac(B_(frak(q)))$ for every pointed etale morphism $(Spec(B), frak(q)) -> (Spec(A), frak(m))$. 
 
   Indeed, $S^(-1) B$ is an etale $S^(-1) A = Frac(A)$-algebra. It is thus necessarily a finite product of finite separable extensions of $S^(-1) A$. Thus $S^(-1) B_(frak(q))$, as a localization of $S^(-1) B$, is a finite product of fields. However $B_(frak(q))$ is integral, and so $S^(-1) B_(frak(q))$ is integral. Thus $S^(-1) B_(frak(q))$ is necessarily a field. Now we apply the following fact: 
 
@@ -585,7 +585,7 @@ Next, we prove some miscellaneous properties on henselizations and strict hensel
 
     Indeed, every element $0 != a in A subset S^(-1) A$ has an inverse in $S^(-1) A$. Thus $a^(-1) in S^(-1) A$, and so $S^(-1) A$ contains all of $Frac(A)$. 
 
-  Hence, $S^(-1) B_(frak(q)) = Frac(B_(frak(q)))$ and both limit statements are proved. Now $S^(-1) A^#[h], S^(-1) A^#[sh]$ are both fields, so applying the fact above again, they are $Frac(A^#[h]), Frac(A^#[sh])$ respectively. 
+  Hence, $S^(-1) B_(frak(q)) = Frac(B_(frak(q)))$ and both limit statements are proved. Now $S^(-1) A^#[h], S^(-1) A^#[sh]$ are both fields, so applying the fact above again shows that they are $Frac(A^#[h]), Frac(A^#[sh])$ respectively. 
 
   (2) Put $S = A - {0}$. Note that $S^(-1) A^#[h] -> S^(-1) B^#[h]$ is injective since $S^(-1) A^#[h] = Frac(A^#[h])$ is a field. Since $A$ is a domain, $A^#[h] -> S^(-1) A^#[h]$ is injective. Thus the map: 
   $

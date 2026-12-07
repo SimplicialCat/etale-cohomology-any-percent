@@ -3,7 +3,7 @@
 In this introduction, we briefly give motivation for developing the theory of etale cohomology. 
 
 #question[
-  Let $M$ be a complex manifold. How to study the geometry of $M$? 
+  Let $M$ be a complex manifold. How do we study the geometry of $M$? 
   - Metrics;
 
   - "Linearize" $M$ via cohomology theories: 
@@ -155,7 +155,7 @@ The construction of etale cohomology defines a good cohomology theory for algebr
 
   By analyzing the properties of etale cohomology in detail, we will be able to formulate and prove the Weil conjectures. 
   #theorem[
-    (Weil conjecture; @cite-deligne-weil1) For $X_0$ smooth and proper,
+    (Weil conjecture; @cite-deligne-weil1) For $X_0$ smooth and projective,
     $
       P_m (t) := det(1- t F^*\;H^m_et (X, QQ_ell)) in QQ_ell [t]
     $

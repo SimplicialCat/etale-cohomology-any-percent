@@ -1,14 +1,14 @@
 #import "void-import.typ": *
 
-In this appendix, we prove the Artin approximation theorem, a critical input to the proof of the proper base change theorem. It states that: 
+In this appendix, we prove the Artin approximation theorem, a critical input to the proof of the proper base change theorem. It states the following: 
 
 - Let $A$ be the henselization at a prime ideal of a finite type algebra over a field or an excellent DVR, and $hat(A)$ the completion of $A$ w.r.t. its maximal ideal $frak(m)$. 
 
-  Given polynomial equations $f_1, dots.c, f_m in A[Y_1, dots.c, Y_n]$, suppose that there exist formal solutions $hat(a)_1, dots.c, hat(a)_n in hat(A)$, i.e.: 
+  Given polynomial equations $f_1, dots.c, f_m in A[Y_1, dots.c, Y_n]$, suppose that there exists a formal solution $hat(a)_1, dots.c, hat(a)_n in hat(A)$, i.e.: 
   $
     f_1 (hat(a)_1, dots.c, hat(a)_n) = dots.c = f_m (hat(a)_1, dots.c, hat(a)_n) = 0
   $
-  Then for each $N >= 1$, there exist actual solutions $a_1, dots.c, a_n in A$ s.t.: 
+  Then for each $N >= 1$, there exists an actual solution $a_1, dots.c, a_n in A$ s.t.: 
   $
     f_1 (a_1, dots.c, a_n) = dots.c = f_m (a_1, dots.c, a_n) = 0
   $
@@ -19,11 +19,11 @@ The proof method that we shall adopt is that of @cite-Art69, instead of the more
 == Preliminary reductions
 
 #notation[
-  For a noetherian henselian local ring $(A, frak(m))$, we say *Artin approximation holds* for $A$ if, whenever a system of polynomial equations $f_1, dots.c, f_m in A[Y_1, dots.c, Y_n]$ has formal solutions $hat(a)_1, dots.c, hat(a)_n in hat(A)$, i.e.: 
+  For a noetherian henselian local ring $(A, frak(m))$, we say *Artin approximation holds* for $A$ if, whenever a system of polynomial equations $f_1, dots.c, f_m in A[Y_1, dots.c, Y_n]$ has a formal solution $hat(a)_1, dots.c, hat(a)_n in hat(A)$, i.e.: 
   $
     f_1 (hat(a)_1, dots.c, hat(a)_n) = dots.c = f_m (hat(a)_1, dots.c, hat(a)_n) = 0
   $
-  then for each $N >= 1$, there exist actual solutions $a_1, dots.c, a_n in A$ s.t.: 
+  then for each $N >= 1$, there exists an actual solution $a_1, dots.c, a_n in A$ s.t.: 
   $
     f_1 (a_1, dots.c, a_n) = dots.c = f_m (a_1, dots.c, a_n) = 0
   $
@@ -31,7 +31,7 @@ The proof method that we shall adopt is that of @cite-Art69, instead of the more
 ]
 
 #notation[
-  For a local ring $(A, frak(m))$, we denote: 
+  For a local ring $(A, frak(m))$, we write: 
   $
     A{T_1, dots.c, T_n} = A[T_1, dots.c, T_n]_((frak(m),T_1,dots.c,T_n))^#[h]
   $
@@ -101,7 +101,7 @@ The proof method that we shall adopt is that of @cite-Art69, instead of the more
 
     Thus $A$ is a henselian local ring above $R' = R[T_1,dots.c,T_d]_((pi.alt))$. Since $A$ is a henselization of a finite type $R$-algebra at a prime, it is a henselization of a finite type $R'$-algebra at a prime. $R'$ is an excellent DVR, so we may replace $R$ with $R'$. Now the residue field extension is $k(A)$ over $k(R') = k(R)(z_1, dots.c, z_d)$, which is finite. 
 
-  Now choose a finite type $R$-algebra $C_0$ and $frak(m)_0 in Spec(C_0)$ s.t. $A = C_(0,frak(m)_0)^#[h]$. $frak(m)_0$ necessarily lies above $(pi.alt) in Spec(R)$. Since the residue field $k(A) = k(frak(m)_0)$ is finite over $k(R)$, by Hilbert's nullstellensatz, $frak(m)_0$ is a closed point of $Spec(C_0\/pi.alt C_0)$, hence a maximal ideal of $C_0$. 
+  Now choose a finite type $R$-algebra $C_0$ and $frak(m)_0 in Spec(C_0)$ s.t. $A = C_(0,frak(m)_0)^#[h]$. $frak(m)_0$ necessarily lies above $(pi.alt) in Spec(R)$. Since the residue field $k(A) = k(frak(m)_0)$ is finite over $k(R)$, by Hilbert Nullstellensatz, $frak(m)_0$ is a closed point of $Spec(C_0\/pi.alt C_0)$, hence a maximal ideal of $C_0$. 
 
   Pick a set of generators $C_0 = R[z_1, dots.c, z_n]$. Now $[z_i] in k(frak(m)_0)$ admits a monic polynomial relation over $k(R)$. Lift this relation to a monic polynomial $P_i (T) in R[T]$, so that $x_i = P_i (z_i) in frak(m)_0$. Define a map: 
   $
@@ -114,7 +114,7 @@ The proof method that we shall adopt is that of @cite-Art69, instead of the more
   By @henselization-and-finite-base-change, $A = C_(0,frak(m)_0)^#[h]$ is a factor of $C_0 otimes_(R[X_1,dots.c,X_n]) R{X_1,dots.c,X_n}$. It is thus finite local over $R{X_1,dots.c,X_n}$. 
 
   #notation[
-    Throughout the rest of the appendix, we denote by: 
+    Throughout the rest of the appendix, we write: 
     $
       A_n := R{X_1, dots.c, X_n}
     $
@@ -161,5 +161,5 @@ The proof method that we shall adopt is that of @cite-Art69, instead of the more
 
   - Whenever $N > "ord"_(frak(m)_n) (g(hat(y)))$, $0 != g(hat(y)) mod frak(m)_n^N = g(y) mod frak(m)_n^N$, and so $g(y) != 0$. 
 
-  Now for every original equation $f_i$, we have $g f_i in frak(p)_0 A_n [arrow(Y)]$, so $g(y) f_i (y) = 0$. But $g(y) != 0$, so $f_i (y) = 0$. Thus we have obtained an approximating solution $y in A_n^m$ of $hat(y)$. 
+  Now for every original equation $f_i$, we have $g f_i in frak(p)_0 A_n [arrow(Y)]$, so $g(y) f_i (y) = 0$. But $g(y) != 0$, so $f_i (y) = 0$. Thus we have obtained a solution $y in A_n^m$ approximating $hat(y)$. 
 ]

@@ -72,7 +72,7 @@ Let $i: Z arrow.r.hook X$ be a closed immersion, and $j: U = X - Z arrow.r.hook 
     $
       (f_! cal(H))_(ol(x)) = oplus.big_(ol(u) in f^(-1)(ol(x))) cal(H)_(ol(u))
     $
-    (where the geometric fiber $U_(ol(x))$ is etale over $ol(x)$, hence a discrete set $f^(-1)(ol(x))$ of geometric points.)
+    (where the geometric fiber $U_(ol(x))$ is etale over $ol(x)$, hence a discrete set $f^(-1)(ol(x))$ of geometric points).
   
   3. (Extension by zero sequence) Let $i: Z -> X$ be a closed immersion, and $j: U = X - i(Z) -> X$ be the complementary open immersion. For all $cal(F) in cAb(X_et)$, the sequence: 
     $
@@ -106,7 +106,7 @@ Let $i: Z arrow.r.hook X$ be a closed immersion, and $j: U = X - Z arrow.r.hook 
   $
     & Hom_(cPAb(X_et)) (f_(cPSh,!) cal(H), cal(F)) \
     =& {#[morphisms $(phi_V: oplus.big_(psi in Hom_X (V,U)) cal(H)(psi) -> cal(F)(V))_(V in Et_X)$ compatible with restrictions]} \
-    cong& {#[morphism $(phi_V: cal(H)(V) -> cal(F)(V))_(V in Et_U)$ compatible with restrictions]} \
+    cong& {#[morphisms $(phi_V: cal(H)(V) -> cal(F)(V))_(V in Et_U)$ compatible with restrictions]} \
     =& Hom_(cPAb(U_et)) (cal(H), f^(-1) cal(F))
   $
   where the third line is due to the universal properties of direct sums and a rearrangement of indices, and the fourth line is due to @pullback-along-etale-morphism. 
@@ -172,7 +172,7 @@ Let $i: Z arrow.r.hook X$ be a closed immersion, and $j: U = X - Z arrow.r.hook 
   $
     cal(H) -> j^(-1) j_! cal(H) 
   $
-  given by adjunction is of type $cal(H)_(ol(u)) -> (j^(-1) j_! cal(H))_(ol(u)) = (j_! cal(H))_(ol(u)) = cal(H)_(ol(u))$ by (2), and is the identity map by unfolding definitions. It is thus an isomorphism.  
+  given by adjunction induces, on the stalk at any geometric point $ol(u)$ of $U$, a map of type $cal(H)_(ol(u)) -> (j^(-1) j_! cal(H))_(ol(u)) = (j_! cal(H))_(ol(u)) = cal(H)_(ol(u))$ by (2), which is the identity map by unfolding definitions. It is thus an isomorphism.  
 
   (3) also follows from (2), once we establish a lemma about the stalks of $i_*$. 
   #lemma[
@@ -225,7 +225,7 @@ Let $i: Z arrow.r.hook X$ be a closed immersion, and $j: U = X - Z arrow.r.hook 
 ]
 
 #example[
-  The sheaf $ul(ZZ)_(!,V)$ defined in @detection-and-const-sheaf, satisfying $Hom_cAb (ul(ZZ)_(!,V), cal(F)) = cal(F)(V)$ is simply $i_(V,!) ul(ZZ)_V$ where $i_V: V -> X$ is the structure map, which can be checked either by Yoneda or by checking definitions directly.#footnote[Hence the notation $ul(ZZ)_(!,V)$. I need to distinguish this sheaf from the constant sheaf $ul(ZZ)_V in cAb(V_et)$, so I added a shriek in the subscript, since this sheaf is just $i_(V,!) ul(ZZ)_V$.]
+  The sheaf $ul(ZZ)_(!,V)$ defined in @detection-and-const-sheaf, satisfying $Hom_cAb (ul(ZZ)_(!,V), cal(F)) = cal(F)(V)$, is simply $i_(V,!) ul(ZZ)_V$ where $i_V: V -> X$ is the structure map, which can be checked either by Yoneda or by checking definitions directly.#footnote[Hence the notation $ul(ZZ)_(!,V)$. I need to distinguish this sheaf from the constant sheaf $ul(ZZ)_V in cAb(V_et)$, so I added a shriek in the subscript, since this sheaf is just $i_(V,!) ul(ZZ)_V$.]
 ]
 
 Furthermore, for a separated etale morphism $f$, we may identify $f_! cal(H)$ with a subsheaf of $f_* cal(H)$: 
@@ -246,19 +246,19 @@ Furthermore, for a separated etale morphism $f$, we may identify $f_! cal(H)$ wi
   $
     f_(cPSh,!) cal(H) (V_X) = oplus.big_(psi in Hom_X (V_X,U)) cal(H) (V_(X,psi)) -> f_* cal(H)(V_X) = cal(H)(V_U)
   $
-  Here, $V_(X,psi)$ is just $V_X$ but considered as an etale $U$-scheme under $psi$. Consider $V_X ->^psi U ->^f X$ which composes to the structure map $g$. We now form its graph: 
+  Here, $V_(X,psi)$ is just $V_X$ but considered as an etale $U$-scheme under $psi$. Consider $V_X ->^psi U ->^f X$ which composes to the structure map $g$. We now form the graph of $psi$: 
   $
     Gamma_psi: V_(X,psi) -> V_X times_X U = V_U
   $
   which is a $U$-morphism, where $V_(X,psi)$ is a $U$-scheme by $psi$, and $V_X times_X U$ is a $U$-scheme by the second projection. 
 
-  Note that $Gamma_psi$ is a base change of the diagonal $U -> U times_X U$. Since $f: U -> X$ is separated etale, this diagonal is an open and closed immersion. Thus, $Gamma_psi$ is an open and closed immersion, and so as etale $U$-schemes, $V_U$ has a decomposition $V_U = Gamma_psi (V_(X,psi)) union.sq W_psi$. We now define a map $cal(H)(V_(X,psi)) -> cal(H)(V_U)$, sending a section $s in cal(H)(V_(X,psi))$ to the section $t in cal(H)(V_U)$ s.t. $t|_(V_(X,psi)) = s$ and $t|_(W_psi) = 0$. We then pass from the map for individual $psi$ to the direct sum. 
+  Note that $Gamma_psi$ is a base change of the diagonal $U -> U times_X U$. Since $f: U -> X$ is separated etale, this diagonal is an open and closed immersion. Thus, $Gamma_psi$ is an open and closed immersion, and so as an etale $U$-scheme, $V_U$ has a decomposition $V_U = Gamma_psi (V_(X,psi)) union.sq W_psi$. We now define a map $cal(H)(V_(X,psi)) -> cal(H)(V_U)$, sending a section $s in cal(H)(V_(X,psi))$ to the section $t in cal(H)(V_U)$ s.t. $t|_(V_(X,psi)) = s$ and $t|_(W_psi) = 0$. We then pass from the map for individual $psi$ to the direct sum. 
 
   It is routine to verify that this construction is compatible with restriction, hence a morphism of presheaves. After sheafification, it is injective. Upon sheafification, we now have a morphism of sheaves: 
   $
     f_! cal(H) -> f_* cal(H)
   $
-  To verify that this morphism is injective, we need to show that for any $s in f_(cPSh,!) cal(H) (V_X)$ sent to zero, $s$ is etale locally zero. By definition of $f_(cPSh,!)$, we may write $s = sum_i [psi_i, s_i]$ a finite sum, for some $psi_i in Hom_X (V_X, U)$ and $s_i in cal(H)(V_(X,psi_i))$. 
+  To verify that this morphism is injective, we need to show that for any $s in f_(cPSh,!) cal(H) (V_X)$ sent to zero, $s$ is etale locally zero. By definition of $f_(cPSh,!)$, we may write $s = sum_i [psi_i, s_i]$ as a finite sum, for some $psi_i in Hom_X (V_X, U)$ and $s_i in cal(H)(V_(X,psi_i))$. 
 
   For two $psi_i, psi_j$, we may form the equalizer: 
   $
@@ -266,7 +266,7 @@ Furthermore, for a separated etale morphism $f$, we may identify $f_! cal(H)$ wi
   $
   of $psi_i$ and $psi_j$. This equalizer is the inverse image of the diagonal under $(psi_i, psi_j): V_X -> U times_X U$. Since the diagonal in $U times_X U$ is both open and closed, $V_(i,j) subset V_X$ is an open and closed subset. 
 
-  Now by partitioning $V_X$ into finitely many open and closed subsets according to ${V_(i,j)}$, we may assume that on each piece, the graphs of $psi_i, psi_j$ are either equal or disjoint. Thus replacing $V_X$ with these open and closed pieces and merging sections corresponding to the same element of $Hom_X (V_X,U)$, we may assume that the graphs $Gamma_(psi_i)$ all have disjoint image. Then the $Gamma_(psi_i) (V_(X,psi_i))$'s as constructed above are all disjoint, so the vanishing of the image of $s$ gives $s_i = 0$ for all $i$. We have thereby proved injectivity. 
+  Now by partitioning $V_X$ into finitely many open and closed subsets according to ${V_(i,j)}$, we may assume that on each piece, the graphs of $psi_i, psi_j$ are either equal or disjoint. Thus replacing $V_X$ with these open and closed pieces and merging sections corresponding to the same element of $Hom_X (V_X,U)$, we may assume that the graphs $Gamma_(psi_i)$ all have disjoint images. Then the $Gamma_(psi_i) (V_(X,psi_i))$'s as constructed above are all disjoint, so the vanishing of the image of $s$ gives $s_i = 0$ for all $i$. We have thereby proved injectivity. 
 
   Next, we want to characterize the image of $iota: f_! cal(H) -> f_* cal(H)$. We claim that: 
   $
@@ -274,7 +274,7 @@ Furthermore, for a separated etale morphism $f$, we may identify $f_! cal(H)$ wi
   $
   /*The choice of the closed subscheme structure on $supp(s)$ here is irrelevant. Indeed, $f$ being a quasi-compact separated etale morphism is separated of finite type. Now $supp(s) -> V_U$ is a closed immersion and $V_U -> V_X$ is separated of finite type. Thus, $supp(s) -> V_X$ is automatically separated of finite type, so we may replace "proper" in the condition above by "universally closed". Now any closed subscheme structure on $supp(s)$ differs from the reduced one by a nilpotent thickening, which is a universal homeomorphism, which does not affect universal closedness. */Note that $supp(s) -> V_U$ is a closed immersion. Since $U -> X$ is quasi-compact etale, so is $V_U -> V_X$. Thus, $V_U -> V_X$ has finite fibers. Thus, $supp(s) -> V_X$ always has finite fibers. By #cite-stacks("02LS")[Lemma 37.44.1], a morphism of schemes is finite if and only if it is proper and has finite fibers. Thus, the word "proper" in the condition may be replaced with "finite". This condition is also independent from the closed subscheme structure on $supp(s)$, since finiteness is not affected by a nilpotent thickening. 
 
-  Furthermore, the proposed condition is local in $V_X$. Indeed, suppose that $phi_X: W_X -> V_X$ is etale and base change to $phi_U: W_U -> V_U$. Then for $s in cal(H)(V_U)$: 
+  Furthermore, the proposed condition is local in $V_X$. Indeed, suppose that $phi_X: W_X -> V_X$ is etale, and let $phi_U: W_U -> V_U$ be its base change. Then for $s in cal(H)(V_U)$: 
   $
     (s|_(W_U))_(ol(w)) = s_(phi_U (ol(w)))
   $
@@ -324,7 +324,7 @@ Furthermore, for a separated etale morphism $f$, we may identify $f_! cal(H)$ wi
 
     Next, put $S = union.sq.big_(i=1)^r psi_i (V_X) subset V_U$. Each $psi_i$ as a section of the separated etale morphism $V_U -> V_X$ is an open and closed immersion. Thus $S$ is an open and closed subset of $V_U$. Put $C = V_U - S$ which is another open and closed subset of $V_U$ whose intersection with $supp(s)$ does not contain any point above $v in V_X$. Since $supp(s) -> V_X$ is finite, the image of $supp(s) inter C$ in $V_X$ is a closed subset not containing $v$. Take its complement $v in W_X subset V_X$, a Zariski open. Then $union.sq.big_(i=1)^r psi_i (W_X) supset supp(s|_(W_U))$. 
 
-    Base changing along $(W_X, ol(v)) -> (V_X, ol(v))$, we may assume that $supp(s) subset union.sq.big_(i=1)^r psi_i (V_X)$. Put $phi_i = p_2 compose psi_i: V_X -> V_U -> U$ an etale $X$-morphism. Then $s$ is in the image of: 
+    Base changing along $(W_X, ol(v)) -> (V_X, ol(v))$, we may assume that $supp(s) subset union.sq.big_(i=1)^r psi_i (V_X)$. Put $phi_i = p_2 compose psi_i: V_X -> V_U -> U$, an etale $X$-morphism. Then $s$ is in the image of: 
     $
       oplus.big_(i=1)^r cal(H) (V_(X,phi_i)) -> cal(H) (V_U)
     $
@@ -337,11 +337,11 @@ Furthermore, for a separated etale morphism $f$, we may identify $f_! cal(H)$ wi
   For finite etale $f: X -> Y$, there is a canonical isomorphism $f_! cal(F) -> f_* cal(F)$ for all $cal(F) in cAb(X_et)$. 
 ]
 #proof[
-  The inclusion $f_! cal(F) -> f_* cal(F)$ constructed above identifies: 
+  The inclusion $f_! cal(F) -> f_* cal(F)$ constructed above gives the identification: 
   $
     f_! cal(F)(V) = {s in cal(F)(X times_Y V) : supp(s) -> X times_Y V -> V #[is proper]} subset cal(F)(X times_Y V) = f_* cal(F)(V)
   $
-  However, $supp(s) -> X times_Y V$ is a closed immersion, and $X times_Y V -> V$ is finite since $X -> Y$ is finite. Thus $supp(s) -> V$ is automatically finite, so $f_! cal(F)(V) = f_* cal(F)(V)$
+  However, $supp(s) -> X times_Y V$ is a closed immersion, and $X times_Y V -> V$ is finite since $X -> Y$ is finite. Thus $supp(s) -> V$ is automatically finite, so $f_! cal(F)(V) = f_* cal(F)(V)$.
 ]
 
 Next, given a pair $i: Z -> X$ and $j: X - i(Z) -> X$ of complementary closed and open immersions, we want to define $i^!$. 
@@ -409,7 +409,7 @@ Next, given a pair $i: Z -> X$ and $j: X - i(Z) -> X$ of complementary closed an
   and we are thereby done. 
 ]
 
-Finally, as an application, we prove a lemma about etale cohomology of $f^(-1) cal(G)$ if $f: U -> X$ is etale. 
+Finally, as an application, we prove a corollary about etale cohomology of $f^(-1) cal(G)$ if $f: U -> X$ is etale. 
 
 #corollary(name: <pullback-along-etale-morphism-derived>)[
   Let $f: U -> X$ be an etale morphism. Then for $cal(F) in cAb(X_et)$ and any $V in Et_U$, there exists a canonical isomorphism: 

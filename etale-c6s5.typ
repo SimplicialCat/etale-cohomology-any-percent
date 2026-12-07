@@ -1,7 +1,7 @@
 #import "void-import.typ": *
 == Proof of (Reduce)
 
-In this section, we prove (Reduce), another important step in the proof of proper base change. It allows us to reduce base change in a general Cartesian square to base change along $X -> Spec(A)$ and the special point of $Spec(A)$, for $A$ a strict henselian local ring. 
+In this section, we prove (Reduce), another important step in the proof of proper base change. It allows us to reduce base change in a general Cartesian square to base change along $X -> Spec(A)$ and the special point of $Spec(A)$, for $A$ a strictly henselian local ring. 
 
 The proof of (Reduce) is a highly technical reduction argument, involving reducing Zariski/etale locally, passage to limits and topological invariance. 
 
@@ -46,7 +46,7 @@ We first need a lemma to establish the etale locality of base change:
   by @pullback-along-etale-morphism-derived. The result then follows from @pullback-first-props (3). 
 ]
 
-We also need to establish a limit formula for a later passage to limit argument. 
+We also need to establish a limit formula for a later passage to the limit argument. 
 
 Firstly, we establish a version of the composite limit formula @limit-formula-composite for presheaves: 
 
@@ -57,7 +57,7 @@ Firstly, we establish a version of the composite limit formula @limit-formula-co
   $
   with projections $v_i: X -> X_i$. $(cal(P)_i, psi_(i,j))$ is called a *system of presheaves* for the projective system ${X_i}$, if:
   
-  - Each $cal(P)_i in cPAb((X_i)_et)$ is an abelian etale presheaf on $X_i$.
+  - Each $cal(P)_i in cPAb((X_i)_et^#[qcqs])$ is an abelian presheaf on the qcqs etale site $(X_i)_et^#[qcqs]$.
   
   - For any $i>=j$, $psi_(i,j): u_(i,j,cPSh)^(-1) cal(P)_j -> cal(P)_i$ is a presheaf morphism satisfying for $i>=j>=k$: #h(1fr)
     $
@@ -65,7 +65,7 @@ Firstly, we establish a version of the composite limit formula @limit-formula-co
     $
     and $psi_(i,i) = id$.
   
-  The *limit presheaf* of this system of presheaves is defined as:
+  The *limit presheaf* of this system of presheaves in $cPAb(X_et^#[qcqs])$ is defined as:
   $
     cal(P) := dirlim_(i in I) v_(i,cPSh)^(-1) cal(P)_i
   $
@@ -76,7 +76,7 @@ Firstly, we establish a version of the composite limit formula @limit-formula-co
   is an isomorphism. 
 ]
 #proof[
-  The proof will be similar to @limit-formula-composite, where we use both a limit formula on presheaves and one for schemes. The limit formula for presheaves is not a proposition, but rather the fact that colimits in the category of presheaves are computed section-wise. 
+  The proof will be similar to that of @limit-formula-composite, where we use both a limit formula on presheaves and one for schemes. The limit formula for presheaves is not a proposition, but rather the fact that colimits in the category of presheaves are computed section-wise. 
 
   Now: 
   $
@@ -97,7 +97,7 @@ Firstly, we establish a version of the composite limit formula @limit-formula-co
   and we are done. 
 ]
 
-Next, we establish a limit formula for base change, involving passage to limit of base changes. 
+Next, we establish a limit formula for base change, involving passage to the limit of base changes. 
 
 #proposition(name: <limit-formula-for-base-change>)[
   (Limit formula for base change) Let: 
@@ -141,10 +141,10 @@ Next, we establish a limit formula for base change, involving passage to limit o
 #proof[
   Take: 
   $
-    cal(P)_i = (V_i |-> H^q (X_i times_(S_i) V_i, cal(F)_i)) in cPAb((S_i)_et) \
-    cal(P) = (V |-> H^q (X times_S V, cal(F))) in cPAb(S_et)
+    cal(P)_i = (V_i |-> H^q (X_i times_(S_i) V_i, cal(F)_i)) in cPAb((S_i)_et^#[qcqs]) \
+    cal(P) = (V |-> H^q (X times_S V, cal(F))) in cPAb(S_et^#[qcqs])
   $
-  so that: 
+  Since $S_i, S$ are qcqs, sheafifying presheaves on the qcqs etale sites $(S_i)_et^#[qcqs]$ and $S_et^#[qcqs]$ yields the same sheaves as on $(S_i)_et$ and $S_et$, so that: 
   $
     R^q g_(i,*) cal(F)_i = cal(P)_i^\#, R^q g_* cal(F) = cal(P)^\#
   $
@@ -175,7 +175,7 @@ Next, we establish a limit formula for base change, involving passage to limit o
   (Reduce) When $f$ is qcqs and $Y', Y$ are locally noetherian,
   $
         & BC(X ->^f Y, Y' ->^g Y) \
-    <== & (BC_* (X times_Y Spec(A) -> Spec(A)), forall Spec(A) -> Y, forall A #[noetherian strict henselian])
+    <== & (BC_* (X times_Y Spec(A) -> Spec(A)), forall Spec(A) -> Y, forall A #[noetherian strictly henselian])
   $
   In plain English, base change holds for the Cartesian square: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJYJyJdLFsxLDAsIlknIl0sWzAsMSwiWCJdLFsxLDEsIlkiXSxbMiwzLCJmIl0sWzAsMSwiZiciXSxbMSwzLCJnIl0sWzAsMiwiZyciLDJdXQ==
@@ -189,7 +189,7 @@ Next, we establish a limit formula for base change, involving passage to limit o
     edge((0, -1), (0, 0), [$g$], label-side: left, "->")
     edge((-1, -1), (-1, 0), [$g'$], label-side: right, "->")
   }))
-  whenever it holds along $X times_Y Spec(A) -> Spec(A)$ and the special point of $Spec(A)$ for every morphism $Spec(A) -> Y$ where $A$ is noetherian strict henselian.  
+  whenever it holds along $X times_Y Spec(A) -> Spec(A)$ and the special point of $Spec(A)$ for every morphism $Spec(A) -> Y$ where $A$ is noetherian strictly henselian.  
 ]
 #proof[
   #lemma(name: <pbc-reduce-etale-local>)[
@@ -227,7 +227,7 @@ Next, we establish a limit formula for base change, involving passage to limit o
     $
     which is the base change morphism for the torsion sheaf $cal(F)$ along the large rectangle, hence an isomorphism. Thus $h^(-1) g^(-1) R^q f_* cal(F) -> h^(-1) R^q f'_* g'^(-1) cal(F)$ is an isomorphism and we are done. 
   ]
-  Now pick a cover ${Y''_i}$ of $Y'$ by affine opens $Y''_i$ whose image in $Y$ is contained in some affine open of $Y$. Taking $Y'' = union.sq.big_i Y''_i$, and by the previous lemma, we may replace $g: Y' -> Y$ with $Y'' -> Y$. From the disjoint union structure, it suffices to show that base change holds along $f: X -> Y$ and $Y''_i -> Y$ for each $i$. In other words, we are free to assume that $Y'$ is affine with image in $Y$ contained in an affine open $Y_1$. Now $g: Y' -> Y$ factors as $Y' ->^(g_1) Y_1 ->^i Y$. Consider the diagram of successive base changes: 
+  Now pick a cover ${Y''_i}$ of $Y'$ by affine opens $Y''_i$, each with image in $Y$ contained in some affine open of $Y$. Taking $Y'' = union.sq.big_i Y''_i$, and by the previous lemma, we may replace $g: Y' -> Y$ with $Y'' -> Y$. From the disjoint union structure, it suffices to show that base change holds along $f: X -> Y$ and $Y''_i -> Y$ for each $i$. In other words, we are free to assume that $Y'$ is affine with image in $Y$ contained in an affine open $Y_1$. Now $g: Y' -> Y$ factors as $Y' ->^(g_1) Y_1 ->^i Y$. Consider the diagram of successive base changes: 
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwxLCJYXzEiXSxbMSwxLCJZXzEiXSxbMCwyLCJYIl0sWzEsMiwiWSJdLFsxLDAsIlknIl0sWzAsMCwiWCciXSxbMiwzLCJmIl0sWzAsMSwiZiciXSxbMSwzLCJpIl0sWzAsMiwiaSciLDJdLFs1LDQsImYnJyJdLFs0LDEsImdfMSJdLFs1LDAsImcnXzEiLDJdXQ==
   #align(center, diagram({
     node((0, 1), [$X_1$])
@@ -245,7 +245,7 @@ Next, we establish a limit formula for base change, involving passage to limit o
     edge((0, 0), (0, 1), [$g'_1$], label-side: right, "->")
   }))
 
-  By @pbc-etale-bc, base change holds for the lower square since $i$ is an open immersion, hence etale. Thus, by (Comp) @pbc-comp (2), it suffices to show that base change holds for the upper square. Since $f_1$ is a base change of $f$, every base change of $f_1$ along some $Spec(A) -> Y_1$, $A$ noetherian strict henselian, is also the base change of $f$ along $Spec(A) -> Y_1 -> Y$. Therefore, the hypothesis still holds for $f_1$. Thus, replacing $f$ with $f_1$, $g$ with $g_1$, we may assume that: 
+  By @pbc-etale-bc, base change holds for the lower square since $i$ is an open immersion, hence etale. Thus, by (Comp) @pbc-comp (2), it suffices to show that base change holds for the upper square. Since $f_1$ is a base change of $f$, every base change of $f_1$ along some $Spec(A) -> Y_1$, $A$ noetherian strictly henselian, is also the base change of $f$ along $Spec(A) -> Y_1 -> Y$. Therefore, the hypothesis still holds for $f_1$. Thus, replacing $f$ with $f_1$, $g$ with $g_1$, we may assume that: 
 
   - $Y' = Spec(B'), Y = Spec(B)$ are affine, so that $B'$ is a $B$-algebra, and that $B, B'$ are noetherian (since originally $Y, Y'$ are locally noetherian). 
 
@@ -260,7 +260,7 @@ Next, we establish a limit formula for base change, involving passage to limit o
     $
       Y' = invlim_lambda Y'_lambda, Y'_lambda = Spec(B'_lambda)
     $
-    We thus have a passage to limit of base changes: 
+    We thus have a passage to the limit of base changes: 
     // https://q.uiver.app/#r=typst&q=WzAsOCxbMCwwLCJYJyJdLFsxLDAsIlknIl0sWzAsMSwiWCdfbGFtYmRhIl0sWzEsMSwiWSdfbGFtYmRhIl0sWzAsMiwiWCdfbXUiXSxbMSwyLCJZJ19tdSJdLFsxLDMsIlkiXSxbMCwzLCJYIl0sWzcsNiwiZiIsMl0sWzQsNSwiZidfbXUiXSxbMiwzLCJmJ19sYW1iZGEiXSxbMCwxLCJmJyJdLFsxLDMsImhfbGFtYmRhIl0sWzMsNSwiZ18obGFtYmRhLG11KSJdLFs1LDYsImdfbXUiXSxbNCw3LCJnJ19tdSIsMl0sWzIsNCwiZydfKGxhbWJkYSxtdSkiLDJdLFswLDIsImgnX2xhbWJkYSIsMl1d
     #align(center, diagram({
       node((0, -2), [$X'$])
@@ -285,7 +285,7 @@ Next, we establish a limit formula for base change, involving passage to limit o
       edge((0, -1), (0, 0), [$g'_(lambda,mu)$], label-side: right, "->")
       edge((0, -2), (0, -1), [$h'_lambda$], label-side: right, "->")
     }))
-    where each $g_mu$ is finite type. Since (Reduce) holds when $g$ is finite type, we see that base change along $f$ and $g_mu$, i.e. along the bottom square in the diagram above holds. We now invoke the limit formula for base change (@limit-formula-for-base-change): 
+    where each $g_mu$ is finite type. Since (Reduce) holds when $g$ is finite type, we see that base change along $f$ and $g_mu$, i.e. along the bottom square in the diagram above, holds. We now invoke the limit formula for base change (@limit-formula-for-base-change): 
     $
       R^q f'_* g'^(-1) cal(F) &= dirlim_lambda h_lambda^(-1) R^q f'_(lambda,*) g'^(-1)_lambda cal(F) #[by limit formula for base change] \
       &= dirlim_lambda h_lambda^(-1) g_lambda^(-1) R^q f_* cal(F) \
@@ -302,14 +302,14 @@ Next, we establish a limit formula for base change, involving passage to limit o
     (g^(-1) R^q f_* cal(F))_(ol(y')) &= (R^q f_* cal(F))_(g(ol(y'))) = H^q (X times_Y tilde(Y)_(ol(y)), cal(F)|_(X times_Y tilde(Y)_(ol(y)))) \
     &= H^q (X times_Y ol(y), cal(F)|_(X times_Y ol(y)))
   $
-  since $tilde(Y)_(ol(y)) = Spec(cal(O)_(Y,y)^#[sh])$ is the spectrum of a strict henselian local ring, which is noetherian by @permanence-of-properties-under-henselization (0) since $Y$ is noetherian, and so by hypothesis, the restriction $H^q (X times_Y tilde(Y)_(ol(y)), cal(F)|_(X times_Y tilde(Y)_(ol(y)))) -> H^q (X times_Y ol(y), cal(F)|_(X times_Y ol(y)))$ is an isomorphism. Similarly, 
+  since $tilde(Y)_(ol(y)) = Spec(cal(O)_(Y,y)^#[sh])$ is the spectrum of a strictly henselian local ring, which is noetherian by @permanence-of-properties-under-henselization (0) since $Y$ is noetherian, and so by hypothesis, the restriction $H^q (X times_Y tilde(Y)_(ol(y)), cal(F)|_(X times_Y tilde(Y)_(ol(y)))) -> H^q (X times_Y ol(y), cal(F)|_(X times_Y ol(y)))$ is an isomorphism. Similarly, 
   $
     (R^q f'_* g'^(-1) cal(F))_(ol(y')) &= H^q (X' times_(Y') tilde(Y')_(ol(y')), cal(F)|_(X' times_(Y') tilde(Y')_(ol(y')))) = H^q (X times_Y tilde(Y')_(ol(y')), cal(F)|_(X times_Y tilde(Y')_(ol(y')))) \
     &= H^q (X times_Y ol(y'), cal(F)|_(X times_Y ol(y')))
   $
-  by our strict henselian hypothesis. 
+  by our strictly henselian hypothesis. 
   
-  Finally, note that since $y'$ is a finite type point, $y': Spec(k(y')) -> Y'$ is finite type. Since $g$ is finite type, $Spec(k(y')) -> Y' ->^g Y$ is finite type. Now taking the fiber at $y in Y$, we see that $Spec(k(y')) -> Spec(k(y))$ is finite type. In other words, $k(y')\/k(y)$ is a field extension that is finite type as a ring extension. By Hilbert's strong nullstellensatz, $k(y')\/k(y)$ is a finite extension. Hence, $k(y')^sep\/k(y)^sep$ is a purely inseparable algebraic extension. Therefore, $ol(y') -> ol(y)$ is a universal homeomorphism, and so: 
+  Finally, note that since $y'$ is a finite type point, $y': Spec(k(y')) -> Y'$ is finite type. Since $g$ is finite type, $Spec(k(y')) -> Y' ->^g Y$ is finite type. Now taking the fiber at $y in Y$, we see that $Spec(k(y')) -> Spec(k(y))$ is finite type. In other words, $k(y')\/k(y)$ is a field extension that is finite type as a ring extension. By Hilbert Nullstellensatz, $k(y')\/k(y)$ is a finite extension. Hence, $k(y')^sep\/k(y)^sep$ is a purely inseparable algebraic extension. Therefore, $ol(y') -> ol(y)$ is a universal homeomorphism, and so: 
   $
     (g^(-1) R^q f_* cal(F))_(ol(y')) = H^q (X times_Y ol(y), cal(F)|_(X times_Y ol(y))) = H^q (X times_Y ol(y'), cal(F)|_(X times_Y ol(y'))) = (R^q f'_* g'^(-1) cal(F))_(ol(y'))
   $

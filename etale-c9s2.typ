@@ -5,7 +5,7 @@
 In this section, we prove Poincare duality for etale cohomology, and also prove purity theorems as an application. But first, we need to devise a correct and most general statement for it.
 
 #definition(name: <defn-cup-product-pairing>)[
-  Let $X$ be smooth of dimension $d$ over an algebraically closed field $k$, and $Lambda$ be an $n$-torsion noetherian ring s.t. $n in k^times$. For a complex $cal(K) in D(X_et, Lambda)$,
+  Let $X$ be quasi-compact separated and smooth of relative dimension $d$ over an algebraically closed field $k$, and $Lambda$ be an $n$-torsion noetherian ring s.t. $n in k^times$. For a complex $cal(K) in D(X_et, Lambda)$,
   $
     h^(2d-q) (RHom_Lambda (cal(K), ul(Lambda)(d))) = Hom_(D(X_et,Lambda)) (cal(K)[q], ul(Lambda)(d) [2d])
   $
@@ -23,7 +23,7 @@ In this section, we prove Poincare duality for etale cohomology, and also prove 
   $
 ]
 
-In particular, when $Lambda$ is injective as a $Lambda$-module and $cal(F)$ is an l.c.c. sheaf of $Lambda$-modules, we will see that $EExt^p (cal(F), Lambda(d)) = 0$ for $p>0$ and so by the local-to-global Ext spectral sequence, $Ext^(2d-q)_Lambda (cal(F), Lambda(d)) = H^(2d-q) (X, caron(cal(F))(d))$ where $caron(cal(F)) = HHom_Lambda (cal(F), Lambda)$. We will then have the classical Poincare duality, that:
+In particular, when $Lambda$ is injective as a $Lambda$-module and $cal(F)$ is an l.c.c. sheaf of $Lambda$-modules, we will see that $EExt^p (cal(F), Lambda(d)) = 0$ for $p>0$ and so by the local-to-global Ext spectral sequence, $Ext^(2d-q)_Lambda (cal(F), Lambda(d)) = H^(2d-q) (X, caron(cal(F))(d))$ where $caron(cal(F)) = HHom_Lambda (cal(F), Lambda)$. We will then have the classical Poincare duality, stating that:
 $
   smile: H^q_c (X, cal(F)) times H^(2d-q) (X, caron(cal(F))(d)) -> Lambda
 $
@@ -32,7 +32,7 @@ is a perfect pairing.
 #construction(name: <constr-pd-relative-to-absolute>)[
   Let $k$ be an algebraically closed field and $Lambda$ be an $n$-torsion noetherian ring s.t. $n in k^times$ and $Lambda$ is an injective $Lambda$-module. 
 
-  Let $X$ be a smooth $k$-scheme of dimension $d$, and $g: X -> Spec(k)$ be the structure map. We then aim to prove that:
+  Let $X$ be a quasi-compact separated and smooth $k$-scheme of relative dimension $d$, and $g: X -> Spec(k)$ be the structure map. We then aim to prove that:
   $
     h^(2d-q) (RHom_Lambda (cal(K), ul(Lambda)(d))) -> Hom_Lambda (h^q (R Gamma_c (X, cal(K))), Lambda)
   $
@@ -68,7 +68,7 @@ The construction above gives a hint on what the correct most general statement o
   $
     R f^! cal(K) cong f^(-1) cal(K)(d)[2d]
   $
-  for any $f: X -> Y$ smooth of relative dimension $d$ between noetherian schemes, where $R f^!$ is some right adjoint of $R f_!$.
+  for any $f: X -> Y$ separated smooth of relative dimension $d$ between noetherian schemes, where $R f^!$ is some right adjoint of $R f_!$.
 
 We are now motivated to find a right adjoint $R f^!$ to $R f_!$ for any $f: X -> Y$ separated of finite type between noetherian schemes. The core engine of the construction of $R f^!$ is the Brown representability theorem @brown-representability.
 
@@ -143,7 +143,7 @@ We are now motivated to find a right adjoint $R f^!$ to $R f_!$ for any $f: X ->
     h^q (R f_! (oplus.big_i cal(K)_i)) cong h^q (R f_! (oplus.big_i tau_(>=q-2d) cal(K)_i)) \
     h^q (R f_! cal(K)_i) cong h^q (R f_! (tau_(>=q-2d) cal(K)_i))
   $
-  Thus replacing $cal(K)_i$ with $tau_(>=q-2d)$, we may assume that there exists a fixed $a in ZZ$ s.t. every $cal(K)_i in D_(>=a) (X_et, Lambda)$. Picking a compactification $X ->^j ol(X) ->^(ol(f)) Y$, $j_!$ commutes with direct sums as a left adjoint, and $R ol(f)_*$ commutes with direct sums in this uniformly bounded below situation, according to @derived-relative-limit-formula-composite. We may thus conclude the proof.
+  Thus replacing $cal(K)_i$ with $tau_(>=q-2d)$, we may assume that there exists a fixed $a in ZZ$ s.t. every $cal(K)_i in D_(>=a) (X_et, Lambda)$. Picking a compactification $X ->^j ol(X) ->^(ol(f)) Y$, we see that $j_!$ commutes with direct sums as a left adjoint, and $R ol(f)_*$ commutes with direct sums in this uniformly bounded below situation, according to @derived-relative-limit-formula-composite. We may thus conclude the proof.
 ]
 
 #construction(name: <purity-map>)[
@@ -215,7 +215,7 @@ For this, it turns out that we need to establish a special case Gysin purity sta
   $
     ul(ZZ\/n)_Y cong R p_* i_* ul(ZZ\/n)_Y -->^(R p_* (c)) R p_* ul(ZZ\/n)_(PP^1_Y)(1)[2] -->^(Tr_(PP^1_Y\/Y)) ul(ZZ\/n)_Y
   $
-  is the identity. It is compatible with base change.
+  is the identity. The morphism $c$ is compatible with base change.
 ]
 #proof[
   We first identify $R p_* ul(ZZ\/n)$. Consider the trace map:
@@ -298,7 +298,7 @@ For this, it turns out that we need to establish a special case Gysin purity sta
 
     Thus, $Phi: RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)(1)[2]) -> RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y)$ is an isomorphism.
 
-  Taking $h^0$,
+  Taking $h^0$, we see that:
   $
     Phi: Hom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)(1)[2]) -> Hom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y)
   $
@@ -375,7 +375,7 @@ For this, it turns out that we need to establish a special case Gysin purity sta
   is the identity. It is compatible with base change.
 ]
 #proof[
-  Similar to the $PP^1_Y$-case, it suffices to prove that:
+  As in the $PP^1_Y$-case, it suffices to prove that:
   $
     Phi: Hom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(AA^1_Y) (1)[2]) & -> Hom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y) \
                                                             gamma & |-> Tr_(AA^1_Y\/Y) compose R p_! (gamma)
@@ -491,7 +491,7 @@ We are now ready to prove Poincare duality.
       dots.c -->^(Tr_p) R p_! (cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]) -->^(P) R p_! cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]
     $
 
-    The first projection along $q_1$ may be cancelled with that of the right path, and the last projection along $p$ may also be cancelled. Then also peeling off $R p_!$ and $cal(L) Lotimes_(ZZ\/n) -$ it suffices to check that the composition: 
+    The first projection along $q_1$ may be cancelled with that of the right path, and the last projection along $p$ may also be cancelled. Then also peeling off $R p_!$ and $cal(L) Lotimes_(ZZ\/n) -$, we see that it suffices to check that the composition: 
     $
       p^(-1) R p_! ul(ZZ\/n) ->^BC R q_(1,!) q_2^(-1) ul(ZZ\/n) = R q_(1,!) ul(ZZ\/n) ->^(Tr_(q_1)) ul(ZZ\/n)(-1)[-2]
     $
@@ -714,7 +714,7 @@ We are now ready to prove Poincare duality.
         0 &\, #[otherwise]
       ) 
     $
-  + (Gysin sequence) In the settings of (2), there is a canonical long exact sequence: 
+  + (Gysin sequence) In the setting of (2), there is a canonical long exact sequence: 
     $
       0 &-> R^(2c-1) f_* f^(-1) cal(F) -> R^(2c-1) f_(U,*) f_U^(-1) cal(F) -> f_(X,*) f_X^(-1) cal(F)(-c) -> dots.c \
       &-> R^(q-1) f_* f^(-1) cal(F) -> R^(q-1) f_(U,*) f_U^(-1) cal(F) -> R^(q-2c) f_(X,*) f_X^(-1) cal(F)(-c) -> dots.c 
@@ -768,7 +768,7 @@ We are now ready to prove Poincare duality.
   $
     H^0 (Z, ul(ZZ\/n)(-1)) cong (ZZ\/n(-1))^(oplus Z) -> ZZ\/n(-1) cong H^2 (ol(X), ul(ZZ\/n))
   $
-  is the $(-1)$-twist of the map sending the basis element indexed by $z in Z$ to the divisor class $[z]$ in $H^2 (ol(X), mu_n) cong Pic(ol(X))\/n Pic(ol(X))$. It is thus identified with $(ZZ\/n(-1))^(oplus Z) -> ZZ\/n(-1)$ a sum over components indexed by $Z$. Thus, we have a short exact sequence: 
+  is the $(-1)$-twist of the map sending the basis element indexed by $z in Z$ to the divisor class $[z]$ in $H^2 (ol(X), mu_n) cong Pic(ol(X))\/n Pic(ol(X))$. It is thus identified with $(ZZ\/n(-1))^(oplus Z) -> ZZ\/n(-1)$, a sum over components indexed by $Z$. Thus, we have a short exact sequence: 
   $
     0 -> H^1 (ol(X), ul(ZZ\/n)) -> H^1 (X, ul(ZZ\/n)) -> (ZZ\/n (-1))^(oplus (m-1)) -> 0
   $

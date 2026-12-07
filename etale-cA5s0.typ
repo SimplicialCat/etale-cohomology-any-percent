@@ -32,7 +32,7 @@ This appendix mostly follows the development of #cite-stacks("0GIN")[Section 10.
   $
     C_(frak(r)) cong (C_0)_(frak(r)_0) cong cal(O)_(V,frak(r)_0)
   $
-  is a finite local $R$-algebra. It is thus strict henselian by @finite-over-henselian-is-henselian. By the surjectivity of $k(frak(p))^sep otimes_(k(frak(p))) k(frak(q)) -> k(frak(q))^sep$, the residue field of $C_(frak(r))$ is $k(frak(q))^sep$, so $C_(frak(r))$ is strictly henselian.
+  is a finite local $R$-algebra. It is thus strictly henselian by @finite-over-henselian-is-henselian. By the surjectivity of $k(frak(p))^sep otimes_(k(frak(p))) k(frak(q)) -> k(frak(q))^sep$, the residue field of $C_(frak(r))$ is $k(frak(q))^sep$, so $C_(frak(r))$ is strictly henselian.
 
   The local map $B_(frak(q)) -> C_(frak(r))$ is compatible with the chosen residue-field inclusion, so the universal property of strict henselization gives a unique local map: 
   $
@@ -67,7 +67,7 @@ This appendix mostly follows the development of #cite-stacks("0GIN")[Section 10.
 ]
 
 #lemma(name: <strict-henselizations-tensors-and-qfinites>)[
-  Suppose that $B, C$ are $A$-algebras, $D = B otimes_A C$ and $Omega$ is a separably closed field. Given a ring homomorphism $psi_D: D -> Omega$, we may compose to get $psi_A, psi_B, psi_C$ from $A,B,C$ to $Omega$, respectively. Let $frak(p)_(A,B,C,D)$ be $ker(psi_(A,B,C,D))$ respectively, being prime ideals of the respective rings. These ideals lie above each other. The canonical map: 
+  Suppose that $B, C$ are $A$-algebras, $D = B otimes_A C$ and $Omega$ is a separably closed field. Given a ring homomorphism $psi_D: D -> Omega$, we may compose to get $psi_A, psi_B, psi_C$ from $A,B,C$ to $Omega$, respectively. Let $frak(p)_(A,B,C,D)$ be $ker(psi_(A,B,C,D))$ respectively, being prime ideals of the respective rings. Then $frak(p)_D$ lies above $frak(p)_B$ and $frak(p)_C$, which both lie above $frak(p)_A$. The canonical map: 
   $
     B_(frak(p)_B)^#[sh] otimes_(A_(frak(p)_A)^#[sh]) C_(frak(p)_C)^#[sh] -> D_(frak(p)_D)^#[sh]
   $
@@ -102,5 +102,5 @@ This appendix mostly follows the development of #cite-stacks("0GIN")[Section 10.
   $
   Thus, both sides of the canonical homomorphism $B^#[sh] otimes_(A^#[sh]) C^#[sh] -> D_(frak(p)_D)^#[sh]$ are compatibly localizations of the same ring $C^#[sh] otimes_A B$. To show that it is an isomorphism, it suffices to show that both sides are local. 
   
-  Thus it suffices to show that $B^#[sh] otimes_(A^#[sh]) C^#[sh]$ is local. By @strict-hs-and-qfinite, $A^#[sh] -> B^#[sh]$ is finite with purely inseparable residue field extension. Thus by @tensor-of-local-rings-still-local-criterion, $B^#[sh] otimes_(A^#[sh]) C^#[sh]$ is local, and we are done. 
+  Thus it suffices to show that $B^#[sh] otimes_(A^#[sh]) C^#[sh]$ is local. By @strict-hs-and-qfinite, $A^#[sh] -> B^#[sh]$ is finite with a purely inseparable residue field extension. Thus by @tensor-of-local-rings-still-local-criterion, $B^#[sh] otimes_(A^#[sh]) C^#[sh]$ is local, and we are done. 
 ]

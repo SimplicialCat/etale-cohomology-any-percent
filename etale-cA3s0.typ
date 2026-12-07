@@ -83,7 +83,7 @@ The proofs in this appendix are purely formal and categorical, so you are encour
   #show math.equation: set block(breakable: true)
   Let the adjunction unit/counit of each $g_i$ be denoted $u_i, eta_i$, respectively. 
 
-  Denote by: 
+  Set: 
   $
     B_f := BC(f,f',g_3,g_2,t) = eta_3 f' g_2^L compose g_3^L t g_2^L compose g_3^L f u_2 \
     B_h := BC(h,h',g_2,g_1,s) = eta_2 h' g_1^L compose g_2^L s g_1^L compose g_2^L h u_1
@@ -100,7 +100,7 @@ The proofs in this appendix are purely formal and categorical, so you are encour
     $
       g_3^L g_3 f' B_h compose g_3^L t g_2^L h compose g_3^L f u_2 h = g_3^L t h' g_1^L compose g_3^L f s g_1^L compose g_3^L f h u_1
     $
-    lifting $g_3^L$ out, it suffices to prove that: 
+    Lifting $g_3^L$ out, we see that it suffices to prove that: 
     $
       g_3 f' B_h compose t g_2^L h compose f u_2 h = t h' g_1^L compose f s g_1^L compose f h u_1
     $
@@ -331,7 +331,7 @@ The proofs in this appendix are purely formal and categorical, so you are encour
 ]
 
 #proposition(name: <bcbc-naturality>)[
-  Beck-Chevalley base change is compatible with natural transformations. That is, in a diagram: 
+  Beck-Chevalley base change is compatible with natural transformations. That is, consider a diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJjYWwoQylfMSJdLFswLDEsImNhbChDKV8yIl0sWzEsMSwiY2FsKEQpXzIiXSxbMSwwLCJjYWwoRClfMSJdLFswLDMsImYnIiwxLHsiY3VydmUiOjF9XSxbMSwyLCJmIiwxLHsiY3VydmUiOi0xfV0sWzAsMSwiaCciLDEseyJjdXJ2ZSI6MX1dLFszLDIsImciLDEseyJjdXJ2ZSI6MX1dLFswLDEsImcnIiwxLHsiY3VydmUiOi0xfV0sWzMsMiwiaCIsMSx7ImN1cnZlIjotMX1dLFswLDMsInBoaSciLDEseyJjdXJ2ZSI6LTF9XSxbMSwyLCJwaGkiLDEseyJjdXJ2ZSI6MX1dXQ==
   #context align(center, diagram({
     node((0, 0), [$cal(C)_1$])

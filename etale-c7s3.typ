@@ -36,7 +36,7 @@ To establish these compatibilities, the best way is to construct the projection 
   $
   following from adjunction, as in @derived-functoriality-etale (3a). 
 
-  - Note that $RHHom_Lambda (cal(L), R f_* (-)) -> R f_* RHHom_Lambda (f^(-1) cal(L), -)$ is a morphism on the composition of two right adjoints. Its induced morphism on left adjoints is just the monoidal isomorphism: 
+  - Note that $RHHom_Lambda (cal(L), R f_* (-)) -> R f_* RHHom_Lambda (f^(-1) cal(L), -)$ is a morphism between compositions of two right adjoints. Its induced morphism on left adjoints is just the monoidal isomorphism: 
     $
       f^(-1) (-) Lotimes_Lambda f^(-1) cal(L) -> f^(-1) (- Lotimes_Lambda cal(L))
     $
@@ -54,13 +54,17 @@ To establish these compatibilities, the best way is to construct the projection 
     $
       RHHom_Lambda (cal(L), R g_* R f_* (-)) ->^tilde R g_* RHHom_Lambda (g^(-1) cal(L), R f_* (-)) ->^tilde R g_* R f_* RHHom_Lambda (f^(-1) g^(-1) cal(L), -)
     $
-    is just the adjunction isomorphism for $f^(-1) g^(-1) tack.l R g_* R f_*$. To verify this, we may reduce to checking on sections by applying $R Gamma(U, -)$. This allows us to replace $RHHom_Lambda$ by $RHom_Lambda$. Now $h^q (RHom_Lambda (-, -)) = Hom_Lambda (-, -[q])$ so we may replace $RHom_Lambda$ further by $Hom_Lambda$ the categorical hom. Then this compatibility is a standard categorical fact for composition of adjoints. 
+    is just the adjunction isomorphism for $f^(-1) g^(-1) tack.l R g_* R f_*$. By passing to left adjoints, it suffices to verify that the composition of monoidal isomorphisms:
+    $
+      f^(-1) g^(-1) (-) Lotimes_Lambda f^(-1) g^(-1) cal(L) -> f^(-1) (g^(-1) (-) Lotimes_Lambda g^(-1) cal(L)) -> f^(-1) g^(-1) (- Lotimes_Lambda cal(L))
+    $
+    agrees with the monoidal isomorphism for $g compose f$, under the identification $f^(-1) g^(-1) cong (g compose f)^(-1)$. Passing to K-flat resolutions, this reduces to the corresponding termwise sheaf-level compatibility. 
 
-  - The projection map is compatible with tensor products in $cal(L)$. That is, consecutive projections: #h(1fr)
+  - The projection map is compatible with tensor products in $cal(L)$. That is, the composition of consecutive projections: #h(1fr)
     $
       R f_* cal(K) Lotimes_Lambda cal(L)_1 Lotimes_Lambda cal(L)_2 -> R f_* (cal(K) Lotimes_Lambda f^(-1) cal(L)_1) Lotimes_Lambda cal(L)_2 -> R f_* (cal(K) Lotimes_Lambda f^(-1) cal(L)_1 Lotimes_Lambda f^(-1) cal(L)_2)
     $
-    are just the projection for $cal(L)_1 Lotimes_Lambda cal(L)_2$, where we identify $f^(-1) (cal(L)_1 Lotimes_Lambda cal(L)_2) = f^(-1) cal(L)_1 Lotimes_Lambda f^(-1) cal(L)_2$. 
+    is just the projection for $cal(L)_1 Lotimes_Lambda cal(L)_2$, where we identify $f^(-1) (cal(L)_1 Lotimes_Lambda cal(L)_2) = f^(-1) cal(L)_1 Lotimes_Lambda f^(-1) cal(L)_2$. 
 
     This compatibility follows from @bcbc-vertical-concat, once we verify that the following diagram commutes: 
     #align(center, diagram({
@@ -75,20 +79,22 @@ To establish these compatibilities, the best way is to construct the projection 
       edge((0, 0), (2, 0), "->")
       edge((0, 2), (2, 2), "->")
     }, spacing: (2em, 3em)))
-    By applying $R Gamma$ to reduce to $RHom_Lambda$, then to categorical hom, we only need to verify the commutativity of the following diagram: 
+    Passing to left adjoints (equivalently, applying $Hom_Lambda (cal(T), -)$ for every $cal(T) in D(Y_et, Lambda)$ by Yoneda), it suffices to verify the commutativity of the following diagram: 
     #align(center, diagram({
-      node((0, 0), $Hom_Lambda (cal(L)_1, RHHom_Lambda (cal(L)_2, R f_* (-)))$)
-      node((0, 1), $Hom_Lambda (cal(L)_1, R f_* RHHom_Lambda (f^(-1) cal(L)_2, -))$)
-      node((0, 2), $Hom_Lambda (f^(-1) cal(L)_1, RHHom_Lambda (f^(-1) cal(L)_2, -))$)
-      node((2, 0), $Hom_Lambda (cal(L)_1 Lotimes_Lambda cal(L)_2, R f_* (-))$)
-      node((2, 2), $Hom_Lambda (f^(-1) cal(L)_1 Lotimes_Lambda f^(-1) cal(L)_2, -)$)
-      edge((0, 0), (0, 1), "->")
-      edge((0, 1), (0, 2), "->")
-      edge((2, 0), (2, 2), "->")
-      edge((0, 0), (2, 0), "->")
-      edge((0, 2), (2, 2), "->")
+      node((0, 0), $f^(-1) ((cal(T) Lotimes_Lambda cal(L)_1) Lotimes_Lambda cal(L)_2)$)
+      node((0, 1), $f^(-1) (cal(T) Lotimes_Lambda cal(L)_1) Lotimes_Lambda f^(-1) cal(L)_2$)
+      node((0, 2), $(f^(-1) cal(T) Lotimes_Lambda f^(-1) cal(L)_1) Lotimes_Lambda f^(-1) cal(L)_2$)
+      node((2, 0), $f^(-1) (cal(T) Lotimes_Lambda (cal(L)_1 Lotimes_Lambda cal(L)_2))$)
+      node((2, 1), $f^(-1) cal(T) Lotimes_Lambda f^(-1) (cal(L)_1 Lotimes_Lambda cal(L)_2)$)
+      node((2, 2), $f^(-1) cal(T) Lotimes_Lambda (f^(-1) cal(L)_1 Lotimes_Lambda f^(-1) cal(L)_2)$)
+      edge((0, 1), (0, 0), "->")
+      edge((0, 2), (0, 1), "->")
+      edge((2, 1), (2, 0), "->")
+      edge((2, 2), (2, 1), "->")
+      edge((2, 0), (0, 0), "->")
+      edge((2, 2), (0, 2), "->")
     }, spacing: (2em, 3em)))
-    However, the commutativity of this diagram is exactly the construction of the monoidal isomorphism $f^(-1) (cal(L)_1 Lotimes_Lambda cal(L)_2) cong f^(-1) cal(L)_1 Lotimes_Lambda f^(-1) cal(L)_2$. 
+    This is the associativity compatibility of the monoidal isomorphism for $f^(-1)$, which holds termwise on K-flat resolutions. 
 
   - The projection map is compatible with arbitrary base change. That is, given a commutative diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJYJyJdLFswLDEsIlgiXSxbMSwwLCJZJyJdLFsxLDEsIlkiXSxbMSwzLCJmIiwyXSxbMCwyLCJmJyJdLFsyLDMsImciXSxbMCwxLCJnJyIsMl1d
@@ -156,7 +162,7 @@ To establish these compatibilities, the best way is to construct the projection 
       edge((1, 3), (3, 4), text(fill: green)[$RHHom_Lambda (f^(-1) cal(L), -)$], label-side: center, "->", label-pos: 0.3, stroke: green)
       edge((0, 4), (2, 5), [$RHHom_Lambda (p^(-1) cal(L), -)$], label-side: center, "->")
     }, crossing-fill: thm-box-curr-color(), label-size: 0.8em, spacing: (2.5em, 1.6em)))
-    This equality is just the compatibility for composed adjunctions. (Here, we abbreviated $D_#[tor] (X_et, Lambda)$ by $D(X)$.)
+    This equality is just the compatibility for composed adjunctions. (Here, we abbreviated $D(X_et, Lambda)$ by $D(X)$.)
 
   We have thus constructed a projection map for $R f_*$ satisfying our needs. 
 ]
@@ -243,7 +249,7 @@ To establish these compatibilities, the best way is to construct the projection 
     $
     is just the projection for $cal(L)_1 Lotimes_Lambda cal(L)_2$ (where $M$ is the monoidal isomorphism). 
     
-    Choose K-flat resolutions of $cal(K), cal(L)_1, cal(L)_2$. Etale pullbacks and extensions by zero preserve K-flatness, and so the relevant projection maps for complexes are termwise projection maps for sheaves in the K-flat resolution. Thus, it suffices to check for sheaves $cal(F), cal(G)_1, cal(G)_2$ of $Lambda$-modules, the composition of projections: 
+    Choose K-flat resolutions of $cal(K), cal(L)_1, cal(L)_2$. Etale pullbacks and extensions by zero preserve K-flatness, and so the relevant projection maps for complexes are termwise projection maps for sheaves in the K-flat resolutions. Thus, it suffices to check that for sheaves $cal(F), cal(G)_1, cal(G)_2$ of $Lambda$-modules, the composition of projections: 
     $
       f_! cal(F) otimes_Lambda cal(G)_1 otimes_Lambda cal(G)_2 -> f_! (cal(F) otimes_Lambda f^(-1) cal(G)_1) otimes_Lambda cal(G)_2 -> f_! (cal(F) otimes_Lambda f^(-1) cal(G)_1 otimes_Lambda f^(-1) cal(G)_2)
     $
@@ -339,7 +345,7 @@ We are now ready to combine the projection morphisms for $R f_*$ and for $f_!$ t
       R f_(2,*) j_(X,!) (-) -> R f_(1,*) j_X^(-1) j_(X,!) (-) cong R f_(1,*) (-)
     $
 
-    Consequently, the first path in the lemma is the inverse of the base change along the diagram, then the successive projection for $R f_(2,*)$ and $R j_(X,*)$. The second path is the projection for $R f_(1,*)$, then the inverse of the base change along the diagram. The two paths agree by compatibility of the projection map with composition, applied to $f_1 = f_2 compose j_X$, and also base change compatibility of the projection map.
+    Consequently, the first path in the lemma is the inverse of the base change along the diagram, then the successive projections for $R f_(2,*)$ and $R j_(X,*)$. The second path is the projection for $R f_(1,*)$, then the inverse of the base change along the diagram. The two paths agree by compatibility of the projection map with composition, applied to $f_1 = f_2 compose j_X$, and also base change compatibility of the projection map.
   ]
 ]
 
@@ -370,7 +376,7 @@ With the projection map defined, we are now ready to prove the projection formul
     is a quasi-isomorphism. 
   ]
   #proof[
-    The way-out lemma is insufficient for reducing this proposition to an easy case. We thus need to use more powerful reductions: 
+    The way-out lemma is insufficient for reducing this lemma to an easy case. We thus need to use more powerful reductions: 
 
     #lemma(name: <cpct-generator-of-d-lambda>)[
       For a ring $Lambda$, a property $T$ on objects in $D(Lambda)$ holds for every object of $D(Lambda)$, if: 
@@ -412,13 +418,13 @@ With the projection map defined, we are now ready to prove the projection formul
         $
           tau_([a,b]) (oplus.big_i cal(K)_i) = oplus.big_i tau_([a,b]) cal(K)_i
         $
-        Suppose that $R Gamma(X, -)$ has cohomological dimension above $=d$. Then by using truncation triangles, the canonical map: 
+        Suppose that $R Gamma(X, -)$ has cohomological dimension above $=d$. Then using truncation triangles, we see that the canonical map: 
         $
           h^q (R Gamma(X, tau_([q-d,q+1]) cal(K))) -> h^q (R Gamma(X, cal(K)))
         $
         is an isomorphism. Thus, to prove the desired isomorphism, we may argue for each degree separately, and truncate all complexes so that we may assume that each $cal(K)_i$ is supported on $[a,b]$. This uniformly bounded case then follows from @derived-absolute-limit-formula-composite.
       ]
-      The lemma above is applicable since $R Gamma(X, -)$ is bounded above on torsion complexes by hypothesis. Now $Lotimes_Lambda$ is a left adjoint, and hence commutes with all direct sums. Hence: 
+      The proposition above is applicable since $R Gamma(X, -)$ is bounded above on torsion complexes by hypothesis. Now $Lotimes_Lambda$ is a left adjoint, and hence commutes with all direct sums. Hence: 
       $
         R Gamma(X, cal(K)) Lotimes_Lambda (oplus.big_i M_i) = oplus.big_i (R Gamma(X, cal(K)) Lotimes_Lambda M_i)
       $
@@ -512,9 +518,9 @@ Next, from the projection formula, we derive the Kunneth formula.
 
   From now on we write $Lotimes$ for $Lotimes_Lambda$ and suppress $Lambda$ from the notation. We need two lemmas to help prove the symmetry and $3 times 3$ compatibility statements. We will use:
   
-  - $P(f)$ to denote the projection map by $R f_!$;
+  - $P(f)$ to denote the projection map for $R f_!$;
   
-  - $P'(f)$ to denote the projection map by $R f_!$ in the other slot, i.e. $cal(K) Lotimes R f_! cal(L) -> R f_! (f^(-1) cal(K) Lotimes cal(L))$; 
+  - $P'(f)$ to denote the projection map for $R f_!$ in the other slot, i.e. $cal(K) Lotimes R f_! cal(L) -> R f_! (f^(-1) cal(K) Lotimes cal(L))$; 
 
   - $BC$ to denote a base change. 
 
@@ -581,7 +587,7 @@ Next, from the projection formula, we derive the Kunneth formula.
     We may conclude the proof. 
   ]
 
-  The second lemma is about the interaction between the condition of the Kunneth maps in a diagram being symmetric, and being compatible with $3 times 3$ Cartesian diagrams. 
+  The second lemma is about the interaction between the condition that the Kunneth maps in a diagram are symmetric and the condition that they are compatible with $3 times 3$ Cartesian diagrams. 
 
   #lemma(name: <kunneth-3x3-and-symmetry>)[
     Take a $3 times 3$ Cartesian diagram of separated morphisms of finite type between noetherian schemes. 
@@ -668,7 +674,7 @@ Next, from the projection formula, we derive the Kunneth formula.
       -->^(BC_1^T) & R p_(2,!) R g_(2,!) (R q_(2,!) q_1^(-1) s_1^(-1) cal(K)_1 Lotimes s_2^(-1) cal(K)_2) & \ 
       -->^c & R h_(2,!) R s_(2,!) (R q_(2,!) q_1^(-1) s_1^(-1) cal(K)_1 Lotimes s_2^(-1) cal(K)_2)
     $
-    Next, in path (1'), the final $-->^(BC_1^T) -->^c$ may be exchanged to $-->^c -->^(BC_1^T)$ by naturality, and $BC_2^T$ may be thrown to the left of $P(p_2)$. In path (2'), by naturality, $BC_2^T, BC_4^T$ may be thrown to the left of $P'(h_2)$, and $BC_1^T$ may be thrown to the right of $P(s_2)$. In summary, we are comparing path (1'): 
+    Next, in path (1'), the final $-->^(BC_1^T) -->^c$ may be exchanged for $-->^c -->^(BC_1^T)$ by naturality, and $BC_2^T$ may be thrown to the left of $P(p_2)$. In path (2'), by naturality, $BC_2^T, BC_4^T$ may be thrown to the left of $P'(h_2)$, and $BC_1^T$ may be thrown to the right of $P(s_2)$. In summary, we are comparing path (1'): 
     $
       bullet -->^(BC_4^T) bullet -->^(BC_2^T) bullet -->^(P(p_2)) bullet -->^(BC_3) bullet -->^(P'(g_2)) bullet -->^c bullet -->^(BC_1^T) bullet
     $
@@ -748,8 +754,7 @@ Next, from the projection formula, we derive the Kunneth formula.
 
   All that remains to be proved is associativity w.r.t. triple products. We only sketch this proof here. The construction in @proper-kunneth-alt-desc is also associative, so the case in which all morphisms are proper is done. 
   
-  // Reviewer: For equality of these derived maps, check the open-immersion compatibility via extension-by-zero adjunction. Agreement on geometric stalks alone is insufficient.
-  For a general triple product, we may pick compactifications $X_i ->^(j_i) ol(X)_i ->^(ol(f)_i) Y, i=1,2,3$. Now everything we will need when an open immersion occurs is automatic, for we may base change to a geometric point and make the open immersion the identity, and make the statement trivial. Then the $3 times 3$ compatibilities and other compatibility statements will conclude the proof based on the open immersion case and the proper case. 
+  For a general triple product, we may pick compactifications $X_i ->^(j_i) ol(X)_i ->^(ol(f)_i) Y, i=1,2,3$. Whenever one of the morphisms is an open immersion $j$, the projection isomorphism for $j_!$ identifies the common source of the two triple-product composites with an object in the essential image of $j_!$. By the adjunction $j_! tack.l j^(-1)$ and compatibility of the Kunneth map with base change, their equality may therefore be checked after pulling back along $j$. This reduces us to the case $j = id$, where it follows from the compatibilities of the projection map with tensors, composition, and base change. Then the $3 times 3$ compatibilities and other compatibility statements will conclude the proof based on the open immersion case and the proper case. 
   
   (The main reason that I didn't want to fully write down this part of the proof is that it requires constructing a $3 times 3 times 3$ cubical diagram, consisting of 27 nodes and 54 edges. You can probably infer why I chose to skip this part of the proof.)
   // - Compatibility for horizontal concatenation requires that for a Cartesian diagram: #h(1fr)
@@ -821,7 +826,7 @@ As an application of the Kunneth formula, we are now ready to compute the cohomo
   $
     R Gamma_c (AA^1_k, mu_n) cong ZZ\/n [-2]
   $
-  Tensoring with $mu_n^(otimes -1)$ and using the projection formula, this gives a canonical isomorphism: 
+  Tensoring with $mu_n^(otimes -1)$ and using the projection formula, we obtain a canonical isomorphism: 
   $
     R Gamma_c (AA^1_k, ul(ZZ\/n)) cong mu_n^(otimes -1)[-2]
   $

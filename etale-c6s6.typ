@@ -13,7 +13,7 @@
   $
     supp(cal(F)_lambda) subset E
   $
-  is a constructible subset of $E$. The closure of a constructible set consists of all points specializing a point in it. Since $E$ is closed under specialization, $ol(supp(cal(F)_lambda)) subset E$, and we are done. 
+  is a constructible subset of $E$. The closure of a constructible set consists of all specializations of points in it. Since $E$ is closed under specialization, $ol(supp(cal(F)_lambda)) subset E$, and we are done. 
 ]
 
 #notation(name: <notation-supp-on-dim-a>)[
@@ -47,7 +47,7 @@
   $
     cal(F) = dirlim_lambda cal(F)_lambda
   $
-  in which every $supp(cal(F)_lambda) subset Z$ for a dimension $0$ subscheme of $X$, i.e. a finite set of closed points. By @pushforward-by-closed-immersion (1), @pushforward-by-finite-morphism and @struct-of-spec-omega-et, 
+  in which every $supp(cal(F)_lambda) subset Z$ for a dimension $0$ subscheme $Z$ of $X$, i.e. a finite set of closed points. By @pushforward-by-closed-immersion (1), @pushforward-by-finite-morphism and @struct-of-spec-omega-et, 
   $
     H^q (X, cal(F)_lambda) = 0, forall q>=1
   $
@@ -62,7 +62,7 @@
   Furthermore, if $"char"(k) = p > 0$ and $cal(F) = ul(ZZ\/p^a)$, then the same vanishing holds for $q = 2$. 
 ]
 #proof[
-  By topological invariance, since $ol(k)\/k$ is a purely inseparable extension, we may base change to $ol(k)$ and assume that $k$ is algebraically closed. Take the normalization $nu: tilde(X) -> X$, which is a finite surjection. Then $tilde(X)$ is a smooth curve over $k$, and $nu$ is an isomorphism over the regular locus of $X$. Thus, the unit map $cal(F) -> nu_* nu^(-1) cal(F)$ is injective, and an isomorphism over the regular locus of $X$. we may thus form an exact sequence: 
+  By topological invariance, since $ol(k)\/k$ is a purely inseparable extension, we may base change to $ol(k)$ and assume that $k$ is algebraically closed. Take the normalization $nu: tilde(X) -> X$, which is a finite surjection. Then $tilde(X)$ is a smooth curve over $k$, and $nu$ is an isomorphism over the regular locus of $X$. Thus, the unit map $cal(F) -> nu_* nu^(-1) cal(F)$ is injective, and an isomorphism over the regular locus of $X$. We may thus form an exact sequence: 
   $
     0 -> cal(F) -> nu_* nu^(-1) cal(F) -> cal(R) -> 0
   $
@@ -110,7 +110,7 @@
   $
     H^p (X, j_* j^(-1) cal(F)) = H^p (eta, j^(-1) cal(F))
   $
-  which vanishes by @tsen-thm-in-galois-cohom (1), as a consequence of Tsen's theorem, where $eta = Spec(K(X))$ is the spectrum of a transcendence degree 1 extension of $k$, and $j^(-1) cal(F)$ is a torsion $Gal_(K(X))$-module as $cal(F)$ is a torsion sheaf. 
+  and the RHS vanishes by @tsen-thm-in-galois-cohom (1), as a consequence of Tsen's theorem, where $eta = Spec(K(X))$ is the spectrum of a transcendence degree 1 extension of $k$, and $j^(-1) cal(F)$ is a torsion $Gal_(K(X))$-module as $cal(F)$ is a torsion sheaf. 
 
   Thus, we have shown for $p >= 3$, 
   $
@@ -141,7 +141,7 @@ We are now ready to prove Grothendieck vanishing in dimension 1.
   $
     cal(F) -> oplus.big_(j=1)^r i_(j,*) i_j^(-1) cal(F)
   $
-  By checking stalks, this map is injective, and bijective when pulled back to $U$. Thus, there is a short exact sequence: 
+  By checking stalks, we see that this map is injective, and bijective when pulled back to $U$. Thus, there is a short exact sequence: 
   $
     0 -> cal(F) -> oplus.big_(j=1)^r i_(j,*) i_j^(-1) cal(F) -> cal(R) -> 0
   $
@@ -173,7 +173,7 @@ Next, we deal with Artin vanishing in dimension 1.
   $
     ul(ZZ\/n)_X -> nu_* ul(ZZ\/n)_(tilde(X))
   $
-  Since there exists a dense open $U subset X$ s.t. $nu: nu^(-1) (U) -> U$ is an isomorphism, $ul(ZZ\/n)_X -> nu_* ul(ZZ\/n)_(tilde(X))$ is an isomorphism when restricted to $U$. Hence, its kernel and cokernel are supported on finitely many closed points, and so are acyclic.#footnote[This morphism should be injective, but we do not need this here.] Thus, using short exact sequences, 
+  Since there exists a dense open $U subset X$ s.t. $nu: nu^(-1) (U) -> U$ is an isomorphism, $ul(ZZ\/n)_X -> nu_* ul(ZZ\/n)_(tilde(X))$ is an isomorphism when restricted to $U$. Hence, its kernel and cokernel are supported on finitely many closed points, and so are acyclic.#footnote[This morphism should be injective, but we do not need this here.] Thus, using short exact sequences, we see that: 
   $
     H^2 (X, ul(ZZ\/n)) = H^2 (X, im(ul(ZZ\/n)_X -> nu_* ul(ZZ\/n)_(tilde(X)))) = H^2 (X, nu_* ul(ZZ\/n)_(tilde(X))) = H^2 (tilde(X), ul(ZZ\/n))
   $
@@ -207,7 +207,7 @@ Next, we deal with Artin vanishing in dimension 1.
   $
   we have $H^2 (X, i_* (cal(F)|_Z)) = H^2 (Z, cal(F)|_Z) = 0$. As such, it suffices to prove $H^2 (X, j_! (cal(F)|_U)) = 0$ to obtain the desired vanishing. 
 
-  Since $cal(F)|_U = j^(-1) cal(F)$ is l.c.c, we may pick a finite etale covering $pi: V -> U$ s.t. $pi^(-1) j^(-1) cal(F) cong ul(G)_V$ where $G$ is a finite group. 
+  Since $cal(F)|_U = j^(-1) cal(F)$ is l.c.c., we may pick a finite etale covering $pi: V -> U$ s.t. $pi^(-1) j^(-1) cal(F) cong ul(G)_V$ where $G$ is a finite group. 
 
   #lemma[
     Let $f: X -> Y$ be surjective etale. Then the canonical morphism: 
@@ -258,7 +258,7 @@ Next, we deal with Artin vanishing in dimension 1.
   $
   vanishes. 
 
-  Taking $Z$ to be the schematic image of $h: V -> W$, $h$ may be factored as: 
+  Taking $Z$ to be the schematic image of $h: V -> W$, we may factor $h$ as: 
   $
     h: V ->^g Z ->^i W
   $ 

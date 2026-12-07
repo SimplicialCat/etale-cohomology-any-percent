@@ -4,7 +4,7 @@
 
 In this section, we establish explicit (Zariski) local descriptions of etale and smooth morphisms. 
 
-The arguments in this section mostly follow from the Stacks Project. 
+The arguments in this section mostly follow the Stacks Project. 
 
 #definition(name: <defn-standard-etale-morphism>)[
   A *standard etale morphism* is a morphism: 
@@ -43,7 +43,7 @@ The arguments in this section mostly follow from the Stacks Project.
     $
       beta = (underbrace(alpha, in T_1 = k(x)), underbrace(0, in T_2), dots.c, underbrace(0, in T_m)) in B otimes_A k(y) = product_(i=1)^m T_i
     $
-    Now $B otimes_A k(y) = B_(frak(p))\/frak(p) B_(frak(p))$, so $beta = b mod frak(p) B_(frak(p))$ for some $b in B_(frak(p))$. We clear the denominator of $B$ by multiplying $beta$ by a suitable element of $A - frak(p)$, which boils down to multiplying $alpha$ by a nonzero element of $k(y)$. This does not change the facts that $0 != alpha$ and $k(x) = k(y)(alpha)$. Lift $beta$ to $b in B$, and we have defined a factorization: 
+    Now $B otimes_A k(y) = B_(frak(p))\/frak(p) B_(frak(p))$, so $beta = b mod frak(p) B_(frak(p))$ for some $b in B_(frak(p))$. We clear the denominator of $b$ by multiplying $beta$ by a suitable element of $A - frak(p)$, which boils down to multiplying $alpha$ by a nonzero element of $k(y)$. This does not change the facts that $0 != alpha$ and $k(x) = k(y)(alpha)$. Lift $beta$ to $b in B$, and we have defined a factorization: 
     $
       A -> A[T] -->^("ev"_b) B
     $

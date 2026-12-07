@@ -157,7 +157,7 @@
   $
     0 -> H^1_#[Zar] (X, cal(O)_X^times) -> H^1_et (X, GG_m) -> H^0_#[Zar] (X, R^1 epsilon (GG_m)) -> dots.c
   $
-  where the first map has the explicit form in the theorem statement, as can be checked by unfolding definitions. It suffices to prove that: 
+  where the map $H^1_#[Zar] (X, cal(O)_X^times) -> H^1_et (X, GG_m)$ has the explicit form in the theorem statement, as can be checked by unfolding definitions. It suffices to prove that: 
   $
     R^1 epsilon (GG_m) = 0
   $

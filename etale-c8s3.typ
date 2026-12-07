@@ -11,7 +11,7 @@ In this section, we incorporate the reductions and discussions on local acyclici
 We first perform some reductions. 
 
 #notation[
-  Let $(A, frak(m))$ be a strict henselian local ring. Then the notation $A{T}$ denotes the local ring: 
+  Let $(A, frak(m))$ be a strictly henselian local ring. Then the notation $A{T}$ denotes the local ring: 
   $
     A{T} := A[T]_((frak(m),T))^#[h] = A[T]_((frak(m),T))^#[sh]
   $
@@ -38,7 +38,7 @@ We first perform some reductions.
 
   - For every integral finite type $ZZ[n^(-1)]$-algebra $A_0$, $AA^1_(A_0) -> Spec(A_0)$ is locally acyclic relative to $ul(ZZ\/n)$. 
 
-  For this it suffices to show that $AA^1_(ZZ[n^(-1)]) -> Spec(ZZ[n^(-1)])$ is universally locally acyclic relative to $ul(ZZ\/n)$. Invoking @loc-acyc-and-base-change again, it suffices to show that: 
+  For this it suffices to show that $AA^1_(ZZ[n^(-1)]) -> Spec(ZZ[n^(-1)])$ is universally locally acyclic relative to $ul(ZZ\/n)$. By @loc-acyc-and-base-change again, it suffices to show that: 
 
   - For every $X = Spec(A)$ being the normalization of an affine integral finite type $ZZ[n^(-1)]$-scheme $Spec(A_0)$ in an algebraic closure $K$ of the fraction field of $A_0$, with generic point $xi = Spec(K)$, 
     $
@@ -46,11 +46,11 @@ We first perform some reductions.
     $
     for a family of geometric points ${ol(x')}$ above a very dense subset of $AA^1_X$. 
 
-  By @integral-normal-affine-with-ac-func-field, the local rings of $X$ are strict henselian with algebraically closed function field. Consider the following subset: 
+  By @integral-normal-affine-with-ac-func-field, the local rings of $X$ are strictly henselian with algebraically closed function field. Consider the following subset: 
   $
     E = {x' in AA^1_X : #[$x'$ lies above $x in X$ and is a closed point in the fiber $AA^1_(k(x))$]}
   $
-  The closed points of each $AA^1_(k(x))$ are very dense. Thus, every nonempty locally closed subset of $AA^1_X$ must intersect some fiber $AA^1_(k(x))$ in a nonempty locally closed subset, hence contain a closed point. This shows that $E subset AA^1_X$ is very dense. We thus choose ${ol(x')}$ to be the family of algebraic geometric points above points of $E$. 
+  The closed points of each $AA^1_(k(x))$ are very dense. Thus, every nonempty locally closed subset of $AA^1_X$ must intersect some fiber $AA^1_(k(x))$ in a nonempty locally closed subset, hence contain a closed point of $AA^1_(k(x))$. This shows that $E subset AA^1_X$ is very dense. We thus choose ${ol(x')}$ to be the family of algebraic geometric points above points of $E$. 
   
   Let $x in X = Spec(A)$ correspond to a prime $frak(p)$, and let $x' in E$ above $x$ be represented by a coordinate $[u] in k(x) = A_(frak(p))\/frak(p) A_(frak(p))$. $[u]$ is represented by an element $u in A_(frak(p))$, hence an element $u in A_f$ for some $f in A - frak(p)$. Now $F_(ol(x'),xi)$ is insensitive to shrinking both source and target. Thus, we may base change along $Spec(A_f) -> Spec(A)$ and assume that $u in A$. Then $x'$ is represented by the prime ideal $(frak(p), T - u) subset A[T]$. By the coordinate change $A[T] -> A[T], T |-> T + u$, we may thus assume that $x' in AA^1_A = Spec(A[T])$ is represented by the prime ideal $(frak(p), T)$. Thus, 
   $
@@ -62,14 +62,14 @@ We first perform some reductions.
   $
   Thus, it remains to show that: 
 
-  - If $A$ is a strict henselian normal local domain with algebraically closed function field $K$, obtained as a local ring of the normalization of an integral finite type $ZZ$-algebra in the algebraic closure of its fraction field, with $n in A^times$, then: 
+  - If $A$ is a strictly henselian normal local domain with algebraically closed function field $K$, obtained as a local ring of the normalization of an integral finite type $ZZ$-algebra in the algebraic closure of its fraction field, with $n in A^times$, then: 
     $
       R Gamma(Spec(K otimes_A A{T}), ul(ZZ\/n)) = ZZ\/n
     $
 
   We proceed with another limit argument. 
   
-  - Write $A = dirlim_lambda A_lambda^((1))$ as a limit of its finite type $ZZ[n^(-1)]$-algebras. 
+  - Write $A = dirlim_lambda A_lambda^((1))$ as a limit of its finite type $ZZ[n^(-1)]$-subalgebras. 
   
   - Each $A_lambda^((1))$ is necessarily integral, so we may take its normalization $A_lambda^((2))$. Since $A_lambda^((1))$ is finite type over $ZZ$, $A_lambda^((2))$ is finite over it and remains finite type over $ZZ$. Since $A$ is normal, $A_lambda^((2))$ is a subalgebra of $A$ containing $A_lambda^((1))$. Thus we have: 
     $
@@ -127,7 +127,7 @@ We first perform some reductions.
 We now start computing the desired $H^0$ and $H^1$, which boils down to connected components and finite etale coverings. 
 
 #lemma(name: <a-braces-t-and-normalization-in-fin-sep-ext>)[
-  Let $A$ be a noetherian strict henselian normal local domain with $K = Frac(A)$. Then for any finite separable extension $L\/K$, the normalization $B$ of $A$ in $L$ is finite over $A$ and remains a noetherian strict henselian normal local domain. Furthermore, 
+  Let $A$ be a noetherian strictly henselian normal local domain with $K = Frac(A)$. Then for any finite separable extension $L\/K$, the normalization $B$ of $A$ in $L$ is finite over $A$ and remains a noetherian strictly henselian normal local domain. Furthermore, 
   $
     B otimes_A A{T} cong B{T}
   $
@@ -135,7 +135,7 @@ We now start computing the desired $H^0$ and $H^1$, which boils down to connecte
 #proof[
   That $B$ is finite over $A$ is due to an elementary fact that the normalization of any noetherian normal domain in a finite separable extension of its fraction field remains finite (#cite-stacks("032L")[Lemma 10.161.8]). $B$ is by definition normal, and noetherian for being finite over the noetherian ring $A$. 
   
-  Since $B$ is finite over $A$, by @finite-over-henselian-is-henselian, $B$ is a product of strict henselian local $A$-algebras. However $B$ is integral, so it has to be strict henselian local itself. 
+  Since $B$ is finite over $A$, by @finite-over-henselian-is-henselian, $B$ is a product of strictly henselian local $A$-algebras. However $B$ is integral, so it has to be strictly henselian local itself. 
 
   Finally, by @strict-henselizations-tensors-and-qfinites, since $B$ is finite over $A$ and $B[T] = B otimes_A A[T]$, 
   $
@@ -146,13 +146,13 @@ We now start computing the desired $H^0$ and $H^1$, which boils down to connecte
 We are now ready to tackle the $H^0$ case. 
 
 #proposition(name: <sbc-core-h0>)[
-  Let $A$ be a noetherian strict henselian normal local domain with $K = Frac(A)$. Then $Spec(ol(K) otimes_A A{T})$ is connected, i.e: 
+  Let $A$ be a noetherian strictly henselian normal local domain with $K = Frac(A)$. Then $Spec(ol(K) otimes_A A{T})$ is connected, i.e.: 
   $
     H^0 (Spec(ol(K) otimes_A A{T}), ul(ZZ\/n)) = ZZ\/n
   $
 ]
 #proof[
-  For every finite separable extension $L\/K$, let $B$ be the normalization of $A$ in $L$. By @a-braces-t-and-normalization-in-fin-sep-ext, $B$ is a noetherian strict henselian normal domain, and: 
+  For every finite separable extension $L\/K$, let $B$ be the normalization of $A$ in $L$. By @a-braces-t-and-normalization-in-fin-sep-ext, $B$ is a noetherian strictly henselian normal domain, and: 
   $
     L otimes_A A{T} = L otimes_B B otimes_A A{T} cong L otimes_B B{T}
   $
@@ -389,7 +389,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
 ]
 
 #proposition(name: <sbc-core-h1>)[
-  Let $A$ be a noetherian strict henselian normal local domain with $K = Frac(A)$. Then for every $n in A^times$, 
+  Let $A$ be a noetherian strictly henselian normal local domain with $K = Frac(A)$. Then for every $n in A^times$, 
   $
     H^1 (Spec(ol(K) otimes_A A{T}), ul(ZZ\/n)) = 0
   $
@@ -420,7 +420,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
     $
       Spec(K otimes_A A{T}) = invlim_(U subset Spec(A) #[open]) U times_A Spec(A{T})
     $
-    by the same limit argument, we may assume that there exists a dense open $U subset Spec(A)$ and an etale $ZZ\/n$-torsor: 
+    by the same limit argument, we may assume that there exist a dense open $U subset Spec(A)$ and an etale $ZZ\/n$-torsor: 
     $
       pi^((2)): Z^((2)) -> Y^((2)) := U times_A Spec(A{T})
     $
@@ -430,7 +430,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
     $
       U times_A Spec(A{T}) = invlim_((Spec(B),ol(u)) -> (Spec(A[T]),Spec(k(A))) #[etale]) U times_A Spec(B)
     $
-    by the same limit argument, we may assume that there exists an etale $A[T]$-algebra $B$ and an etale $ZZ\/n$-torsor: 
+    by the same limit argument, we may assume that there exist an etale $A[T]$-algebra $B$ and an etale $ZZ\/n$-torsor: 
     $
       pi^((3)): Z^((3)) -> Y^((3)) := U times_A Spec(B)
     $
@@ -438,7 +438,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
 
   Throughout later paragraphs, we will implicitly use the following result: If $K'\/K$ is a finite separable extension and $A'$ is the normalization of $A$ in $K'$, then $Spec(A') -> Spec(A)$ preserves height of primes. Indeed, integral maps have zero-dimensional fibers, and going down holds by normality and integrality. 
 
-  - $U subset Spec(A)$ is a dense open. Thus there are only finitely many height-$1$ primes of $A$ not in $U$. Let them be $frak(p)_1, dots.c, frak(p)_t$. Since $A$ is normal, each $A_(frak(p)_i)$ is a DVR, say with uniformizer $pi.alt_i$. Put $K' = K(pi.alt_1^(1\/n), dots.c, pi.alt_t^(1\/n))$ and let $A'$ be the normalization of $A$ in $K'$, necessarily strict henselian local normal and finite over $A$ by @a-braces-t-and-normalization-in-fin-sep-ext. Let $U' subset Spec(A')$ be the base change of $U$. Base change $pi^((3)): Z^((3)) -> U times_A Spec(B)$ along $Spec(A') -> Spec(A)$ to obtain an etale $ZZ\/n$-torsor: 
+  - $U subset Spec(A)$ is a dense open. Thus there are only finitely many height-$1$ primes of $A$ not in $U$. Let them be $frak(p)_1, dots.c, frak(p)_t$. Since $A$ is normal, each $A_(frak(p)_i)$ is a DVR, say with uniformizer $pi.alt_i$. Put $K' = K(pi.alt_1^(1\/n), dots.c, pi.alt_t^(1\/n))$ and let $A'$ be the normalization of $A$ in $K'$, necessarily strictly henselian local normal and finite over $A$ by @a-braces-t-and-normalization-in-fin-sep-ext. Let $U' subset Spec(A')$ be the base change of $U$. Base change $pi^((3)): Z^((3)) -> U times_A Spec(B)$ along $Spec(A') -> Spec(A)$ to obtain an etale $ZZ\/n$-torsor: 
     $
       pi': Z' -> U' times_(A') Spec(B')
     $ 
@@ -483,7 +483,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
   Now $pi^((6))$ is trivial by the following lemma. 
 
   #lemma[
-    Let $A$ be a noetherian strict henselian normal local domain, $V subset Spec(A)$ be an open subset whose complement has codimension $>=2$, and: 
+    Let $A$ be a noetherian strictly henselian normal local domain, $V subset Spec(A)$ be an open subset whose complement has codimension $>=2$, and: 
     $
       pi: Z -> V times_A Spec(A{T})
     $
@@ -494,7 +494,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
 
     Note that $A{T}\/T^m A{T} cong A[T]\/T^m A[T]$. Indeed, 
     
-    - By @henselization-and-quotients, $A{T}\/T^m A{T} cong (A[T]\/T^m)^#[sh]$. However, $A[T]\/T^m$ is a local ring finite over the strict henselian local ring $A$, hence strict henselian by @finite-over-henselian-is-henselian. Thus, 
+    - By @henselization-and-quotients, $A{T}\/T^m A{T} cong (A[T]\/T^m)^#[sh]$. However, $A[T]\/T^m$ is a local ring finite over the strictly henselian local ring $A$, hence strictly henselian by @finite-over-henselian-is-henselian. Thus, 
       $
         A{T}\/T^m A{T} cong A[T]\/T^m
       $
@@ -557,7 +557,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
       Z_m = W_m times_(A[T]\/T^(m+1)) Spec(Gamma(Z_m, cal(O)_(Z_m)))
     $
 
-    Thus, taking global sections, $hat(B) cong Gamma(hat(Z), cal(O)_(hat(Z)))$. Now by restrictions of global sections, there is a canonical map: 
+    Thus, taking global sections, we may observe that $hat(B) cong Gamma(hat(Z), cal(O)_(hat(Z)))$. Now by restrictions of global sections, there is a canonical map: 
     $
       Phi: hat(B) cong Gamma(hat(Z), cal(O)_(hat(Z))) -> invlim_(m>=0) Gamma(Z_m, cal(O)_(Z_m))
     $
@@ -612,7 +612,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
       $
         Phi_0: hat(B)\/T hat(B) = B\/T B -> Gamma(Z_0, cal(O)_(Z_0)) cong Gamma(W_0, cal(O)_(W_0))^n cong A^n
       $
-      Thus the $t$-th coordinate map is the composite of $B\/T B -> Gamma(Z_0, cal(O)_(Z_0))$ and the restriction $Gamma(Z_0, cal(O)_(Z_0)) -> A$ along the $t$-th component of the chosen trivialization $Z_0 cong union.sq.big_(j=1)^n W_0$. Under the identifications: 
+      Thus the $t$-th coordinate map is the composite of $B\/T B -> Gamma(Z_0, cal(O)_(Z_0))$ and the restriction $Gamma(Z_0, cal(O)_(Z_0)) -> A$ along the $t$-th component of the chosen trivialization $Z_0 cong union.sq.big_(j=1)^n W_0$. Under the identification: 
       $
         Z_0 = W_0 times_A Spec(Gamma(Z_0, cal(O)_(Z_0)))
       $
@@ -628,7 +628,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
     $
       hat(B) cong Gamma(hat(W), cal(O)_(Spec(A fps(T))))^n cong A fps(T)^n
     $
-    By fpqc descent of properties (@fpqc-descent-of-properties (2)(6)), since $hat(B)$ is a finite etale $A fps(T)$-algebra, and $A{T} -> A fps(T)$ is faithfully flat, $B$ is a finite etale $A{T}$-algebra. Since $A{T}$ is strict henselian, $Spec(A{T})$ has no nontrivial finite etale coverings, and so necessarily $B cong A{T}^n$. We are thereby done. 
+    By fpqc descent of properties (@fpqc-descent-of-properties (2)(6)), since $hat(B)$ is a finite etale $A fps(T)$-algebra, and $A{T} -> A fps(T)$ is faithfully flat, $B$ is a finite etale $A{T}$-algebra. Since $A{T}$ is strictly henselian, $Spec(A{T})$ has no nontrivial finite etale coverings, and so necessarily $B cong A{T}^n$. We are thereby done. 
   ]
 ]
 
@@ -668,10 +668,26 @@ We now develop the algebraic engine required for spreading the finite etale cove
   is an isomorphism for all $q >= 0$. 
 ]
 #proof[
-  This follows from @loc-acyc-of-smooth-maps and @loc-acyc-and-base-change. 
+  By restricting scalars along $ZZ\/n -> Lambda$, we may assume that $Lambda = ZZ\/n$, since the forgetful functor commutes with pullback and $R f_*$, and reflects isomorphisms. Note that $ZZ\/n$ is a torsion noetherian ring in which every finite module embeds into a finite free module.
+
+  - Indeed, every finite $ZZ\/n$-module is a finite direct sum of $ZZ\/d_i$ with $d_i | n$, and each $ZZ\/d_i$ embeds into $ZZ\/n$ via $1 |-> n\/d_i$.
+
+  By @pbc-etale-bc and the way-out lemma, base change holds along any etale morphism (in particular, any open immersion) for all bounded below complexes of $ZZ\/n$-modules. Combining this with compatibility of base change under composition (@bcbc-vertical-concat), the statement is Zariski local on both $S$ and $S'$.
+
+  Thus we may replace $S$ by an affine open $U subset S$, so that $U$ and $X_U := X times_S U$ are qcqs over $Spec(ZZ[n^(-1)])$. Cover $S'_U := S' times_S U$ by Zariski opens $V$ admitting a factorization:
+  $
+    V ->^j AA^d_U ->^p U
+  $
+  with $j$ etale. Using etale base change for $j$ and @bcbc-vertical-concat again, it suffices to prove base change for $X_U -> U$ along $AA^d_U -> U$.
+
+  Now the smooth morphism over the noetherian base $Spec(ZZ[n^(-1)])$:
+  $
+    AA^d_(ZZ[n^(-1)]) -> Spec(ZZ[n^(-1)])
+  $
+  is universally locally acyclic relative to $ul(ZZ\/n)$ by @loc-acyc-of-smooth-maps. Applying @loc-acyc-and-base-change to this morphism with $Lambda = ZZ\/n$ and constant sheaf $ul(ZZ\/n)$ yields the desired base change isomorphism for the morphism $X_U -> U$ of qcqs $Spec(ZZ[n^(-1)])$-schemes. 
 ]
 
-As a consequence of smooth base change, we show that etale cohomology of torsion sheaves over a separably closed field, with torsion coefficients coprime to base characteristic, is inert to base change along an extension of separably closed fields. 
+As a consequence of smooth base change, we show that etale cohomology of torsion sheaves over a separably closed field, with torsion orders invertible in the base field, is inert to base change along an extension of separably closed fields. 
 
 #corollary(name: <bc-along-extension-of-sep-cl-fields>)[
   Let $Omega\/K$ be an extension of separably closed fields, $X$ be a qcqs scheme over $K$, and $X_Omega = X otimes_K Omega$. 
@@ -685,7 +701,7 @@ As a consequence of smooth base change, we show that etale cohomology of torsion
 #proof[
   By the way-out lemma, we may replace $cal(K)$ with a single torsion sheaf $cal(F)$ whose germs have torsion order invertible in $K$, and aim to prove that $H^q (X, cal(F)) -> H^q (X_Omega, cal(F)|_(X_Omega))$ is an isomorphism. 
 
-  By topological invariance, it is safe to replace $Omega$ with an algebraic closure $ol(Omega)$ and $K$ with its algebraic closure $ol(K)$ in $ol(Omega)$. We may thus assume that $Omega\/K$ are both algebraically closed. 
+  By topological invariance, it is safe to replace $Omega$ with an algebraic closure $ol(Omega)$ and $K$ with its algebraic closure $ol(K)$ in $ol(Omega)$. We may thus assume that $Omega$ and $K$ are both algebraically closed. 
 
   Writing $Omega = dirlim_(I subset Omega #[finite]) ol(K(I))$ as the direct limit of its algebraically closed subfields with finite transcendence degree, and using @limit-formula-for-schemes to write: 
   $
@@ -722,7 +738,7 @@ As a consequence of smooth base change, we show that etale cohomology of torsion
   $
     H^q (X_Omega, cal(F)|_(X_Omega)) = H^q (X, cal(F))
   $
-  Now it remains to prove that $ol(K(t))$ is a directed limit of smooth $K$-algebras. For any finite subextension $K(t) subset L subset ol(K(t))$, let $A_L$ be the normalization of $K[t]$ in $L$, so that $L = Frac(A_L)$. Then since $K[t]$ is Nagata (by @cite-matsumura-ca[Theorem 31.H]), $A_L$ is a finite $K[t]$-algebra. It is thus a finite type integral $K$-algebra of dimension $1$ that is integrally closed. Since $A_L$ has dimension $1$ and is integrally closed, all of its local rings are fields or DVRs, hence $A_L$ is regular. Recall that for an algebraically closed field $K$, a finite type $K$-scheme is smooth if and only if it is regular (by @cite-hartshorne-ag[Theorem III.10.2]). Thus, $A_L$ is a smooth $K$-algebra with $Frac(A_L) = L$.
+  Now it remains to prove that $ol(K(t))$ is a directed limit of smooth $K$-algebras. For any finite subextension $K(t) subset L subset ol(K(t))$, let $A_L$ be the normalization of $K[t]$ in $L$, so that $L = Frac(A_L)$. Then since $K[t]$ is Nagata (by @cite-matsumura-ca[Theorem 31.H]), $A_L$ is a finite $K[t]$-algebra. It is thus a finite type integral $K$-algebra of dimension $1$ that is integrally closed. Since $A_L$ has dimension $1$ and is integrally closed, all of its local rings are fields or DVRs. Hence, $A_L$ is regular. Recall that for an algebraically closed field $K$, a finite type $K$-scheme is smooth if and only if it is regular (by @cite-hartshorne-ag[Theorem III.10.2]). Thus, $A_L$ is a smooth $K$-algebra with $Frac(A_L) = L$.
 
   Now: 
   $

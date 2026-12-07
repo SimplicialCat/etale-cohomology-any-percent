@@ -189,7 +189,7 @@ To proceed, we need some more limit formulas.
   $
     dirhlim_i u_i^(-1) R g_(i,*) g_i^(-1) cal(F)_i cong R g_* g^(-1) cal(F)
   $
-  Thus exploiting the sections with support triangle: 
+  Thus we exploit the sections with support triangle: 
   $
     R h_i^! cal(F)_i -> h_i^(-1) cal(F)_i -> h_i^(-1) R g_(i,*) g_i^(-1) cal(F)_i ->^(+1) \
     R h^! cal(F) -> h^(-1) cal(F) -> h^(-1) R g_* g^(-1) cal(F) ->^(+1)
@@ -218,7 +218,7 @@ To proceed, we need some more limit formulas.
     dirlim_i h^q (RHom_Lambda (cal(F)_i, cal(G)_i)) -> h^q (RHom_Lambda (cal(F), cal(G))) \
     dirlim_i h^q (u_i^(-1) RHHom_Lambda (cal(F)_i, cal(G)_i)) -> h^q (RHHom_Lambda (cal(F), cal(G)))
   $
-  as $delta$-functors in $cal(F)_0$ on the opposite category of constructible sheaves of $Lambda$-modules. Now: 
+  as natural transformations of $delta$-functors in $cal(F)_0$ on the opposite category of constructible sheaves of $Lambda$-modules. Now: 
 
   - Both sides vanish for $q < a$. 
 
@@ -333,7 +333,7 @@ To proceed, we need some more limit formulas.
     $
       (DD_X cal(K))|_(X_(eta,j)) cong RHHom_Lambda (cal(K)|_(X_(eta,j)), R g'_j^! ul(Lambda))(1)[2]
     $
-    Dualizing twice yields a canonical isomorphism $(DD_X DD_X cal(K))|_(X_(eta,j)) cong DD_(X_(eta,j)\/k(t)) DD_(X_(eta,j)\/k(t)) cal(K)|_(X_(eta,j))$, further isomorphic to $cal(K)|_(X_(eta,j))$ by the inductive hypothesis. Thus, in particular $Delta|_(X_(eta,j)) = 0$. //However, by @limit-formula-for-hom-and-ext, 
+    Dualizing twice yields a canonical isomorphism $(DD_X DD_X cal(K))|_(X_(eta,j)) cong DD_(X_(eta,j)\/k(t)) DD_(X_(eta,j)\/k(t)) cal(K)|_(X_(eta,j))$, where the RHS is isomorphic to $cal(K)|_(X_(eta,j))$ by the inductive hypothesis. Thus, in particular $Delta|_(X_(eta,j)) = 0$. //However, by @limit-formula-for-hom-and-ext, 
     // $
     //   h^q (DD_X DD_X cal(K))|_(X_(eta,j)) cong dirlim_(U subset AA^1_k) h^q (DD_X DD_X cal(K))|_(g_j^(-1) (U))
     // $
@@ -356,7 +356,7 @@ To proceed, we need some more limit formulas.
       X - union.big_(j=1)^m g_j^(-1)(U_j) &= i^(-1) (AA^m_k - union.big_(j=1)^m pi_j^(-1) (U_j)) \
       &= i^(-1) ((AA^1_k - U_1) times_k dots.c times_k (AA^1_k - U_m))
     $
-    However each $AA^1_k - U_j$ is only finitely many closed points $Spec(k)$. Thus $X - union.big_(j=1)^m g_j^(-1)(U_j)$ is only finitely many closed points $Spec(k)$, and so $Delta$ is supported on finitely many closed points. 
+    However, each $AA^1_k - U_j$ is only finitely many closed points $Spec(k)$. Thus $X - union.big_(j=1)^m g_j^(-1)(U_j)$ is only finitely many closed points $Spec(k)$, and so $Delta$ is supported on finitely many closed points. 
   ]
   Now $Delta$ is supported on finitely many closed points $x_1, dots.c, x_m in X$, all isomorphic to $Spec(k)$. Thus: 
   $
@@ -392,5 +392,5 @@ To summarize the discussion:
   $
     DD_Y compose R f_! cong R f_* compose DD_X
   $
-  is formal and is just @existence-of-upper-shriek (4). The statement $DD_Y compose R f_* cong R f_! compose DD_X$ thus follows from biduality. Now the remaining two statements on $f^(-1), R f^!$ follow from adjunction on the two statements already proved on $R f_*, R f_!$. 
+  is formal and is just @existence-of-upper-shriek (4). The statement $DD_Y compose R f_* cong R f_! compose DD_X$ thus follows from biduality. Now the remaining two statements on $f^(-1), R f^!$ follow by adjunction from the two statements already proved on $R f_*, R f_!$. 
 ]

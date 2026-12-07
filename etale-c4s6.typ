@@ -3,7 +3,7 @@
 == Cech cohomology
 
 #construction(name: <constr-cech-cohom>)[
-  Let $X$ be a scheme. Given $U in Et_X$ and an etale cover $cal(U) = {U_i -> U}_(i in I)$, denote $U_(i_0,dots.c,i_p) = U_(i_0) times_U dots.c times_U U_(i_p)$. 
+  Let $X$ be a scheme. Given $U in Et_X$ and an etale cover $cal(U) = {U_i -> U}_(i in I)$, write $U_(i_0,dots.c,i_p) = U_(i_0) times_U dots.c times_U U_(i_p)$. 
   
   Given $cal(G) in cPAb(X_et)$, define the *Cech complex* of $cal(G)$ w.r.t. $cal(U)$ to be the cochain complex: 
   $
@@ -63,11 +63,11 @@
 
     - $f_(j_s): V_(j_s) -> U_(mu(j_s))$ for $0 <= s < k$; 
 
-    - The single map $(f_(j_k), g_(j_k)): V_(j_k) -> U_(mu(j_k)) times_U U_(lambda(j_k))$; 
+    - the single map $(f_(j_k), g_(j_k)): V_(j_k) -> U_(mu(j_k)) times_U U_(lambda(j_k))$; 
 
     - $g_(j_s): V_(j_s) -> U_(lambda(j_s))$ for $k < s <= p-1$. 
 
-    By the same argument as that of the simplicial identities, $h$ is a chain homotopy between the chain maps induced by the refinements $mu$ and $lambda$. 
+    By the same argument as for the simplicial identities, $h$ is a chain homotopy between the chain maps induced by the refinements $mu$ and $lambda$. 
   ]
   The $p$-th *Cech cohomology* of $cal(G) in cPAb(X_et)$ on $U$ is then defined as: 
   $
@@ -81,7 +81,7 @@
   + The right derived functors of $caron(H)^0 (U, -): cPAb(X_et) -> cAb$ are ${caron(H)^p (U, -)}_(p>=0)$ for every $U in Et_X$. 
 ]
 #proof[
-  (1) $caron(H)^p (cal(U), -)$ are $delta$-functors, since a short exact sequence of presheaves $0 -> cal(F) -> cal(G) -> cal(H) -> 0$ is exact on sections, hence induces a short exact sequence of chain complexes: 
+  (1) $caron(H)^p (cal(U), -)$ is a $delta$-functor, since a short exact sequence of presheaves $0 -> cal(F) -> cal(G) -> cal(H) -> 0$ is exact on sections, hence induces a short exact sequence of chain complexes: 
   $
     0 -> C^bullet (cal(U), cal(F)) -> C^bullet (cal(U), cal(G)) -> C^bullet (cal(U), cal(H)) -> 0
   $
@@ -121,7 +121,7 @@
   $
   This exhibits a retraction up to chain homotopy onto $ZZ[0]$, so every summand is exact in positive degrees. Their direct sum is therefore exact in positive degrees as well. The choices need not be natural in $V$, since exactness of presheaves is checked objectwise.*/
 
-  (2) follows from (1), where $caron(H)^p (U, -)$ is a $delta$-functor, by taking the direct limit of the long exact sequences for each $caron(H)^p (cal(U), -)$ and using (Ab5) of $cAb$, and for injective $cal(I) in cPAb(X_et)$, $caron(H)^p (U, cal(I)) = 0$ as a direct limit of zeroes. 
+  (2) follows from (1): $caron(H)^p (U, -)$ is a $delta$-functor, by taking the direct limit of the long exact sequences for each $caron(H)^p (cal(U), -)$ and using (Ab5) of $cAb$, and for injective $cal(I) in cPAb(X_et)$, $caron(H)^p (U, cal(I)) = 0$ as a direct limit of zeroes. 
 ]
 
 #theorem(name: <cech-to-derived-functor-spectral-sequence>)[
@@ -184,7 +184,7 @@
   $
     im(cal(I)^(q-1) -> cal(I)^q) = ker(cal(I)^q -> cal(I)^(q+1))
   $
-  as sheaves. Let $alpha = [alpha_0]$ where $alpha_0 in ker(cal(I)^q -> cal(I)^(q+1)) = im(cal(I)^(q-1) -> cal(I)^q)$. Since the sheaf image is the presheaf image sheafified using the plus construction once (as the presheaf image is a sub-presheaf of a sheaf and is separated), there exists an etale cover ${V_i -> U}$ s.t. $alpha_0|_(V_i) in im(cal(I)^(q-1) (V_i) -> cal(I)^q (V_i))$. Passing to the disjoint union, there exists an etale cover $V ->> U$ s.t. $alpha_0|_V in im(cal(I)^(q-1) (V) -> cal(I)^q (V))$. Therefore, $alpha|_V = 0$. 
+  as sheaves. Let $alpha = [alpha_0]$ where $alpha_0 in ker(cal(I)^q -> cal(I)^(q+1)) = im(cal(I)^(q-1) -> cal(I)^q)$. Since the sheaf image is the presheaf image sheafified using the plus construction once (as the presheaf image is a sub-presheaf of a sheaf and is separated), there exists an etale cover ${V_i -> U}$ s.t. $alpha_0|_(V_i) in im(cal(I)^(q-1) (V_i) -> cal(I)^q (V_i))$. Passing to the disjoint union, we obtain an etale cover $V ->> U$ s.t. $alpha_0|_V in im(cal(I)^(q-1) (V) -> cal(I)^q (V))$. Therefore, $alpha|_V = 0$. 
 
   That $caron(H)^0 (U, ul(H)^q (cal(F))) = 0$ is evident, since for any etale cover $cal(U) = {U' -> U}$, any class $alpha in caron(H)^0 (cal(U), ul(H)^q (cal(F))) subset H^q (U', cal(F))$ vanishes after passing to a refinement $V ->> U'$, hence vanishes in the direct limit. 
 ]

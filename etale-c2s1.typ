@@ -21,7 +21,7 @@
       $
         Omega_(B\/A) = 0 <==> (f(x), f'(x)) = (1) <==> K(alpha)\/K #[finite separable]
       $
-      In particular, every finite separable field extension is simple by the primitive element theorem. Thus whenever $L\/K$ is a finite separable extension, $Omega_(L\/K) = 0$. 
+      Recall that every finite separable field extension is simple by the primitive element theorem. Thus whenever $L\/K$ is a finite separable extension, $Omega_(L\/K) = 0$. 
     ]
   ]
 ]
@@ -39,7 +39,7 @@
 
   (2)$<==>$(3): 
   #proof[
-    We first note that properties (2) and (3) are both local in $x$. (3) is local in $x$ by definition. (2) is local in $x$, since $X -> Y$ is locally of finite presentation, making $Omega_(X\/Y)$ a coherent sheaf on $X$, which must have closed support. As such, we may replace conditions (2)(3) with: 
+    We first note that properties (2) and (3) are both local in $x$. (3) is local in $x$ by definition. (2) is local in $x$, since $X -> Y$ is locally of finite presentation, making $Omega_(X\/Y)$ a finitely presented quasi-coherent sheaf on $X$, which must have closed support. As such, we may replace conditions (2)(3) with: 
     #[
       #set enum(numbering: "(1')")
       2. $Omega_(B\/A) = 0$; 
@@ -70,7 +70,7 @@
                           & <==> (Omega_(X_y\/k(y)))_x otimes_(cal(O)_(X_y,x)) k(x) = 0 \
                           & <==> (Omega_(X_y\/k(y)))_x = 0
     $
-    Meanwhile, the condition (1) is also preserved under passing to a fiber: Indeed, $cal(O)_(X_y,x) = cal(O)_(X,x)\/frak(m)_y cal(O)_(X,x)$ by construction, while the maximal ideal of a field is $0$. Thus, passing to the fiber, it suffices to show that if $f: X = Spec(A) -> Y = Spec(k)$ is of finite type, $x in X$, then TFAE:
+    Meanwhile, the condition (1) is also preserved under passing to a fiber: Indeed, $cal(O)_(X_y,x) = cal(O)_(X,x)\/frak(m)_y cal(O)_(X,x)$ by construction, while the maximal ideal of a field is $0$. Thus, passing to the fiber, we see that it suffices to show that if $f: X = Spec(A) -> Y = Spec(k)$ is of finite type and $x in X$, then TFAE:
 
     + $cal(O)_(X,x)$ is a field and a finite separable extension of $k$;
 
@@ -124,7 +124,7 @@
   #remark[
     Our definition of unramifiedness comes from @cite-SGA4. Some literature defines unramified morphisms to be locally of finite type + $Omega_(X\/Y) = 0$.
 
-    This makes no difference when $X, Y$ are noetherian, but is slightly weaker than our definition which requires finite presentation. 
+    This makes no difference when $X, Y$ are noetherian, but is slightly weaker than our definition which requires local finite presentation. 
   ]
 ]
 
@@ -229,13 +229,13 @@
   Etale morphisms are open and locally quasi-finite. 
 ]
 #proof[
-  Etale morphisms are open since flat morphisms locally of finite presentation are open. (This can be checked in the noetherian case as in @cite-hartshorne-ag[Exercise III.9.1]. In the general case, pass to affine opens and use passage to limit as in @absolute-noetherian-approx and @passage-to-limit-of-properties (3a) to reduce to the noetherian case.)
+  Etale morphisms are open since flat morphisms locally of finite presentation are open. (This can be checked in the noetherian case as in @cite-hartshorne-ag[Exercise III.9.1]. In the general case, pass to affine opens and use passage to the limit as in @absolute-noetherian-approx and @passage-to-limit-of-properties (3a) to reduce to the noetherian case.)
   
-  They are quasi-finite, since their fibers are etale. However if $k$ is a field, by definition of unramifiedness, any unramified $k$-scheme $X$ must look like: 
+  They are locally quasi-finite, since their fibers are etale. Indeed, if $k$ is a field, by definition of unramifiedness, any unramified $k$-scheme $X$ must look like: 
   $
     X = union.sq.big_i Spec(L_i), L_i\/k #[finite separable]
   $
-  which is discrete. Thus every etale morphism has discrete fibers and is quasi-finite. 
+  which is discrete. Thus every etale morphism has discrete fibers and is locally quasi-finite. 
 ]
 
 Next, we prove the permanence of many desirable properties under etale morphisms. 
@@ -292,7 +292,7 @@ Next, we prove the permanence of many desirable properties under etale morphisms
   $
     dim_(k(y)) (frak(m)_y\/frak(m)_y^2) = t = dim_(k(x)) (frak(m)_x\/frak(m)_x^2)
   $
-  Hence the regularity for both $cal(O)_(X,x)$ and $cal(O)_(Y,y)$ are both equivalent to $t = d$, and thus to each other. 
+  Hence the regularity of $cal(O)_(X,x)$ and that of $cal(O)_(Y,y)$ are both equivalent to $t = d$, and thus to each other. 
 
   (2) For any $frak(q) in Spec(cal(O)_(X,x))$ lying above $frak(p) in Spec(A)$, by (0), 
   $
@@ -315,7 +315,7 @@ Next, we prove the permanence of many desirable properties under etale morphisms
   - reducedness $<==> (R_0) and (S_1)$; 
   - normality $<==> (R_1) and (S_2)$. 
 
-  Thus (2)(3) imply (4)(5) in the noetherian case. In general, we need to use limit arguments. Write $A = dirlim_lambda A_lambda$, where each $A_lambda$ is obtained from a finite type $ZZ$-subalgebra $A_(lambda,0)$ of $A$ localized w.r.t. $A_(lambda,0) inter frak(m)_A$, ordered under inclusion. By @passage-to-limit-of-morphisms (1), there exists a finite stage $lambda_0$ and an $A_(lambda_0)$-algebra $B_(lambda_0)$ s.t. $B cong B_(lambda_0) otimes_(A_(lambda_0)) A$. Put $B_lambda = B_(lambda_0) otimes_(A_(lambda_0)) A_lambda$. By @passage-to-limit-of-properties (3d), up to enlarging $lambda_0$, we may assume that $B_(lambda_0)$ is an etale $A_(lambda_0)$-algebra. Thus for each $lambda >= lambda_0$, $B_lambda$ is an etale $A_lambda$-algebra. 
+  Thus (2)(3) imply (4)(5) in the noetherian case. In general, we need to use limit arguments. Write $A = dirlim_lambda A_lambda$, where each $A_lambda$ is obtained from a finite type $ZZ$-subalgebra $A_(lambda,0)$ of $A$ localized w.r.t. $A_(lambda,0) inter frak(m)_A$, with the $A_lambda$'s ordered under inclusion. By @passage-to-limit-of-morphisms (1), there exists a finite stage $lambda_0$ and an $A_(lambda_0)$-algebra $B_(lambda_0)$ s.t. $B cong B_(lambda_0) otimes_(A_(lambda_0)) A$. Put $B_lambda = B_(lambda_0) otimes_(A_(lambda_0)) A_lambda$. By @passage-to-limit-of-properties (3d), up to enlarging $lambda_0$, we may assume that $B_(lambda_0)$ is an etale $A_(lambda_0)$-algebra. Thus for each $lambda >= lambda_0$, $B_lambda$ is an etale $A_lambda$-algebra. 
   
   Since $B = B_lambda otimes_(A_lambda) A$ and $B_lambda$ is flat over $A_lambda$, the maps $B_lambda -> B$ are also inclusions. So we have directed limits: 
   $
@@ -325,9 +325,9 @@ Next, we prove the permanence of many desirable properties under etale morphisms
   $
     B_(frak(q)) = dirlim_lambda B_(lambda,frak(q)_lambda)
   $
-  also has injective transition maps. Now: 
+  Now: 
 
-  - For reducedness, $A$ is reduced if and only if every $A_lambda$ is reduced (since the nilpotents of $A$ are just the union of the nilpotents of every $A_lambda$). Similarly, $B_(frak(q))$ is reduced if and only if every $B_(lambda,frak(q)_lambda)$ is reduced. Thus (4) follows from the noetherian case. 
+  - For reducedness, if $A$ is reduced, then every $A_lambda$ is reduced (as $A_lambda subset A$), so by the noetherian case every $B_(lambda,frak(q)_lambda)$ is reduced, and hence their directed limit $B_(frak(q))$ is reduced. Conversely, if $B_(frak(q))$ is reduced, then $A$ is reduced since $A -> B_(frak(q))$ is faithfully flat, hence injective. 
 
   - For normality, one direction follows from a limit argument. Suppose that $A$ is normal. Then by replacing each $A_lambda$ (known to be integral) with the localization of its integral closure in $Frac(A_lambda)$ at the prime induced by $frak(m)_A$, we may assume that every $A_lambda$ is normal. Then by the noetherian case of (5), every $B_(lambda,frak(q)_lambda)$ is normal. Thus it is easy to check that the limit $B_(frak(q))$ is normal. 
 
@@ -363,7 +363,7 @@ Etaleness can be obtained using Jacobians, as in the following lemma.
     (#cite-stacks("00MG")[Lemma 10.99.3]) Suppose that $A -> B$ is a flat local homomorphism of noetherian local rings, and $f_1, dots.c, f_c in B$ s.t. $[f_1], dots.c, [f_c] in B\/frak(m)_A B$ is a regular sequence. Then $B\/(f_1, dots.c, f_c)$ is flat over $A$.  
   ]
 
-  By this criterion, note that:
+  To apply this criterion, note that:
   $
     P_(frak(r))\/frak(p) P_(frak(r)) = k(frak(p))[T_1, dots.c, T_n]_(ol(frak(r)))
   $
@@ -457,7 +457,7 @@ Next, we need to define smooth morphisms. We need to establish the equivalences 
   $
     I P_(frak(q)) = (F_1, dots.c, F_(n-d_x)) subset P_(frak(q))
   $
-  Now pick coordinates $T_(j_1), dots.c, T_(j_(d_x))$ s.t. $[d T_(j_i)]$ forms a basis of $coker(I\/I^2 otimes_A k(x)-> oplus.big_(i=1)^n k(x) d T_i)$. Then $d F_1, dots.c, d F_(n-d_x), d T_(j_1), dots.c, d T_(j_(d_x))$ form a basis of $oplus.big_(i=1)^n k(x) d T_i$. 
+  Now pick coordinates $T_(j_1), dots.c, T_(j_(d_x))$ s.t. $[d T_(j_1)], dots.c, [d T_(j_(d_x))]$ form a basis of $coker(I\/I^2 otimes_A k(x)-> oplus.big_(i=1)^n k(x) d T_i)$. Then $d F_1, dots.c, d F_(n-d_x), d T_(j_1), dots.c, d T_(j_(d_x))$ form a basis of $oplus.big_(i=1)^n k(x) d T_i$. 
 
   Form the Jacobian matrix: 
   $
@@ -472,7 +472,7 @@ Next, we need to define smooth morphisms. We need to establish the equivalences 
     J' &= mat(nabla (T_0 h - 1), nabla F_1, dots.c, nabla F_(n-d_x), E_(j_1), dots.c, E_(j_(d_x))) \
     &= mat(h, 0; T_0 nabla h, J) in MM_((n+1) times (n+1)) (P[T_0]) 
   $
-  which is invertible in $A_h$ (since $h$ and $det(J)$ are invertible). Expanding the determinant, this says that the Jacobian $display(mat(nabla (T_0 h - 1), nabla F_1, dots.c, nabla F_(n-d_x)))$ of this presentation has an $(1+n-d_x) times (1+n-d_x)$ invertible minor by deleting rows $j_1, dots.c, j_(d_x)$. This minor remains invertible upon any extension of the base field $k$. Thus to prove geometric regularity, it remains to prove: 
+  which is invertible in $A_h$ (since $h$ and $det(J)$ are invertible). Expanding the determinant, we see that the Jacobian $display(mat(nabla (T_0 h - 1), nabla F_1, dots.c, nabla F_(n-d_x)))$ of this presentation has a $(1+n-d_x) times (1+n-d_x)$ invertible minor by deleting rows $j_1, dots.c, j_(d_x)$. This minor remains invertible upon any extension of the base field $k$. Thus to prove geometric regularity, it remains to prove: 
 
   #lemma(name: <jacobian-criterion-for-geom-regularity>)[
     Let $A$ be a finite type $k$-algebra with presentation $A cong k[T_1, dots.c, T_n]\/(f_1, dots.c, f_m)$, $m <= n$. Suppose that the Jacobian $J = display(mat(nabla f_1, dots.c, nabla f_m))$ has an invertible $m times m$ minor. Then $A$ is geometrically regular over $k$. 
@@ -533,7 +533,7 @@ Next, we need to define smooth morphisms. We need to establish the equivalences 
   $
     f: X ->^j AA^d_Y -> Y
   $
-  for $j$ etale. Then for any field extension $L\/k(y)$, we have a map on fiber $(X_y)_L -> AA^d_L -> Spec(L)$ with $(X_y)_L\/AA^d_L$ etale. Since $AA^d_L$ is regular, $(X_y)_L$ is regular by @etale-local-properties (1). Thus $X_y$ is geometrically regular. Flatness follows from etaleness. 
+  for $j$ etale. Then for any field extension $L\/k(y)$, we have a map on the fiber $(X_y)_L -> AA^d_L -> Spec(L)$ with $(X_y)_L\/AA^d_L$ etale. Since $AA^d_L$ is regular, $(X_y)_L$ is regular by @etale-local-properties (1). Thus $X_y$ is geometrically regular. Flatness follows from etaleness. 
 
   Now we prove (1)(2)$==>$(3), thus establishing the equivalence of (1)(2)(3). 
   
@@ -587,7 +587,7 @@ Next, we need to define smooth morphisms. We need to establish the equivalences 
 
       Thus by the previous lemma, $k(y)[T_1, dots.c, T_d] -> ol(B)$ is etale. 
 
-    Thus by the fiberwise criterion for flatness (#cite-stacks("039C")[Theorem 37.16.2]), $B$ is flat over $P$ at $frak(q)$. Shrinking $B$ around $frak(q)$ once more, $Spec(B) -> AA^d_A$ is now etale. #suppress-qed
+    Thus by the fiberwise criterion for flatness (#cite-stacks("039C")[Theorem 37.16.2]), $B$ is flat over $P$ at $frak(q)$. Shrinking $B$ around $frak(q)$ once more, we may arrange that $Spec(B) -> AA^d_A$ is etale. #suppress-qed
   ]
   Thus we have the equivalences of (1)(2)(3). 
 
@@ -600,7 +600,7 @@ Next, we need to define smooth morphisms. We need to establish the equivalences 
     $
       ol(B) = k(y)[T_1, dots.c, T_n]\/ol(I)
     $
-    By @equiv-defns-of-smooth-auxiliary, up to suitably shrinking $Spec(B)$, we may assume that $ol(I) = (ol(F)_1, dots.c, ol(F)_(n-d))$ s.t. $ol(J) = display(mat(nabla ol(F)_1, dots.c, nabla ol(F)_(n-d)))$ has a $(n-d) times (n-d)$ minor invertible over $ol(B)$. WLOG we may assume that: 
+    By @equiv-defns-of-smooth-auxiliary, up to suitably shrinking $Spec(B)$, we may assume that $ol(I) = (ol(F)_1, dots.c, ol(F)_(n-d))$ s.t. $ol(J) = display(mat(nabla ol(F)_1, dots.c, nabla ol(F)_(n-d)))$ has an $(n-d) times (n-d)$ minor invertible over $ol(B)$. WLOG we may assume that: 
     $
       det mat(display((partial ol(F)_j)/(partial T_i)))_(1<=i,j<=n-d) in ol(B)^times
     $
@@ -608,7 +608,7 @@ Next, we need to define smooth morphisms. We need to establish the equivalences 
     $
       "Tor"_1^A (k(y), B) -> I_(frak(p))\/frak(p) I_(frak(p)) -> k(y)[T_1, dots.c, T_n] -> ol(B) -> 0
     $
-    Now $B$ is flat over $A$, so the Tor term vanishes. Thus $ol(I) = I_(frak(p))\/frak(p) I_(frak(p))$. We may pick arbitrary lifts $F_i in I_(frak(p))$ of $ol(F)_i$, which must belong to $I_h$ for some $h in A$. Thus shrinking $A$, we may assume that we have lifts $F_i in I$ of $ol(F)_i$. Put $N = I\/(F_1, dots.c, F_(n-d))$, and let $frak(r) in Spec(P)$ correspond to $frak(q) in Spec(B)$. Then: 
+    Now $B$ is flat over $A$, so the Tor term vanishes. Thus $ol(I) = I_(frak(p))\/frak(p) I_(frak(p))$. We may arbitrarily lift each $ol(F)_i$ to $F_i in I_(frak(p))$, which must belong to $I_h$ for some $h in A$. Thus shrinking $A$, we may assume that we have lifts $F_i in I$ of $ol(F)_i$. Put $N = I\/(F_1, dots.c, F_(n-d))$, and let $frak(r) in Spec(P)$ correspond to $frak(q) in Spec(B)$. Then: 
     $
       N_(frak(r))\/frak(p) N_(frak(r)) = (N_(frak(p))\/frak(p) N_(frak(p)))_(frak(r)) = 0
     $ 
@@ -684,7 +684,7 @@ Next, we need to define smooth morphisms. We need to establish the equivalences 
 ]
 
 #properties[
-  0. Smoothness (of relative dimension $d$) is Zariski local on source. 
+  0. Smoothness (of relative dimension $d$) is Zariski local on the source. 
 
   + A morphism is etale if and only if it is smooth of relative dimension $0$. 
 

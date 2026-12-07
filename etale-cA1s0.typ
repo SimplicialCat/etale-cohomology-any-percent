@@ -1,6 +1,6 @@
 #import "void-import.typ": *
 
-The passage to limit is a technique used to reduce statements on general qcqs schemes, to statements on noetherian schemes. When phrased in full generality, it may be used for other purposes, such as for spreading out properties on local rings to open neighborhoods. 
+Passage to the limit is a technique used to reduce statements on general qcqs schemes to statements on noetherian schemes. When phrased in full generality, it may be used for other purposes, such as for spreading out properties on local rings to open neighborhoods. 
 
 The intuition of this technique goes as follows: Given an affine scheme $X = Spec(A)$, every element of $A$ is contained in a subring of $A$ that is finite type over $ZZ$. In other words, if we let ${A_lambda}_lambda$ be the directed set of all subrings of $A$ finite type over $ZZ$, then: 
 $
@@ -87,7 +87,7 @@ In plain words,
 A limit result also exists for quasi-coherent sheaves with finite presentation. 
 
 #theorem(name: <passage-to-limit-of-sheaves>)[
-  Let $S = invlim_i S_i$ be a projective limit of qcqs schemes with affine transition maps. Denote the transition morphisms by $f_(i',i): S_(i') -> S_i$ and projections $f_i: S -> S_i$. Then:
+  Let $S = invlim_i S_i$ be a projective limit of qcqs schemes with affine transition maps. Denote the transition morphisms by $f_(i',i): S_(i') -> S_i$ and the projections by $f_i: S -> S_i$. Then:
   
   + Given any $cal(O)_S$-module $cal(F)$ of finite presentation, there exists a finite stage $i$ and an $cal(O)_(S_i)$-module $cal(F)_i$ of finite presentation s.t. $cal(F) cong f_i^* cal(F)_i$. 
   
@@ -128,9 +128,9 @@ Finally, we study properties on the limit that pass to some finite stage.
     + unramified
 ]
 #proof[
-  See #cite-stacks("081C")[Section 32.8] , which contains proofs for all entries but (2e). Also see #cite-stacks("081F")[Lemma 32.13.1] for (2e). 
+  See #cite-stacks("081C")[Section 32.8], which contains proofs for all entries but (2e). Also see #cite-stacks("081F")[Lemma 32.13.1] for (2e). 
 
-  I will prove (3h)(3d) and (3c) myself for self-containment. For (3h), note that: 
+  I will prove (3h), (3d) and (3c) myself for self-containment. For (3h), note that: 
   $
     0 = Omega_(X\/Y) = Omega_(X_i\/Y_i)|_X
   $
@@ -152,9 +152,9 @@ Finally, we study properties on the limit that pass to some finite stage.
 ]
 
 #remark[
-  There are two major ways to use passage to limit. 
+  There are two major ways to use passage to the limit. 
 
-  + Any qcqs scheme is a projective limit of finite type $ZZ$-schemes with affine transition morphisms, according to @absolute-noetherian-approx. This allows us to reduce statements on qcqs schemes to those on finite type $ZZ$-schemes, and in particular noetherian schemes. 
+  + Any qcqs scheme is a projective limit of finite type $ZZ$-schemes with affine transition morphisms, according to @absolute-noetherian-approx. This allows us to reduce statements on qcqs schemes to those on finite type $ZZ$-schemes, which are in particular noetherian schemes. 
 
   + $Spec(cal(O)_(X,x)) = invlim_(x in U subset X \ U #[affine]) U$ is a projective limit of affine schemes. This allows us to spread out properties at a single point to an open neighborhood. 
 

@@ -9,14 +9,14 @@ To put it simply, descent theory answers the following questions. Given a morphi
 
 - When does $cal(G) in QCoh(S')$ come from the pullback of some $cal(F) in QCoh(S)$, and how natural is this construction? 
 
-- When does a morphism $S' -> X$ lift to a morphism $S -> X$, and how natural is this construction? 
+- When does a morphism $S' -> X$ descend to a morphism $S -> X$, and how natural is this construction? 
 
 It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answers. 
 
 #definition(name: <defn-faithfully-flat-and-fpqc-morphisms>)[
   A scheme morphism $f: S' -> S$ is called *faithfully flat*, if it is flat and surjective. A ring morphism $A -> B$ is called *faithfully flat*, if $Spec(B) -> Spec(A)$ is faithfully flat. 
   
-  A scheme morphism $f: S' -> S$ is called *fpqc*, if it is #furi[fidelement plat][faithfully flat] and quasi-compact. 
+  A scheme morphism $f: S' -> S$ is called *fpqc*, if it is #furi[fidèlement plat][faithfully flat] and quasi-compact. 
 ]
 
 #notation(name: <descent-notation>)[
@@ -30,7 +30,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
   $
   onto either component. 
 
-  For any object $X$ over $S$, we will use $X', X'', X'''$ to denote its base change to $S', S'', S'''$ respectively. 
+  For any object $X$ over $S$, we will use $X', X'', X'''$ to denote its base changes to $S', S'', S'''$ respectively. 
 ]
 
 #construction(name: <descent-data>)[
@@ -48,7 +48,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
   $
   We call the pair $(cal(F)', eta)$ the *canonical descent datum* for $cal(F)'$. 
 
-  Mimicking this construction, a *descent datum* for $S' -> S$ is a pair $(cal(F)', eta)$, where $cal(F)' in QCoh(S')$, and $eta: p_1^* cal(F)' -> p_2^* cal(F)'$ is an isomorphism satisfying the cocycle condition $p_(13)^* eta = p_(23)^* eta compose p_(12)^* eta$. A morphism between descent data is a morphism between their underlying sheaves, compatible with the isomorphisms $eta$. 
+  Mimicking this construction, we define a *descent datum* for $S' -> S$ to be a pair $(cal(F)', eta)$, where $cal(F)' in QCoh(S')$, and $eta: p_1^* cal(F)' -> p_2^* cal(F)'$ is an isomorphism satisfying the cocycle condition $p_(13)^* eta = p_(23)^* eta compose p_(12)^* eta$. A morphism between descent data is a morphism between their underlying sheaves, compatible with the isomorphisms $eta$. 
   
   The category of descent data for $f: S' -> S$ is denoted $DD(f)$. Then the construction of the canonical descent datum gives a functor: 
   $
@@ -146,7 +146,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
     $
     is fully faithful. 
 
-  + Given a module $N' in AMod(A')$ and an $A''$-isomorphism $eta: N' otimes_A A' -> A' otimes_A N'$ satisfying the cocycle condition $p_(13)^* eta = p_(23)^* eta compose p_(12)^* eta$ (where $p_(12), p_(13), p_(23): A'' -> A'''$ are the natural maps into all three choices of two components), there exists a module $N in AMod(A)$ and an isomorphism $N' cong N otimes_A A'$ under which the natural isomorphism $(N otimes_A A') otimes_A A' -> A' otimes_A (N otimes_A A')$ is compatible with $eta$. 
+  + Given a module $N' in AMod(A')$ and an $A''$-isomorphism $eta: N' otimes_A A' -> A' otimes_A N'$ satisfying the cocycle condition $p_(13)^* eta = p_(23)^* eta compose p_(12)^* eta$ (where $p_(12), p_(13), p_(23): A'' -> A'''$ are the natural maps into all three choices of two components), there exist a module $N in AMod(A)$ and an isomorphism $N' cong N otimes_A A'$ under which the natural isomorphism $(N otimes_A A') otimes_A A' -> A' otimes_A (N otimes_A A')$ is compatible with $eta$. 
 
     In other words, 
     $
@@ -313,23 +313,49 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
 
     The two rows are both equalizers, since sheaves and morphisms can be glued along covers by local isomorphisms. From the affine case, the second vertical arrow is bijective. 
 
-    - In the left square, the top and the right arrows are injective. Hence the left arrow is injective. 
+    Note that $QCoh(X) -> DD(h)$ is faithful for any faithfully flat $h: X' -> X$, not necessarily quasi-compact.
 
-      // Reviewer: Faithful flatness on stalks gives injectivity here. Check quasi-compactness before applying fpqc descent to this overlap.
-      In other words, $QCoh(S) -> DD(f)$ is faithful for any fpqc $f$. Applying this to $f_(i,j)$, we see that the third vertical arrow is also injective. 
+    - Indeed, if $phi: cal(M) -> cal(N)$ in $QCoh(X)$ satisfies $h^* phi = 0$, then for every $x in X$ we may choose $x' in X'$ with $h(x') = x$, so the stalk map $cal(O)_(X,x) -> cal(O)_(X',x')$ is a flat local homomorphism and hence faithfully flat. By @amitsur-complex-exact, $cal(N)_x -> cal(N)_x otimes_(cal(O)_(X,x)) cal(O)_(X',x')$ is injective. Now $phi_x: cal(M)_x -> cal(N)_x$ composes with this map to zero, so $phi_x = 0$ for all $x in X$, and so $phi = 0$.
 
-    - The second vertical arrow is bijective and all vertical arrows are injective, with all rows equalizers. By a simple diagram chase, the left arrow is surjective. 
+    Since $f_(i,j)$ is faithfully flat (being the composition of the surjective local isomorphism $S'_i times_(S') S'_j -> f^(-1) (S_(i,j))$ with the base change $f^(-1) (S_(i,j)) -> S_(i,j)$ of $f$), the third vertical arrow is also injective.
 
-      In other words, $QCoh(S) -> DD(f)$ is full for any fpqc $f$. 
+    Thus in the diagram above, the rows are equalizers, the second vertical arrow is bijective, and the third vertical arrow is injective. By diagram tracing, the first vertical arrow is bijective. Thus $QCoh(S) -> DD(f)$ is fully faithful for any fpqc $f$.
     #suppress-qed
   ]
 
   Essential surjectivity: 
   #proof[
-    Given any descent datum $(cal(G), eta) in DD(f)$, note that $(cal(G)|_(S'_i), lambda_i^* eta)$ are descent data w.r.t. $f_i: S'_i -> S_i$. By the affine case, they are isomorphic to $(f_i^* cal(F)_i, eta_(cal(F)_i))$ for some $cal(F)_i in QCoh(S_i)$. 
+    Given any descent datum $(cal(G), eta) in DD(f)$, note that each $(cal(G)|_(S'_i), lambda_i^* eta)$ is a descent datum w.r.t. $f_i: S'_i -> S_i$. By the affine case, it is isomorphic to $(f_i^* cal(F)_i, eta_(cal(F)_i))$ for some $cal(F)_i in QCoh(S_i)$. 
 
-    // Reviewer: Check gluing over the pairwise products over S using the descent datum and its cocycle, including the identification of the pullback with the given sheaf.
-    Next, from compatibilities of ${(cal(G)|_(S'_i), lambda_i^* eta)}$, we see that there are isomorphisms $(f_(i,j)^* cal(F)_i|_(S_(i,j)), eta_#[natural]) cong (f_(i,j)^* cal(F)_j|_(S_(i,j)), eta_#[natural])$ in $DD(f_(i,j))$, satisfying the cocycle condition. By full faithfulness, these descend to isomorphisms $cal(F)_i|_(S_(i,j)) cong cal(F)_j|_(S_(i,j))$ satisfying the cocycle condition. Thus, the $cal(F)_i$'s glue together to form $cal(F) in QCoh(S)$. 
+    Let $alpha_i: (f_i^* cal(F)_i, eta_(cal(F)_i)) -> (cal(G)|_(S'_i), lambda_i^* eta)$ be such an isomorphism for each $i$, and put $tilde(f)_i: f^(-1) (S_i) -> S_i$ for the restriction of $f$. We first claim that $alpha_i$ glues along the surjective local isomorphism $lambda_i: S'_i -> f^(-1) (S_i)$ to an isomorphism:
+    $
+      tilde(alpha)_i: tilde(f)_i^* cal(F)_i -> cal(G)|_(f^(-1) (S_i))
+    $
+    in $DD(tilde(f)_i)$.
+
+    - Indeed, consider the canonical map $S'_i times_(f^(-1) (S_i)) S'_i -> S'_i times_(S_i) S'_i$. Its composition with $lambda_i times_(S_i) lambda_i$:
+      $
+        S'_i times_(f^(-1) (S_i)) S'_i -> S'_i times_(S_i) S'_i -->^(lambda_i times_(S_i) lambda_i) f^(-1) (S_i) times_(S_i) f^(-1) (S_i)
+      $
+      factors through the diagonal $Delta: f^(-1) (S_i) -> f^(-1) (S_i) times_(S_i) f^(-1) (S_i)$. Pulling back the compatibility of $alpha_i$ with the descent data along $S'_i times_(f^(-1) (S_i)) S'_i -> S'_i times_(S_i) S'_i$, and using the counit condition $Delta^* eta = id_(cal(G))$ (and similarly for $eta_(cal(F)_i)$), we see that the two pullbacks of $alpha_i$ to $S'_i times_(f^(-1) (S_i)) S'_i$ agree.
+
+      Thus $alpha_i$ glues to an isomorphism $tilde(alpha)_i: tilde(f)_i^* cal(F)_i -> cal(G)|_(f^(-1) (S_i))$. Since $lambda_i times_(S_i) lambda_i$ is a surjective local isomorphism, $tilde(alpha)_i$ is compatible with the descent data, i.e. an isomorphism in $DD(tilde(f)_i)$.
+
+    Next, the restriction $tilde(f)_(i,j): f^(-1) (S_(i,j)) -> S_(i,j)$ is a base change of $f$, and is hence fpqc. The composite $tilde(alpha)_j^(-1) compose tilde(alpha)_i$ gives an isomorphism:
+    $
+      (tilde(f)_(i,j)^* cal(F)_i|_(S_(i,j)), eta_#[natural]) cong (tilde(f)_(i,j)^* cal(F)_j|_(S_(i,j)), eta_#[natural])
+    $
+    in $DD(tilde(f)_(i,j))$. By full faithfulness for the fpqc morphism $tilde(f)_(i,j)$, these descend uniquely to isomorphisms:
+    $
+      phi_(i,j): cal(F)_i|_(S_(i,j)) cong cal(F)_j|_(S_(i,j))
+    $
+    On triple overlaps $S_(i,j,k) = S_i inter S_j inter S_k$, both $phi_(j,k) compose phi_(i,j)$ and $phi_(i,k)$ pull back to $tilde(alpha)_k^(-1) compose tilde(alpha)_i$ along $f^(-1) (S_(i,j,k)) -> S_(i,j,k)$. By faithfulness, the $phi_(i,j)$ satisfy the cocycle condition. Similarly, $phi_(i,i) = id_(cal(F)_i)$. Thus, the $cal(F)_i$'s glue together to form $cal(F) in QCoh(S)$.
+
+    Finally, under the resulting identifications $cal(F)|_(S_i) cong cal(F)_i$, the isomorphisms $tilde(alpha)_i$ agree on $f^(-1) (S_(i,j))$, and hence glue to an isomorphism $tilde(alpha): f^* cal(F) -> cal(G)$ on $S'$. Since the open subschemes:
+    $
+      f^(-1) (S_i) times_(S_i) f^(-1) (S_i) = (S' times_S S') times_S S_i
+    $
+    cover $S''$ and each $tilde(alpha)_i$ is compatible with the descent data, $tilde(alpha)$ is an isomorphism $(f^* cal(F), eta_(cal(F))) cong (cal(G), eta)$ in $DD(f)$. 
     #suppress-qed
   ]
 ]
@@ -364,7 +390,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
 
   - Since $f$ is surjective, $V = f(f^(-1)(V))$, so $f^(-1)$ is injective on open sets; 
 
-  - Suppose that $V' in "Open"(S')$ satisfies that $p_1^(-1) (V') = p_2^(-1) (V')$. 
+  - Suppose that $V' in "Open"(S')$ satisfies $p_1^(-1) (V') = p_2^(-1) (V')$. 
     
     If $s'_(1,2) in S'$ lie above the same point $s in S$, there exists a point $s'' in S''$ s.t. $p_(1,2) (s'') = s'_(1,2)$. Thus: 
     $
@@ -380,7 +406,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
     $
       p_1^(-1) (V'_i) = p_1^(-1) (phi^(-1) (X_i)) = p_2^(-1) (phi^(-1) (X_i)) = p_2^(-1) (V'_i)
     $
-    Thus by our previous discussions on lifting open sets, there exists an open $V_i subset S$ s.t. $V'_i = f^(-1) (V_i)$. Since ${V'_i}$ is an open cover of $S'$, applying $f$ (which is surjective), we see that ${V_i}$ is an open cover of $S$. Put $f_i: V'_i -> V_i$, being still fpqc. 
+    Thus by our previous discussions on lifting open sets, there exists an open $V_i subset S$ s.t. $V'_i = f^(-1) (V_i)$. Since ${V'_i}$ is an open cover of $S'$, applying $f$ (which is surjective), we see that ${V_i}$ is an open cover of $S$. Put $f_i: V'_i -> V_i$, which is still fpqc. 
     
     Put $p_(1,i), p_(2,i): p_1^(-1) (V'_i) = p_2^(-1) (V'_i) = V'_i times_(V_i) V'_i -> V'_i$, and so by the given condition, $phi|_(V'_i) compose p_(1,i) = phi|_(V'_i) compose p_(2,i)$. $phi|_(V'_i)$ is a map $V'_i -> X_i$, so by the affine case, there exists a $T$-morphism $psi_i: V_i -> X_i$ s.t. $phi|_(V'_i) = psi_i compose f_i$. 
 
@@ -420,7 +446,7 @@ Next, we list some useful properties that can be descended along fpqc base chang
 #proof[
   All of these properties are preserved under base change, so we only need to show that the respective properties descend from $f'$ to $f$. 
 
-  Note that all of these properties are Zariski local on base. Thus, we may base change to an affine open of $Y$ and assume that $Y = Spec(A)$ is affine. Next, since $g$ is fpqc, $Y'$ is quasi-compact. Cover $Y'$ by finitely many affine opens ${Y'_i}$ and take $Y'' = union.sq.big_i Y'_i$, and form the base change: 
+  Note that all of these properties are Zariski local on the base. Thus, we may base change to an affine open of $Y$ and assume that $Y = Spec(A)$ is affine. Next, since $g$ is fpqc, $Y'$ is quasi-compact. Cover $Y'$ by finitely many affine opens ${Y'_i}$ and take $Y'' = union.sq.big_i Y'_i$, and form the base change: 
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwxLCJYJyJdLFsxLDEsIlknIl0sWzAsMiwiWCJdLFsxLDIsIlkiXSxbMSwwLCJZJyciXSxbMCwwLCJYJyciXSxbMiwzLCJmIiwyXSxbMCwxLCJmJyJdLFsxLDMsImciXSxbMCwyLCJnJyIsMl0sWzQsMV0sWzUsMF0sWzUsNCwiZicnIl1d
   #align(center, diagram({
     node((0, 0), [$X'$])
@@ -455,7 +481,7 @@ Next, we list some useful properties that can be descended along fpqc base chang
 
   (3) Finite presentation descends along fpqc base change by #cite-stacks("02L0")[Lemma 35.23.15]. The same holds for local finite presentation by #cite-stacks("02KY")[Lemma 35.23.13].
 
-  (4)(5)(6) are all Zariski local on source, so we may assume that $X = Spec(B)$ is affine and $X' = Spec(B')$. 
+  (4)(5)(6) are all Zariski local on the source, so we may assume that $X = Spec(B)$ is affine and $X' = Spec(B')$. 
 
   (4) Since $B'$ is flat over $A'$, $B$ is flat over $A$ by @cite-matsumura-ca[(4.E)(1)]. Thus $f$ is flat.
 

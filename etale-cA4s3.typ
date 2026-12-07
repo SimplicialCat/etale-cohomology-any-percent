@@ -17,7 +17,7 @@ The following lemma is attributed in @cite-Art69 to Tougeron.
   $
     f_1 (arrow(y^0)), dots.c, f_(m-d) (arrow(y^0)) in Delta^2 frak(m)
   $
-  Then there exists $arrow(y) in A^m$ s.t.: 
+  then there exists $arrow(y) in A^m$ s.t.: 
   $
     f_1 (arrow(y)) = dots.c = f_(m-d) (arrow(y)) = 0 \
 
@@ -78,7 +78,7 @@ The following lemma is attributed in @cite-Art69 to Tougeron.
   $
     f_1 (arrow(y^0)), dots.c, f_(m-d) (arrow(y^0)) in d_0^2 frak(m)^(2N+1)
   $
-  Then there exists $arrow(y) in A^m$ s.t.: 
+  then there exists $arrow(y) in A^m$ s.t.: 
   $
     f_1 (arrow(y)) = dots.c = f_(m-d) (arrow(y)) = 0 \
 
@@ -202,7 +202,7 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
     $
     Here, each $h_j in frak(m)$, so $r(T) = G(T)^(-1) sum_(j=0)^(d-1) h_j T^j in frak(m) fps(T)$. It suffices to perform the same factorization for $T^d + r(T)$. 
     
-    For every $f = sum_(j>=0) f_j T^j in A fps(T)$, denote: 
+    For every $f = sum_(j>=0) f_j T^j in A fps(T)$, define: 
     $
       pi(f) = sum_(j=0)^(d-1) f_j T^j, sigma(f) = sum_(j>=d) f_j T^(j-d)
     $
@@ -303,7 +303,7 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
       f_i (arrow(X), arrow(y)) in a A_n
     $
 
-  - Write $g(arrow(X), arrow(y)) = a v$ for $v in A_n$. Then $y equiv hat(y) mod frak(m)_n^N$, 
+  - Write $g(arrow(X), arrow(y)) = a v$ for $v in A_n$. Since $y equiv hat(y) mod frak(m)_n^N$, 
     $
       g(arrow(X), arrow(y)) - g(arrow(X), hat(y)) in frak(m)_n^N hat(A_n)
     $

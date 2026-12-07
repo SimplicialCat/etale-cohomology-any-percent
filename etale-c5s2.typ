@@ -72,7 +72,7 @@
     
     - Every object of $cal(A)$ embeds into an object in the collection $cal(I)$; 
 
-    - $F$ sends every object of $cal(I)$ to $G$-acyclics. 
+    - $F$ sends every object of $cal(I)$ to a $G$-acyclic object. 
 
     Then $F$ sends injectives to $G$-acyclics. 
   ]
@@ -91,7 +91,7 @@
   $
     product_(x in X) ol(x)_* I_x
   $
-  After applying the forgetful functor, this sheaf goes to the Zariski sheaf $product_(x in X) x_* I_x$, a direct product of skyscraper sheaves. Such a sheaf is flasque, hence ${H^q_#[Zar] (X, -)}_(q>=0)$-acyclic. 
+  Under the forgetful functor, this sheaf goes to the Zariski sheaf $product_(x in X) x_* I_x$, a direct product of skyscraper sheaves. Such a sheaf is flasque, hence ${H^q_#[Zar] (X, -)}_(q>=0)$-acyclic. 
   #remark[
     If we resort to general topos theory, we see that the inclusion of Zariski opens into the etale site induces an exact left adjoint to $epsilon$, making it send injectives to injectives. However, I prefer to use a simple readable ad hoc argument, instead of introducing general topoi just to get a technical condition. 
   ]

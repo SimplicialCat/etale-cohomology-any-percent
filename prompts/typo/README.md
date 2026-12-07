@@ -2,7 +2,7 @@
 
 This directory contains the review protocol for the English source. The goal is to find typos, English errors, and mathematical errors without editing the source during review.
 
-Preserve the author's voice. Flag language only when it is clearly incorrect or materially misstates the intended meaning. A correction should leave sound wording intact, including when it accompanies a mathematical fix.
+Preserve the author's voice. Flag language only when it is clearly incorrect or materially misstates the intended meaning. A correction should leave sound wording intact, including when it accompanies a mathematical fix. Juxtaposed mathematical properties without a conjunction (e.g. "is integral regular"), commonly established mathematical adjectives used as nouns (e.g. "an open of $X$", "a standard etale"), and concise section titles, brief theorem slogans, or compact equation/cheat-sheet annotations sacrificing syntax or articles for conciseness are intentional shorthand; flag them only when genuinely unnatural, typoed, or ambiguous. When rewriting or inserting long passages, match the book's wording/punctuation style, split long explanations into well-paced paragraphs, and balance prose with inline and block formulas (using display blocks to give gentle emphasis and avoid intimidating walls of dense prose).
 
 An inline or displayed equation can supply a sentence's verb or stand for the object it identifies. Both `Thus $A=0$.` and `Thus $A=0$ vanishes.` are intentional. In the second sentence, read the subject as “A, which is equal to zero”.
 

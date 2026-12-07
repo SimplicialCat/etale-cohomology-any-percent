@@ -2,7 +2,7 @@
 
 #date[
   #set align(left) 
-  Throughout this chapter and onwards, we will make frequent and often essential uses of the language of the derived category. 
+  Throughout this chapter and onwards, we will make frequent and often essential use of the language of the derived category. 
 ]
 
 In this chapter, we want to construct compactly supported cohomology, i.e. the functors $R Gamma_c$ and $R f_!$. As usual, we will first explain the motivations behind a concept, before introducing it. 
@@ -13,7 +13,7 @@ We recall the statements of Poincare duality and the Lefschetz trace formula in 
 
 Let $X$ be a compact connected orientable smooth $n$-dimensional manifold without boundary. 
 
-- After choosing an orientation of $X$, singular Poincare duality says that the natural map: #h(1fr)
+- Once an orientation of $X$ is chosen, singular Poincare duality says that the natural map: #h(1fr)
   $
     H^k_c (X) -> H_(n-k) (X)
   $
@@ -36,11 +36,11 @@ As such, to establish analogs of Poincare duality and the Lefschetz trace formul
 
 We will also need a relative notion of compactly supported cohomology, namely $R f_!$. Briefly speaking, $R f_!$ is to $R f_*$ what $R Gamma_c (X, -)$ is to $R Gamma(X, -)$. The significance of $R f_!$ can be seen as follows: 
 
-- $R f_*$ is in some sense the "bad" push forward. In general, it need not commute with arbitrary base change, and is not suitable for stating the projection and Kunneth formulas. 
+- $R f_*$ is in some sense the "bad" pushforward. In general, it need not commute with arbitrary base change, and is not suitable for stating the projection and Kunneth formulas. 
   
-  On the other hand, $R f_!$ is the "good" push forward. It commutes with arbitrary base change, and can be used to state the projection and Kunneth formulas. 
+  On the other hand, $R f_!$ is the "good" pushforward. It commutes with arbitrary base change, and can be used to state the projection and Kunneth formulas. 
 
-- $R f_!$ defined on the derived category allows a relative form of Poincare duality to be stated. Unlike its sister $R f_*$ which is a right adjoint, $R f_!$ is left adjoint to a functor $R f^!$. Then Poincare duality in this setting amounts to an explicit description of $R f^!$ whenever $f$ is separated smooth. 
+- $R f_!$ defined on the derived category allows a relative form of Poincare duality to be stated. Unlike its sister $R f_*$, which is a right adjoint, $R f_!$ is left adjoint to a functor $R f^!$. Then Poincare duality in this setting amounts to an explicit description of $R f^!$ whenever $f$ is separated and smooth, provided the coefficient torsion order is invertible on the base. 
 
   The six functors: 
   $
@@ -61,7 +61,7 @@ Finally, we bring some insight to the construction of $R Gamma_c (X, -)$ (and $R
   $
   Therefore, we see that singular cohomology with compact support may be defined using an external compactification. 
 
-In the settings of etale cohomology, Nagata compactification will play the role of a (non-canonical) compactification, allowing $R Gamma_c$ and $R f_!$ to be defined. One must remark that although these functors are (of course) independent from the choice of compactification, their definition here uses the choice of an embedding into a "compact" (i.e. proper) ambient space. 
+In the setting of etale cohomology, Nagata compactification will play the role of a (non-canonical) compactification, allowing $R Gamma_c$ and $R f_!$ to be defined. One must remark that although these functors are (of course) independent from the choice of compactification, their definition here uses the choice of an embedding into a "compact" (i.e. proper) ambient space. 
 
 == Construction of $R f_!$ and $R Gamma_c$
 
@@ -81,7 +81,7 @@ The upshot of this chapter would be to define:
 $
   R f_! = R ol(f)_* compose j_!
 $
-However, the choice of compactification is highly non-unique and non-canonical, so it is a necessity that we establish some generalities regarding compactifications in advance, so that we can establish compatibility between $R ol(f)_* compose j_!$ defined by various compactifications. 
+However, the choice of compactification is highly non-unique and non-canonical, so it is a necessity that we establish some generalities regarding compactifications in advance, so that we can establish compatibility between the functors $R ol(f)_* compose j_!$ defined by various compactifications. 
 
 #definition(name: <defn-compactification>)[
   For a morphism $f: X -> Y$ separated of finite type, a *compactification* of $f$ denotes a factoring: 
@@ -180,7 +180,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
   $
     p_1 = q compose Gamma_(h_1) compose p_1 = q compose Gamma_(h_2) compose p_2 = p_2
   $
-  and so we may denote $p = p_1 = p_2: W -> ol(X)_1$. We claim that $p$ is the equalizer of $h_(1,2): ol(X)_1 -> ol(X)_2$ in the category of $Y$-schemes. Indeed, a $Y$-morphism $k: Z -> W$ is equivalent to two $Y$-morphisms $k_(1,2): Z -> ol(X)_1$ s.t. $Gamma_(h_1) compose k_1 = Gamma_(h_2) compose k_2$. Applying the two projections, we see that this condition is equivalent to: 
+  and so we may write $p = p_1 = p_2: W -> ol(X)_1$. We claim that $p$ is the equalizer of $h_(1,2): ol(X)_1 -> ol(X)_2$ in the category of $Y$-schemes. Indeed, a $Y$-morphism $k: Z -> W$ is equivalent to two $Y$-morphisms $k_(1,2): Z -> ol(X)_1$ s.t. $Gamma_(h_1) compose k_1 = Gamma_(h_2) compose k_2$. Applying the two projections, we see that this condition is equivalent to: 
   $
     k_1 = k_2, h_1 compose k_1 = h_2 compose k_2
   $
@@ -349,7 +349,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
 
   - For such objects, $b_2 j_(X,!)$ is the base change $R tilde(f)_* tilde(j)^(-1) j_(X,!) -> R f_(1,*) j_X^(-1) j_(X,!) = R f_(1,*)$, proven to be an isomorphism by the previous lemma. In other words, $b_2$ is an isomorphism on objects of the form $j_(X,!) cal(L)$, so $u$ acts on these objects by the inverse of $b_2$ and is determined. 
 
-  Thus, $b$ must have a unique section, which is $t$. Now for a horizontal or vertical concatenation of commutative squares, the diagonal maps $t$ defined for the two small squares must compose to $t$ defined for the rectangle, since by the naturality of base change (@base-change-naturality), they are both sections to base changes of the large rectangle, hence equal by the uniqueness argued above. 
+  Thus, $b$ must have a unique section, which is $t$. Now for a horizontal or vertical concatenation of commutative squares, the diagonal maps $t$ defined for the two small squares must compose to $t$ defined for the rectangle, since by the naturality of base change (@base-change-naturality), both their composite and $t$ defined for the rectangle are sections to the base change map of the large rectangle, hence equal by the uniqueness argued above. 
 
   Thus, the map $j_(Y,!) R f_(1,*) ->^tilde R f_(2,*) j_(X,!)$ is compatible with horizontal and vertical concatenation of commutative squares, by generalities argued for Beck-Chevalley base changes in @bcbc-horizontal-concat and @bcbc-vertical-concat. 
 ]
@@ -374,7 +374,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
   is a quasi-isomorphism. 
 ]
 #proof[
-  According to the construction, when pulled back along $j_Y$, we get the map $R f_(1,*) cal(K) -> j_Y^(-1) R f_(2,*) j_(X,!) cal(K)$ inverse to the base change: 
+  According to the construction, its pullback along $j_Y$ is the map $R f_(1,*) cal(K) -> j_Y^(-1) R f_(2,*) j_(X,!) cal(K)$ inverse to the base change: 
   $
     j_Y^(-1) R f_(2,*) j_(X,!) cal(K) -> R f_(1,*) j_X^(-1) j_(X,!) cal(K) = R f_(1,*) cal(K)
   $
@@ -426,7 +426,7 @@ We are now ready to prove the well-definedness of $R f_!$.
     edge((0, -1), (1, 0), [$ol(f)_1$], label-side: left, "->")
     edge((0, 1), (1, 0), [$ol(f)_2$], label-side: right, "->")
   }, spacing: (2em, 1.5em)))
-  There is a canonical isomorphism: 
+  there is a canonical isomorphism: 
   $
     R ol(f)_(1,*) j_(1,!) cal(K) -> R ol(f)_(2,*) j_(2,!) cal(K)
   $
@@ -613,7 +613,7 @@ Finally, we prove a lemma stating that $R f_*$ for proper $f$ preserves torsion 
   $
     R^q f_* cal(F) = R^q f_* (dirlim_n T_n (cal(F))) = dirlim_n R^q f_* (T_n (cal(F)))
   $
-  is a direct limit of torsion sheaves, hence torsion. Thus, the cohomology sheaves of $R f_* cal(F)$ are torsion, hence $R f_* cal(F)$ is in $D_#[tor] (Y_et, Lambda)$. 
+  is a direct limit of torsion sheaves, hence torsion. Thus, the cohomology sheaves of $R f_* cal(F)$ are torsion, and hence $R f_* cal(F)$ is in $D_#[tor] (Y_et, Lambda)$. 
 ]
 
 #definition(name: <defn-derived-pushforward-with-proper-support>)[
@@ -647,13 +647,13 @@ Finally, we prove a lemma stating that $R f_*$ for proper $f$ preserves torsion 
 #notation(name: <proper-support-cohomology-notation>)[
   For a sheaf $cal(F) in cAb_#[tor] (X_et, Lambda)$: 
 
-  - Given a separated morphism $f: X -> Y$ of finite type between noetherian schemes, we denote by: #h(1fr)
+  - Given a separated morphism $f: X -> Y$ of finite type between noetherian schemes, we write: #h(1fr)
     $
       R^q f_! cal(F) := h^q (R f_! cal(F)) \
       f_! cal(F) := h^0 (R f_! cal(F))
     $
 
-  - If $X$ is a separated scheme of finite type over $Spec(k)$ for a separably closed field $k$, we denote by: 
+  - If $X$ is a separated scheme of finite type over $Spec(k)$ for a separably closed field $k$, we write: 
     $
       H^q_c (X, cal(F)) := h^q (R Gamma_c (X, cal(F))) \
       Gamma_c (X, cal(F)) := h^0 (R Gamma_c (X, cal(F)))

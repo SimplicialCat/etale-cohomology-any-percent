@@ -2,7 +2,7 @@
 
 == Topological invariance <sect-topological-invariance>
 
-In this section, we prove topological invariance of the etale site, that the etale site is insensitive to universal homeomorphisms, such as nilpotent thickenings and purely inseparable extensions of base fields. 
+In this section, we prove topological invariance of the etale site, namely that the etale site is insensitive to universal homeomorphisms, such as nilpotent thickenings and purely inseparable extensions of base fields. 
 
 // #definition[
 //   A scheme morphism $f: X' -> X$ is called a *universal homeomorphism*, if it induces a homeomorphism on underlying topological spaces upon any base change. 
@@ -20,13 +20,13 @@ The statement of topological invariance is:
 
 Now that the underlying sites are equivalent, the notions of etale sheaves on $X$ and $X'$ are also equivalent, in the sense that $f_*: cAb(X'_et) arrows.rl cAb(X_et): f^(-1)$ are equivalences of categories and quasi-inverses to each other. 
 
-The proof strategy of topological invariance is an induction on dimension. The induction is carried out through a preliminary limit argument to finite universal homeomorphisms between finite type $ZZ$-schemes, then through induction via the statement: 
+The proof strategy of topological invariance is an induction on dimension. The proof is carried out through a preliminary limit argument reducing to finite universal homeomorphisms between finite type $ZZ$-schemes, then through induction via the statement: 
 
 - Topological invariance holds for $f: X' -> X$ if for any geometric point $ol(x)$ of $X$, topological invariance holds for $X' times_X tilde(X)_(ol(x)) -> tilde(X)_(ol(x))$. 
 
-It will turn out that a universal homeomorphism $Spec(A') -> Spec(A)$ in which $A$ is strict henselian must have $A'$ strict henselian. Now by properties of strict henselian local rings, for any etale $A$-algebra $B$, the $k(A)$-points of $B$ correspond to direct factors $A$ of $B$. These factors may be trivially dropped, leaving us to prove topological invariance for the punctured spectra $U' = Spec(A') - frak(m)_(A') -> U = Spec(A) - frak(m)_A$. However, the local rings of $U$ have dimensions $< dim(A)$ because the closed point was removed. This allows an induction on dimension to be performed. 
+It will turn out that a universal homeomorphism $Spec(A') -> Spec(A)$ in which $A$ is strictly henselian must have $A'$ strictly henselian. Now by properties of strictly henselian local rings, for any etale $A$-algebra $B$, the $k(A)$-points of $B$ correspond to direct factors $A$ of $B$. These factors may be trivially dropped, leaving us to prove topological invariance for the punctured spectra $U' = Spec(A') - frak(m)_(A') -> U = Spec(A) - frak(m)_A$. However, the local rings of $U$ have dimensions $< dim(A)$ because the closed point was removed. This allows an induction on dimension to be performed. 
 
-I independently came up with this method, but upon reference checking, it resembles the method of @cite-SGA1. 
+I independently came up with this method, but upon reference checking, I found that it resembles the method of @cite-SGA1. 
 
 We now start the proof. We first prove a lemma for limit arguments. 
 
@@ -54,9 +54,9 @@ We now start the proof. We first prove a lemma for limit arguments.
   $
     A' = dirlim_(K_lambda subset J \ #[finitely generated ideal]) A'_0\/K_lambda
   $
-  Denote $A'_lambda = A'_0\/K_lambda$, and consider $Spec(A') -> Spec(A'_lambda) -> Spec(A)$. By the claim, it suffices to prove that for sufficiently large $lambda$, $Spec(A') -> Spec(A'_lambda)$ is surjective. It suffices to show that $Spec(A'_0) - V(J)$ is quasi-compact. Indeed: 
+  Denote $A'_0\/K_lambda$ by $A'_lambda$, and consider $Spec(A') -> Spec(A'_lambda) -> Spec(A)$. By the claim, it suffices to prove that for sufficiently large $lambda$, $Spec(A') -> Spec(A'_lambda)$ is surjective. It suffices to show that $Spec(A'_0) - V(J)$ is quasi-compact. Indeed: 
 
-  - If $Spec(A'_0) - V(J)$ is quasi-compact, there exist finitely many $f_1, dots.c, f_m in J$ s.t. $V(J) = V(f_1, dots.c, f_m)$. Thus $sqrt(J) = sqrt((f_1, dots.c, f_m))$. Thus, whenever $K_lambda supset (f_1, dots.c, f_m)$, we have $Spec(A'_0\/J) = Spec(A') -> Spec(A'_lambda) = Spec(A'_0\/K_lambda)$ a closed immersion defined by a nil ideal, hence surjective. 
+  - If $Spec(A'_0) - V(J)$ is quasi-compact, there exist finitely many $f_1, dots.c, f_m in J$ s.t. $V(J) = V(f_1, dots.c, f_m)$. Thus $sqrt(J) = sqrt((f_1, dots.c, f_m))$. Thus, whenever $K_lambda supset (f_1, dots.c, f_m)$, the morphism $Spec(A'_0\/J) = Spec(A') -> Spec(A'_lambda) = Spec(A'_0\/K_lambda)$ is a closed immersion defined by a nil ideal, hence surjective. 
 
   To establish this quasi-compactness, we use the universal homeomorphisms. Since $Spec(A') -> Spec(A)$ is a universal homeomorphism, so is $p: Spec(A' otimes_A A'_0) -> Spec(A'_0)$. 
   
@@ -109,7 +109,7 @@ We now start the proof. We first prove a lemma for limit arguments.
   Step 1. Topological invariance holds for all universal homeomorphisms, if it holds for all universal homeomorphisms between affine schemes. 
 
   #proof_[Proof of Step 1][
-    Assume topological invariance for universal homeomorphisms between affine schemes. Let $f: X' -> X$ be a general universal homeomorphism. Cover $X$ by affine opens ${X_i}$, take $X_(i,j) = X_i inter X_j$, and form the base changes $f_i: X'_i -> X_i, f_(i,j): X'_(i,j) -> X_(i,j)$ of $f$. Each $f_i$ is a universal homeomorphism between affine schemes(, where $X'_i$ is affine since $f_i$ is integral and $X_i$ is affine). 
+    Assume topological invariance for universal homeomorphisms between affine schemes. Let $f: X' -> X$ be a general universal homeomorphism. Cover $X$ by affine opens ${X_i}$, take $X_(i,j) = X_i inter X_j$, and form the base changes $f_i: X'_i -> X_i, f_(i,j): X'_(i,j) -> X_(i,j)$ of $f$. Each $f_i$ is a universal homeomorphism between affine schemes (where $X'_i$ is affine since $f_i$ is integral and $X_i$ is affine). 
 
     We first prove full faithfulness. For etale $X$-schemes $Y, Z$, form the base changes $Y_i, Z_i$ and $Y_(i,j), Z_(i,j)$. Scheme morphisms glue on open covers, so we have equalizers: 
     $
@@ -155,9 +155,9 @@ We now start the proof. We first prove a lemma for limit arguments.
   #proof[
     Note that $Y in Et_X$ is affine if and only if $Y' = Y times_X X'$ is affine. Indeed, if $Y$ is affine then $Y'$ is obviously affine. Conversely, if $Y'$ is affine, note that $Y' -> Y$ is integral and surjective. Thus $Y$ is affine by #cite-stacks("05YU")[Proposition 32.11.2]. This immediately gives the ($==>$) direction. We now focus on the ($<==$) direction and assume that $Et_X^#[aff] -> Et_(X')^#[aff]$ is an equivalence. 
  
-    We first demonstrate full faithfulness. Faithfulness is known, so it suffices to prove fullness. Indeed, let $Y, Z in Et_X$ and let $u' in Hom_(X') (Y', Z')$, cover $Z'$ by affine opens ${Z'_i}$, and $Y'$ by affine opens ${Y'_j}$ s.t. $u'(Y'_j) subset Z'_(alpha(j))$ for some index $alpha(j)$. We may now restrict to maps $u'_j: Y'_j -> Z'_(alpha(j))$. 
+    We first demonstrate full faithfulness. Faithfulness is known, so it suffices to prove fullness. Indeed, let $Y, Z in Et_X$ and let $u' in Hom_(X') (Y', Z')$. Cover $Z'$ by affine opens ${Z'_i}$, and $Y'$ by affine opens ${Y'_j}$ s.t. $u'(Y'_j) subset Z'_(alpha(j))$ for some index $alpha(j)$. We may now restrict to maps $u'_j: Y'_j -> Z'_(alpha(j))$. 
 
-    By essential surjectivity in the affine case, $Y'_j, Z'_i in Et_(X')$ descend to $Y_j, Z_i in Et_X$. Then by full faithfulness in the affine case, there exist maps $u_j: Y_j -> Z_(alpha(j))$ base changing to $u'_j$. By faithfulness, the maps $Y_j ->^(u_j) Z_(alpha(j)) -> Z$ are compatible on $Y_j inter Y_(j')$, and thus glue to a map $u: Y -> Z$ base changing to $u'$. We thus obtain fullness. 
+    By essential surjectivity in the affine case, $Y'_j, Z'_i in Et_(X')$ descend to $Y_j, Z_i in Et_X$. Since $Y' -> Y$ and $Z' -> Z$ are homeomorphisms, the affine opens $Y'_j subset Y'$ and $Z'_i subset Z'$ allow us to identify the abstract schemes $Y_j, Z_i$ as open subschemes $Y_j subset Y$ and $Z_i subset Z$ whose base changes along $X' -> X$ are $Y'_j$ and $Z'_i$. As observed above, $Y_j, Z_i in Et_X^#[aff]$ since $Y'_j, Z'_i$ are affine. Then by full faithfulness in the affine case, there exist maps $u_j: Y_j -> Z_(alpha(j))$ base changing to $u'_j$. By faithfulness, the maps $Y_j ->^(u_j) Z_(alpha(j)) -> Z$ are compatible on $Y_j inter Y_(j')$, and thus glue to a map $u: Y -> Z$ base changing to $u'$. We thus obtain fullness. 
 
     Finally, for essential surjectivity, take any $Y' in Et_(X')$. Cover $Y'$ by affine opens ${Y'_i}$ and by the affine case, $Y'_i = Y_i times_X X'$ for some affine $Y_i in Et_X$. Let $Y'_(i,j) = Y'_i inter Y'_j$ descend to opens $Y^((1))_(i,j) subset Y_i, Y^((2))_(i,j) subset Y_j$, and then by full faithfulness, there are compatible isomorphisms $Y_(i,j)^((1)) cong Y_(i,j)^((2))$, allowing us to glue ${Y_i}$ to $Y in Et_X$ that base changes to $Y'$. This concludes the proof. 
   ]
@@ -206,9 +206,9 @@ We now start the proof. We first prove a lemma for limit arguments.
 
     By @passage-to-limit-of-morphisms (2), there exists an etale neighborhood $(V, ol(v)) -> (X, ol(x))$ and a morphism $u_V: Y times_X V -> Z times_X V$ that base changes to $tilde(u)_(ol(x))$. By @passage-to-limit-of-morphisms (3), up to shrinking $(V, ol(v))$, we may assume that the base change $u'_V: Y' times_X V -> Z' times_X V$ is the base change of $u'$ along $V -> X$. By shrinking $V$ further, we may assume that $V$ is affine. 
 
-    Repeating this process for every point $x in X$ and picking a finite subcover, we see that there exists a surjective etale $V -> X$ and a morphism $u_V: Y times_X V -> Z times_X V$, satisfying: 
+    Repeating this process for every point $x in X$ and picking a finite subcover, we see that there exists a surjective etale $V -> X$ and a morphism $u_V: Y times_X V -> Z times_X V$, satisfying the following: 
 
-    - The base change $u'_V: Y' times_X V -> Z' times_X V$ along $X' -> X$, is exactly the same as the base change of $u'$ along $V -> X$. 
+    - The base change $u'_V: Y' times_X V -> Z' times_X V$ along $X' -> X$ is exactly the same as the base change of $u'$ along $V -> X$. 
 
     Put $V_2 = V times_X V$, and $V' = X' times_X V, V'_2 = X' times_X V_2$. By fpqc descent of morphisms, we have a diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJIb21fWCAoWSwgWikiXSxbMCwxLCJIb21fKFgnKSAoWScsIFonKSJdLFsxLDAsIkhvbV9WIChZIHRpbWVzX1ggViwgWiB0aW1lc19YIFYpIl0sWzIsMCwiSG9tXyhWXzIpIChZIHRpbWVzX1ggVl8yLCBaIHRpbWVzX1ggVl8yKSJdLFsxLDEsIkhvbV8oVicpIChZJyB0aW1lc18oWCcpIFYnLCBaJyB0aW1lc18oWCcpIFYnKSJdLFsyLDEsIkhvbV8oVidfMikgKFknIHRpbWVzXyhYJykgVidfMiwgWicgdGltZXNfKFgnKSBWJ18yKSJdLFswLDJdLFsxLDRdLFswLDFdLFsyLDRdLFszLDVdXQ==
@@ -241,11 +241,11 @@ We now start the proof. We first prove a lemma for limit arguments.
 
     (Essential surjectivity) Let $Y' in Et_(X')^#[aff]$. For every point $x in X$, let $ol(x)$ be a geometric point above $x$. Topological invariance holds for $tilde(f)_(ol(x)): tilde(X)_(ol(x)) times_X X' -> tilde(X)_(ol(x))$. Thus, there exists some $tilde(Y)_(ol(x)) in Et_(tilde(X)_(ol(x)))$ s.t. $X' times_X tilde(Y)_(ol(x)) cong tilde(X)_(ol(x)) times_X Y'$. By @passage-to-limit-of-properties (1a)(3d), there exists an affine etale neighborhood $(V, ol(v)) -> (X, ol(x))$ and an affine etale $Y_V in Et_V^#[aff]$ s.t. $tilde(Y)_(ol(x)) = tilde(X)_(ol(x)) times_V Y_V$. Let $Y'_V = X' times_X Y_V$. Then, 
     $
-      tilde(X)_(ol(x)) times_X Y'_V cong tilde(X)_(ol(x)) times X' times_X Y_V cong X' times_X tilde(Y)_(ol(x)) cong tilde(X)_(ol(x)) times_X Y'
+      tilde(X)_(ol(x)) times_V Y'_V cong tilde(X)_(ol(x)) times_V (X' times_X Y_V) cong X' times_X tilde(Y)_(ol(x)) cong tilde(X)_(ol(x)) times_X Y'
     $
     Hence, by @passage-to-limit-of-morphisms (3), upon shrinking $V$, we may assume $V times_X Y' cong Y'_V := X' times_X Y_V$. 
 
-    Repeat this process for every point $x in X$ and pick a finite subcover. We see that there exists a surjective affine etale $V ->> X$ and an affine etale $Y_V in Et_V^#[aff]$ s.t: 
+    Repeat this process for every point $x in X$ and pick a finite subcover. We see that there exists a surjective affine etale $V ->> X$ and an affine etale $Y_V in Et_V^#[aff]$ s.t.: 
     $
       X' times_X Y_V cong V times_X Y' 
     $
@@ -267,7 +267,7 @@ We now start the proof. We first prove a lemma for limit arguments.
     $
     We now verify the cocycle condition. 
 
-    - By full faithfulness, it suffices to verify the cocycle conditions tensoring $A'$. Expanding, we need to show that the following composition is exactly $eta'_(1,3,4)$: 
+    - By full faithfulness, it suffices to verify the cocycle conditions after tensoring with $A'$. Expanding, we need to show that the following composition is exactly $eta'_(1,3,4)$: 
       $
         B_1 otimes_A A_1 otimes_A A_1 otimes_A A' &-->^(phi_(1,4)) B' otimes_A A_1 otimes_A A_1 otimes_A A_1 -->^(phi_(1,2)^(-1)) B_1 otimes_A A' otimes_A A_1 otimes_A A_1 \
         &-->^(s_((1,2,4))) A_1 otimes_A B_1 otimes_A A_1 otimes_A A' -->^(phi_(2,4)) A_1 otimes_A B' otimes_A A_1 otimes_A A_1 \
@@ -275,16 +275,16 @@ We now start the proof. We first prove a lemma for limit arguments.
       $
       Note that $phi_(2,4) compose s_((1,2,4)) = s_((1,2,4)) compose phi_(1,2)$, so this composition is just $s_((2,3,4)) compose phi_(2,3)^(-1) compose s_((1,2,4)) compose phi_(1,4) = phi_(3,4)^(-1) compose s_((2,3,4)) compose s_((1,2,4)) compose phi_(1,4) = phi_(3,4)^(-1) compose s_((1,3,4)) compose phi_(1,4) = s_((1,3,4)) compose phi_(1,3)^(-1) compose phi_(1,4)$, which is just $eta'_(1,3,4)$. 
 
-    Thus, by fpqc descent, there exists an $A$-module $B$ and an isomorphism $delta: B otimes_A A_1 cong B_1$. Furthermore, by descending the multiplication map on $B_1 otimes_(A_1) B_1 -> B_1$ to a map $B otimes_A B -> B$, we may equip $B$ with the structure of an $A$-algebra, making $delta$ a ring homomorphism. Now we have isomorphisms: 
+    Thus, by fpqc descent, there exists an $A$-module $B$ and an isomorphism $delta: B otimes_A A_1 cong B_1$. Furthermore, by descending the multiplication map $B_1 otimes_(A_1) B_1 -> B_1$ to a map $B otimes_A B -> B$, we may equip $B$ with the structure of an $A$-algebra, making $delta$ a ring homomorphism. Now we have isomorphisms: 
     $
       B otimes_A A' otimes_A A_1 ->^(delta_(1,3)) B_1 otimes_A A' ->^phi B' otimes_A A_1 
     $
     Since $A -> A_1$ is faithfully flat, this gives an isomorphism $B otimes_A A' cong B'$, thus descending $B'$ to an $A$-algebra $B$. It remains to show that $B$ is an etale $A$-algebra. Indeed, $B otimes_A A_1 cong B_1$ is an etale $A_1$-algebra, and by faithfully flat descent of etaleness (@fpqc-descent-of-properties (6)), $B$ is an etale $A$-algebra. Taking $Y = Spec(B) in Et_X$, we have $Y' cong X' times_X Y$ and we are done. 
   ]
 
-  Next, observe that: 
+  Next, observe the following: 
 
-  - Suppose that $Spec(A') = X' -> X = Spec(A)$ is a finite universal homeomorphism in which $A$ is a strict henselian local ring. Then $A'$ is a finite $A$-algebra. By @finite-over-henselian-is-henselian, $A'$ is a direct product of strict henselian local $A$-algebras. However, since $Spec(A')$ is homeomorphic to $Spec(A)$, it only has one closed point. Thus $A'$ itself is local. It is thus strict henselian too. 
+  - Suppose that $Spec(A') = X' -> X = Spec(A)$ is a finite universal homeomorphism in which $A$ is a strictly henselian local ring. Then $A'$ is a finite $A$-algebra. By @finite-over-henselian-is-henselian, $A'$ is a direct product of strictly henselian local $A$-algebras. However, since $Spec(A')$ is homeomorphic to $Spec(A)$, it only has one closed point. Thus $A'$ itself is local. It is thus strictly henselian too. 
 
   We are now ready to perform the induction. 
   #lemma[
@@ -295,7 +295,7 @@ We now start the proof. We first prove a lemma for limit arguments.
 
     By the same argument as in Step 1, to show that topological invariance holds for $f$, it suffices to show that it holds for $f_i: f^(-1) (X_i) -> X_i$ for every affine open $X_i subset X$. Now $dim(X_i) <= dim(X) = d$, so we may replace $f$ with $f_i$ and assume that $X', X$ are affine. Now by the previous lemma, it suffices to show that for any geometric point $ol(x)$ of $X$, topological invariance holds for $tilde(f)_(ol(x)): X' times_X tilde(X)_(ol(x)) -> tilde(X)_(ol(x))$. Note that $dim(tilde(X)_(ol(x))) = dim(cal(O)_(X,x)) <= dim(X) <= d$. 
 
-    Thus, replacing $f$ with $tilde(f)_(ol(x))$, we may assume that $f: Spec(A') = X' -> X = Spec(A)$ is a finite universal homeomorphism in which $A$ is a strict henselian local ring with $dim(A) <= d$. As observed above, $A'$ is also a strict henselian local ring. Take $U = Spec(A) - frak(m)_A, U' = Spec(A') - frak(m)_(A')$ to be the punctured spectra, so $f_U: U' -> U$ is another universal homeomorphism. 
+    Thus, replacing $f$ with $tilde(f)_(ol(x))$, we may assume that $f: Spec(A') = X' -> X = Spec(A)$ is a finite universal homeomorphism in which $A$ is a strictly henselian local ring with $dim(A) <= d$. As observed above, $A'$ is also a strictly henselian local ring. Take $U = Spec(A) - frak(m)_A, U' = Spec(A') - frak(m)_(A')$ to be the punctured spectra, so $f_U: U' -> U$ is another universal homeomorphism. 
     
     Note that as a punctured spectrum, $dim(U) = dim(X) - 1 <= d - 1$. Hence, the inductive hypothesis gives topological invariance for $f_U$. 
 
@@ -305,7 +305,7 @@ We now start the proof. We first prove a lemma for limit arguments.
       $
         B = A^(Spec(B\/frak(m)_A B)) times B_1
       $ 
-      where $B_1$ has image above $U$, thus $Spec(B_1) in Et_U$. 
+      where $B_1$ has image above $U$. Thus $Spec(B_1) in Et_U$. 
 
       The same decomposition:
       $
@@ -372,7 +372,7 @@ We now start the proof. We first prove a lemma for limit arguments.
     $
     are quasi-inverses to each other, and induce an equivalence of categories $cAb(X'_et, Lambda) cong cAb(X_et, Lambda)$. 
 
-    As a derived category statement, the functors: 
+    At the level of derived categories, the functors: 
     $
       f^(-1): D(X_et, Lambda) arrows.rl D(X'_et, Lambda): R f_*
     $
@@ -401,7 +401,7 @@ We now start the proof. We first prove a lemma for limit arguments.
 #proof[
   (1) and (2) are obvious consequences of (0). For (0), that $f^(-1)$ is an equivalence of categories is already proved. That $cal(U)$ is jointly surjective if and only if $f^(-1)(cal(U))$ is, is a consequence of $f$ being a universal homeomorphism. 
 
-  (3) Full faithfulness follows from that of $Et_X -> Et_(X')$ directly, so it suffices to show essential surjectivity. If we can prove essential surjectivity whenever $X$ (and also $X'$) is affine, then we may glue the descended finite etale coverings of $X$ by full faithfulness, and prove the general case. Thus we may assume that $X, X'$ are affine.
+  (3) Full faithfulness follows from that of $Et_X -> Et_(X')$ directly, so it suffices to show essential surjectivity. If we can prove essential surjectivity whenever $X$ (and also $X'$) is affine, then we may glue the descended finite etale coverings over affine opens of $X$ by full faithfulness, and prove the general case. Thus we may assume that $X, X'$ are affine.
 
   Since $X$ and $X'$ are noetherian and homeomorphic, they have finitely many corresponding open and closed connected components. It suffices to apply the following argument to each corresponding pair, so assume both are connected. Let $Y' in FEt_(X')$ come from base changing $Y in Et_X$. By @fet-trivializes-fet-locally, there exists a finite etale covering $U' -> X'$ such that:
   $

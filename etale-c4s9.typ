@@ -4,7 +4,7 @@
 In this section, we establish a hom-tensor duality of etale sheaves. 
 
 #definition(name: <defn-etale-ring-and-module-sheaves>)[
-  Let $X$ be a scheme. An *etale presheaf/sheaf of rings* $cal(A)$ on $X$, is an abelian etale presheaf/sheaf $cal(A) in cPAb(X_et)$ or $cAb(X_et)$ on which each $cal(A)(U)$ is equipped with the structure of a ring, compatible with the restriction morphisms, in the sense that the following diagram commutes: 
+  Let $X$ be a scheme. An *etale presheaf/sheaf of rings* $cal(A)$ on $X$ is an abelian etale presheaf/sheaf $cal(A) in cPAb(X_et)$ or $cAb(X_et)$ for which each $cal(A)(U)$ is equipped with the structure of a ring, compatible with the restriction morphisms, in the sense that for every morphism $V -> U$ in $Et_X$, $res^U_V (1) = 1$ and the following diagram commutes: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJjYWwoQSkoVSkgdGltZXMgY2FsKEEpKFUpIl0sWzAsMSwiY2FsKEEpKFYpIHRpbWVzIGNhbChBKShWKSJdLFsxLDAsImNhbChBKShVKSJdLFsxLDEsImNhbChBKShWKSJdLFswLDIsInRpbWVzIl0sWzEsMywidGltZXMiLDJdLFswLDEsInJlc15VX1YgdGltZXMgcmVzXlVfViIsMV0sWzIsMywicmVzXlVfViIsMV1d
   #context align(center, diagram({
     node((-1, -1), [$cal(A)(U) times cal(A)(U)$])
@@ -17,7 +17,7 @@ In this section, we establish a hom-tensor duality of etale sheaves.
     edge((0, -1), (0, 0), [$res^U_V$], label-side: center, "->")
   }, crossing-fill: thm-box-curr-color()))
 
-  Given an etale presheaf/sheaf of rings $cal(A)$ on $X$, an *etale presheaf/sheaf of $cal(A)$-modules* $cal(M)$ is an abelian etale presheaf/sheaf $cal(M)$ on which each $cal(M)(U)$ is equipped with the structure of an $cal(A)(U)$-module, compatible with the restriction morphisms, in the sense that the following diagram commutes: 
+  Given an etale presheaf/sheaf of rings $cal(A)$ on $X$, an *etale presheaf/sheaf of $cal(A)$-modules* $cal(M)$ is an abelian etale presheaf/sheaf $cal(M)$ for which each $cal(M)(U)$ is equipped with the structure of an $cal(A)(U)$-module, compatible with the restriction morphisms, in the sense that the following diagram commutes: 
 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJjYWwoQSkoVSkgdGltZXMgY2FsKE0pKFUpIl0sWzAsMSwiY2FsKEEpKFYpIHRpbWVzIGNhbChNKShWKSJdLFsxLDAsImNhbChNKShVKSJdLFsxLDEsImNhbChNKShWKSJdLFswLDIsInRpbWVzIl0sWzEsMywidGltZXMiLDJdLFswLDEsInJlc15VX1YgdGltZXMgcmVzXlVfViIsMV0sWzIsMywicmVzXlVfViIsMV1d
   #context align(center, diagram({
@@ -68,7 +68,7 @@ These are actually pretty much all examples that we will use in this document. N
     $
       phi_V (s)|_(U_i times_U V) = phi_i (s|_(U_i times_U V))
     $
-    and gluing to get $phi_V (s)$. These sections do indeed glue since the ${phi_i}$'s are compatible, and it is routine to check that $phi|_(U_i) = phi_i$. 
+    and gluing to get $phi_V (s)$. These sections do indeed glue since the $phi_i$'s are compatible, and it is routine to check that $phi|_(U_i) = phi_i$. 
 
   The structure of $cal(A)$-modules is natural. 
 ]
@@ -117,7 +117,7 @@ We next define a tensor product, and prove hom-tensor duality:
     and so the tensor product $- otimes_(cal(A)) cal(N)$ is the left adjoint of $HHom_(cal(A)) (cal(N), -): cAb(X_et, cal(A)) -> cAb(X_et, cal(A))$. 
 ]
 #proof[
-  The proof is, once again, formal arguments. We won't present all details: 
+  The proof, once again, consists of formal arguments. We won't present all details: 
   
   (1) By replacing $cal(A), cal(M), cal(N), cal(P)$ with $cal(A)|_U, cal(M)|_U, cal(N)|_U, cal(P)|_U$, we see that it suffices to prove the statement: 
   $

@@ -18,7 +18,7 @@ The shape of the statements in @etale-first-props might remind you of something:
     edge((0, 0), (1, 0), "->")
     edge((0, 1), (1, 0), "-->")
   }))
-  we question the existence and the uniqueness of the dashed arrow fitting in the commutative diagram. 
+  we consider the existence and the uniqueness of the dashed arrow fitting in the commutative diagram. 
 
   - $f$ is called *formally smooth*, if such a dashed arrow always exists; 
 
@@ -27,7 +27,7 @@ The shape of the statements in @etale-first-props might remind you of something:
   - $f$ is called *formally etale*, if such a dashed arrow always exists and is unique. 
 ]
 
-The infinitesimal lifting criterion states that, whenever $f$ is locally of finite presentation, formally smooth/unramified/etale morphisms are exactly smooth/unramified/etale morphisms. To establish this theorem, we first need some general discussions on possible lifts. 
+The infinitesimal lifting criterion states that, among morphisms locally of finite presentation, formally smooth/unramified/etale morphisms are exactly smooth/unramified/etale morphisms. To establish this theorem, we first need some general discussions on possible lifts. 
 
 #lemma(name: <classifying-diff-of-infinitesimal-lifts>)[
   Let $f: X -> Y$ be a morphism of schemes. Let $T$ be a scheme and $T_0$ be a closed subscheme of $T$ defined by a sheaf of ideals $cal(I) subset cal(O)_T$ with $cal(I)^2 = 0$. Consider a commutative square: 
@@ -53,7 +53,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
   that is simply transitive on sections on an open $U$ whenever $cal(L)(U) != emptyset$. 
 ]
 #proof[
-  We construct this sheaf action locally. Let $U = Spec(A) subset T$ be an affine open s.t. $v(U)$ is contained in an affine open $Spec(B)$ of $Y$, and $u_0 (U_0)$ is contained in an affine open $Spec(C)$ of $f^(-1)(Spec(B))$. Then on $U$, the sections $cal(L)(U)$ of lifts are exactly those lifts fitting in the following commutative diagram: 
+  We construct this sheaf action locally. Let $U = Spec(A) subset T$ be an affine open s.t. $v(U)$ is contained in an affine open $Spec(B)$ of $Y$, and $u_0 (U_0)$ is contained in an affine open $Spec(C)$ of $f^(-1)(Spec(B))$. Then on $U$, the sections in $cal(L)(U)$ are exactly those lifts fitting in the following commutative diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJTcGVjKEFcXC9JKSJdLFswLDEsIlNwZWMoQSkiXSxbMSwwLCJTcGVjKEMpIl0sWzEsMSwiU3BlYyhCKSJdLFswLDIsInVfMCJdLFsyLDMsImYiXSxbMSwzLCJ2IiwyXSxbMCwxXSxbMSwyLCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XV0=
   #align(center, diagram({
     node((0, 0), [$Spec(A\/I)$])
@@ -100,10 +100,10 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
 ]
 
 #lemma[
-  For morphisms locally of finite presentation, formal smoothness is Zariski local on source. That is, for every open cover ${X_i}$ of $X$, a morphism $f: X -> Y$ locally of finite presentation is formally smooth if and only if $f|_(X_i): X_i -> Y$ is formally smooth. 
+  For morphisms locally of finite presentation, formal smoothness is Zariski local on source. That is, for every open cover ${X_i}$ of $X$, a morphism $f: X -> Y$ locally of finite presentation is formally smooth if and only if each $f|_(X_i): X_i -> Y$ is formally smooth. 
 ]
 #proof[
-  ($==>$) is easy, so we only prove ($<==$). For any commutative diagram: 
+  ($==>$) is easy, so we only prove ($<==$). Consider any commutative diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJTcGVjKEFcXC9JKSJdLFswLDEsIlNwZWMoQSkiXSxbMSwxLCJZIl0sWzEsMCwiWCJdLFszLDIsImYiXSxbMCwxXSxbMSwyLCJ2IiwyXSxbMCwzLCJ1XzAiXV0=
   #align(center, diagram({
     node((0, 0), [$Spec(A\/I)$])
@@ -128,7 +128,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
     edge((0, 0), (1, 0), [$u_0$], label-side: left, "->")
     edge((0, 1), (1, 0), [$u_i$], label-side: center, "-->")
   }, crossing-fill: thm-box-curr-color()))
-  By formal smoothness of $f_i$, the dotted lift $u_i$ exists. Now the composite $Spec(A_(f_(i,j))) ->^(u_i) X_i -> X$ lifts $u_0: Spec(A_(f_(i,j))\/I_(f_(i,j))) -> X$. Thus, let $cal(L)$ be the sheaf of lifts as in the previous lemma, 
+  By formal smoothness of $f_i$, the dotted lift $u_i$ exists. Now the composite $Spec(A_(f_(i,j))) ->^(u_i) X_i -> X$ lifts $u_0: Spec(A_(f_(i,j))\/I_(f_(i,j))) -> X$. Let $cal(L)$ be the sheaf of lifts as in the previous lemma, and we see: 
   $
     cal(L)(Spec(A_(f_(i,j)))) != emptyset
   $
@@ -202,7 +202,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
       edge((1, 0), (0, 0), [$alpha_0$], label-side: right, "->")
       edge((1, 1), (0, 1), [$beta$], label-side: left, "->")
     }))
-    Let $g_beta, h_beta in A[T]$ be $g,h$ with $beta$ applied on coefficients. Then $alpha_0$ is defined by a section $[a] in A\/I$ s.t. $g_beta ([a]) = 0 in A\/I, h_beta ([a]) in (A\/I)^times$. All we need to do is to construct a section $a in A$ s.t. $g_beta (a) = 0, h_beta (a) in A^times$. 
+    Let $g_beta, h_beta in A[T]$ be $g,h$ with $beta$ applied to coefficients. Then $alpha_0$ is defined by a section $[a] in A\/I$ s.t. $g_beta ([a]) = 0 in A\/I, h_beta ([a]) in (A\/I)^times$. All we need to do is to construct a section $a in A$ s.t. $g_beta (a) = 0, h_beta (a) in A^times$. 
     
     Pick an arbitrary lift $a in A$ of the class $[a]$, so $g_beta (a) in I$. Note that since $I^2 = 0$, $[h_beta (a)] in (A\/I)^times$ implies $h_beta (a) in A^times$. Then for $epsilon in I$, since $epsilon^2 = 0$: 
     $
@@ -221,7 +221,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
       g_beta (a + epsilon) &= g_beta (a) + g'_beta (a) epsilon = g_beta (a) (1 - h_beta (a)^(-N) p_(1,beta) (a) g'_beta (a)) \
       &= g_beta (a)^2 h_beta (a)^(-N) p_(0,beta) (a) in I^2 = 0
     $
-    and $h_beta (a+epsilon)$ reduces to a unit in $A\/I$, hence is a unit in $A^times$. Thus the representative $a+epsilon$ would work. 
+    and $h_beta (a+epsilon)$ reduces to a unit in $A\/I$, hence is a unit in $A$. Thus the representative $a+epsilon$ would work. 
     #suppress-qed
   ]
 
@@ -326,7 +326,7 @@ The infinitesimal lifting criterion states that, whenever $f$ is locally of fini
 
   The unique point of $Spec(cal(O)_(Y,y)\/frak(m)_y^(N+1))$ is sent to $x$ under $s_N$, so $s_N$ is induced by a local homomorphism $phi_N: cal(O)_(X,x) -> cal(O)_(Y,y)\/frak(m)_y^(N+1)$, all of them being compatible. 
 
-  Its reduction mod $frak(m)_x = frak(m)_y cal(O)_(X,x)$ is the residue map $k(x) = k(y)$, and so $phi_N (frak(m)_x) subset frak(m)_y\/frak(m)_y^(N+1)$. Thus $phi_N$ kills $frak(m)_x^(N+1)$, inducing a map $psi_N: cal(O)_(X,x)\/frak(m)_x^(N+1) -> cal(O)_(Y,y)\/frak(m)_y^(N+1)$. Everything here is a $cal(O)_(Y,y)$-algebra homomorphism, so for the structure map $g_N: cal(O)_(Y,y)\/frak(m)_y^(N+1) -> cal(O)_(X,x)\/frak(m)_x^(N+1)$, at least we have $psi_N compose g_N = id$. 
+  Its reduction mod $frak(m)_x = frak(m)_y cal(O)_(X,x)$ is the residue map $k(x) = k(y)$, and so $phi_N (frak(m)_x) subset frak(m)_y\/frak(m)_y^(N+1)$. Thus $phi_N$ kills $frak(m)_x^(N+1)$, inducing a map $psi_N: cal(O)_(X,x)\/frak(m)_x^(N+1) -> cal(O)_(Y,y)\/frak(m)_y^(N+1)$. Everything here is an $cal(O)_(Y,y)$-algebra homomorphism, so for the structure map $g_N: cal(O)_(Y,y)\/frak(m)_y^(N+1) -> cal(O)_(X,x)\/frak(m)_x^(N+1)$, at least we have $psi_N compose g_N = id$. 
 
   It remains to verify that the composition in the other direction is the identity. $g_0 compose psi_0$ is the identity since $k(x) = k(y)$. Suppose that we have already shown that $g_(N-1) compose psi_(N-1) = id$. Compare the two $cal(O)_(Y,y)$-algebra homomorphisms: The reduction: 
   $

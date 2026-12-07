@@ -10,7 +10,7 @@ $
 $
 is exact. Replacing $cSet$ with $cAb$, we get $cPAb(X_et)$ and $cAb(X_et)$. 
 */
-As usual, once we have introduced an object, we study its first properties. In the case of etale sheaves, we may use the analogy with topological sheaves to have an expectation on what constructions we need. Namely, we need: 
+As usual, once we have introduced an object, we study its first properties. In the case of etale sheaves, we may use the analogy with topological sheaves to have an expectation of what constructions we need. Namely, we need: 
 - Examples of etale sheaves; 
 - Sheafification; 
 - $cAb(X_et)$ being an abelian category (a.k.a. defining kernels, cokernels and images); 
@@ -54,7 +54,7 @@ We will deal with these topics in this section and the following few sections. O
     edge((1 + 0.06, 0), (1 - 0.04, 1), [$beta_(3,1)$], label-side: right, shift: -0.05, "->")
     edge((1 - 0.06, 0), (1 + 0.04, 1), [$beta_(3,2)$], label-side: left, shift: 0.05, "->")
   }, spacing: 5em, crossing-fill: thm-box-curr-color()))
-  in which every parallelogram commutes, i.e: 
+  in which every parallelogram commutes, i.e.: 
   $
     alpha_2 compose f_1 = f_2 compose alpha_1 \
     alpha_3 compose g_(1,i) = g_(2,i) compose alpha_2, forall i in {1,2} \
@@ -81,7 +81,7 @@ We will deal with these topics in this section and the following few sections. O
   By carefully inspecting the proof, we see that the only conditions used are: 
   - $alpha_(1,2,3)$ and $f_(2,3)$ being injective, and $beta_(2,1) compose alpha_2 = beta_(2,2) compose alpha_2$; 
   - The middle row is an equalizer; 
-  - The left column satisfies that if $beta_(1,1)(a_2) = beta_(1,2)(a_2)$, then $a_2 in alpha_1 (A_1)$. That is, the equalizer of $beta_(1,1),beta_(1,2)$ factors through (i.e. is contained in) $alpha_1 (A_1)$. 
+  - The left column satisfies the condition that if $beta_(1,1)(a_2) = beta_(1,2)(a_2)$, then $a_2 in alpha_1 (A_1)$. That is, the equalizer of $beta_(1,1),beta_(1,2)$ factors through (i.e. is contained in) $alpha_1 (A_1)$. 
 ]
 
 #lemma(name: <etale-cover-equiv-conds>)[
@@ -114,7 +114,7 @@ We will deal with these topics in this section and the following few sections. O
   $
   canonically. Then we immediately see that the sheaf condition for a general etale cover ${Z_i -> Z}_(i in I)$ is equivalent to that of the etale cover $union.sq.big_(i in I) Z_i -> Z$ consisting of a single map. This immediately establishes (1)$<==>$(2)$==>$(3)$==>$(4). 
   
-  We'll focus on proving (4)$==>$(2). Take any etale cover $g: W' -> W$. Then cover $W$ by affine opens $union.big_p U_p$. Then we have a diagram: 
+  We'll focus on proving (4)$==>$(2). Take any etale cover $g: W' -> W$. Then cover $W$ by affine opens ${U_p}$. Then we have a diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsOSxbMCwwLCJjYWwoRikoVykiXSxbMSwwLCJwcm9kdWN0XyhhbHBoYSkgY2FsKEYpKFdfYWxwaGEpIl0sWzIsMCwicHJvZHVjdF8oYWxwaGEsYmV0YSkgY2FsKEYpKFdfYWxwaGEgdGltZXNfVyBXX2JldGEpIl0sWzAsMSwicHJvZHVjdF9wIGNhbChGKShVX3ApIl0sWzEsMSwicHJvZHVjdF8ocCxhbHBoYSkgY2FsKEYpKFVfcCB0aW1lc19XIFdfYWxwaGEpIl0sWzIsMSwicHJvZHVjdF8ocCxhbHBoYSxiZXRhKSBjYWwoRikoVV9wIHRpbWVzX1cgV19hbHBoYSB0aW1lc19XIFdfYmV0YSkiXSxbMiwyLCJwcm9kdWN0XyhwLHEsYWxwaGEsYmV0YSkgY2FsKEYpKFVfcCB0aW1lc19XIFVfcSB0aW1lc19XICBXX2FscGhhIHRpbWVzX1cgV19iZXRhKSJdLFsxLDIsInByb2R1Y3RfKHAscSxhbHBoYSkgY2FsKEYpKFVfcCB0aW1lc19XIFVfcSB0aW1lc19XIFdfYWxwaGEpIl0sWzAsMiwicHJvZHVjdF8ocCxxKSBjYWwoRikoVV9wIHRpbWVzX1cgVV9xKSJdLFswLDFdLFsxLDIsIiIsMCx7Im9mZnNldCI6MX1dLFsxLDIsIiIsMCx7Im9mZnNldCI6LTF9XSxbMyw0XSxbNCw1LCIiLDAseyJvZmZzZXQiOjF9XSxbNCw1LCIiLDAseyJvZmZzZXQiOi0xfV0sWzgsN10sWzcsNiwiIiwwLHsib2Zmc2V0IjoxfV0sWzcsNiwiIiwwLHsib2Zmc2V0IjotMX1dLFswLDNdLFszLDgsIiIsMSx7Im9mZnNldCI6LTF9XSxbMyw4LCIiLDEseyJvZmZzZXQiOjF9XSxbMSw0XSxbNCw3LCIiLDEseyJvZmZzZXQiOjF9XSxbNCw3LCIiLDEseyJvZmZzZXQiOi0xfV0sWzIsNV0sWzUsNiwiIiwxLHsib2Zmc2V0IjotMX1dLFs1LDYsIiIsMSx7Im9mZnNldCI6MX1dXQ==
   #context align(center, diagram({
     let s = 0.45em.to-absolute()
@@ -161,7 +161,7 @@ We will deal with these topics in this section and the following few sections. O
   
   - Since $W$ is arbitrary, from the previous point $cal(F)(Z) -> cal(F)(Z')$ is injective for every $Z in Et_X$ and every etale cover $Z' -> Z$ in $Et_X$. In particular it holds for each $(U_p ∩ U_q) times_W W' -> U_p ∩ U_q$. In other words, the first arrow of the last row is injective. 
 
-    Now that we have all columns and second row being equalizers, and the first arrow of the first and third rows being injective, the nine lemma on sets is applicable, and the first arrow is an equalizer. 
+    Now that we have all columns and the second row being equalizers, and the first arrow of the first and third rows being injective, the nine lemma on sets is applicable, and the first row is an equalizer. 
 
   Therefore, the general sheaf condition is reduced to (c). We need to show that for any surjective etale $U' -> U$ in $Et_X$ with $U$ affine, the sheaf condition holds for $U' -> U$. 
 
@@ -212,7 +212,7 @@ We will deal with these topics in this section and the following few sections. O
   
     (Here is the precise diagram tracing involved, if you want to read it. Firstly, $gamma compose g_(1,i) compose f_1 = g_(2,i) compose beta compose f_1 = g_(2,i) compose f_2$ agrees for $i = 1,2$. Since $gamma$ is injective, we may left cancel it to get $g_(1,1) compose f_1 = g_(1,2) compose f_1$. If $b in cal(F)(W)$ satisfies $g_(1,1)(b) = g_(1,2)(b)$, then applying $gamma$ and using the right commutative parallelograms gives $g_(2,1)(beta(b)) = g_(2,2)(beta(b))$. Since the bottom row is an equalizer, there exists $a in cal(F)(U)$ s.t. $f_2 (a) = beta(b)$, i.e. $beta(b) = beta(f_1(a))$. Since $beta$ is injective, $b = f_1 (a)$.)
 
-  In summary, we have shown that (d)$==>$(c), so it remains to prove (d). Consider an etale cover $U' = union.sq.big_(i in I) U_i -> U$ in which each $U_i$ and $U$ is affine. Since $U$ is quasi-compact, there exists a finite subcollection $J subset I$ s.t. $U'_1 = union.sq.big_(i in J) U_i -> U$ is surjective. In other words, $U'_1$ is affine and $U'_1 -> U$ is surjective etale. We now consider the following diagram: 
+  In summary, we have shown that (d)$==>$(c), so it remains to prove (d). Consider an etale cover $U' = union.sq.big_(i in I) U_i -> U$ in which $U$ and each $U_i$ are affine. Since $U$ is quasi-compact, there exists a finite subcollection $J subset I$ s.t. $U'_1 = union.sq.big_(i in J) U_i -> U$ is surjective. In other words, $U'_1$ is affine and $U'_1 -> U$ is surjective etale. We now consider the following diagram: 
 
   #context align(center, diagram(
     {
@@ -249,7 +249,7 @@ We will deal with these topics in this section and the following few sections. O
     node-defocus: 0,
   ))
   in which parallelograms commute. Now: 
-  - Every column is (a direct product) of the sheaf condition sequence for $W times_U U'_1 -> W$ for $W = U, U_i$ or $U_i times_U U_j$. They are all equalizers by (4b). 
+  - Every column is (a direct product of) the sheaf condition sequence for $W times_U U'_1 -> W$ for $W = U, U_i$ or $U_i times_U U_j$. They are all equalizers by (4b). 
 
   - Let $iota: U'_1 -> U'$ be the inclusion. $U'_1 times_U U' -> U'_1$ admits a section $(id, iota): U'_1 -> U'_1 times_U U'$. Similarly, $U'_1 times_U U'_1 times_U U' -> U'_1 times_U U'_1$ also admits a section $(id_(U'_1 times_U U'_1), iota compose p_1)$. The bottom two rows are equalizers from the following lemma: 
     #lemma[

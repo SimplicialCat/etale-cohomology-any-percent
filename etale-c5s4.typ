@@ -19,7 +19,7 @@ This statement is proved through a two step classification, bridging through the
 - $H^1_et (X, ul(G))$ also classifies etale $G$-torsors. 
 
 #definition(name: <defn-etale-g-torsor>)[
-  Let $G$ be a finite group. An *etale $G$-torsor* over $X$ is a surjective etale $Y ->> X$ equipped with a simply transitive right $G$-action. That is, given the group scheme $X_G = union.sq.big_(g in G) X$ over $X$, there is an isomorphism: 
+  Let $G$ be a finite group. An *etale $G$-torsor* over $X$ is a surjective etale morphism $Y ->> X$ equipped with a simply transitive right $G$-action. That is, given the group scheme $X_G = union.sq.big_(g in G) X$ over $X$, there is an isomorphism: 
   $
     Y times_X X_G -> Y times_X Y, (y, g) |-> (y, y g)
   $
@@ -71,7 +71,7 @@ We first classify pointed etale $G$-torsors over $X$ by $Hom_#[cont] (pi_1^et (X
 
   Step 2. Inverse construction. 
 
-  Given $rho: pi_1^et (X, ol(x)) -> G$ a continuous homomorphism, we now construct a pointed torsor $(Y_(rho), ol(y)_rho)$. Indeed, $rho$ makes $G$ into a discrete finite set $G_rho$ with a continuous left $pi_1^et (X, ol(x))$-action via $(gamma, g) |-> rho(gamma) g$. 
+  Given $rho: pi_1^et (X, ol(x)) -> G$, a continuous homomorphism, we now construct a pointed torsor $(Y_(rho), ol(y)_rho)$. Indeed, $rho$ makes $G$ into a discrete finite set $G_rho$ with a continuous left $pi_1^et (X, ol(x))$-action via $(gamma, g) |-> rho(gamma) g$. 
   
   There is thus a finite etale covering $Y_rho -> X$ and an isomorphism $F_(ol(x)) (Y_rho) cong G_rho$. Take the distinguished point $ol(y)_rho in F_(ol(x)) (Y_rho)$ to correspond to the element $1_G in G_rho$. Now: 
 
@@ -134,7 +134,7 @@ We first classify pointed etale $G$-torsors over $X$ by $Hom_#[cont] (pi_1^et (X
   $
   i.e. $h rho_(Y,ol(y) h) (gamma) = rho_(Y,ol(y)) (gamma) h$. Thus $rho_(Y,ol(y) h) (gamma) = h^(-1) rho_(Y,ol(y)) (gamma) h$, and so $rho_(Y,ol(y)h)$ is a conjugate of $rho_(Y,ol(y))$ by $h$. 
 
-  Hence, forgetting the distinguished points from pointed etale torsors on LHS of the classification, is exactly the same as quotienting out conjugations in $G$ on RHS of the classification. We are thereby done. 
+  Hence, forgetting the distinguished points from pointed etale torsors on the LHS of the classification is exactly the same as quotienting out conjugations in $G$ on the RHS of the classification. We are thereby done. 
 ]
 
 Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$. 
@@ -148,11 +148,11 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
 #proof[
   Step 1. Construction of the forward map. 
 
-  Let $p: Y -> X$ be an etale $G$-torsor with trivialization $Y times_X X_G -> Y times_X Y$. By @fet-trivializes-fet-locally, $Y -> X$ is etale locally trivial. Thus, there is an etale cover $cal(U) = {U_i -> X}$ and sections $s_i: U_i -> Y_i = U_i times_X Y$ of $p_i: Y_i -> U_i$. The sections $s_i$ trivialize the torsor via: 
+  Let $p: Y -> X$ be an etale $G$-torsor with trivialization $Y times_X X_G -> Y times_X Y$. By @fet-trivializes-fet-locally, $Y -> X$ is etale locally trivial. Thus, there is an etale cover $cal(U) = {U_i -> X}$ with sections $s_i: U_i -> Y_i = U_i times_X Y$ of $p_i: Y_i -> U_i$. The sections $s_i$ trivialize the torsor via: 
   $
     psi_i: U_i times G -> Y_i, (u_i, g) |-> s_i (u_i) g 
   $
-  This is an isomorphism, for given a fixed geometric point $ol(u_i)$ of $U_i$ above $ol(x)$ of $X$, upon applying $F_(ol(u_i))$, this map is: 
+  This is an isomorphism, for given a fixed geometric point $ol(u_i)$ of $U_i$ above $ol(x)$ of $X$, under $F_(ol(u_i))$, this map is: 
   $
     G -> F_(ol(u_i)) (Y_i) cong F_(ol(x)) (Y), g |-> s_i (ol(u_i)) g
   $ 
@@ -262,7 +262,7 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
     }))
     That is, $beta$ intertwines the descent maps $eta, tilde(eta): X'_G times_X X' -> X' times_X X'_G$ defined by $alpha_(X'), tilde(alpha)_(X')$. 
     
-    By fpqc descent, $beta$ descends to an isomorphism $Y -> tilde(Y)$ between the two etale $G$-torsors over $X$ defined by $alpha_(X'), tilde(alpha)_(X')$. Since $beta$ is $G$-equivariant, the isomorphism $Y -> tilde(Y)$ is $G$-equivariant, thus is an isomorphism of $G$-torsors. 
+    By fpqc descent, $beta$ descends to an isomorphism $Y -> tilde(Y)$ between the two etale $G$-torsors over $X$ defined by $alpha_(X'), tilde(alpha)_(X')$. Since $beta$ is $G$-equivariant, the isomorphism $Y -> tilde(Y)$ is $G$-equivariant and thus is an isomorphism of $G$-torsors. 
 
   - The isomorphism class of $Y_alpha$ is independent from the chosen $X'$. Indeed, for another etale cover $tilde(X)' -> X$ with $tilde(X)'$ noetherian, and a refinement $tilde(X)' -> X'$, we claim that the etale $G$-torsor $Y$ defined by $alpha_(X')$ is the same as the one defined by $alpha_(tilde(X)') = alpha_(X')|_(tilde(X)'')$. 
 
@@ -320,7 +320,7 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
 
   - Take $rho in Hom_#[cont] (pi_1^et (X, ol(x)), G)$, and let $N <= pi_1^et (X, ol(x))$ be an open normal subgroup contained in $ker(rho)$. Then $N$ corresponds to a Galois covering $(X', ol(x')) -> (X, ol(x))$ so that $rho$ factors through the finite quotient $Q = Aut(X'\/X)^opp$ as $rho_Q: Q -> G$. 
 
-    On the other hand, let $Y_rho$ be the $G$-torsor to which $rho$ corresponds. By construction, $F_(ol(x)) (Y_rho) cong G_rho$ has left $pi_1^et (X, ol(x))$-action by $rho$, and right regular $G$-action. 
+    On the other hand, let $Y_rho$ be the $G$-torsor to which $rho$ corresponds. By construction, $F_(ol(x)) (Y_rho) cong G_rho$ has the left $pi_1^et (X, ol(x))$-action by $rho$, and the right regular $G$-action. 
 
     Now $X' -> X$ trivializes $Y_rho$. Indeed, 
     $

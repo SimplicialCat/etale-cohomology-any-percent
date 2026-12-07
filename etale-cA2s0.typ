@@ -53,7 +53,7 @@ Tsen's theorem describes the algebraic properties of the function field of a cur
   $
 ]
 #proof[
-  Step 1: We first consider the case $K = k(t)$ is simply a function field. Suppose that $d < n$, and:
+  Step 1: We first consider the case where $K = k(t)$ is simply a function field. Suppose that $d < n$, and:
   $
     f(x_1, dots.c, x_n) = sum_(i=(i_1,dots.c,i_n) \ i_1+dots.c+i_n = d) a_i arrow(x)^i
   $
@@ -131,7 +131,7 @@ We now apply Tsen's theorem to get consequences for cohomology:
   for all $n >= 1$. Then for all finite separable $L\/K$ and all discrete torsion $Gal_L$-modules $M$, $H^q_#[cont] (Gal_L, M) = 0$. 
 
   #proof[
-    Any finite separable extension of $L$ is a finite separable extension of $K$, so we may replace $L$ with $K$ to assume $L = K$. 
+    Any finite separable extension of $L$ is a finite separable extension of $K$, so we may replace $K$ with $L$ to assume $L = K$. 
     
     For any $x in M$, since $M$ is a discrete space with a continuous $Gal_K$-action, there exists a finite Galois extension $E\/K$ s.t. $x$ is fixed by the open normal subgroup $Gal_E <= Gal_K$. Then the finitely many torsion elements ${g x: [g] in Gal(E\/K) = Gal_K\/Gal_E}$ generate a $Gal_K$-stable finite submodule of $M$ containing $x$. As such: 
     $
@@ -149,7 +149,7 @@ We now apply Tsen's theorem to get consequences for cohomology:
 
     Let $G = Gal(E\/K)$, which is a finite group. It admits a Sylow $p$-subgroup $P$, a finite $p$-group corresponding to an intermediate field extension $E\/F\/K$, i.e. $P = Gal(E\/F)$. We will first show that $res^G_P (alpha_E) in H^q (P, M)$ is zero when passed to a larger Galois extension of $F$. 
 
-    Indeed, a finite $p$-group $P$ acts on the finite abelian $p$-group $M$. Each $P$-orbit in $M$ has order a power of $p$, and these numbers sum to $abs(M)$, a number divisible by $p$. Since $0$ is always fixed by $P$, the number $1$ appears once in the orbit sizes, so it must appear more than once. In other words, $M^P subset M$ is nontrivial, so we may pick $M_1 subset M^P subset M$ isomorphic to $ZZ\/p$ as an abelian group. By inductively applying this construction to $M\/M_1$, we may obtain a finite filtration: 
+    Indeed, a finite $p$-group $P$ acts on the finite abelian $p$-group $M$. Each $P$-orbit in $M$ has order a power of $p$, and these numbers sum to $abs(M)$, a number divisible by $p$. Since $0$ is always fixed by $P$, the number $1$ appears at least once in the orbit sizes, so it must appear more than once. In other words, $M^P subset M$ is nontrivial, so we may pick $M_1 subset M^P subset M$ isomorphic to $ZZ\/p$ as an abelian group. By inductively applying this construction to $M\/M_1$, we may obtain a finite filtration: 
     $
       0 = M_0 subset M_1 subset dots.c subset M_k = M
     $
@@ -280,7 +280,7 @@ We now apply Tsen's theorem to get consequences for cohomology:
 
   These three results are sufficient to conclude the proof by induction. 
 
-  (2) The case $q = 1$ is Hilbert 90, and $q = 2$ is Proposition @brauer-grp-of-c1-field-trivial, so we may assume $q >= 3$. For any prime $ell != "char"(K)$, consider the Kummer sequence: 
+  (2) The case $q = 1$ is Hilbert 90, and $q = 2$ is @brauer-grp-of-c1-field-trivial, so we may assume $q >= 3$. For any prime $ell != "char"(K)$, consider the Kummer sequence: 
   $
     0 -> mu_ell (K^sep) -> (K^sep)^times ->^((-)^ell) (K^sep)^times -> 0
   $
@@ -306,7 +306,7 @@ We now apply Tsen's theorem to get consequences for cohomology:
   $
     times p: H^q_#[cont] (Gal_K, (K^sep)^times) -> H^q_#[cont] (Gal_K, (K^sep)^times)
   $
-  Combining the two results above, for any natural number $n >= 1$, multiplication: 
+  Combining the two results above, we see that for any natural number $n >= 1$, multiplication: 
   $
     times n: H^q_#[cont] (Gal_K, (K^sep)^times) -> H^q_#[cont] (Gal_K, (K^sep)^times)
   $

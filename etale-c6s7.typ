@@ -2,11 +2,11 @@
 
 == Proof of (Seed)
 
-The last remaining point of the six points we stated at the beginning of this chapter is (Seed). It is a statement regarding properties of the restriction $H^q (X, ul(ZZ\/n)) -> H^q (X_0, ul(ZZ\/n))$ whenever $X -> PP^1_A$ is finite, for a noetherian strict henselian local ring $A$. 
+The last remaining point of the six points we stated at the beginning of this chapter is (Seed). It is a statement regarding properties of the restriction $H^q (X, ul(ZZ\/n)) -> H^q (X_0, ul(ZZ\/n))$ whenever $X -> PP^1_A$ is finite, for a noetherian strictly henselian local ring $A$. 
 
 In other words, all that remains to be proved to obtain the general proper base change theorem is a statement on the very concrete case of a projective $1$-dimensional space. 
 
-To prove necessary results, our proof will be largely arranged in two steps: 
+To prove necessary results, we will largely arrange our proof in two steps: 
 
 + Pass from an object on $X_0 = X otimes_A k$ to $X_n = X otimes_A A\/frak(m)^(n+1)$ via topological invariance, then pass to the limit and get an object on $hat(X) = X otimes_A hat(A)$. 
 
@@ -44,7 +44,7 @@ The proof for (Seed) in this section is inspired by the proof in @cite-lei-fu, b
 #proof[
   We invite the reader to read #cite-stacks("088C")[Proposition 30.25.4]. 
 
-  To reduce the burden of a depth-first context search when unfolding the proof of a result in the Stacks Project, we suggest that the reader should read #cite-stacks("0EHN,087V,0886")[Section 30.23\~30.25] sequentially. 
+  To reduce the burden of a depth-first context search when unfolding the proof of a result in the Stacks Project, we suggest that the reader should read #cite-stacks("0EHN,087V,0886")[Sections 30.23\~30.25] sequentially. 
 
   The statement on cohomology is the theorem on formal functions, which can be found as #cite-stacks("02OC")[Theorem 30.20.5]. 
 ]
@@ -90,7 +90,7 @@ We now prove precursors for degrees 0, 1 and 2 of (Seed) separately, since we ex
 
     We rename this directed limit as $A = dirlim_lambda A_lambda$. 
     
-    By @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2e), up to truncating the directed set ${lambda}$, we may assume that $X -> Spec(A)$ is obtained by base changing from some proper $X_lambda -> Spec(A_lambda)$. We write $X_mu = X_lambda otimes_(A_lambda) A_mu$ for $mu >= lambda$, and $X_(mu,0)$ its base change to the closed point of $Spec(A_mu)$. 
+    By @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2e), up to truncating the directed set ${lambda}$, we may assume that $X -> Spec(A)$ is obtained by base changing from some proper $X_lambda -> Spec(A_lambda)$. We write $X_mu = X_lambda otimes_(A_lambda) A_mu$ for $mu >= lambda$, and $X_(mu,0)$ for its base change to the closed point of $Spec(A_mu)$. 
 
     By @passage-to-limit-of-properties (2a)(3d), 
     $
@@ -99,7 +99,7 @@ We now prove precursors for degrees 0, 1 and 2 of (Seed) separately, since we ex
     $
     Thus it suffices to show that each $FEt_(X_mu) -> FEt_(X_(mu,0))$ is an equivalence of categories. 
 
-  Thus, we may assume that $A$ is the henselization of a finite type $ZZ$-algebra at a prime. Denote by $hat(A)$ the completion of $A$ and $hat(X) = X otimes_A hat(A)$. We first claim that: 
+  Thus, we may assume that $A$ is the henselization of a finite type $ZZ$-algebra at a prime. Denote by $hat(A)$ the completion of $A$, and put $hat(X) = X otimes_A hat(A)$. We first claim that: 
   $
     FEt_(hat(X)) -> FEt_(X_0)
   $
@@ -109,7 +109,7 @@ We now prove precursors for degrees 0, 1 and 2 of (Seed) separately, since we ex
   
     Fix any $Y_0 in FEt_(X_0)$. By topological invariance (@top-invariance-sheaves (3)), there exists $Y_m in FEt_(X_m)$ s.t. $Y_m cong Y_(m+1) times_(X_(m+1)) X_m$ compatibly. Let $phi_m: Y_m -> X_m$ be the structure maps, and $cal(F)_m = phi_(m,*) cal(O)_(Y_m)$. 
 
-    Then each $cal(F)_m$ is a coherent sheaf of $cal(O)_(X_m)$-algebras, satisfying $cal(F)_(m+1) otimes_(A\/frak(m)^(m+2)) A\/frak(m)^(m+1) cong cal(F)_m$. By @grothendieck-existence-thm, there exists a coherent sheaf $hat(cal(F))$ of $cal(O)_(hat(X))$-modules s.t:
+    Then each $cal(F)_m$ is a coherent sheaf of $cal(O)_(X_m)$-algebras, satisfying $cal(F)_(m+1) otimes_(A\/frak(m)^(m+2)) A\/frak(m)^(m+1) cong cal(F)_m$. By @grothendieck-existence-thm, there exists a coherent sheaf $hat(cal(F))$ of $cal(O)_(hat(X))$-modules s.t.:
     $
       cal(F)_m cong hat(cal(F)) otimes_(hat(A)) A\/frak(m)^(m+1)
     $
@@ -143,7 +143,7 @@ We now prove precursors for degrees 0, 1 and 2 of (Seed) separately, since we ex
       $
         C_(frak(q)) = sum_(i=1)^r B_(frak(q)) c_i + frak(m) C_(frak(q))
       $
-      Now $C_(frak(q))$ is a finite $B_(frak(q))$-module and $frak(m) B_(frak(q)) subset frak(q) B_(frak(q))$ the maximal ideal. Thus by Nakayama, $C_(frak(q)) = sum_(i=1)^r B_(frak(q)) c_i$. Thus, 
+      Now $C_(frak(q))$ is a finite $B_(frak(q))$-module and $frak(m) B_(frak(q)) subset frak(q) B_(frak(q))$, the maximal ideal. Thus by Nakayama, $C_(frak(q)) = sum_(i=1)^r B_(frak(q)) c_i$. Thus, 
       $
         phi: B_(frak(q))^(oplus r) -> C_(frak(q))
       $
@@ -178,7 +178,7 @@ Next, we deal with degree 2.
   is surjective. 
 ]
 #proof[
-  Similar to the proof of the claim in the proof of @pbc-seed-precursor-1, we may write $A = dirlim_lambda A_lambda$ where $A_lambda$ is the henselization of a finite type $ZZ$-algebra at a prime ideal, with all transition maps local. Let $X -> Spec(A)$ come from some proper $X_lambda -> Spec(A_lambda)$ by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2e). 
+  As in the proof of the claim in the proof of @pbc-seed-precursor-1, we may write $A = dirlim_lambda A_lambda$ where $A_lambda$ is the henselization of a finite type $ZZ$-algebra at a prime ideal, with all transition maps local. Let $X -> Spec(A)$ come from some proper $X_lambda -> Spec(A_lambda)$ by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2e). 
 
   #lemma(name: <passage-of-limit-of-picard-group>)[
     Let $X = invlim_lambda X_lambda$ be a projective limit of qcqs schemes with affine transition maps. Then: 
@@ -209,26 +209,30 @@ Next, we deal with degree 2.
     $
       dots.c -> H^1_#[Zar] (X_0, (cal(O)_X\/frak(m)^(n+2) cal(O)_X)^times) -> H^1_#[Zar] (X_0, (cal(O)_X\/frak(m)^(n+1) cal(O)_X)^times) -> H^2_#[Zar] (X_0, frak(m)^(n+1) cal(O)_X\/frak(m)^(n+2) cal(O)_X) -> dots.c
     $
-    i.e: 
+    i.e.: 
     $
       dots.c -> Pic(X_(n+1)) -> Pic(X_n) -> H^2_#[Zar] (X_0, frak(m)^(n+1) cal(O)_X\/frak(m)^(n+2) cal(O)_X) -> dots.c
     $
     Since $dim(X_0) <= 1$ and Zariski cohomology vanishes beyond the dimension, $H^2_#[Zar] (X_0, frak(m)^(n+1) cal(O)_X\/frak(m)^(n+2) cal(O)_X) = 0$, and so each $Pic(X_(n+1)) -> Pic(X_n)$ is surjective. 
   
-    We claim that $Pic(hat(X)) = invlim_(n>=0) Pic(X_n)$. 
+    We claim that $Pic(hat(X)) -> invlim_(n>=0) Pic(X_n)$ is surjective.
     #proof_[Proof of claim][
-      By the Grothendieck existence theorem (@grothendieck-existence-thm), as sets, 
+      Let $j_n: X_n -> hat(X)$ and $i_n: X_n -> X_(n+1)$ be the closed immersions. Given $([cal(L)_n])_(n>=0) in invlim_(n>=0) Pic(X_n)$, choose an isomorphism $phi_n: i_n^* cal(L)_(n+1) cong cal(L)_n$ for each $n>=0$. By @grothendieck-existence-thm, the system ${(cal(L)_n, phi_n)}_(n>=0)$ in $Coh(hat(X), frak(m) cal(O)_(hat(X)))$ lifts to a coherent sheaf $cal(L) in Coh(hat(X))$ with compatible isomorphisms $j_n^* cal(L) cong cal(L)_n$.
+
+      It remains to show that $cal(L)$ is invertible. Put $cal(M)_n = (j_n^* cal(L))^(otimes (-1)) = HHom_(cal(O)_(X_n)) (j_n^* cal(L), cal(O)_(X_n))$. Since each $j_n^* cal(L)$ is invertible, the canonical transition isomorphisms $i_n^* j_(n+1)^* cal(L) cong j_n^* cal(L)$ induce canonical transition isomorphisms:
       $
-        {cal(L) in Coh(hat(X)): j_n^* cal(L) in Pic(X_n)}/cong = invlim_(n>=0) Pic(X_n)
+        i_n^* cal(M)_(n+1) cong (i_n^* j_(n+1)^* cal(L))^(otimes (-1)) cong (j_n^* cal(L))^(otimes (-1)) = cal(M)_n
       $
-      for $j_n: X_n -> hat(X)$. Now suppose that $cal(L) in Coh(hat(X))$ s.t. each $j_n^* cal(L)$ is invertible. Let $cal(M)_n = (j_n^* cal(L))^(otimes (-1))$. Then for $i_n: X_n -> X_(n+1)$, 
+      Thus ${cal(M)_n}_(n>=0)$ defines an object of $Coh(hat(X), frak(m) cal(O)_(hat(X)))$, which lifts to a sheaf $cal(M) in Coh(hat(X))$ by @grothendieck-existence-thm.
+
+      Furthermore, the canonical evaluation isomorphisms:
       $
-        i_n^* cal(M)_(n+1) cong (i_n^* j_(n+1)^* cal(L))^(otimes (-1)) cong (j_n^* cal(L))^(otimes (-1)) cong cal(M)_n
+        j_n^* (cal(L) otimes_(cal(O)_(hat(X))) cal(M)) cong j_n^* cal(L) otimes_(cal(O)_(X_n)) cal(M)_n cong cal(O)_(X_n)
       $
-      Thus by @grothendieck-existence-thm, ${cal(M)_n}$ form an object of $Coh(hat(X), frak(m) cal(O)_(hat(X)))$ and come from a sheaf $cal(M) in Coh(hat(X))$. Then $j_n^* (cal(L) otimes cal(M)) cong cal(O)_(X_n)$ for every $n$, and so by @grothendieck-existence-thm, $cal(L) otimes cal(M) cong cal(O)_(hat(X))$. 
+      are compatible with the transition isomorphisms for all $n>=0$. By full faithfulness in @grothendieck-existence-thm, they lift to an isomorphism $cal(L) otimes_(cal(O)_(hat(X))) cal(M) cong cal(O)_(hat(X))$. Hence $cal(L) in Pic(hat(X))$, and its image in $invlim_(n>=0) Pic(X_n)$ is $([cal(L)_n])_(n>=0)$.
       #suppress-qed
     ]
-    Now that $Pic(hat(X)) = invlim_(n>=0) Pic(X_n)$, and every $Pic(X_(n+1)) -> Pic(X_n)$ is surjective, $Pic(hat(X)) -> Pic(X_0)$ must be surjective. 
+    Now since $Pic(hat(X)) -> invlim_(n>=0) Pic(X_n)$ is surjective, and every $Pic(X_(n+1)) -> Pic(X_n)$ is surjective, $Pic(hat(X)) -> Pic(X_0)$ must be surjective.
   
   Now $A$ is the henselization of a finite type $ZZ$-algebra at a prime, so it is the henselization of a finite type algebra over either $QQ$ or $ZZ_((p))$ at a prime, depending on which prime of $ZZ$ the maximal ideal of $A$ lies above. Now $QQ$ is a field and $ZZ_((p))$ is an excellent DVR, so Artin approximation applies over $A$. Consider the functor: 
   $
@@ -281,7 +285,7 @@ Finally, we deal with degree $>=3$, which boils down to a vanishing result.
   $
     f_K^* g^* cal(L)_K cong F^* cal(L)_K
   $
-  Meanwhile, interpret $cal(L)_K$ as a cohomology class in $H^1_#[Zar] (X_K, cal(O)_(X_K)^times)$, the absolute Frobenius raises the transition functions all to their $p^r$-th power. Thus, 
+  Meanwhile, if we interpret $cal(L)_K$ as a cohomology class in $H^1_#[Zar] (X_K, cal(O)_(X_K)^times)$, the absolute Frobenius raises the transition functions all to their $p^r$-th power. Thus, 
   $
     F^* cal(L)_K cong cal(L)_K^(otimes p^r)
   $
@@ -408,7 +412,7 @@ Finally, we deal with degree $>=3$, which boils down to a vanishing result.
   $
     X_#[red] = SPec(cal(O)_X\/cal(N)) -> SPec(cal(O)_X\/cal(N)^2) -> dots.c -> SPec(cal(O)_X\/cal(N)^(2^(r-1))) -> SPec(cal(O)_X\/cal(N)^(2^r)) = X
   $
-  By the square-zero argument, each step has a surjective pullback map on Picard groups. Thus, $Pic(X) -> Pic(X_#[red])$ is surjective. By the same argument as passing from $k$ to $ol(k)$, we may conclude that $H^2 (X, GG_m)[n] -> H^2 (X_#[red], GG_m)[n]$ is injective. 
+  By the square-zero argument, each step has a surjective pullback map on Picard groups. Thus, $Pic(X) -> Pic(X_#[red])$ is surjective. By the same argument as when passing from $k$ to $ol(k)$, we may conclude that $H^2 (X, GG_m)[n] -> H^2 (X_#[red], GG_m)[n]$ is injective. 
 
   Thus, we may replace $X$ with $X_#[red]$ and assume that $X$ is reduced. Finally, we reduce to the case that $X$ is integral. Now that $X$ is reduced, let $X_1, dots.c, X_r$ be the irreducible components of $X$ each equipped with the reduced induced substructure, hence integral. Let $i_j: X_j -> X$ be the closed immersions, and $U$ be the open subset of $X$ consisting of points belonging to a unique irreducible component. Then consider the natural map: 
   $
@@ -426,7 +430,7 @@ Finally, we deal with degree $>=3$, which boils down to a vanishing result.
 We are finally ready to prove (Seed). 
 
 #theorem[
-  (Seed) Let $(A, frak(m), k)$ be a noetherian strict henselian local ring and $X -> PP^1_A$ be finite. Let $X_0 = X otimes_A k$. Then for all natural numbers $n>=1$, the restriction: 
+  (Seed) Let $(A, frak(m), k)$ be a noetherian strictly henselian local ring and $X -> PP^1_A$ be finite. Let $X_0 = X otimes_A k$. Then for all natural numbers $n>=1$, the restriction: 
   $
     H^q (X, ul(ZZ\/n)) -> H^q (X_0, ul(ZZ\/n))
   $
@@ -485,7 +489,7 @@ We are finally ready to prove (Seed).
       edge((1, -1), (1, 0), "->")
       edge((2, -1), (2, 0), "->")
     }))
-    As in the proof of @pbc-seed-precursor-3, the left square commutes by looking at adjunctions, and the right square commutes since $times n$ is always invariant. Passing to long exact sequences, we get a commutative diagram: 
+    As in the proof of @pbc-seed-precursor-3, the left square commutes by adjunction, and the right square commutes since $times n$ is always invariant. Passing to long exact sequences, we get a commutative diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsMTUsWzAsMCwiZG90cy5jIl0sWzQsMCwiZG90cy5jIl0sWzEsMCwiSF4xIChYLCBHR19tKSJdLFsyLDAsIkheMiAoWCwgbXVfbikiXSxbMywwLCJIXjIgKFgsIEdHX20pIl0sWzAsMSwiZG90cy5jIl0sWzAsMiwiZG90cy5jIl0sWzQsMSwiZG90cy5jIl0sWzQsMiwiZG90cy5jIl0sWzEsMSwiSF4xIChYXzAsIGleKC0xKSBHR19tKSJdLFsyLDEsIkheMiAoWF8wLCBtdV9uKSJdLFszLDEsIkheMiAoWF8wLCBpXigtMSkgR0dfbSkiXSxbMSwyLCJIXjEgKFhfMCwgR0dfbSkiXSxbMywyLCJIXjIgKFhfMCwgR0dfbSkiXSxbMiwyLCJIXjIgKFhfMCwgbXVfbikiXSxbMCwyXSxbMiwzXSxbMyw0XSxbNCwxXSxbNSw5XSxbOSwxMF0sWzEwLDExXSxbMTEsN10sWzYsMTJdLFsxMiwxNF0sWzE0LDEzXSxbMTMsOF0sWzIsOV0sWzksMTJdLFszLDEwXSxbMTAsMTQsIiIsMSx7InN0eWxlIjp7ImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFs0LDExXSxbMTEsMTNdXQ==
     #align(center, diagram({
       node((-2, -1), [$dots.c$])

@@ -26,7 +26,7 @@ In this section, we use devissage arguments with constructible sheaves to prove 
     }))
     we have:
     $
-      BC (f, g) and BC (h, g') ==> BC (h compose f, g)
+      BC (f, g') and BC (h, g) ==> BC (h compose f, g)
     $
     i.e. if the base change theorem holds for the left and right small squares, then it holds for the large rectangle. 
 
@@ -97,7 +97,7 @@ In this section, we use devissage arguments with constructible sheaves to prove 
   where since $cal(F)$ is torsion, $g'^(-1) cal(F)$ is torsion by @pullback-of-torsion-sheaf, so that base change is applicable. 
 ]
 
-This argument for (Comp) is mainly done through a spectral sequence argument, that becomes almost trivial when viewed in the derived category: 
+This argument for (Comp) is mainly done through a spectral sequence argument, which becomes almost trivial when viewed in the derived category: 
 $
   g^(-1) R(h compose f)_* cal(F) cong g^(-1) (R h_* (R f_* cal(F))) cong R h'_* (g'^(-1) (R f_* cal(F))) cong R h'_* (R f'_* (g''^(-1) cal(F))) = R(h' compose f')_* (g''^(-1) cal(F))
 $
@@ -107,7 +107,7 @@ Next, we will demonstrate the power of constructible sheaves, when we perform th
 
 First, we prove an abstract lemma that serves as the framework of devissage. 
 #lemma(name: <abstract-devissage>)[
-  (Abstract devissage) Let $cal(A), cal(B)$ be abelian categories, so that $cal(B)$ has (Ab5). 
+  (Abstract devissage) Let $cal(A), cal(B)$ be abelian categories such that $cal(B)$ has (Ab5). 
   
   Let $S^q,T^q: cal(A) -> cal(B)$ be two $delta$-functors defined for all degrees $q in ZZ$, with a natural transformation $eta^q: S^q -> T^q$ of $delta$-functors. Suppose that: 
 
@@ -212,7 +212,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
 ]
 
 #theorem(name: <pbc-dev>)[
-  (Dev) Whenever $A$ is strict henselian noetherian and $X -> Spec(A)$ is noetherian, 
+  (Dev) Whenever $A$ is strictly henselian noetherian and $X -> Spec(A)$ is noetherian, 
   $
       ( & forall tilde(X) -> X #[finite], forall n >= 1, \
         & BC^0_* (tilde(X) -> X -> Spec(A), ul(ZZ\/n)) and (forall q>=1, BC^q_(*,#[surj]) (tilde(X) -> X -> Spec(A), ul(ZZ\/n)))) \
@@ -220,7 +220,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
     // &&& BC^q_(*,#[surj])(tilde(X) -> X -> Spec(A), cal(F))))
     ==> & (forall tilde(X) -> X #[finite], BC_* (tilde(X) -> Spec(A)))
   $
-  In plain English, given $X -> Spec(A)$ for $A$ strict henselian noetherian and $X$ noetherian, if for all finite $tilde(X) -> X$, the base change map: 
+  In plain English, given $X -> Spec(A)$ for $A$ strictly henselian noetherian and $X$ noetherian, if for all finite $tilde(X) -> X$, the base change map: 
   $
     res_(ul(ZZ\/n))^(q,tilde(X)): H^q (tilde(X), ul(ZZ\/n)) -> H^q (tilde(X)_0, ul(ZZ\/n))
   $

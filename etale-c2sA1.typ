@@ -22,7 +22,7 @@ This section is a short interlude on radicial morphisms. They are somewhat oppos
 #proof[
   (2)$==>$(3): 
   #proof[ 
-    Suppose that $(y, psi) in Hom(Spec(K), Y)$ has two lifts $(x_(1,2), phi_(1,2))$. Then since $f$ is injective, $x_1 = x_2 = x$, and $phi_(1,2)$ are two embeddings $k(x) -> K$ s.t: 
+    Suppose that $(y, psi) in Hom(Spec(K), Y)$ has two lifts $(x_(1,2), phi_(1,2))$. Then since $f$ is injective, $x_1 = x_2 = x$, and $phi_(1,2)$ are two embeddings $k(x) -> K$ s.t.: 
     $
       k(y) -> k(x) ->^(phi_(1,2)) K
     $
@@ -50,7 +50,7 @@ This section is a short interlude on radicial morphisms. They are somewhat oppos
     $
       L otimes_K K[a] cong L otimes_K K[T]\/f(T) cong L[T]\/f(T)
     $
-    Thus $T-a$ is nilpotent in this quotient, and so there exists $n$ s.t. $f(T) divides (T-a)^n$. Since $f$ is monic, this implies $f(T) = (T-a)^m$ for some $m$, which splits completely and only has one distinct root in $L$. Thus, $a$ is purely inseparable over $K$. 
+    Thus $T-a$ is nilpotent in this quotient, and so there exists $n$ s.t. $f(T) divides (T-a)^n$. Since $f$ is monic, this implies $f(T) = (T-a)^m$ for some $m$, so $f(T)$ splits completely and only has one distinct root in $L$. Thus, $a$ is purely inseparable over $K$. 
 
     Since $a in L$ is arbitrary, we have shown that $L\/K$ is algebraic and purely inseparable. 
   ]
@@ -95,7 +95,7 @@ This section is a short interlude on radicial morphisms. They are somewhat oppos
 #proof[
   (0) This is trivial under the characterization that radicial $<==>$ universally injective. 
 
-  (1) For a radicial morphism $f: X -> Y$, the diagonal $Delta_(X\/Y): X -> X times_Y X$, automatically known to be an immersion, is surjective. It is thus a closed immersion, hence separated. 
+  (1) For a radicial morphism $f: X -> Y$, the diagonal $Delta_(X\/Y): X -> X times_Y X$, automatically known to be an immersion, is surjective. It is thus a closed immersion, so $f$ is separated. 
 
   (2)($<==$) Surjectivity is universal, radicial morphisms are universally injective, and integral morphisms are universally closed. Thus $f$ is universally bijective and universally closed, hence a universal homeomorphism. 
 
@@ -105,9 +105,9 @@ This section is a short interlude on radicial morphisms. They are somewhat oppos
     If $f: X -> Y$ is a scheme morphism that is a homeomorphism, then $f$ is affine. 
   ]
   #proof[
-    Affineness can be checked locally on base, so we may assume that $Y$ is affine. 
+    Affineness can be checked locally on the base, so we may assume that $Y$ is affine. 
 
-    For any $y in Y$ with $x = f^(-1)(y) in X$, we may pick an affine open $x in U subset X$. Now $f(U)$ is open in $f(X)$, so we may pick a function $u in A$ s.t. $y in D(u) subset f(U)$. Consequently, $f^(-1) (D(u)) = D(u) times_Y U$ is a fiber product of two affine schemes over an affine base, and is hence affine. Thus every point of $Y$ has an affine neighborhood pulling back to an affine open of $X$ under $f$. Since affineness is local on base, $f$ is affine. 
+    For any $y in Y$ with $x = f^(-1)(y) in X$, we may pick an affine open $x in U subset X$. Now $f(U)$ is open in $f(X)$, so we may pick a function $u in A$ s.t. $y in D(u) subset f(U)$. Consequently, $f^(-1) (D(u)) = D(u) times_Y U$ is a fiber product of two affine schemes over an affine base, and is hence affine. Thus every point of $Y$ has an affine neighborhood pulling back to an affine open of $X$ under $f$. Since affineness is local on the base, $f$ is affine. 
   ]
 
   Thus $f$ is known to be affine. $f$ is also universally closed. To proceed: 
@@ -115,11 +115,11 @@ This section is a short interlude on radicial morphisms. They are somewhat oppos
     An affine universally closed morphism is integral. 
   ]
   #proof[
-    We may check locally on base and assume that $f: X = Spec(B) -> Spec(A) = Y$ is universally closed. We'll reduce to the case that $A, B$ are both integral domains and $A subset B$ first. Assume for contradiction that $b in B$ is not integral over $A$. Then: 
+    We may check locally on the base and assume that $f: X = Spec(B) -> Spec(A) = Y$ is universally closed. We'll reduce to the case that $A, B$ are both integral domains and $A subset B$ first. Assume for contradiction that $b in B$ is not integral over $A$. Then: 
     $
       "ev"_b: A[T] ->> C := A[b] subset B, p(T) |-> p(b)
     $
-    has its kernel $I subset A[T]$ containing no monic polynomial. The monic polynomials form a multiplicative subset $S$ of $A[T]$, and so $I$ defines a non-unit ideal of $S^(-1) A[T]$. Thus by taking a prime of $S^(-1) A[T]$ containing $I$, we see that there exists $frak(p) in Spec(A[T])$ s.t. $I subset frak(p)$, and $frak(p)$ contains no monic polynomial. Let $frak(q) = frak(p)\/I in Spec(A[T]\/I) cong Spec(C)$. Then $b in C\/frak(q)$ is still not integral over $A$, otherwise a monic polynomial would be in $frak(p)$. Now: 
+    has its kernel $I subset A[T]$ containing no monic polynomial. The monic polynomials form a multiplicative subset $S$ of $A[T]$, and so $I$ defines a non-unit ideal of $S^(-1) A[T]$. Thus by taking a prime of $S^(-1) A[T]$ containing $I$, we see that there exists $frak(p) in Spec(A[T])$ s.t. $I subset frak(p)$, and $frak(p)$ contains no monic polynomial. Let $frak(q) = frak(p)\/I in Spec(A[T]\/I) cong Spec(C)$. Then $b in C\/frak(q)$ is still not integral over $A$, for otherwise a monic polynomial would be in $frak(p)$. Now: 
 
     - $Spec(B) -> Spec(A)$ is universally closed and factors as $Spec(B) -> Spec(C) -> Spec(A)$. 
     
@@ -146,7 +146,7 @@ This section is a short interlude on radicial morphisms. They are somewhat oppos
 
     - For every valuation ring $R$ of $K$ containing $A$, $R$ contains $B$ too. 
 
-    By the following algebraic fact: 
+    Recall the following algebraic fact: 
     #lemma[
       (@cite-atiyah-macdonald[Corollary 5.22]) Let $A$ be a subring of a field $K$. Then the integral closure of $A$ in $K$ is exactly the intersection of all valuation rings of $K$ containing $A$.
     ]

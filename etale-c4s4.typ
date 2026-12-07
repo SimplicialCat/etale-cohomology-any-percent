@@ -3,7 +3,7 @@
 
 In this section, we will establish: 
 
-- The direct and inverse image functors $f_*: cSh(X_et) arrows.rl cSh(Y_et): f^(-1)$ for any scheme morphism $f: X -> Y$; 
+- The direct and inverse image functors $f_*: cSh(X_et) arrows.rl cSh(Y_et): f^(-1)$ for any scheme morphism $f: X -> Y$. 
 
 #construction[
   Let $f: X -> Y$ be a morphism of schemes. We then have a functor:
@@ -34,7 +34,7 @@ In this section, we will establish:
   $
     f_* cal(F) (V) -> product_i f_* cal(F)(V_i) arrows.rr product_(i,j) f_* cal(F) (V_i times_V V_j)
   $
-  is an equalizer for every cover $cal(V) = {V_i -> V}$ in $Et_Y$. However, using the properties of $f^(-1)$ given above, this translates to the sheaf conditions for $cal(F)$ for the cover $f^(-1) (cal(V)) = {f^(-1) (V_i) -> f^(-1) (V)}$ in $Et_X$, which hold since $cal(F)$ is a sheaf. 
+  is an equalizer for every cover $cal(V) = {V_i -> V}$ in $Et_Y$. However, by the properties of $f^(-1)$ given above, this translates to the sheaf conditions for $cal(F)$ for the cover $f^(-1) (cal(V)) = {f^(-1) (V_i) -> f^(-1) (V)}$ in $Et_X$, which hold since $cal(F)$ is a sheaf. 
 ]
 
 #definition[
@@ -54,7 +54,7 @@ In this section, we will establish:
     edge((0, -1), (0, 0), "->")
     edge((-1, -1), (-1, 0), "->")
   }, spacing: 1.5em))
-  where $(V -> Y) in Et_Y$. This is indeed a filtered system, as explained in the following two diagrams: 
+  where $(V -> Y) in Et_Y$. This is indeed a filtered system, as explained in the following three diagrams: 
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwxLCJWXzEiXSxbMiwxLCJWXzIiXSxbMSwwLCJVIl0sWzEsMiwiWSJdLFsxLDEsIlZfMSB0aW1lc19ZIFZfMiJdLFs0LDEsIlgiXSxbMCwzXSxbMSwzXSxbMiwwLCJwaGlfMSIsMl0sWzIsMSwicGhpXzIiXSxbNCwwXSxbNCwxXSxbMiw0XSxbNCwzXSxbMiw1XSxbNSwzLCJmIl1d
   #align(center, diagram({
     node((-1, -1), [$V_1$])

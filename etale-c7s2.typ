@@ -217,7 +217,7 @@
     edge((7, 1), (8, 2), [$tilde(f)$], label-side: center, "->")
   }, crossing-fill: thm-box-curr-color(), spacing: 1.6em))
 
-  Denote by $T(f_1, f_2, j_X, j_Y)$ the isomorphism constructed in @open-proper-compat. Then identifying $R f_! = R ol(f)_* compose j_!, R g_! = R ol(g)_* compose k_!$ and $R(g compose f)_! = R(ol(g) compose tilde(f))_* compose (ell compose j)_!$, the isomorphism $R g_! compose R f_! -> R(g compose f)_!$ defined by the lower compactification is: 
+  Denote by $T(f_1, f_2, j_X, j_Y)$ the isomorphism constructed in @open-proper-compat. Then under the identifications $R f_! = R ol(f)_* compose j_!, R g_! = R ol(g)_* compose k_!$ and $R(g compose f)_! = R(ol(g) compose tilde(f))_* compose (ell compose j)_!$, the isomorphism $R g_! compose R f_! -> R(g compose f)_!$ defined by the lower compactification is: 
   $
     R ol(g)_* k_! R ol(f)_* j_! -->^(R ol(g)_* T(ol(f), tilde(f), ell, k) j_!) R ol(g)_* R tilde(f)_* ell_! j_!
   $
@@ -443,7 +443,7 @@
       edge((0, 1), (2, 0), [$f'_1$], label-side: center, "->")
       edge((1, 2), (3, 1), [$f'_2$], label-side: center, "->", label-pos: 0.7)
     }, spacing: (2.5em, 1.6em), crossing-fill: thm-box-curr-color()))
-    in which all schemes are noetherian, $f_1, f_2, f'_1, f'_2$ are proper, $j_X, j_Y, j'_X, j'_Y$ are open immersions, and all four vertical faces are Cartesian. Then the following two natural transformations on functors $D_#[tor] ((X_1)_et, Lambda) -> D_#[tor] ((Y'_2)_et, Lambda)$ are the same: 
+    in which all schemes are noetherian, $f_1, f_2, f'_1, f'_2$ are proper, $j_X, j_Y, j'_X, j'_Y$ are open immersions, and all four vertical faces are Cartesian. Then the following two natural transformations between functors $D_#[tor] ((X_1)_et, Lambda) -> D_#[tor] ((Y'_2)_et, Lambda)$ are the same: 
     // https://q.uiver.app/#r=typst&q=WzAsNixbMCwxLCJnXzJeKC0xKSBqXyhZLCEpIFIgZl8oMSwqKSJdLFsxLDAsImdfMl4oLTEpIFIgZl8oMiwqKSBqXyhYLCEpIl0sWzIsMCwiUiBmJ18oMiwqKSBnJ18yXigtMSkgal8oWCwhKSJdLFszLDEsIlIgZidfKDIsKikgaidfKFgsISkgZydfMV4oLTEpIl0sWzEsMiwiaidfKFksISkgZ18xXigtMSkgUiBmXygxLCopIl0sWzIsMiwiaidfKFksISkgUiBmJ18oMSwqKSBnJ18xXigtMSkiXSxbMCwxLCJnXzJeKC0xKSBUKGZfMSwgZl8yLCBqX1gsal9ZKSIsMV0sWzEsMiwiQkMoZydfMiwgZ18yLCBmJ18yLCBmXzIpIGpfKFgsISkiXSxbMiwzLCJSIGYnXygyLCopIEJDXyEgKGcnXzEsIGcnXzIsIGonX1gsIGpfWCkiLDFdLFs1LDMsIlQoZidfMSwgZidfMiwgaidfWCwgaidfWSkiLDFdLFs0LDUsImonXyhZLCEpIEJDKGcnXzEsIGdfMSwgZidfMSwgZl8xKSIsMl0sWzAsNCwiQkNfISAoZ18xLCBnXzIsIGonX1ksIGpfWSkgUiBmXygxLCopIiwyXV0=
     #context align(center, diagram({
       node((0, 1), [$g_2^(-1) j_(Y,!) R f_(1,*)$])
@@ -465,7 +465,7 @@
 
     In the argument that follows, we identify $id$ with $j_X^(-1) j_(X,!)$ (and do not track the natural isomorphism for that) for convenience. 
 
-    - We first unfold the most mysterious $T$ terms. Upon checking the proof of @open-proper-compat, #h(1fr)
+    - We first unfold the most mysterious $T$ terms. By the proof of @open-proper-compat, #h(1fr)
       $
         & j'_Y^(-1) T(f'_1, f'_2, j'_X, j'_Y) g'_1^(-1) = (BC(j'_X, j'_Y, f'_1, f'_2) j'_(X,!))^(-1) g'_1^(-1)\
         :& j'_Y^(-1) R f'_(2,*) j'_(X,!) g'_1^(-1) <- R f'_(1,*) j'_X^(-1) j'_(X,!) g'_1^(-1) = R f'_(1,*) g'_1^(-1)
@@ -476,7 +476,7 @@
         :& j'_Y^(-1) g_2^(-1) R f_(2,*) j_(X,!) = g_1^(-1) j_Y^(-1) R f_(2,*) j_(X,!) <- g_1^(-1) R f_(1,*) j_X^(-1) j_(X,!) = g_1^(-1) R f_(1,*) = g_1^(-1) j_Y^(-1) j_(Y,!) R f_(1,*) = j'_Y^(-1) g_2^(-1) j_(Y,!) R f_(1,*)
       $
 
-    - Next, consider the lower left arrow $BC_! (g_1, g_2, j'_Y, j_Y) R f_(1,*)$. By unfolding the definitions, the isomorphism: 
+    - Next, consider the lower left arrow $BC_! (g_1, g_2, j'_Y, j_Y) R f_(1,*)$. Unfolding the definitions, we see that the isomorphism: 
       $
         BC_! (g_1, g_2, j'_Y, j_Y): g_2^(-1) j_(Y,!) -> j'_(Y,!) g_1^(-1)
       $
@@ -486,7 +486,7 @@
       $
       and $j'_Y^(-1) j'_(Y,!) g_1^(-1) = g_1^(-1)$. 
 
-      Thus, upon applying $j'_Y^(-1)$ and identifying both sides of this map with $g_1^(-1) R f_(1,*)$, this map becomes the identity. 
+      Thus, once we apply $j'_Y^(-1)$ and identify both sides of this map with $g_1^(-1) R f_(1,*)$, this map becomes the identity. 
 
     Thus, under these identifications, it suffices to prove the commutativity of the following pentagonal diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsNSxbMCwwLCJqJ19ZXigtMSkgZ18yXigtMSkgUiBmXygyLCopIGpfKFgsISkiXSxbMCwyLCJnXzFeKC0xKSBSIGZfKDEsKikiXSxbMiwyLCJSIGYnXygxLCopIGcnXzFeKC0xKSJdLFs0LDEsImonX1leKC0xKSBSIGYnXygyLCopIGonXyhYLCEpIGcnXzFeKC0xKSJdLFsyLDAsImonX1leKC0xKSBSIGYnXygyLCopIGcnXzJeKC0xKSBqXyhYLCEpIl0sWzEsMiwiQkMoZydfMSxnXzEsZidfMSxmXzEpIiwyXSxbMCw0LCJqJ19ZXigtMSkgQkMoZydfMixnXzIsZidfMixmXzIpIGpfKFgsISkiXSxbMCwxLCJnXzFeKC0xKSBCQyhqX1gsIGpfWSwgZl8xLCBmXzIpIGpfKFgsISkiLDJdLFs0LDMsImpfWV4oLTEpIFIgZl8oMiwqKSBCQ18hIChnXzEnLCBnXzInLCBqJ19YLCBqJ19ZKSJdLFszLDIsIkJDKGonX1gsIGonX1ksIGYnXzEsIGYnXzIpIGonXyhYLCEpIGcnXzFeKC0xKSJdXQ==
@@ -515,7 +515,7 @@
       edge((0, -1), (-2, 0), [$BC(j'_X, j'_Y, f'_1, f'_2) g'_2^(-1) j_(X,!)$], label-side: center, "->")
       edge((-2, 0), (0, 1), [$R f'_(1,*) j'_X^(-1) BC_!  (g'_1, g'_2, j'_X, j_X)$], label-side: center, "->")
     }, crossing-fill: thm-box-curr-color(), label-size: 0.8em))
-    As argued above, once we identify $j'_X^(-1) g'_2^(-1) j_(X,!) = j'_X^(-1) j'_(X,!) g'_1^(-1) = g'_1^(-1)$, the morphism $j'_X^(-1) BC_!  (g'_1, g'_2, j'_X, j_X)$ becomes the identity. Hence, we may replace the two rightmost arrows by a single arrow. By inserting a $j_X^(-1) j_(X,!)$ on the bottom arrow, it suffices to prove the commutativity of the following square: 
+    As argued above, once we identify $j'_X^(-1) g'_2^(-1) j_(X,!) = j'_X^(-1) j'_(X,!) g'_1^(-1) = g'_1^(-1)$, the morphism $j'_X^(-1) BC_!  (g'_1, g'_2, j'_X, j_X)$ becomes the identity. Hence, we may replace the two rightmost arrows by a single arrow. Once we insert a $j_X^(-1) j_(X,!)$ on the bottom arrow, it suffices to prove the commutativity of the following square: 
     // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJqJ19ZXigtMSkgZ18yXigtMSkgUiBmXygyLCopIGpfKFgsISkiXSxbMCwyLCJnXzFeKC0xKSBSIGZfKDEsKikiXSxbMiwyLCJSIGYnXygxLCopIGcnXzFeKC0xKSJdLFsyLDAsImonX1leKC0xKSBSIGYnXygyLCopIGcnXzJeKC0xKSBqXyhYLCEpIl0sWzEsMiwiQkMoZydfMSxnXzEsZidfMSxmXzEpIGpfWF4oLTEpIGpfKFgsISkiLDJdLFswLDMsImonX1leKC0xKSBCQyhnJ18yLGdfMixmJ18yLGZfMikgal8oWCwhKSJdLFswLDEsImdfMV4oLTEpIEJDKGpfWCwgal9ZLCBmXzEsIGZfMikgal8oWCwhKSIsMV0sWzMsMiwiQkMoaidfWCwgaidfWSwgZidfMSwgZidfMikgZydfMl4oLTEpIGpfKFgsISkiLDFdXQ==
     #context align(center, diagram({
       node((0, 0), [$j'_Y^(-1) g_2^(-1) R f_(2,*) j_(X,!)$])
@@ -572,7 +572,7 @@
   $
 
   // To prove independence from the choice of a compactification, it suffices to prove the commutativity of the following diagram: 
-  As usual, we abbreviate $D_#[tor] (X_et, Lambda)$ by $D(X)$. We identify base changes defined by both compactifications by a natural transformation $g^(-1) R ol(f)_(1,*) j_(1,!) -> R ol(f)'_(2,*) j'_(2,!) g'^(-1)$ using the isomorphisms $T$. Then in the following diagram: 
+  As usual, we abbreviate $D_#[tor] (X_et, Lambda)$ by $D(X)$. We identify base changes defined by both compactifications as natural transformations $g^(-1) R ol(f)_(1,*) j_(1,!) -> R ol(f)'_(2,*) j'_(2,!) g'^(-1)$ using the isomorphisms $T$. Consider the following diagram: 
 
   // https://q.uiver.app/#r=typst&q=WzAsOCxbMCwxLCJEKFgnKSJdLFsyLDAsIkQob2woWCknXzEpIl0sWzEsMiwiRChvbChYKSdfMSkiXSxbMywxLCJEKFknKSJdLFswLDQsIkQoWCkiXSxbMSw1LCJEKG9sKFgpXzIpIl0sWzIsMywiRChvbChYKV8xKSJdLFszLDQsIkQoWSkiXSxbNCw2LCJqXygxLCEpIiwxLHsibGFiZWxfcG9zaXRpb24iOjMwfV0sWzUsNywiUiBvbChmKV8oMiwqKSIsMV0sWzQsNSwial8oMiwhKSIsMV0sWzYsNywiUiBvbChmKV8oMSwqKSIsMV0sWzAsMSwiaidfKDEsISkiLDFdLFsyLDMsIlIgb2woZiknXygyLCopIiwxLHsibGFiZWxfcG9zaXRpb24iOjcwfV0sWzAsMiwiaidfKDIsISkiLDFdLFsxLDMsIlIgb2woZiknXygxLCopIiwxXSxbNywzLCJnXigtMSkiLDFdLFs2LDEsIm9sKGcpXzFeKC0xKSIsMSx7ImxhYmVsX3Bvc2l0aW9uIjo5MH1dLFs1LDIsIm9sKGcpXzJeKC0xKSIsMSx7ImxhYmVsX3Bvc2l0aW9uIjoxMH1dLFs0LDAsImcnXigtMSkiLDFdLFs1LDYsIlIgcGhpXyoiLDFdLFsyLDEsIlIgcGhpJ18qIiwxXV0=
   #context align(center, diagram({
@@ -648,7 +648,7 @@
     edge((5, 1), (5, 4), [$ol(g)$], label-side: center, "->")
     edge((4, 0), (4, 3), [$tilde(g)$], label-side: center, label-pos: 0.9, "->")
   }, crossing-fill: thm-box-curr-color(), spacing: 1.6em))
-  Then the top face of the diagram above is a compactification of $(h', f')$. Identify the base changes applied separately to $R h_!$ and $R f_!$, and the base change applied to $R(f compose h)_!$ as natural transformations: 
+  Then the top face of the diagram above is a compactification of $(h', f')$. Identify the composition of the base changes applied separately to $R h_!$ and $R f_!$, and the base change applied to $R(f compose h)_!$ as natural transformations: 
   $
     g^(-1) R ol(f)_* j_! R ol(h)_* k_! -> R ol(f)'_* R tilde(h)'_* ell'_! k'_! g''^(-1)
   $
@@ -712,7 +712,7 @@
   $
     R f_(U,!) j^(-1) cal(K) -> R f_! cal(K) -> R f_(Z,!) i^(-1) cal(K) ->^(+1)
   $
-  then follows by applying $R f_!$ to this triangle and applying (1), as $f_U = f compose j, f_Z = f compose i$. It is compatible with base change, since base change and composition are compatible, and $j_! j^(-1) cal(K) -> cal(K) -> i_* i^(-1) cal(K) ->^(+1)$ is compatible with base change. 
+  then follows by applying $R f_!$ to the extension by zero triangle and applying (1), as $f_U = f compose j, f_Z = f compose i$. It is compatible with base change, since base change and composition are compatible, and $j_! j^(-1) cal(K) -> cal(K) -> i_* i^(-1) cal(K) ->^(+1)$ is compatible with base change. 
 ]
 
 As a corollary to proper base change, we have a vanishing result for $R f_!$. 
@@ -732,7 +732,7 @@ As a corollary to proper base change, we have a vanishing result for $R f_!$.
   has cohomological dimension above $<=2d$ by Grothendieck vanishing. 
 ]
 
-There is one more point to prove here, namely the compatibility of $R f_!$ we just defined, and the $f_!$ defined for an etale morphism $f$ in @etale-lower-shriek-defn as an adjoint to $f^(-1)$. 
+There is one more point to prove here, namely the compatibility of the $R f_!$ we just defined, and the $f_!$ defined for an etale morphism $f$ in @etale-lower-shriek-defn as an adjoint to $f^(-1)$. 
 
 #proposition(name: <etale-and-compactified-lower-shriek-agree>)[
   Suppose that $f: X -> Y$ is a separated etale morphism between noetherian schemes. Then there is a canonical natural isomorphism: 
@@ -778,7 +778,7 @@ There is one more point to prove here, namely the compatibility of $R f_!$ we ju
     is just $I(j_Y) f_(1,*)$. 
   ]
   #proof[
-    Under pulling back along a complementary closed immersion to $j_Y$, both maps are zero. Thus, we may prove equality after applying $j_Y^(-1)$. Furthermore, $j_Y^(-1) I(j_Y) = id$ if we identify $j_Y^(-1) j_(Y,!) = j_Y^(-1) j_(Y,*) = id$. Thus, it suffices to prove: 
+    When pulled back along a complementary closed immersion to $j_Y$, both maps are zero. Thus, we may prove equality after applying $j_Y^(-1)$. Furthermore, $j_Y^(-1) I(j_Y) = id$ if we identify $j_Y^(-1) j_(Y,!) = j_Y^(-1) j_(Y,*) = id$. Thus, it suffices to prove: 
     $
       j_Y^(-1) f_(2,*) j_(X,!) -->^(BC(j_X,j_Y,f_1,f_2) j_(X,!)) f_(1,*)
     $
@@ -811,7 +811,7 @@ Furthermore, we have an identification of $f_! cal(F)$ as a subsheaf of $f_* cal
   $
     f_! cal(F) -> f_* cal(F)
   $
-  for $cal(F) in cAb_#[tor] (X_et, Lambda)$ whose image is: For $U in Et_Y$, 
+  for $cal(F) in cAb_#[tor] (X_et, Lambda)$ whose image is given as follows. For $U in Et_Y$, 
   $
     f_! cal(F)(U) = {s in cal(F)(U times_Y X) : supp(s) -> U times_Y X -> U #[is proper]} subset cal(F)(U times_Y X) = f_* cal(F)(U)
   $

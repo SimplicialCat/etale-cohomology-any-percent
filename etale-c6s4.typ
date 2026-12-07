@@ -20,14 +20,14 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   #proof[
     For a connected component $C subset Y$, $f^(-1) (C)$ is open and closed in $X$, hence a disjoint union of connected components of $X$. Replacing $X -> Y$ with $f^(-1) (C) -> C$, we may assume that $Y$ is connected and aim to prove that $X$ is connected. 
 
-    Assume the contrary that $X = X_1 union.sq X_2$ for closed and open $X_1, X_2 subset X$. Since $f$ is closed, $f(X_1), f(X_2) subset Y$ are closed. Since $f$ is surjective, $Y = f(X_1) union f(X_2)$. Had this union been disjoint, $Y$ would be the disjoint union of two proper closed and open subsets, a contradiction to the connectivity of $Y$. Thus there exists $y in Y$ s.t. $y in f(X_1) ∩ f(X_2)$. Now by hypothesis, $f^(-1)(y)$ is connected. However, $f^(-1)(y) = (X_1 ∩ f^(-1)(y)) union.sq (X_2 ∩ f^(-1)(y))$ is the disjoint union of two proper open and closed subsets, a contradiction to the connectivity of $f^(-1)(y)$. 
+    Assume the contrary, that $X = X_1 union.sq X_2$ for closed and open $X_1, X_2 subset X$. Since $f$ is closed, $f(X_1), f(X_2) subset Y$ are closed. Since $f$ is surjective, $Y = f(X_1) union f(X_2)$. Had this union been disjoint, $Y$ would be the disjoint union of two proper closed and open subsets, a contradiction to the connectivity of $Y$. Thus there exists $y in Y$ s.t. $y in f(X_1) ∩ f(X_2)$. Now by hypothesis, $f^(-1)(y)$ is connected. However, $f^(-1)(y) = (X_1 ∩ f^(-1)(y)) union.sq (X_2 ∩ f^(-1)(y))$ is the disjoint union of two proper open and closed subsets, a contradiction to the connectivity of $f^(-1)(y)$. 
   ]
 
   Thus, $pi_0 (g): pi_0 (X) -> pi_0 (Y)$ and $pi_0 (g_0): pi_0 (X_0) -> pi_0 (Y_0)$ are bijective. Thus it suffices to show that $pi_0 (Y_0) -> pi_0 (Y)$ is bijective. Replacing $X$ with $Y$, we may assume that $X -> Spec(A)$ is finite, i.e. $X = Spec(B)$ for a finite $A$-algebra $B$. By @equiv-defns-of-henselian (1), since $A$ is henselian, $B = B_1 times dots.c times B_m$ is a direct product of finite local $A$-algebras, and $Spec(B) = union.sq.big_(i=1)^m Spec(B_i)$ is a connected-component decomposition. Now $X_0 = Spec(B_0), B_0 = B\/frak(m) B$, and so $B_0 = B_(1,0) times dots.c times B_(m,0)$ where each $B_(i,0) = B_i\/frak(m) B_i$ is a finite local $k$-algebra. Thus $Spec(B_0) = union.sq.big_(i=1)^m Spec(B_(i,0))$ is a connected-component decomposition, with $pi_0 (Spec(B_0)) -> pi_0 (Spec(B))$ sending $Spec(B_(i,0))$ to $Spec(B_i)$. Thus, $pi_0 (X_0) -> pi_0 (X)$ is a bijection in this case, and we are done. 
 ]
 
 #lemma(name: <pbc-point-deg0>)[
-  For any noetherian strict henselian $A$ and proper $X -> Spec(A)$ and any torsion $cal(F) in cAb(X_et)$, the natural restriction: 
+  For any noetherian strictly henselian $A$ and proper $X -> Spec(A)$ and any torsion $cal(F) in cAb(X_et)$, the natural restriction: 
   $
     Gamma(X, cal(F)) -> Gamma(X_0, cal(F)|_(X_0))
   $
@@ -43,7 +43,7 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
 ]
 
 #lemma(name: <pbc-and-injectives-of-ab-zn>)[
-  For any noetherian strict henselian $A$ and proper $f: X -> Spec(A)$, TFAE: 
+  For any noetherian strictly henselian $A$ and proper $f: X -> Spec(A)$, TFAE: 
   
   - Base change holds along $X -> Spec(A)$, i.e. for all torsion $cal(F) in cAb(X_et)$, the natural restriction: 
     $
@@ -70,11 +70,11 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   $
     H^q (X_0, cal(F)|_(X_0)) = h^q (0 -> Gamma(X_0, cal(I)^bullet|_(X_0)))
   $
-  The natural restriction $H^q (X, cal(F)) -> H^q (X_0, cal(F)|_(X_0))$ is induced by the restriction maps of cochain complexes $Gamma(X, cal(I)^bullet) -> Gamma(X_0, cal(I)^bullet|_(X_0))$. These maps are termwise isomorphisms by @pbc-point-deg0, and so the natural restriction $H^q (X, cal(F)) -> H^q (X_0, cal(F)|_(X_0))$ is an isomorphism. 
+  The natural restriction $H^q (X, cal(F)) -> H^q (X_0, cal(F)|_(X_0))$ is induced by the restriction map of cochain complexes $Gamma(X, cal(I)^bullet) -> Gamma(X_0, cal(I)^bullet|_(X_0))$. This map is a termwise isomorphism by @pbc-point-deg0, and so the natural restriction $H^q (X, cal(F)) -> H^q (X_0, cal(F)|_(X_0))$ is an isomorphism. 
 ]
 
 #theorem[
-  (Shift) In a diagram of successive base changes in which all schemes are noetherian with $A$ strict henselian local of residue field $k$, $X', X$ proper over $Spec(A)$ and $pi: X' -> X$ surjective:
+  (Shift) In a diagram of successive base changes in which all schemes are noetherian with $A$ strictly henselian local of residue field $k$, $X', X$ proper over $Spec(A)$ and $pi: X' -> X$ surjective:
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwxLCJYJyJdLFsxLDEsIlgiXSxbMiwxLCJTcGVjKEEpIl0sWzIsMCwiU3BlYyhrKSJdLFsxLDAsIlhfMCJdLFswLDAsIlgnXzAiXSxbMCwxLCJwaSIsMl0sWzEsMl0sWzMsMl0sWzUsNCwicGlfMCJdLFs0LDEsImkiXSxbNSwwLCJpJyIsMl0sWzQsM11d
   #align(center, diagram({
     node((-1, 0), [$X'$])
@@ -144,7 +144,7 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   $
     H^q (X_0, pi_(0,*) (cal(J)|_(X'_0))) cong H^q (X'_0, cal(J)|_(X'_0))
   $
-  which is $0$ for $q>=1$ by the second point of @pbc-and-injectives-of-ab-zn, since base change holds for the large rectangle. Thus $H^q (X_0, (pi_* cal(J))|_(X_0)) = 0$ for all $q >= 1$ and we are done. 
+  where the RHS is $0$ for $q>=1$ by the second point of @pbc-and-injectives-of-ab-zn, since base change holds for the large rectangle. Thus $H^q (X_0, (pi_* cal(J))|_(X_0)) = 0$ for all $q >= 1$ and we are done. 
 ]
 // We give two essentially identical proofs of this result, one phrased using explicit resolutions and complexes, and one phrased in the derived category. The second proof is merely the first one with some details encapsulated in the mechanisms of derived categories. However, I think that we haven't used derived categories up to now, and we probably shouldn't require readers to digress to a hard categorical construction in the middle of a lengthy proof. Therefore, the manual proof will be the main line, and I will write how to abbreviate the long manual proof using derived category vocabulary in nested proof boxes. 
 

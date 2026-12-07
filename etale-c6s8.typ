@@ -10,7 +10,7 @@ We will justify our remarks in @remark-on-vanishing, that $H^q (X, cal(F))$ for 
 
 - Once we have established vanishing of $H^q (X, -)$ for $q > 2d$ for $d = dim(X)$, we see that $H^(2d) (X, -): cAb(X_et, ZZ\/n) -> cAb$ is now right exact. 
 
-  We will eventually state and prove Poincare duality, which, for now, you can understand as a duality between $H^q (X, cal(F))$ and $H^(2d-q) (X, caron(cal(F)))$ (modulo Tate twist) whenever $X$ is proper smooth over an algebraically closed field $k$ and $cal(F)$ satisfies certain conditions. Now that we believe a posteriori $H^(2d)$ is dual to $H^0$, it has to be right exact. 
+  We will eventually state and prove Poincare duality, which, for now, you can understand as a duality between $H^q (X, cal(F))$ and $H^(2d-q) (X, caron(cal(F)))$ (modulo Tate twist) whenever $X$ is proper smooth of pure dimension $d$ over an algebraically closed field $k$ and $cal(F)$ satisfies certain conditions. Now that we believe a posteriori $H^(2d)$ is dual to $H^0$, it has to be right exact. 
   
   Not only does this give us a reason to believe that Poincare duality is at least reasonable, but it reveals the following point of view: that Poincare duality could even possibly hold is entirely dependent on the vanishing of etale cohomology beyond twice the dimension. If we do not establish this vanishing right now, it would be unreasonable for us to be able to proceed to Poincare duality. 
 
@@ -55,7 +55,7 @@ There is also a historical reason for Artin vanishing to hold a natural place in
       cd(A) <= sup_i cd(A_i)
     $
 
-  + Let $B$ be a finite $A$-algebra, then: 
+  + Let $B$ be a finite $A$-algebra. Then: 
     $
       cd(B) <= cd(A)
     $
@@ -76,7 +76,7 @@ There is also a historical reason for Artin vanishing to hold a natural place in
   $
     E_2^(p,q) = H^p (Spec(K), R^q f_* cal(F)) => H^(p+q) (X, cal(F))
   $
-  By definition of cohomological dimension and our arguments above, the $E_2$-page is supported on $p <= cd(K), q <= 1$. Thus, $H^m (X, cal(F))$ is supported on $m <= cd(K) + 1$, i.e: 
+  By definition of cohomological dimension and our arguments above, the $E_2$-page is supported on $p <= cd(K), q <= 1$. Thus, $H^m (X, cal(F))$ is supported on $m <= cd(K) + 1$, i.e.: 
   $
     cd(A) = cd(X) <= cd(K) + 1
   $
@@ -116,7 +116,7 @@ There is also a historical reason for Artin vanishing to hold a natural place in
 The technical engine of Artin vanishing is the following proposition: 
 
 #proposition(name: <artin-vanishing-engine>)[
-  Let $K$ be a field, and $X$ be a finite type scheme over $K$ of dimension $d$. Let $x in X$ with $a = dim(ol({x}))$. Then there exists a finite type scheme $Y$ of dimension $<=d-a$ over $K(t_1, dots.c, t_a)^sep$ and over $X$, and a closed point $y in Y$ lying above $x in X$, s.t. there is a $K$-algebra isomorphism: 
+  Let $K$ be a field, and $X$ be a finite type scheme over $K$ of dimension $d$. Let $x in X$ with $a = dim(ol({x}))$. Then there exists a finite type scheme $Y$ of dimension $<=d-a$ over $K(t_1, dots.c, t_a)^sep$ that is also an $X$-scheme, and a closed point $y in Y$ lying above $x in X$, s.t. there is a $K$-algebra isomorphism: 
   $
     cal(O)_(X,x)^#[sh] cong cal(O)_(Y,y)^#[sh]
   $
@@ -144,7 +144,7 @@ The technical engine of Artin vanishing is the following proposition:
     $
   ]
   #proof[
-    For every finite separable extension $L\/K$, take $X_L = X otimes_K L$, and $x_L in X_L$ be the image of $ol(x)$. This gives a compatible system of points ${x_L in X_L}$. Since $ol(X) = invlim_(L\/K #[finite separable]) X_L$, we have: 
+    For every finite separable extension $L\/K$, take $X_L = X otimes_K L$, and let $x_L in X_L$ be the image of $ol(x)$. This gives a compatible system of points ${x_L in X_L}$. Since $ol(X) = invlim_(L\/K #[finite separable]) X_L$, we have: 
     $
       cal(O)_(ol(X),ol(x)) = dirlim_(L\/K #[finite separable]) cal(O)_(X_L,x_L)
     $
@@ -195,7 +195,7 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
     #lemma[
       Let $k$ be a separably closed field, $Y = Spec(A)$ be a finite type affine regular scheme over $k$ of dimension $d$, and $y in Y$ be a point. 
       
-      Then for $0 != f in frak(p)_y$, $cal(O)_(Y,y)^#[sh] [f^(-1)]$ is a directed limit of finite type $k(s)$-algebras of dimension $<=d-1$. 
+      Then for $0 != f in frak(m)_y subset cal(O)_(Y,y)$, $cal(O)_(Y,y)^#[sh] [f^(-1)]$ is a directed limit of finite type $k(s)$-algebras of dimension $<=d-1$. 
     ]
     #proof[
       By taking a connected component of $Y$, we may assume that $Y$ is integral. Since the problem is local in $y$, by shrinking $Y$, we may assume that $Y = Spec(A), f in frak(p)_y subset A$ where $frak(p)_y$ is the prime ideal of $A$ corresponding to $y in Spec(A)$. 
@@ -212,7 +212,7 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
       $
         k[s] -> cal(O)_(U,u), s |-> f in frak(m)_u
       $
-      This morphism sends every polynomial $h(s) in k[s]$ with $h(0) in k^times$ to $h(f) in h(0) + f cal(O)_(U,u) subset h(0) + frak(m)_u subset cal(O)_(U,u)^times$, a unit in $cal(O)_(U,u)$. Upon inverting $f$ in $cal(O)_(U,u)$, every nonzero $h(s) in k[s]$ will thus have $h(f) in cal(O)_(U,u) [f^(-1)]^times$. Thus, this natural morphism induces a morphism: 
+      This morphism sends every polynomial $h(s) in k[s]$ with $h(0) in k^times$ to $h(f) in h(0) + f cal(O)_(U,u) subset h(0) + frak(m)_u subset cal(O)_(U,u)^times$, a unit in $cal(O)_(U,u)$. Once $f$ is inverted in $cal(O)_(U,u)$, every nonzero $h(s) in k[s]$ will thus have $h(f) in cal(O)_(U,u) [f^(-1)]^times$. Thus, this natural morphism induces a morphism: 
       $
         k(s) -> cal(O)_(U,u) [f^(-1)]
       $
@@ -385,7 +385,7 @@ Finally, we prove a relative version of Grothendieck and Artin vanishing.
   $
   Thus, replacing $f$ with $f compose i$ and $X$ with $Z$, we may assume that $m = dim(X)$ and drop the conditions on the support of $cal(F)$. 
 
-  Let $y in Y$ with $dim(ol({y})) = a$, and let $dim(Y) = d$. After restricting $Y$ to an affine neighborhood of $y$ using @pbc-etale-bc, the proof of @artin-vanishing-engine gives an affine morphism $Y -> AA^a_K$ sending $y$ to the generic point $eta in AA^a_K$. Base changing along the geometric point $ol(eta) = Spec(K(t_1, dots.c, t_a)^sep)$, we get a Cartesian diagram: 
+  Let $y in Y$ with $dim(ol({y})) = a$, and let $dim(Y) = d$. After we restrict $Y$ to an affine neighborhood of $y$ using @pbc-etale-bc, the proof of @artin-vanishing-engine gives an affine morphism $Y -> AA^a_K$ sending $y$ to the generic point $eta in AA^a_K$. Base changing along the geometric point $ol(eta) = Spec(K(t_1, dots.c, t_a)^sep)$, we get a Cartesian diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsNixbMSwxLCJZIl0sWzEsMCwiWSciXSxbMCwxLCJYIl0sWzAsMCwiWCciXSxbMiwxLCJBQV5hX0siXSxbMiwwLCJvbChldGEpIl0sWzMsMSwiZiciXSxbMSwwLCJnIl0sWzEsNV0sWzAsNF0sWzUsNF0sWzIsMCwiZiIsMl0sWzMsMiwiZyciLDJdXQ==
   #align(center, diagram({
     node((0, 0), [$Y$])

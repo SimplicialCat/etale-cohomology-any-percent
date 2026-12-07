@@ -10,7 +10,7 @@ In this chapter, we will establish basic results of etale cohomology, and explor
   $
     H^q (X, dirlim_i cal(F)_i) #[#h(10%) and #h(10%)] H^q (invlim_i X_i, u_(i_0)^(-1) cal(F))
   $
-  from cohomology of its parts. Limit formulas are of theoretic importance, in the sense that they allow for _devissage_ on torsion sheaves. One will observe later, that a torsion sheaf is always a filtered colimit of a certain type of sheaves called constructible sheaves, which are in turn reduced to $ul(ZZ\/n)$. This allows us to reduce statements on general torsion sheaves to statements on $ul(ZZ\/n)$. 
+  from cohomology of their parts. Limit formulas are of theoretic importance, in the sense that they allow for _devissage_ on torsion sheaves. One will observe later that a torsion sheaf is always a filtered colimit of a certain type of sheaves called constructible sheaves, which are in turn reduced to $ul(ZZ\/n)$. This allows us to reduce statements on general torsion sheaves to statements on $ul(ZZ\/n)$. 
 
 - Cohomology of $cal(M)_et$, and first cohomology of $GG_m$ and $ul(M)$: 
 
@@ -98,7 +98,7 @@ We first discuss the limit formula for sheaves on a fixed scheme.
     #suppress-qed
   ]
 
-  Step 2. Proof for Cech cohomology. We claim that for every $p >= 0$, every qcqs $U in Et_X$, 
+  Step 2. Proof for Cech cohomology. We claim that for every $p >= 0$ and every qcqs $U in Et_X$, 
   $
     caron(H)^p (U, cal(F)) cong dircolim_i caron(H)^p (U, cal(F)_i)
   $
@@ -119,7 +119,7 @@ We first discuss the limit formula for sheaves on a fixed scheme.
     $
       caron(H)^p (cal(U), cal(F)) = dircolim_i caron(H)^p (cal(U), cal(F)_i)
     $
-    Taking a direct limit w.r.t. $cal(U) in cal(S)$ and commuting two colimits on RHS, we get: 
+    Taking a direct limit w.r.t. $cal(U) in cal(S)$ and commuting two colimits on the RHS, we get: 
     $
       caron(H)^p (U, cal(F)) = dircolim_i caron(H)^p (U, cal(F)_i)
     $
@@ -146,7 +146,7 @@ We first discuss the limit formula for sheaves on a fixed scheme.
     $
       U_(i_0,dots.c,i_p) = U_(i_0) times_U dots.c times_U U_(i_p)
     $
-    is qcqs. Hence for each $cal(U) in cal(S)$, the whole Cech complex $0 -> C^bullet (cal(U), ul(H)^q (cal(I)))$ is zero, and so $caron(H)^p (cal(U), ul(H)^q (cal(I))) = 0$. Taking a direct limit w.r.t. $cal(U) in cal(S)$, 
+    is qcqs. Hence for each $cal(U) in cal(S)$, the whole Cech complex $0 -> C^bullet (cal(U), ul(H)^q (cal(I)))$ is zero, and so $caron(H)^p (cal(U), ul(H)^q (cal(I))) = 0$. Taking a direct limit w.r.t. $cal(U) in cal(S)$, we get: 
     $
       caron(H)^p (U, ul(H)^q (cal(I))) = 0, forall 0<q<n
     $
@@ -170,7 +170,7 @@ We first discuss the limit formula for sheaves on a fixed scheme.
     0 -> cal(F)_i -> cal(I)_i^bullet
   $
   // However, for each $p$, ${cal(I)_i^p}$ generally does not necessarily form a filtered colimit, because the maps induced between them by homological algebra are only unique up to isomorphism, and are 
-  Now by functoriality of the Godement resolution, for each $p$, ${cal(I)^p_i}_i$ form a filtered colimit, and by (Ab5) of $cAb(X_et)$, we have an exact sequence: 
+  Now by functoriality of the Godement resolution, for each $p$, ${cal(I)^p_i}_i$ form a filtered system, and by (Ab5) of $cAb(X_et)$, we have an exact sequence: 
   $
     0 -> cal(F) -> dircolim_i cal(I)_i^bullet
   $
@@ -182,7 +182,7 @@ We first discuss the limit formula for sheaves on a fixed scheme.
     &= dircolim_i H^q (U, cal(F)_i) #[by definition]
   $
   #remark[
-    The functoriality of the Godement resolution plays a crucial role here. Without a functorial choice of an injective resolution, we would not necessarily have ${cal(I)^p_i}_i$ forming a filtered colimit, as the morphisms between injective resolutions given by homological algebra are only unique up to chain homotopy and in general do not form a functor $I -> cAb(X_et)$. 
+    The functoriality of the Godement resolution plays a crucial role here. Without a functorial choice of an injective resolution, we would not necessarily have ${cal(I)^p_i}_i$ forming a filtered system, as the morphisms between injective resolutions given by homological algebra are only unique up to chain homotopy and in general do not form a functor $I -> cAb(X_et)$. 
   ]
 ]
 
@@ -224,22 +224,32 @@ Next, we deal with the limit formula for schemes.
       Suppose that $U$ is obtained by base changing $U_j in Et_(Z_j)$. Then $cal(S)$ consists of etale covers $cal(U) = {U_alpha -> U}$ with finitely many maps, so that there exists some $k in I$ and an etale cover $cal(U)_k = {U_(alpha,k) -> U_k}$ in $Et_(Z_k)$, whose base change to $Z$ is $cal(U)$, and where each $U_(alpha,k)$ is affine, and of finite presentation (i.e. qcqs, since it is already locally of finite presentation by etaleness) over $U_k$. 
   ]
   #proof[
-    (1) follows from Theorem @passage-to-limit-of-morphisms and @passage-to-limit-of-properties. 
+    (1) follows from @passage-to-limit-of-morphisms and @passage-to-limit-of-properties. 
 
     (2) Since $U$ is of finite presentation over the qcqs scheme $Z$, it is itself qcqs. Given any etale cover $cal(U) = {U_alpha -> U}$, we may first refine it by a cover in which every $U_alpha$ is affine. Since $U$ is quasi-compact, we may further refine by a finite subcover, so the index set for $alpha$'s is finite. 
     
-    Since $U_alpha$ and $U$ are both qcqs, the morphism $U_alpha -> U$ is qcqs. Since it is also etale (and so locally of finite presentation), it is of finite presentation. By @passage-to-limit-of-morphisms and @passage-to-limit-of-properties, for each $alpha$, there exists some $j <= i_alpha in I$ s.t. $U_alpha -> U$ comes from base changing a morphism $U_(alpha,i_alpha) -> U_(i_alpha)$ in $Et_(Z_(i_alpha))$. By picking a common upper bound for all $alpha$'s, there exists some $j <= k in I$ and morphisms ${U_(alpha,k) -> U_k}_alpha$ in $Et_(Z_k)$ whose base change to $Z$ is ${U_alpha -> U}$. Since $union.sq.big_alpha U_alpha -> U$ is surjective, up to replacing $k$ with some further stage, we may assume that $union.sq.big_alpha U_(alpha,k) -> U_k$ is surjective, and so ${U_(alpha,k) -> U_k}_alpha$ is jointly surjective, hence an affine cover. We are thereby done. 
+    Since $U_alpha$ and $U$ are both qcqs, the morphism $U_alpha -> U$ is qcqs. Since it is also etale (and so locally of finite presentation), it is of finite presentation. By @passage-to-limit-of-morphisms and @passage-to-limit-of-properties, for each $alpha$, there exists some $j <= i_alpha in I$ s.t. $U_alpha -> U$ comes from base changing a morphism $U_(alpha,i_alpha) -> U_(i_alpha)$ in $Et_(Z_(i_alpha))$. Picking a common upper bound for all $i_alpha$, we obtain some $j <= k in I$ and morphisms ${U_(alpha,k) -> U_k}_alpha$ in $Et_(Z_k)$ whose base change to $Z$ is ${U_alpha -> U}$. Since $union.sq.big_alpha U_alpha -> U$ is surjective, up to replacing $k$ with some further stage, we may assume that $union.sq.big_alpha U_(alpha,k) -> U_k$ is surjective, and so ${U_(alpha,k) -> U_k}_alpha$ is jointly surjective, hence an etale cover.
+
+    It remains to make each $U_(alpha,k)$ affine. For each $alpha$, put $U_(alpha,i) = U_(alpha,k) times_(Z_k) Z_i$ for $i >= k$, so that:
+    $
+      U_alpha = invlim_(i >= k) U_(alpha,i)
+    $
+    is an affine scheme written as a projective limit of qcqs schemes with affine transition maps. By #cite-stacks("01Z6")[Lemma 32.4.13], there exists $k_alpha >= k$ s.t. $U_(alpha,k_alpha)$ is affine. Since the transition maps are affine, $U_(alpha,i)$ is then affine for all $i >= k_alpha$.
+
+    Since there are only finitely many $alpha$'s, we may replace $k$ with a common upper bound of the $k_alpha$'s. Then each $U_(alpha,k)$ is affine while ${U_(alpha,k) -> U_k}_alpha$ remains an etale cover, so ${U_alpha -> U}_alpha$ lies in $cal(S)$. We are thereby done. 
   ]
 
-  We now prove the result in 3 steps: For $H^0$, for Cech cohomology, and with the Cech-to-derived-functor spectral sequence, analogous to the proof for the limit formula for sheaves. 
+  We now prove the result in 3 steps: For $H^0$, for Cech cohomology, and with the Cech-to-derived-functor spectral sequence, analogously to the proof for the limit formula for sheaves. 
 
   Step 1. Proof for $q = 0$. Write $cal(F)_i = u_i^(-1) cal(F)_0$ and $cal(F) = v_0^(-1) cal(F)_0$. We claim that there exists a canonical identification: 
   $
     cal(F) (U) = dirlim_(j >= k) cal(F)_j (U_j)
   $
-  for any $U in Et_Z$ obtained from base changing some qcqs (i.e. of finite presentation over $Z_k$) $U_k in Et_(Z_k)$, whenever $U$ is qcqs. (Such $U_k$ always exists by the previous lemma.)
+  for any $U in Et_Z$ obtained from base changing some qcqs (i.e. of finite presentation over $Z_k$) $U_k in Et_(Z_k)$, whenever $U$ is qcqs. (Such a $U_k$ always exists by the previous lemma.)
 
   #proof[
+    Since $Z$ and all $Z_i$ are qcqs, we may replace $Et_Z$ and $Et_(Z_i)$ by their full subcategories $Et_Z^#[qcqs]$ and $Et_(Z_i)^#[qcqs]$ of qcqs etale schemes, defining sites $Z_et^#[qcqs]$ and $(Z_i)_et^#[qcqs]$. Since every etale scheme is covered by affine opens and fiber products of qcqs schemes over a qcqs base are qcqs, restricting to these full subcategories yields equivalent categories of sheaves, with compatible sheafifications and sheaf inverse images. Throughout Step 1, we work on $Z_et^#[qcqs]$ and $(Z_i)_et^#[qcqs]$ for presheaf pullbacks and sheafifications.
+
     We first prove a lemma: 
     #lemma(name: <limit-formula-for-schemes-pab>)[
       Let ${Z_i}_(i in I)$ be a projective system of qcqs schemes, with all transition maps affine, with a final object $0 in I$.
@@ -248,13 +258,13 @@ Next, we deal with the limit formula for schemes.
       $
         Z = invlim_(i in I) Z_i
       $
-      with maps $v_i: Z -> Z_i, u_i: Z_i -> Z_0$. Take any $cal(F)_0 in cPAb((Z_0)_et)$. Then for any qcqs $U in Et_Z$ obtained from base changing some qcqs (i.e. of finite presentation over $Z_k$) $U_k in Et_(Z_k)$: 
+      with maps $v_i: Z -> Z_i, u_i: Z_i -> Z_0$. Take any $cal(F)_0 in cPAb((Z_0)_et^#[qcqs])$. Then for any $U in Et_Z^#[qcqs]$ obtained from base changing some $U_k in Et_(Z_k)^#[qcqs]$ (i.e. of finite presentation over $Z_k$): 
       $
         v_(0,cPSh)^(-1) cal(F)_0 (U) = dirlim_(j>=k) u_(j,cPSh)^(-1) cal(F)_0 (U_j)
       $
     ]
     #proof[
-      Recall that for any $U in Et_Z$:
+      Recall that for any $U in Et_Z^#[qcqs]$:
       $
         v_(0,cPSh)^(-1) cal(F)_0 (U) = dircolim_((V_0,phi)) cal(F)_0 (V_0)
       $
@@ -270,22 +280,22 @@ Next, we deal with the limit formula for schemes.
         edge((-1, -1), (-1, 0), "->")
         edge((0, -1), (0, 0), "->")
       }))
-      with $V_0 in Et_(Z_0)$. In other words, we are dealing with a filtered colimit: 
+      with $V_0 in Et_(Z_0)^#[qcqs]$. In other words, we are dealing with a filtered colimit: 
       $
-        v_(0,cPSh)^(-1) cal(F)_0 (U) = dircolim_(V_0 in Et_(Z_0) \ phi in Hom_Z (U, Z times_(Z_0) V_0)) cal(F)_0 (V_0)
+        v_(0,cPSh)^(-1) cal(F)_0 (U) = dircolim_(V_0 in Et_(Z_0)^#[qcqs] \ phi in Hom_Z (U, Z times_(Z_0) V_0)) cal(F)_0 (V_0)
       $
       Similarly, 
       $
-        dirlim_(j>=k) u_(j,cPSh)^(-1) cal(F)_0 (U_j) = dirlim_(j>=k) dircolim_(V_0 in Et_(Z_0) \ phi_j in Hom_(Z_j) (U_j, Z_j times_(Z_0) V_0)) cal(F)_0 (V_0)
+        dirlim_(j>=k) u_(j,cPSh)^(-1) cal(F)_0 (U_j) = dirlim_(j>=k) dircolim_(V_0 in Et_(Z_0)^#[qcqs] \ phi_j in Hom_(Z_j) (U_j, Z_j times_(Z_0) V_0)) cal(F)_0 (V_0)
       $
 
-      However, by @passage-to-limit-of-morphisms, 
+      However, since $V_0 -> Z_0$ is etale between qcqs schemes, it is of finite presentation, and hence $Z_j times_(Z_0) V_0 -> Z_j$ is of finite presentation as well. By @passage-to-limit-of-morphisms, 
       $
         Hom_Z (U, Z times_(Z_0) V_0) = dirlim_(j>=k) Hom_(Z_j) (U_j, Z_j times_(Z_0) V_0)
       $
       so $(j, V_0, phi_j) |-> (V_0, Z times_(Z_j) phi_j)$ is a cofinal functor between the index categories of the two filtered colimits. Thus, the natural map: 
       $
-        dirlim_(j>=k) dircolim_(V_0 in Et_(Z_0) \ phi_j in Hom_(Z_j) (U_j, Z_j times_(Z_0) V_0)) cal(F)_0 (V_0) -> dircolim_(V_0 in Et_(Z_0) \ phi in Hom_Z (U, Z times_(Z_0) V_0)) cal(F)_0 (V_0)
+        dirlim_(j>=k) dircolim_(V_0 in Et_(Z_0)^#[qcqs] \ phi_j in Hom_(Z_j) (U_j, Z_j times_(Z_0) V_0)) cal(F)_0 (V_0) -> dircolim_(V_0 in Et_(Z_0)^#[qcqs] \ phi in Hom_Z (U, Z times_(Z_0) V_0)) cal(F)_0 (V_0)
       $
       is an isomorphism. 
       /*
@@ -316,7 +326,7 @@ Next, we deal with the limit formula for schemes.
       for all $U in Et_Z$ qcqs. */
     ]
 
-    We now prove that for all $U in Et_Z$ qcqs, $cal(F)(U) = v_(0,cPSh)^(-1) cal(F)_0 (U)$. Let $cal(S)$ be the subsystem of etale covers of $U$ as in the previous lemma. We now compute $caron(H)^0 (cal(U), v_(0,cPSh)^(-1) cal(F)_0)$ for some $cal(U) = {U_alpha -> U} in cal(S)$, base changed from $cal(U)_(k') = {U_(alpha,k') -> U_(k')}$ for $k' >= k$, an etale cover in $Et_(Z_(k'))$. Consider:
+    We now pass to sheafifications on $Z_et^#[qcqs]$ and $(Z_j)_et^#[qcqs]$ to prove that for all $U in Et_Z^#[qcqs]$, $cal(F)(U) = dirlim_(j>=k) cal(F)_j (U_j)$. Let $cal(S)$ be the subsystem of etale covers of $U$ as in part (2) of the first lemma (every cover in $cal(S)$ lies in $Z_et^#[qcqs]$). We now compute $caron(H)^0 (cal(U), v_(0,cPSh)^(-1) cal(F)_0)$ for some $cal(U) = {U_alpha -> U} in cal(S)$, base changed from $cal(U)_(k') = {U_(alpha,k') -> U_(k')}$ for $k' >= k$, an etale cover in $Et_(Z_(k'))^#[qcqs]$. Consider:
     $
       & caron(H)^0 (cal(U), v_(0,cPSh)^(-1) cal(F)_0) \
       =& ker(product_alpha v_(0,cPSh)^(-1) cal(F)_0 (U_alpha) -> product_(alpha,beta) v_(0,cPSh)^(-1) cal(F)_0 (U_alpha times_U U_beta)) #[by definition]\
@@ -331,11 +341,11 @@ Next, we deal with the limit formula for schemes.
     $
       caron(H)^0 (U, v_(0,cPSh)^(-1) cal(F)_0) = dirlim_(j>=k) caron(H)^0 (U_j, u_(j,cPSh)^(-1) cal(F)_0)
     $
-    for all qcqs $U in Et_Z$. In other words,
+    for all $U in Et_Z^#[qcqs]$. In other words,
     $
       (v_(0,cPSh)^(-1) cal(F)_0)^+ (U) = dirlim_(j>=k) (u_(j,cPSh)^(-1) cal(F)_0)^+ (U_j)
     $
-    for all $U in Et_Z$ qcqs. Next, we repeat the argument above again for computing $caron(H)^0 (U, (v_(0,cPSh)^(-1) cal(F)_0)^+)$, where every etale cover is refined by one in $cal(S)$, which has all etale opens and their fiber products being qcqs. We then see that:
+    for all $U in Et_Z^#[qcqs]$. Next, we repeat the argument above again for computing $caron(H)^0 (U, (v_(0,cPSh)^(-1) cal(F)_0)^+)$, where every etale cover is refined by one in $cal(S)$, which has all etale opens and their fiber products being qcqs. We then see that:
     $
       cal(F) (U) = (v_(0,cPSh)^(-1) cal(F)_0)^\# (U) = dirlim_(j>=k) (u_(j,cPSh)^(-1) cal(F)_0)^\# (U_j) = dirlim_(j>=k) cal(F)_j (U_j)
     $
@@ -395,17 +405,33 @@ Next, we deal with the limit formula for schemes.
   $
   In other words, $Phi: tilde(E)_2^(p,q) -> E_2^(p,q)$, as a morphism of spectral sequences, induces isomorphisms on the region $0 <= q < n$. 
 
-  Consider a bi-degree $(p, q)$ so that $p + q = n$. For a differential on page $r >= 2$ involving bi-degree $(p, q)$: 
+  Moreover, by @cech-h0-of-hq-psh-vanish, $E_2^(0,n) = caron(H)^0 (U, ul(H)^n (cal(F))) = 0$, and $tilde(E)_2^(0,n) = 0$ for the same reason. We prove by induction on $r >= 2$ that on page $r$, $Phi$ induces:
 
-  - If $q = n$, note that by @cech-h0-of-hq-psh-vanish, $E_2^(0,n) = caron(H)^0 (U, ul(H)^n (cal(F))) = 0$, and $tilde(E)_2^(0,n) = 0$ for the same reason. As such, all differentials involving the bi-degree $(0, n)$ are zero, and $Phi$ induces an isomorphism $tilde(E)_oo^(0,n) -> E_oo^(0,n)$, both of whose terms are $0$. 
+  - an isomorphism $tilde(E)_r^(p,q) -> E_r^(p,q)$ whenever $p + q <= n$;
 
-  - Assume $q < n$. 
+  - an injection $tilde(E)_r^(p,q) -> E_r^(p,q)$ whenever $p + q = n + 1$ and $p >= 2$.
 
-    - If this differential fires from $(p, q)$, its signature is $d^r: E_r^(p,q) -> E_r^(p+r,q-r+1)$. Then $q - r + 1 < q < n$, so this differential is in the region $0 <= q < n$, so it is isomorphic to $tilde(d)^r: tilde(E)_r^(p,q) -> tilde(E)_r^(p+r,q-r+1)$. 
+  Note that both spectral sequences are first quadrant, so all terms outside $p, q >= 0$ vanish and $Phi$ is trivially an isomorphism there. For the base case $r = 2$, assume $p, q >= 0$:
 
-    - If this differential fires into $(p, q)$, its signature is $d^r: E_r^(p-r,q+r-1) -> E_r^(p,q)$. Since we have a first quadrant spectral sequence, for this differential to be nonzero, it is required that $r <= p$, and so $q + r - 1 <= q + p - 1 = n - 1$. As such, this differential is in the region $0 <= q < n$, so it is isomorphic to $tilde(d)^r: tilde(E)_r^(p-r,q+r-1) -> tilde(E)_r^(p,q)$. 
+  - If $p + q <= n$, then either $q < n$ or $(p, q) = (0, n)$. In both cases, $Phi$ is an isomorphism on $tilde(E)_2^(p,q) -> E_2^(p,q)$.
 
-    Inducting over the pages using these incoming and outgoing differentials, $Phi$ induces an isomorphism $tilde(E)_oo^(p,q) -> E_oo^(p,q)$. 
+  - If $p + q = n + 1$ with $p >= 2$, then $q <= n - 1 < n$, so $Phi$ is an isomorphism (in particular, injective) on $tilde(E)_2^(p,q) -> E_2^(p,q)$.
+
+  Now assume the claim holds on page $r >= 2$, and consider page $r + 1$. For $p, q >= 0$, the terms at $(p, q)$ on page $r + 1$ are computed as the cohomology of:
+  $
+    E_r^(p-r,q+r-1) ->^(d^r) E_r^(p,q) ->^(d^r) E_r^(p+r,q-r+1)
+  $
+  and similarly for $tilde(E)_r$:
+
+  - Suppose $p + q <= n$. The source $(p - r, q + r - 1)$ has total degree $p + q - 1 <= n - 1$ (or lies outside the first quadrant), so $Phi$ is an isomorphism on both the source and the middle term $(p, q)$. The target $(p + r, q - r + 1)$ has total degree $p + q + 1 <= n + 1$ with $p + r >= r >= 2$ (or lies outside the first quadrant). By the inductive hypothesis, $Phi$ is injective on the target (in fact an isomorphism if $p + q < n$).
+
+    Hence $Phi$ induces isomorphisms on both $ker(d^r)$ and $im(d^r)$ at $(p, q)$, and therefore an isomorphism $tilde(E)_(r+1)^(p,q) -> E_(r+1)^(p,q)$.
+
+  - Suppose $p + q = n + 1$ with $p >= 2$. The source $(p - r, q + r - 1)$ has total degree $n$ (or lies outside the first quadrant), so $Phi$ is an isomorphism (in particular, surjective) on the source. By the inductive hypothesis, $Phi$ is injective on the middle term $(p, q)$.
+
+    Now let $x in ker(tilde(d)^r) subset tilde(E)_r^(p,q)$ satisfy $Phi(x) = d^r (a)$ for some $a in E_r^(p-r,q+r-1)$. Lifting $a = Phi(tilde(a))$ gives $Phi(x) = Phi(tilde(d)^r (tilde(a)))$, so $x = tilde(d)^r (tilde(a)) in im(tilde(d)^r)$ by injectivity at $(p, q)$. Thus $Phi$ induces an injection $tilde(E)_(r+1)^(p,q) -> E_(r+1)^(p,q)$.
+
+  This completes the induction. Since both spectral sequences are first quadrant, for any fixed $(p, q)$ with $p + q = n$, all differentials into and out of $(p, q)$ vanish once $r > max(p, q + 1)$. Thus $Phi$ induces an isomorphism $tilde(E)_oo^(p,q) -> E_oo^(p,q)$ for every $p + q = n$. 
 
   Finally, there exist filtrations: 
   $
@@ -450,7 +476,7 @@ Next, we deal with the limit formula for schemes.
   $
 ]
 
-We apply these limit formulas to compute stalks of push forwards of etale sheaves, by characterizing the limit of etale neighborhoods via the strict henselization. This is the most important application of the strict henselization, and shows that strict henselization defines the correct local ring for the etale topology. 
+We apply these limit formulas to compute stalks of pushforwards of etale sheaves, by characterizing the limit of etale neighborhoods via the strict henselization. This is the most important application of the strict henselization, and shows that strict henselization defines the correct local ring for the etale topology. 
 
 #construction(name: <strict-local-ring-and-localization>)[
   Given a scheme $X$ and a geometric point $ol(x): Spec(Omega) -> X$ of $X$, the *strict local ring* of $X$ at $ol(x)$ is defined as the strict henselization: 
@@ -503,7 +529,7 @@ We apply these limit formulas to compute stalks of push forwards of etale sheave
 #proof[
   The case when $I$ is a directed set is proved above. For the case where $I$ is a general cofiltered category, we use the Artin-Mazur construction @artin-mazur-construction. 
 
-  Thus there exists a directed set $P$ and a cofinal functor $F: P -> I^opp$. Up to replacing $P$ with $P_(>=0_P)$ for some element $0_P$, we may assume that $P$ admits a minimum element $0_P$. Now: 
+  Thus there exist a directed set $P$ and a cofinal functor $F: P -> I^opp$. Up to replacing $P$ with $P_(>=0_P)$ for some element $0_P$, we may assume that $P$ admits a minimum element $0_P$. Now: 
   $
     Z = lim_(i in I) Z_i = invlim_(p in P) Z_(F(p))
   $
@@ -594,7 +620,7 @@ Combining the limit formulas for sheaves and schemes, we have a composite limit 
     $
       psi_(i,k) = psi_(i,j) compose u_(i,j)^(-1) psi_(j,k)
     $
-    amd $psi_(i,i) = id$.
+    and $psi_(i,i) = id$.
 
   The *limit sheaf* of this system of sheaves is defined as: 
   $
@@ -637,7 +663,7 @@ This has a corollary, as a limit formula stated directly in terms of a sheaf on 
   $
     psi_(i,j): u_(i,j)^(-1) v_(j,*) cal(F) -> v_(i,*) cal(F)
   $
-  defined as adjunctions of the identity morphism $v_(j,*) cal(F) -> u_(i,j,*) v_(i,*) cal(F) = v_(j,*) cal(F)$, makes a system of sheaves for ${X_i}$ with limit sheaf $cal(F)$. In other words, the canonical map: 
+  defined as adjoints of the identity morphism $v_(j,*) cal(F) -> u_(i,j,*) v_(i,*) cal(F) = v_(j,*) cal(F)$, makes a system of sheaves for ${X_i}$ with limit sheaf $cal(F)$. In other words, the canonical map: 
   $
     dirlim_(i in I) v_i^(-1) v_(i,*) cal(F) -> cal(F)
   $
@@ -743,7 +769,7 @@ We also have relative versions of limit formulas:
   is an isomorphism. 
 ]
 #proof[
-  We combine the relative limit formula for sheaves (@relative-limit-formula-for-sheaves) and for schemes (@relative-limit-formula-for-schemes): 
+  We combine the relative limit formulas for sheaves (@relative-limit-formula-for-sheaves) and for schemes (@relative-limit-formula-for-schemes): 
   $
     R^q g_* cal(F) &= R^q g_* (dirlim_(j in I) v_j^(-1) cal(F)_j) = dirlim_(j in I) R^q g_* v_j^(-1) cal(F)_j \
     &= dirlim_(j in I) dirlim_(i>=j) R^q g_(i,*) u_(i,j)^(-1) cal(F)_j \
@@ -764,7 +790,7 @@ Finally, we state a couple of derived category statements. First, we have @stalk
   We apply @stalks-of-derived-lowerstar and the way-out lemma. 
 ]
 
-Next, absolute and relative limit formula at the complex level may also be established. 
+Next, absolute and relative limit formulas at the complex level may also be established. 
 
 #notation[
   Let $cal(A)$ be an abelian category. Suppose that we have a directed system of complexes ${K_i}_(i in I) subset D(cal(A))$ that admits compatible maps to a complex $K in D(cal(A))$. We use the notation: 
@@ -819,7 +845,7 @@ We first establish the relative version.
   $
   Thus, we may apply $tau_(<=b)$ to every complex in question, and assume that all complexes in question are supported in a fixed bounded interval $[a,b]$. 
 
-  Now perform induction on $b$. The base case $b < a$ is vacuous. Now suppose that this proposition holds for all complexes supported on $[a,b-1]$. Then for the supported on $[a,b]$ case, we have truncation triangles: 
+  Now perform induction on $b$. The base case $b < a$ is vacuous. Now suppose that this proposition holds for all complexes supported on $[a,b-1]$. Then for the case of complexes supported on $[a,b]$, we have truncation triangles: 
   $
     tau_(<=b-1) cal(K)_i -> cal(K)_i -> h^b (cal(K)_i)[-b] ->^(+1) \
     tau_(<=b-1) cal(K) -> cal(K) -> h^b (cal(K))[-b] ->^(+1)
@@ -923,5 +949,5 @@ Then the absolute version:
   $
 ]
 #proof[
-  The proof is exactly the same as @derived-relative-limit-formula-composite, but with @limit-formula-composite to handle the sheaf case. We omit the details of the proof.
+  The proof is exactly the same as that of @derived-relative-limit-formula-composite, but with @limit-formula-composite to handle the sheaf case. We omit the details of the proof.
 ]

@@ -16,7 +16,7 @@ Let $Omega$ be a separably closed field.
     $
     and $cal(G)^\#$ is the constant sheaf associated with $cal(G)(Spec(Omega))$. 
 
-  + Taking global sections $Gamma (Spec(Omega), -)$ induces an equivalence of categories: 
+  + Taking global sections $Gamma (Spec(Omega), -)$ induces equivalences of categories: 
     $
       cSh(Spec(Omega)_et) overset(->, tilde) cSet , cAb(Spec(Omega)_et) overset(->, tilde) cAb
     $
@@ -34,7 +34,7 @@ Let $Omega$ be a separably closed field.
   
   For any etale $X -> Spec(Omega)$ and any point $x in X$, by definition $k(x)\/Omega$ is a finite separable extension. Since $Omega$ is separably closed, it can only be that $k(x) = Omega$. Thus, the inclusion $Spec(k(x)) -> X -> Spec(Omega)$ is an isomorphism, and so $Spec(k(x)) -> X$ is a closed immersion. Thus $x$ is a closed point of $X$ with residue field $Omega$. 
 
-  On the other hand, fix $x in X$, let $U = Spec(A) subset X$ be any affine open around $x$. Then $U$ has only closed points. Since $A\/Omega$ is finite type, $A$ is noetherian. This combined with the fact that $U$ has only closed points shows that $A$ is artinian. Thus $U$ is a finite discrete scheme, and so ${x}$ is an open subset of $U$, hence an open subset of $X$. 
+  On the other hand, fix $x in X$, and let $U = Spec(A) subset X$ be any affine open around $x$. Then $U$ has only closed points. Since $A\/Omega$ is finite type, $A$ is noetherian. This combined with the fact that $U$ has only closed points shows that $A$ is artinian. Thus $U$ is a finite discrete scheme, and so ${x}$ is an open subset of $U$, hence an open subset of $X$. 
 
   In other words, every point of $X$ is open and closed, and has residue field $Omega$. Thus, 
   $
@@ -160,7 +160,7 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
     + There exists a subset $E subset X$ intersecting every nonempty locally closed subset of $X$, and for each $x in E$ some geometric point $ol(x)$ of $X$ lying above $x$ s.t. the same condition holds for $cal(F)_(ol(x)) -> cal(G)_(ol(x))$ or $cal(F)_(ol(x)) -> cal(G)_(ol(x)) -> cal(H)_(ol(x))$. 
 ]
 #proof[
-  (0) Let $ol(x) = Spec(k(x)^sep)$ be a separable closure of $k(x)$ as a geometric point above $x$. It suffices to show that $cal(F)_(ol(x)) cong cal(F)_(ol(x)_1)$. 
+  (0) Let $k(x)^sep$ be a separable closure of $k(x)$, and let $ol(x): Spec(k(x)^sep) -> X$ be the corresponding geometric point above $x$. It suffices to show that $cal(F)_(ol(x)) cong cal(F)_(ol(x)_1)$. 
 
   Indeed, let $ol(x)_1: Spec(Omega) -> X$. Since $Omega$ contains $k(x)$ and is separably closed, we may choose a non-canonical embedding $k(x)^sep -> Omega$ over $k(x)$. This gives a factorization $ol(x)_1: Spec(Omega) ->^(ol(xi)) Spec(k(x)^sep) ->^(ol(x)) X$. Now: 
   $
@@ -186,7 +186,7 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
 
   By our assumption on $E$, there exists $x in E$ s.t. $x in f(Z)$. Pick any geometric point $ol(x)$ above $x$ (so, by (0), $cal(F)_(ol(x)) = 0$), and any $z in Z$ s.t. $x = f(z)$. Since $f$ is etale, there exists a geometric point $ol(z)$ above $z$ s.t. $ol(x) = f(ol(z))$. Then $s_(ol(z)) != 0$ is an element of $cal(F)_(ol(x)) = 0$, a contradiction. 
 
-  In other words, for any affine $U in Et_X$ whose image in $X$ is contained in an affine open, $cal(F)(U) = 0$. Since any $U in Et_X$ can be covered by sufficiently small affine opens satisfying this condition, using the sheaf conditions, $cal(F)(U) = 0$ for all $U in Et_X$. Hence $cal(F) = 0$. 
+  In other words, for any affine $U in Et_X$ whose image in $X$ is contained in an affine open, $cal(F)(U) = 0$. Since any $U in Et_X$ can be covered by sufficiently small affine opens satisfying this condition, by the sheaf conditions, $cal(F)(U) = 0$ for all $U in Et_X$. Hence $cal(F) = 0$. 
 
   (3) is simply (1) and (2) combined. 
 ]
@@ -218,7 +218,7 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
   $
     0 -> cal(F)_(ol(x)) -> cal(G)_(ol(x)) -> cal(H)_(ol(x))
   $
-  is left exact. Writing stalks as filtered colimits, this is: 
+  is left exact. Writing stalks as filtered colimits, we express this as: 
   $
     0 -> dircolim_((U,ol(u)) -> (X, ol(x))) cal(F)(U) -> dircolim_((U,ol(u)) -> (X, ol(x))) cal(G)(U) -> dircolim_((U,ol(u)) -> (X, ol(x))) cal(H)(U)
   $
@@ -261,7 +261,7 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
     $
       0 -> C(U; ZZ\/p) -> A -->^(x |-> x^p - x) A 
     $
-    By unfolding the definitions, the first morphism is defined in the following way: Given a locally constant function $f: U -> ZZ\/p$, $f^(-1)(a)$ for $a in FF_p$ partitions $U = Spec(A)$ into $p$ closed and open sets. This corresponds to a system ${e_a}_(a in FF_p)$ of orthogonal idempotents of $A$. This morphism is then: 
+    By unfolding the definitions, the first morphism is defined in the following way: Given a locally constant function $f: U -> ZZ\/p$, the fibers $f^(-1)(a)$ for $a in FF_p$ partition $U = Spec(A)$ into $p$ closed and open sets. This corresponds to a system ${e_a}_(a in FF_p)$ of orthogonal idempotents of $A$. This morphism is then: 
     $
       C(U; ZZ\/p) -> A, f |-> sum_(a in FF_p) e_a a
     $
@@ -279,14 +279,14 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
     $
 ]
 
-Finally, there is this alternative method of proving that $cAb(X_et)$ has enough injectives, that we promised earlier. 
+Finally, there is this alternative method of proving that $cAb(X_et)$ has enough injectives, which we promised earlier. 
 
 #example[
   Let $ol(x)$ be a geometric point of $X$, and $M in cAb$. We may regard $M$ as a constant sheaf in $cAb(ol(x)_et)$, and push it forward to $ol(x)_* M in cAb(X_et)$. This sheaf is called the *skyscraper sheaf* associated with $M$ at $ol(x)$. 
 
   The stalks of a skyscraper sheaf can be hard to compute explicitly, but at least we know where it vanishes: 
   #lemma(name: <stalks-of-skyscraper-sheaves>)[
-    Let $ol(y)$ be a geometric point of $X$. Then if $x$ does not generalize $y$, then $(ol(x)_* M)_(ol(y)) = 0$. 
+    Let $ol(y)$ be a geometric point of $X$. If $x$ does not generalize $y$, then $(ol(x)_* M)_(ol(y)) = 0$. 
   ]
   #proof[
     If $x$ does not generalize $y$, pick a Zariski open $V subset X$ s.t. $y in V, x in.not V$. For any etale neighborhood $(U, ol(u)) -> (X, ol(y))$, if the image of $U$ in $X$ does not contain $x$, then $ol(x)_* M (U) = ul(M)_(ol(x)) (U_(ol(x))) = 0$. However, any etale neighborhood $(U, ol(u)) -> (X, ol(y))$ is refined by $(U times_X V, ol(u))$, whose image in $X$ does not contain $x$, so the filtered colimit defining the stalk is $0$. 
@@ -317,7 +317,7 @@ Finally, there is this alternative method of proving that $cAb(X_et)$ has enough
 ]
 
 #construction(name: <injective-godement-resolution>)[
-  (Injective Godement resolution) There is another way of proving that $cAb(X_et)$ has enough injectives, that does not use Grothendieck's Tohoku theorem, that has the advantage of being explicit and functorial. This is the Godement resolution. 
+  (Injective Godement resolution) There is another way of proving that $cAb(X_et)$ has enough injectives, which does not use Grothendieck's Tohoku theorem and has the advantage of being explicit and functorial. This is the Godement resolution. 
 
   Firstly, we recall that in $cAb$, an arbitrary object may be embedded into an injective object via: 
   $
@@ -326,9 +326,9 @@ Finally, there is this alternative method of proving that $cAb(X_et)$ has enough
   and this construction is functorial in $M$. 
 
   For each $x in X$, choose a geometric point $ol(x)$ above $x$. //Now $ol(x)^(-1)cal(F)$ is just $cal(F)_(ol(x)) in cAb cong cAb(ol(x)_et)$, and thus embeds into $I(cal(F)_(ol(x))) in cAb cong cAb(ol(x)_et)$. This defines a morphism $ol(x)^(-1) cal(F) -> I(cal(F)_(ol(x)))$, hence a morphism $cal(F) -> ol(x)_* I(cal(F)_(ol(x)))$ by adjunction. 
-  From the inclusions $cal(F)_(ol(x)) -> I(cal(F)_(ol(x)))$, we obtain morphisms $cal(F) -> ol(x)_* I(cal(F)_(ol(x)))$ to the skyscraper sheaf. 
+  From the inclusions $cal(F)_(ol(x)) -> I(cal(F)_(ol(x)))$, we obtain morphisms $cal(F) -> ol(x)_* I(cal(F)_(ol(x)))$ to the skyscraper sheaves. 
 
-  Passing to the direct product, this defines a morphism: 
+  Passing to the direct product, we define a morphism: 
   $
     gamma: cal(F) -> product_(x in X) ol(x)_* I(cal(F)_(ol(x)))
   $
