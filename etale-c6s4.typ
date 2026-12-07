@@ -54,13 +54,11 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   - For every $n >= 1$ and every injective object $cal(I) in cAb(X_et, ZZ\/n)$, $H^q (X_0, cal(I)|_(X_0)) = 0$ for $q >= 1$. 
 ]
 #proof[
-  ($==>$) is automatic by #todo(), // c4sA1-11-m001: injectives in cAb(X_et, ZZ/n) are Gamma(X, -)-acyclic
-  so it suffices to prove ($<==$). Let $n >= 1$ and $cal(F) in cAb(X_et, ZZ\/n)$. Now pick an injective resolution: 
+  ($==>$) is automatic by @forgetting-coefficients-sends-injectives-to-acyclics, so it suffices to prove ($<==$). Let $n >= 1$ and $cal(F) in cAb(X_et, ZZ\/n)$. Now pick an injective resolution: 
   $
     0 -> cal(F) -> cal(I)^bullet
   $
-  of $cal(F)$ in $cAb(X_et, ZZ\/n)$. By #todo(), // c4sA1-11-m001: injectives in cAb(X_et, ZZ/n) are Gamma(X, -)-acyclic
-  each $cal(I)^i$ is $Gamma(X, -)$-acyclic, so: 
+  of $cal(F)$ in $cAb(X_et, ZZ\/n)$. By @forgetting-coefficients-sends-injectives-to-acyclics, each $cal(I)^i$ is $Gamma(X, -)$-acyclic, so: 
   $
     H^q (X, cal(F)) = h^q (0 -> Gamma(X, cal(I)^bullet))
   $
@@ -138,8 +136,7 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   $
     R^q pi_(0,*) (cal(J)|_(X'_0)) cong (R^q pi_* cal(J))|_(X_0) = 0
   $
-  since base change holds for the left square, and $R^q pi_* cal(J) = 0$ by #todo(). // c4sA1-11-m001: injectives in cAb(X'_et, ZZ/n) are pi_*-acyclic
-  Thus, the Leray spectral sequence (@derived-lower-star-first-props (2)): 
+  since base change holds for the left square, and $R^q pi_* cal(J) = 0$ by @forgetting-coefficients-sends-injectives-to-acyclics. Thus, the Leray spectral sequence (@derived-lower-star-first-props (2)): 
   $
     H^p (X_0, R^q pi_(0,*) (cal(J)|_(X'_0))) ==> H^(p+q) (X'_0, cal(J)|_(X'_0))
   $

@@ -249,7 +249,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
 
     - By @finite-morphisms-and-constructible-sheaves (2), there exists $h: tilde(X) -> X$ finite and an embedding $cal(F) arrow.hook h_* ul(ZZ\/n)$. Now $res^(q,X)$ on $h_* ul(ZZ\/n)$ is bijective for $q = 0$ and surjective for $q >= 1$; 
 
-    - Embed $cal(F) arrow.hook cal(I)$ for an injective object $cal(I) in cAb(X_et, ZZ\/n)$. Then $H^q (X, cal(I)) = 0$ for $q >= 1$ by #todo(). // c4sA1-11-m001: injectives in cAb(X_et, ZZ/n) are Gamma(X, -)-acyclic
+    - Embed $cal(F) arrow.hook cal(I)$ for an injective object $cal(I) in cAb(X_et, ZZ\/n)$. Then $H^q (X, cal(I)) = 0$ for $q >= 1$ by @forgetting-coefficients-sends-injectives-to-acyclics.
       Thus $res^(q,X)$ is injective on $cal(I)$ for $q >= 1$. 
 
     This constructs the required embeddings in @abstract-devissage with injective/surjective transformations.

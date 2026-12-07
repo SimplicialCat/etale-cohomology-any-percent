@@ -378,51 +378,66 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
 ]
 
 #remark[
-  There is one more compatibility result that has to be established: compatibility of the derived functors $R f_*$ and $R Gamma(U, -)$ with the forgetful functor $iota: D(-, Lambda) -> D(-)$ to complexes of abelian sheaves (resp. abelian groups). That is, why do the diagrams: 
+  There is one more compatibility result that has to be established: Let $Lambda -> A$ be a morphism of coefficient rings. We want to establish the compatibility of the derived functors $R f_*$ and $R Gamma(U, -)$ with the forgetful functor $iota: D(-, A) -> D(-, Lambda)$ or $iota: D(A) -> D(Lambda)$. That is, why do the diagrams: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJEKFhfZXQsIExhbWJkYSkiXSxbMCwxLCJEKFhfZXQpIl0sWzEsMCwiRChMYW1iZGEpIl0sWzEsMSwiRChaWikiXSxbMSwzLCJSIEdhbW1hXlpaIChVLCAtKSIsMl0sWzAsMiwiUiBHYW1tYV5MYW1iZGEgKFUsIC0pIl0sWzAsMSwiaW90YSIsMl0sWzIsMywiaW90YSJdXQ==
   #align(center, diagram({
-    node((-1, -1), [$D(X_et, Lambda)$])
-    node((-1, 0), [$D(X_et)$])
-    node((0, -1), [$D(Lambda)$])
-    node((0, 0), [$D(ZZ)$])
-    edge((-1, 0), (0, 0), [$R Gamma^ZZ (U, -)$], label-side: right, "->")
-    edge((-1, -1), (0, -1), [$R Gamma^Lambda (U, -)$], label-side: left, "->")
+    node((-1, -1), [$D(X_et, A)$])
+    node((-1, 0), [$D(X_et, Lambda)$])
+    node((0, -1), [$D(A)$])
+    node((0, 0), [$D(Lambda)$])
+    edge((-1, 0), (0, 0), [$R Gamma^Lambda (U, -)$], label-side: right, "->")
+    edge((-1, -1), (0, -1), [$R Gamma^A (U, -)$], label-side: left, "->")
     edge((-1, -1), (-1, 0), [$iota$], label-side: right, "->")
     edge((0, -1), (0, 0), [$iota$], label-side: left, "->")
   }))
   and: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJEKFhfZXQsIExhbWJkYSkiXSxbMCwxLCJEKFhfZXQpIl0sWzEsMCwiRChZX2V0LCBMYW1iZGEpIl0sWzEsMSwiRChZX2V0KSJdLFsxLDMsIlIgZl5aWl8qIiwyXSxbMCwyLCJSIGZfKl5MYW1iZGEiXSxbMCwxLCJpb3RhIiwyXSxbMiwzLCJpb3RhIl1d
   #align(center, diagram({
-    node((-1, -1), [$D(X_et, Lambda)$])
-    node((-1, 0), [$D(X_et)$])
-    node((0, -1), [$D(Y_et, Lambda)$])
-    node((0, 0), [$D(Y_et)$])
-    edge((-1, 0), (0, 0), [$R f^ZZ_*$], label-side: right, "->")
-    edge((-1, -1), (0, -1), [$R f_*^Lambda$], label-side: left, "->")
+    node((-1, -1), [$D(X_et, A)$])
+    node((-1, 0), [$D(X_et, Lambda)$])
+    node((0, -1), [$D(Y_et, A)$])
+    node((0, 0), [$D(Y_et, Lambda)$])
+    edge((-1, 0), (0, 0), [$R f^Lambda_*$], label-side: right, "->")
+    edge((-1, -1), (0, -1), [$R f_*^A$], label-side: left, "->")
     edge((-1, -1), (-1, 0), [$iota$], label-side: right, "->")
     edge((0, -1), (0, 0), [$iota$], label-side: left, "->")
   }))
   commute? 
 
-  The forgetful functor $iota$ has the left adjoint $ul(Lambda) Lotimes_ZZ -$. Thus, 
+  The forgetful functor $iota$ has the left adjoint $ul(A) Lotimes_Lambda -$. Thus, 
   $
-    iota compose R f^Lambda_* tack ul(Lambda) Lotimes_ZZ f_ZZ^(-1) (-)
+    iota compose R f^A_* tack f_A^(-1) (ul(A) Lotimes_Lambda -)
   $
   while: 
   $
-    R f_*^ZZ compose iota tack f_Lambda^(-1) (ul(Lambda) Lotimes_ZZ -)
+    R f_*^Lambda compose iota tack ul(A) Lotimes_Lambda f_Lambda^(-1) (-)
   $
-  These two left adjoints are identical by @derived-functoriality-etale (4a). Thus, we have a natural isomorphism $iota compose R f^Lambda_* cong R f_*^ZZ compose iota$. 
+  These two left adjoints are identical by computing termwise on K-flat complexes and applying @monoidal-isomorphism-on-sheaves (2). Thus, we have a natural isomorphism $iota compose R f^A_* cong R f_*^Lambda compose iota$. 
 
-  Similarly, let $g: U -> X$, and $R Gamma(U, -): D(X_et, Lambda) -> D(Lambda)$ has the left adjoint $g_! compose a^Lambda_U$, where $a^Lambda_U: D(Lambda) -> D(U_et, Lambda)$ is the constant sheaf functor. Thus, 
+  Similarly, let $g: U -> X$ be etale, and $R Gamma(U, -): D(X_et, Lambda) -> D(Lambda)$ has the left adjoint $g_! compose a^Lambda_U$, where $a^Lambda_U: D(Lambda) -> D(U_et, Lambda)$ is the constant sheaf functor. Thus, 
   $
-    iota compose R Gamma^Lambda (U, -) tack g_! a^Lambda_U (Lambda Lotimes_ZZ -)
+    iota compose R Gamma^A (U, -) tack g_! a^A_U (A Lotimes_Lambda -)
   $
   while: 
   $
-    R Gamma^ZZ (U, -) compose iota tack ul(Lambda) Lotimes_ZZ g_! a_U^ZZ (-)
+    R Gamma^Lambda (U, -) compose iota tack ul(A) Lotimes_Lambda g_! a_U^Lambda (-)
   $
-  The two left adjoints are identical by @derived-functoriality-etale (4b). Thus, we have a natural isomorphism $iota compose R Gamma^Lambda (U, -) cong R Gamma^ZZ (U, -) compose iota$. 
+  These two left adjoints are identical by computing termwise on K-flat complexes and applying @monoidal-isomorphism-on-sheaves (4). Thus, we have a natural isomorphism $iota compose R Gamma^A (U, -) cong R Gamma^Lambda (U, -) compose iota$.
+
+  The point is that, when proving a property on complexes with a general coefficient ring $A$ involving just $R Gamma$ and $R f_*$, it suffices to prove this property after forgetting $A$ to a simpler coefficient ring $Lambda$, like $ZZ$ or $ZZ\/n$. 
+
+  #corollary(name: <forgetting-coefficients-sends-injectives-to-acyclics>)[
+    Let $Lambda -> A$ be a morphism of coefficient rings. If $cal(I) in cAb(X_et, A)$ is an injective object, then for all $U in Et_X$, all $f: X -> Y$ and every $q >= 1$, 
+    $
+      H^q_Lambda (U, cal(I)) = 0, R^q_Lambda f_* cal(I) = 0
+    $
+    where the subscript $Lambda$ means that these functors are derived functors on the category $cAb(X_et, Lambda)$.
+    
+    That is, injective etale sheaves of $A$-modules become $Gamma(U, -)$ and $f_*$-acyclic sheaves of $Lambda$-modules, after applying the forgetful functor.
+  ]
+  #proof[
+    Applying the compatibility of $R Gamma(U, -)$ and $R f_*$ with the forgetful functor to the complexes $R Gamma^Lambda (U, iota cal(I))$ and $R f_*^Lambda (iota cal(I))$ concludes the proof.
+  ]
 ]
 
 Therefore, we may safely port the various properties for derived functors on abelian sheaves to derived categories with coefficients. /*First comes $Gamma, f_*$ and $f^(-1)$, defined in @sect-functoriality-of-etale-topos: 

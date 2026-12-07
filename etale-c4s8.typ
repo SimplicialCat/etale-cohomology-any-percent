@@ -158,7 +158,7 @@ We next define a tensor product, and prove hom-tensor duality:
 
 Next, we study how functors like $f_*$ and $f^(-1)$ interact with hom and tensor. 
 
-#proposition[
+#proposition(name: <monoidal-isomorphism-on-sheaves>)[
   Let $f: X -> Y$ be a morphism of schemes, and $cal(A)$ be an etale sheaf of rings on $Y$. 
   
   + For any $cal(F) in cAb(X_et, f^(-1)cal(A)), cal(G) in cAb(Y_et, cal(A))$, there is a natural isomorphism: #h(1fr)

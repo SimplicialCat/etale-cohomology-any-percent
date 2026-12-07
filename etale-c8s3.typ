@@ -668,7 +668,6 @@ We now develop the algebraic engine required for spreading the finite etale cove
   is an isomorphism for all $q >= 0$. 
 ]
 #proof[
-  // todo: make this proof less idiotic by moving passage to limit to the theorem of local acyclicity
   By restricting scalars along $ZZ\/n -> Lambda$, we may assume that $Lambda = ZZ\/n$, since the forgetful functor commutes with pullback and $R f_*$, and reflects isomorphisms. Note that $ZZ\/n$ is a torsion noetherian ring in which every finite module embeds into a finite free module.
 
   Base change holds along any etale morphism and is compatible with vertical concatenation of diagrams, so the statement is etale local on both $S$ and $S'$. Base changing the whole diagram to each element of an affine cover of $S$, we may assume that $S$ is affine. Then base changing $X' -> S'$ further to each element of an affine cover of $S'$, we may assume that $S'$ is affine too. Thus $S' -> S$ is qcqs smooth, and in particular of finite presentation.
