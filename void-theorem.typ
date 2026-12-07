@@ -61,7 +61,7 @@ This gives a *non-contextual* state update that does the same thing. The documen
     proof-color: depth => amplify-color(rgb("e7e7e7"), 0.6 / calc.max(depth, 1)),
     date-color: depth => rgb("ffffff"),
   ).at(key)} else {
-    depth => rgb("#00000000")
+    depth => white
   }
 }
 
