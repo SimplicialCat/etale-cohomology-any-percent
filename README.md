@@ -7,6 +7,5 @@ typst compile etale-main.typ
 with no fancy parameters. Keep in mind that since the document is large, you need quite a lot of memory to compile it. (The maximum resident size during compilication on my device was 5.5GB.)
 
 The following fonts are required to be installed: 
-- New Computer Modern
+- New Computer Modern (built-in with Typst)
 - FandolSong
-- Garamond-Math
