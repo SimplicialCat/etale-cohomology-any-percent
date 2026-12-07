@@ -10,7 +10,7 @@ In this chapter, we will establish basic results of etale cohomology, and explor
   $
     H^q (X, dirlim_i cal(F)_i) #[#h(10%) and #h(10%)] H^q (invlim_i X_i, u_(i_0)^(-1) cal(F))
   $
-  from cohomology of their parts. Limit formulas are of theoretic importance, in the sense that they allow for _devissage_ on torsion sheaves. One will observe later that a torsion sheaf is always a filtered colimit of a certain type of sheaves called constructible sheaves, which are in turn reduced to $ul(ZZ\/n)$. This allows us to reduce statements on general torsion sheaves to statements on $ul(ZZ\/n)$. 
+  from cohomology of their parts. Limit formulas are of theoretic importance, in the sense that they allow for _devissage_ on sheaves of $Lambda$-modules for a torsion ring $Lambda$. One will observe later that for a noetherian torsion ring $Lambda$ (in particular $Lambda = ZZ\/n$), every sheaf in $cAb(X_et, Lambda)$ is a filtered colimit of a certain type of sheaves called constructible sheaves, which are in turn reduced to $ul(ZZ\/n)$. This allows us to reduce statements on general sheaves over a torsion ring to statements on $ul(ZZ\/n)$. 
 
 - Cohomology of $cal(M)_et$, and first cohomology of $GG_m$ and $ul(M)$: 
 

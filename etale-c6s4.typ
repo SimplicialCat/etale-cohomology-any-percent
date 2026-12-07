@@ -5,7 +5,7 @@
 In this section, we prove (Shift), an intermediate step that allows us to transfer base change results between schemes. The method of this section comes from #cite-stacks("095S")[Section 59.91]. 
 
 #proposition(name: <pbc-seed-precursor-0>)[
-  For any noetherian henselian $A$ and proper $f: X -> Spec(A)$ and any torsion $cal(F) in cAb(X_et)$, the natural map on connected components: 
+  For any noetherian henselian $A$ and proper $f: X -> Spec(A)$, the natural map on connected components: 
   $
     pi_0 (X_0) -> pi_0 (X)
   $
@@ -27,14 +27,14 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
 ]
 
 #lemma(name: <pbc-point-deg0>)[
-  For any noetherian strictly henselian $A$ and proper $X -> Spec(A)$ and any torsion $cal(F) in cAb(X_et)$, the natural restriction: 
+  For any noetherian strictly henselian $A$, proper $X -> Spec(A)$, integer $n >= 1$, and $cal(F) in cAb(X_et, ZZ\/n)$, the natural restriction: 
   $
     Gamma(X, cal(F)) -> Gamma(X_0, cal(F)|_(X_0))
   $
   is bijective. In other words, proper base change along $X -> Spec(A)$ always holds in degree $0$. 
 ]
 #proof[
-  By the abstract devissage @abstract-devissage applied with $a = b = 0$, with every torsion sheaf written as a direct limit of its constructible subsheaves, and constructible sheaves embedded into $h_* ul(ZZ\/n)$ for $h: tilde(X) -> X$ finite, it suffices to prove this when $cal(F) = h_* ul(ZZ\/n)$. Base changing $h$ to $h_0: tilde(X)_0 -> X_0$, we see: 
+  By the abstract devissage @abstract-devissage applied to $cAb(X_et, ZZ\/n)$ with $a = b = 0$, writing every sheaf in $cAb(X_et, ZZ\/n)$ as a direct limit of its constructible subsheaves (@constructible-sheaves-first-props (6)), and embedding constructible sheaves into $h_* ul(ZZ\/n)$ for $h: tilde(X) -> X$ finite (@finite-morphisms-and-constructible-sheaves (2)), it suffices to prove this when $cal(F) = h_* ul(ZZ\/n)$. Base changing $h$ to $h_0: tilde(X)_0 -> X_0$, we see: 
   $
     Gamma(X, h_* ul(ZZ\/n)) = Gamma(tilde(X), ul(ZZ\/n)) = (ZZ\/n)^(oplus pi_0 (tilde(X))) \
     Gamma(X_0, (h_* ul(ZZ\/n))|_(X_0)) = Gamma(X_0, h_(0,*) ul(ZZ\/n)) = Gamma(tilde(X)_0, ul(ZZ\/n)) = (ZZ\/n)^(oplus pi_0 (tilde(X)_0))
@@ -45,7 +45,7 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
 #lemma(name: <pbc-and-injectives-of-ab-zn>)[
   For any noetherian strictly henselian $A$ and proper $f: X -> Spec(A)$, TFAE: 
   
-  - Base change holds along $X -> Spec(A)$, i.e. for all torsion $cal(F) in cAb(X_et)$, the natural restriction: 
+  - Base change holds along $X -> Spec(A)$, i.e. for every $n >= 1$ and all $cal(F) in cAb(X_et, ZZ\/n)$, the natural restriction: 
     $
       H^q (X, cal(F)) -> H^q (X_0, cal(F)|_(X_0))
     $
@@ -54,15 +54,17 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   - For every $n >= 1$ and every injective object $cal(I) in cAb(X_et, ZZ\/n)$, $H^q (X_0, cal(I)|_(X_0)) = 0$ for $q >= 1$. 
 ]
 #proof[
-  ($==>$) is automatic by @etale-zn-sheaves-first-props (3), so it suffices to prove ($<==$). By the abstract devissage @abstract-devissage applied with every torsion sheaf written as a direct limit of its constructible subsheaves, and constructible sheaves embedded into themselves, we may assume that $cal(F)$ is constructible, hence $n$-torsion for some $n>=1$. Now pick an injective resolution: 
+  ($==>$) is automatic by #todo(), // c4sA1-11-m001: injectives in cAb(X_et, ZZ/n) are Gamma(X, -)-acyclic
+  so it suffices to prove ($<==$). Let $n >= 1$ and $cal(F) in cAb(X_et, ZZ\/n)$. Now pick an injective resolution: 
   $
     0 -> cal(F) -> cal(I)^bullet
   $
-  of $cal(F)$ in $cAb(X_et, ZZ\/n)$. By @etale-zn-sheaves-first-props (3), each $cal(I)^i$ is $Gamma(X, -)$-acyclic, so: 
+  of $cal(F)$ in $cAb(X_et, ZZ\/n)$. By #todo(), // c4sA1-11-m001: injectives in cAb(X_et, ZZ/n) are Gamma(X, -)-acyclic
+  each $cal(I)^i$ is $Gamma(X, -)$-acyclic, so: 
   $
     H^q (X, cal(F)) = h^q (0 -> Gamma(X, cal(I)^bullet))
   $
-  Since pullback is exact, we have an exact sequence in $cAb((X_0)_et)$: 
+  Since pullback is exact, we have an exact sequence in $cAb((X_0)_et, ZZ\/n)$: 
   $
     0 -> cal(F)|_(X_0) -> cal(I)^bullet|_(X_0)
   $
@@ -128,7 +130,7 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   $
   is an injective morphism in $cAb(X_et, ZZ\/n)$. Since $cal(I) in cAb(X_et, ZZ\/n)$ is an injective object, it is a direct summand of $pi_* cal(J)$. Thus, to prove $H^q (X_0, cal(I)|_(X_0)) = 0$ for $q>=1$, it remains to prove $H^q (X_0, (pi_* cal(J))|_(X_0)) = 0$. 
 
-  Since $cal(J)$ is $n$-torsion and base change holds for the left square, $(pi_* cal(J))|_(X_0) = pi_(0,*) (cal(J)|_(X'_0))$. Thus, we need to show that: 
+  Since $cal(J) in cAb(X'_et, ZZ\/n)$ and base change holds for the left square, $(pi_* cal(J))|_(X_0) = pi_(0,*) (cal(J)|_(X'_0))$. Thus, we need to show that: 
   $
     H^q (X_0, pi_(0,*) (cal(J)|_(X'_0))) = 0, forall q >= 1
   $
@@ -136,7 +138,8 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   $
     R^q pi_(0,*) (cal(J)|_(X'_0)) cong (R^q pi_* cal(J))|_(X_0) = 0
   $
-  since base change holds for the left square, and $R^q pi_* cal(J) = 0$ by @etale-zn-sheaves-first-props (3). Thus, the Leray spectral sequence (@derived-lower-star-first-props (2)): 
+  since base change holds for the left square, and $R^q pi_* cal(J) = 0$ by #todo(). // c4sA1-11-m001: injectives in cAb(X'_et, ZZ/n) are pi_*-acyclic
+  Thus, the Leray spectral sequence (@derived-lower-star-first-props (2)): 
   $
     H^p (X_0, R^q pi_(0,*) (cal(J)|_(X'_0))) ==> H^(p+q) (X'_0, cal(J)|_(X'_0))
   $

@@ -572,7 +572,7 @@ With (Seed) verified, every step in the proof of the proper base change theorem 
     edge((0, -1), (0, 0), [$g$], label-side: left, "->")
     edge((-1, -1), (-1, 0), [$g'$], label-side: right, "->")
   }))
-  If $f$ is proper and $Y, Y'$ are locally noetherian, then for all torsion sheaves $cal(F) in cAb(X_et)$, the base change morphism: 
+  If $f$ is proper and $Y, Y'$ are locally noetherian, then for any torsion ring $Lambda$ and any $cal(F) in cAb(X_et, Lambda)$, the base change morphism: 
   $
     g^(-1) R^q f_* cal(F) -> R^q f'_* g'^(-1) cal(F)
   $

@@ -5,11 +5,11 @@
 #properties(name: <rf-lower-shriek-first-props>)[
   + (Leray spectral sequence) Let $f: X -> Y, g: Y -> Z$ be separated morphisms of finite type between noetherian schemes. There is a canonical natural isomorphism: 
     $
-      R(g compose f)_! cong R g_! compose R f_!: D_#[tor] (X_et, Lambda) -> D_#[tor] (Z_et, Lambda)
+      R(g compose f)_! cong R g_! compose R f_!: D(X_et, Lambda) -> D(Z_et, Lambda)
     $
     that is associative w.r.t. chains of morphism compositions. 
 
-    In particular, for $cal(F) in cAb_#[tor] (X_et, Lambda)$, there is a canonical spectral sequence: 
+    In particular, for $cal(F) in cAb(X_et, Lambda)$, there is a canonical spectral sequence: 
     $
       E_2^(p,q) = R^p g_! R^q f_! cal(F) => R^(p+q) (g compose f)_! cal(F)
     $
@@ -37,7 +37,7 @@
     }))
     Suppose that all schemes are noetherian and $f$ is separated of finite type. Then there is a natural isomorphism: 
     $
-      g^(-1) R f_! -> R f'_! g'^(-1): D_#[tor] (X_et, Lambda) -> D_#[tor] (Y'_et, Lambda)
+      g^(-1) R f_! -> R f'_! g'^(-1): D(X_et, Lambda) -> D(Y'_et, Lambda)
     $
     compatible with horizontal and vertical concatenation of Cartesian squares. 
 
@@ -51,7 +51,7 @@
       f_U: U ->^j X ->^f Y \
       f_Z: Z ->^i X ->^f Y
     $
-    Then for $cal(K) in D_#[tor] (X_et, Lambda)$, there is a natural distinguished triangle: 
+    Then for $cal(K) in D(X_et, Lambda)$, there is a natural distinguished triangle: 
     $
       R f_(U,!) j^(-1) cal(K) -> R f_! cal(K) -> R f_(Z,!) i^(-1) cal(K) ->^(+1)
     $
@@ -61,7 +61,7 @@
     $
 ]
 #proof[
-  (1) Let $cal(K) in D_#[tor] (X_et, Lambda)$. Pick compactifications $X ->^j ol(X) ->^(ol(f)) Y$ of $f$ and $Y ->^k ol(Y) ->^(ol(g)) Z$ of $g$. Next, since $k compose ol(f): ol(X) -> ol(Y)$ is separated of finite type, there exists a compactification $ol(X) ->^ell tilde(X) ->^(tilde(f)) ol(Y)$. In other words, we have a commutative diagram: 
+  (1) Let $cal(K) in D(X_et, Lambda)$. Pick compactifications $X ->^j ol(X) ->^(ol(f)) Y$ of $f$ and $Y ->^k ol(Y) ->^(ol(g)) Z$ of $g$. Next, since $k compose ol(f): ol(X) -> ol(Y)$ is separated of finite type, there exists a compactification $ol(X) ->^ell tilde(X) ->^(tilde(f)) ol(Y)$. In other words, we have a commutative diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwyLCJYIl0sWzMsMiwiWSJdLFs2LDIsIloiXSxbMiwxLCJvbChYKSJdLFs1LDEsIm9sKFkpIl0sWzQsMCwidGlsZGUoWCkiXSxbMCwxLCJmIiwxXSxbMSwyLCJnIiwxXSxbMCwzLCJqIiwxXSxbMyw1LCJlbGwiLDFdLFszLDEsIm9sKGYpIiwxXSxbMSw0LCJrIiwxXSxbNCwyLCJvbChnKSIsMV0sWzUsNCwidGlsZGUoZikiLDFdXQ==
   #context align(center, diagram({
     node((-2, 1), [$X$])
@@ -131,7 +131,7 @@
     }, crossing-fill: thm-box-curr-color(), spacing: 1.6em))
     in which down-right arrows are proper and up-right arrows are open immersions. 
 
-    This commutative diagram of morphisms passes to a diagram of functors. Here, we abbreviate $D_#[tor] (X_et, Lambda)$ by $D(X)$: 
+    This commutative diagram of morphisms passes to a diagram of functors. Here, we abbreviate $D(X_et, Lambda)$ by $D(X)$: 
     // https://q.uiver.app/#r=typst&q=WzAsMTAsWzAsMywiRChYKSJdLFszLDMsIkQoWSkiXSxbNiwzLCJEKFopIl0sWzIsMiwiRChvbChYKSkiXSxbNSwyLCJEKG9sKFkpKSJdLFs0LDEsIkQob2woWCknKSJdLFs5LDMsIkQoVykiXSxbOCwyLCJEKG9sKFopKSJdLFs3LDEsIkQob2woWSknKSJdLFs2LDAsIkQob2woWCknJykiXSxbMCwxLCJSIGZfISIsMV0sWzEsMiwiUiBnXyEiLDFdLFswLDMsImpfKFgsISkiLDFdLFszLDUsImonXyhYLCEpIiwxXSxbMywxLCJSIG9sKGYpXyoiLDFdLFsxLDQsImpfKFksISkiLDFdLFs1LDQsIlIgb2woZiknXyoiLDFdLFsyLDYsIlIgaF8hIiwxXSxbMiw3LCJqXyhaLCEpIiwxXSxbNyw2LCJSIG9sKGgpXyoiLDFdLFs0LDgsImonXyhZLCEpIiwxXSxbOCw3LCJSIG9sKGcpJ18qIiwxXSxbNSw5LCJqJydfKFgsISkiLDFdLFs5LDgsIlIgb2woZiknJ18qIiwxXSxbNCwyLCJSIG9sKGcpXyoiLDFdXQ==
     #context align(center, diagram({
       node((-2, 1), [$D(X)$])
@@ -233,7 +233,7 @@
     & R ol(g)_* R tilde(f)_* T(id_X, chi, ell' compose j', ell compose j) compose R ol(g)_* T(ol(f), tilde(f), ell, k) j_! \
     =& R ol(g)'_* T(ol(f)', tilde(f)', ell', k') j'_! compose R ol(g)_* T(id_Y, psi, k', k) R ol(f)'_* j'_! compose R ol(g)_* k_! T(id_X, phi, j', j)
   $
-  Abbreviating $D_#[tor] (X_et, Lambda)$ by $D(X)$, we may form the following diagram: 
+  Abbreviating $D(X_et, Lambda)$ by $D(X)$, we may form the following diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsMTIsWzAsMiwiRChYKSJdLFszLDIsIkQoWSkiXSxbNiwyLCJEKFopIl0sWzIsMSwiRChvbChYKScpIl0sWzUsMSwiRChvbChZKScpIl0sWzQsMCwiRCh0aWxkZShYKScpIl0sWzAsNiwiRChYKSJdLFszLDYsIkQoWSkiXSxbNiw2LCJEKFopIl0sWzIsNSwiRChvbChYKSkiXSxbNSw1LCJEKG9sKFkpKSJdLFs0LDQsIkQodGlsZGUoWCkpIl0sWzAsMSwiUiBmXyEiLDFdLFsxLDIsIlIgZ18hIiwxXSxbMCwzLCJqJ18hIiwxXSxbMyw1LCJlbGwnXyEiLDFdLFszLDEsIlIgb2woZiknXyoiLDFdLFsxLDQsImsnXyEiLDFdLFs0LDIsIlIgb2woZyknXyoiLDFdLFs1LDQsIlIgdGlsZGUoZiknXyoiLDFdLFs2LDcsIlIgZl8hIiwxXSxbNyw4LCJSIGdfISIsMV0sWzYsOSwial8hIiwxXSxbOSwxMSwiZWxsXyEiLDFdLFs5LDcsIlIgb2woZilfKiIsMV0sWzcsMTAsImtfISIsMV0sWzEwLDgsIlIgb2woZylfKiIsMV0sWzExLDEwLCJSIHRpbGRlKGYpXyoiLDFdLFswLDYsIiIsMSx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRvdWJsZSBiYXJyZWQifX19XSxbMSw3LCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkb3VibGUgYmFycmVkIn19fV0sWzIsOCwiIiwxLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZG91YmxlIGJhcnJlZCJ9fX1dLFszLDksInBoaSIsMV0sWzQsMTAsInBzaSIsMV0sWzUsMTEsImNoaSIsMSx7ImxhYmVsX3Bvc2l0aW9uIjo4MH1dXQ==
   #context align(center, diagram({
     edge(..tune-2-mor-coords((6, 3), (7, 1)), "=>", stroke: red, text(fill: red)[$1$], label-side: center, layer: -2)
@@ -443,7 +443,7 @@
       edge((0, 1), (2, 0), [$f'_1$], label-side: center, "->")
       edge((1, 2), (3, 1), [$f'_2$], label-side: center, "->", label-pos: 0.7)
     }, spacing: (2.5em, 1.6em), crossing-fill: thm-box-curr-color()))
-    in which all schemes are noetherian, $f_1, f_2, f'_1, f'_2$ are proper, $j_X, j_Y, j'_X, j'_Y$ are open immersions, and all four vertical faces are Cartesian. Then the following two natural transformations between functors $D_#[tor] ((X_1)_et, Lambda) -> D_#[tor] ((Y'_2)_et, Lambda)$ are the same: 
+    in which all schemes are noetherian, $f_1, f_2, f'_1, f'_2$ are proper, $j_X, j_Y, j'_X, j'_Y$ are open immersions, and all four vertical faces are Cartesian. Then the following two natural transformations between functors $D((X_1)_et, Lambda) -> D((Y'_2)_et, Lambda)$ are the same: 
     // https://q.uiver.app/#r=typst&q=WzAsNixbMCwxLCJnXzJeKC0xKSBqXyhZLCEpIFIgZl8oMSwqKSJdLFsxLDAsImdfMl4oLTEpIFIgZl8oMiwqKSBqXyhYLCEpIl0sWzIsMCwiUiBmJ18oMiwqKSBnJ18yXigtMSkgal8oWCwhKSJdLFszLDEsIlIgZidfKDIsKikgaidfKFgsISkgZydfMV4oLTEpIl0sWzEsMiwiaidfKFksISkgZ18xXigtMSkgUiBmXygxLCopIl0sWzIsMiwiaidfKFksISkgUiBmJ18oMSwqKSBnJ18xXigtMSkiXSxbMCwxLCJnXzJeKC0xKSBUKGZfMSwgZl8yLCBqX1gsal9ZKSIsMV0sWzEsMiwiQkMoZydfMiwgZ18yLCBmJ18yLCBmXzIpIGpfKFgsISkiXSxbMiwzLCJSIGYnXygyLCopIEJDXyEgKGcnXzEsIGcnXzIsIGonX1gsIGpfWCkiLDFdLFs1LDMsIlQoZidfMSwgZidfMiwgaidfWCwgaidfWSkiLDFdLFs0LDUsImonXyhZLCEpIEJDKGcnXzEsIGdfMSwgZidfMSwgZl8xKSIsMl0sWzAsNCwiQkNfISAoZ18xLCBnXzIsIGonX1ksIGpfWSkgUiBmXygxLCopIiwyXV0=
     #context align(center, diagram({
       node((0, 1), [$g_2^(-1) j_(Y,!) R f_(1,*)$])
@@ -572,7 +572,7 @@
   $
 
   // To prove independence from the choice of a compactification, it suffices to prove the commutativity of the following diagram: 
-  As usual, we abbreviate $D_#[tor] (X_et, Lambda)$ by $D(X)$. We identify base changes defined by both compactifications as natural transformations $g^(-1) R ol(f)_(1,*) j_(1,!) -> R ol(f)'_(2,*) j'_(2,!) g'^(-1)$ using the isomorphisms $T$. Consider the following diagram: 
+  As usual, we abbreviate $D(X_et, Lambda)$ by $D(X)$. We identify base changes defined by both compactifications as natural transformations $g^(-1) R ol(f)_(1,*) j_(1,!) -> R ol(f)'_(2,*) j'_(2,!) g'^(-1)$ using the isomorphisms $T$. Consider the following diagram: 
 
   // https://q.uiver.app/#r=typst&q=WzAsOCxbMCwxLCJEKFgnKSJdLFsyLDAsIkQob2woWCknXzEpIl0sWzEsMiwiRChvbChYKSdfMSkiXSxbMywxLCJEKFknKSJdLFswLDQsIkQoWCkiXSxbMSw1LCJEKG9sKFgpXzIpIl0sWzIsMywiRChvbChYKV8xKSJdLFszLDQsIkQoWSkiXSxbNCw2LCJqXygxLCEpIiwxLHsibGFiZWxfcG9zaXRpb24iOjMwfV0sWzUsNywiUiBvbChmKV8oMiwqKSIsMV0sWzQsNSwial8oMiwhKSIsMV0sWzYsNywiUiBvbChmKV8oMSwqKSIsMV0sWzAsMSwiaidfKDEsISkiLDFdLFsyLDMsIlIgb2woZiknXygyLCopIiwxLHsibGFiZWxfcG9zaXRpb24iOjcwfV0sWzAsMiwiaidfKDIsISkiLDFdLFsxLDMsIlIgb2woZiknXygxLCopIiwxXSxbNywzLCJnXigtMSkiLDFdLFs2LDEsIm9sKGcpXzFeKC0xKSIsMSx7ImxhYmVsX3Bvc2l0aW9uIjo5MH1dLFs1LDIsIm9sKGcpXzJeKC0xKSIsMSx7ImxhYmVsX3Bvc2l0aW9uIjoxMH1dLFs0LDAsImcnXigtMSkiLDFdLFs1LDYsIlIgcGhpXyoiLDFdLFsyLDEsIlIgcGhpJ18qIiwxXV0=
   #context align(center, diagram({
@@ -737,32 +737,39 @@ There is one more point to prove here, namely the compatibility of the $R f_!$ w
 #proposition(name: <etale-and-compactified-lower-shriek-agree>)[
   Suppose that $f: X -> Y$ is a separated etale morphism between noetherian schemes. Then there is a canonical natural isomorphism: 
   $
-    R f_! cong f_!: D_#[tor] (X_et, Lambda) -> D_#[tor] (Y_et, Lambda)
+    R f_! cong f_!: D(X_et, Lambda) -> D(Y_et, Lambda)
   $
   where $R f_!$ is defined using compactifications, and $f_!$ is defined in @etale-lower-shriek-defn as an adjoint to $f^(-1)$. 
 ]
 #proof[
-  For a sheaf $cal(F) in cAb_#[tor] (X_et, Lambda)$ and $q >= 1$, and any geometric point $ol(y) = Spec(Omega)$ of $Y$, the geometric fiber $X_(ol(y)) = union.sq.big_(ol(x) in f^(-1)(ol(y))) Spec(Omega)$ is just a disjoint union of copies of $Spec(Omega)$. Thus $f_(ol(y)): X_(ol(y)) -> ol(y)$ is finite and has no higher direct images. By proper base change, 
-  $
-    h^q (R f_! cal(F))_(ol(y)) = R^q f_(ol(y),*) cal(F) = 0
-  $
-  Hence, $h^q (R f_! cal(F)) = 0$ for all $q >= 1$. This proves that $R f_!$ has cohomological dimension 0 both above and below. If we temporarily use $R^0 f_!$ to denote $h^0 (R f_! (-))$, then $R^0 f_!$ is an exact functor $cAb_#[tor] (X_et, Lambda) -> cAb_#[tor] (Y_et, Lambda)$, and $R f_!$ is just $R^0 f_!$ applied termwise. 
+  Pick any compactification $X ->^j ol(X) ->^(ol(f)) Y$ of $f$. We first show that for every sheaf $cal(F) in cAb(X_et, Lambda)$, the sheaf $j_! cal(F)$ is $ol(f)_*$-acyclic. 
 
-  Thus, it suffices to prove that $f_! = R^0 f_!$. Pick any compactification $X ->^j ol(X) ->^(ol(f)) Y$, and so: 
+  Indeed, for any $q >= 1$ and any geometric point $ol(y) = Spec(Omega)$ of $Y$, the geometric fiber $X_(ol(y)) = union.sq.big_(ol(x) in f^(-1)(ol(y))) Spec(Omega)$ is a finite disjoint union of copies of $Spec(Omega)$, so $f_(ol(y)): X_(ol(y)) -> ol(y)$ is finite (in particular proper) and has no higher direct images. By proper base change (@rf-lower-shriek-first-props (2)), 
   $
-    R^0 f_! cal(F) = ol(f)_* j_! cal(F)
+    (R^q ol(f)_* j_! cal(F))_(ol(y)) = h^q (R f_! cal(F))_(ol(y)) cong H^q_c (X_(ol(y)), cal(F)|_(X_(ol(y)))) = H^q (X_(ol(y)), cal(F)|_(X_(ol(y)))) = 0
   $
-  By @sep-etale-lower-shriek-alt-desc, we may identify $f_! cal(F) subset f_* cal(F)$ and $ol(f)_* j_! cal(F) subset ol(f)_* j_* cal(F) = f_* cal(F)$ as follows. For $U in Et_Y$, 
+  Hence $R^q ol(f)_* (j_! cal(F)) = 0$ for all $q >= 1$, i.e. $j_! cal(F)$ is $ol(f)_*$-acyclic. 
+
+  Since $ol(f): ol(X) -> Y$ is proper between noetherian schemes, its fibers have bounded dimension $d$, so $R^q ol(f)_* = 0$ on $cAb(ol(X)_et, Lambda)$ for all $q > 2d$ by @relative-artin-grothendieck-vanishing (3). As $cAb(ol(X)_et, Lambda)$ has enough injectives, #cite-stacks("07K7")[Lemma 13.32.2] implies that any complex of $ol(f)_*$-acyclic sheaves computes $R ol(f)_*$. Since $j_!$ is exact, for every complex $cal(K) in D(X_et, Lambda)$, $j_! cal(K)$ is a complex of $ol(f)_*$-acyclic sheaves, and therefore the canonical morphism from the termwise pushforward to the derived pushforward: 
+  $
+    ol(f)_* (j_! cal(K)) ->^tilde R ol(f)_* (j_! cal(K)) = R f_! cal(K)
+  $
+  is a natural quasi-isomorphism in $D(Y_et, Lambda)$. 
+
+  It remains to identify the exact functors $f_!$ and $ol(f)_* j_!$ on $cAb(X_et, Lambda)$ (and hence termwise on $D(X_et, Lambda)$). For any $cal(F) in cAb(X_et, Lambda)$, by @sep-etale-lower-shriek-alt-desc, we may identify $f_! cal(F) subset f_* cal(F)$ and $ol(f)_* j_! cal(F) subset ol(f)_* j_* cal(F) = f_* cal(F)$ as follows. For $U in Et_Y$, 
   $
     f_! cal(F) (U) = {s in cal(F)(U times_Y X) : supp(s) -> U times_Y X -> U #[proper]} subset cal(F)(U times_Y X) = f_* cal(F) (U) \
 
     ol(f)_* j_! cal(F)(U) = {s in cal(F)(U times_Y X) : supp(s) -> U times_Y X -> U times_Y ol(X) #[proper]} subset cal(F)(U times_Y X) = f_* cal(F) (U)
   $
-  However, since $U times_Y ol(X) -> U$ is proper, $supp(s) -> U$ is proper if and only if $supp(s) -> U times_Y ol(X)$ is proper. Therefore, these two sheaves are really just the same subsheaf of $f_* cal(F)$. We have thus obtained a natural isomorphism: 
+  However, since $U times_Y ol(X) -> U$ is proper, $supp(s) -> U$ is proper if and only if $supp(s) -> U times_Y ol(X)$ is proper. Therefore, these two sheaves are the same subsheaf of $f_* cal(F)$, giving a natural isomorphism $f_! cong ol(f)_* j_!$ on $cAb(X_et, Lambda)$, and hence a natural isomorphism in $D(Y_et, Lambda)$: 
   $
-    f_! cal(F) cong ol(f)_* j_! cal(F)
+    f_! cal(K) cong ol(f)_* j_! cal(K) ->^tilde R ol(f)_* j_! cal(K) = R f_! cal(K)
   $
-  Showing that this natural isomorphism is independent from the choice of compactification and is compatible with composition amounts to the following lemma and the compatibility of the map in @sep-etale-lower-shriek-alt-desc with composition: 
+
+  To check independence from the choice of compactification, let $phi: ol(X)_1 -> ol(X)_2$ be a morphism of compactifications of $f$. By @open-proper-compat, the canonical map $q: j_(2,!) cal(F) ->^tilde R phi_* j_(1,!) cal(F)$ is a quasi-isomorphism for every $cal(F) in cAb(X_et, Lambda)$; taking $h^q$ for $q >= 1$ shows that $j_(1,!) cal(F)$ is $phi_*$-acyclic. Applying #cite-stacks("07K7")[Lemma 13.32.2] to the proper morphism $phi$, $R phi_* (j_(1,!) cal(K))$ is computed termwise as $phi_* (j_(1,!) cal(K))$ for every $cal(K) in D(X_et, Lambda)$, and checking adjoints under $j_(2,!) tack.l j_2^(-1)$ shows that $q$ factors as $j_(2,!) cal(K) ->^T phi_* j_(1,!) cal(K) ->^tilde R phi_* j_(1,!) cal(K)$. 
+
+  Similarly, in a composition $X ->^f Y ->^g Z$ of separated etale morphisms, all intermediate proper pushforwards in the definition of $R g_! R f_! cong R(g compose f)_!$ are computed termwise on complexes of acyclic sheaves. Thus, independence from the compactification and compatibility with composition reduce to the sheaf-level statement in the following lemma together with the compatibility of the inclusion in @sep-etale-lower-shriek-alt-desc with composition: 
 
   #lemma(name: <open-proper-compat-and-inclusion-of-lower-shriek>)[
     Denote: 
@@ -811,7 +818,7 @@ Furthermore, we have an identification of $f_! cal(F)$ as a subsheaf of $f_* cal
   $
     f_! cal(F) -> f_* cal(F)
   $
-  for $cal(F) in cAb_#[tor] (X_et, Lambda)$ whose image is given as follows. For $U in Et_Y$, 
+  for $cal(F) in cAb(X_et, Lambda)$ whose image is given as follows. For $U in Et_Y$, 
   $
     f_! cal(F)(U) = {s in cal(F)(U times_Y X) : supp(s) -> U times_Y X -> U #[is proper]} subset cal(F)(U times_Y X) = f_* cal(F)(U)
   $

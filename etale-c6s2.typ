@@ -2,9 +2,9 @@
 
 == Constructible sheaves
 
-In this section, we introduce constructible sheaves. Constructible sheaves are a suitable class of torsion sheaves whose structure is mild and whose study is more tractable than that of arbitrary torsion sheaves, which might vary wildly. In a sense, being constructible is a reasonable finiteness condition on a sheaf: an intermediate layer between a constant sheaf $ul(ZZ\/n)$ and an arbitrary torsion sheaf. Much of the further theory of etale cohomology is centered on constructible sheaves (and a more restricted class of them, namely local systems). 
+In this section, we introduce constructible sheaves. For a noetherian coefficient ring $Lambda$ (most importantly $Lambda = ZZ\/n$), constructible sheaves of $Lambda$-modules are a suitable class of sheaves whose structure is mild and whose study is more tractable than that of arbitrary sheaves in $cAb(X_et, Lambda)$, which might vary wildly. In a sense, being constructible is a reasonable finiteness condition on a sheaf: an intermediate layer between a constant sheaf $ul(ZZ\/n)$ and an arbitrary sheaf in $cAb(X_et, ZZ\/n)$. Much of the further theory of etale cohomology is centered on constructible sheaves (and a more restricted class of them, namely local systems). 
 
-The mechanism of constructible sheaves will debut in the proof of proper base change, demonstrating their power through a devissage argument, by reducing general torsion sheaves to them via the limit formula for sheaves, and by reducing them to constant sheaves $ul(ZZ\/n)$ up to a finite morphism, effectively reducing results on general torsion sheaves to results on $ul(ZZ\/n)$. 
+The mechanism of constructible sheaves will debut in the proof of proper base change, demonstrating their power through a devissage argument, by reducing general sheaves in $cAb(X_et, ZZ\/n)$ to them via the limit formula for sheaves, and by reducing them to constant sheaves $ul(ZZ\/n)$ up to a finite morphism, effectively reducing results on sheaves over any torsion ring $Lambda$ to results on $ul(ZZ\/n)$. 
 
 For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lambda$ will denote a coefficient ring, which is always noetherian. 
 
@@ -32,13 +32,9 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 ]*/
 
 #definition(name: <defn-locally-constant-and-lcc-sheaves>)[
-  An etale sheaf $cal(F)$ of abelian groups (resp. sets; resp. $Lambda$-modules) on a noetherian scheme $X$ is called *locally constant*, if there exists an etale cover $cal(U) = {U_i -> X}$ s.t. each $cal(F)|_(U_i)$ is a constant sheaf. 
+  An etale sheaf $cal(F)$ of $Lambda$-modules (resp. sets) on a noetherian scheme $X$ is called *locally constant*, if there exists an etale cover $cal(U) = {U_i -> X}$ s.t. each $cal(F)|_(U_i)$ is a constant sheaf. 
 
-  An etale sheaf $cal(F)$ of $Lambda$-modules (resp. sets; resp. abelian groups) is called #furi[locally constant constructible][*l.c.c.*] if $cal(F)$ is locally constant, and its stalks are finite $Lambda$-modules (resp. finite sets; resp. finite abelian groups). 
-
-  In other words, an l.c.c. etale sheaf of abelian groups is an l.c.c. etale sheaf of $ZZ$-modules that is a torsion sheaf, or equivalently an l.c.c. etale sheaf of $ZZ\/n$-modules for some $n$. 
-
-  When we simply say an *l.c.c. sheaf*, we refer to an l.c.c. sheaf of abelian groups. 
+  An etale sheaf $cal(F)$ of $Lambda$-modules (resp. sets) is called #furi[locally constant constructible][*l.c.c.*] if $cal(F)$ is locally constant, and its stalks are finite $Lambda$-modules (resp. finite sets). 
 ]
 
 #definition(name: <defn-specialization-morphism>)[
@@ -121,7 +117,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 
 #lemma(name: <descs-of-lcc-sheaves>)[
   #set enum(numbering: "(a)")
-  Let $Lambda$ be a noetherian ring. For an etale sheaf $cal(F)$ of $Lambda$-modules (resp. abelian groups) whose stalks are finite $Lambda$-modules (resp. finite abelian groups), TFAE:
+  Let $Lambda$ be a noetherian ring. For an etale sheaf $cal(F)$ of $Lambda$-modules whose stalks are finite $Lambda$-modules, TFAE:
   
   + $cal(F)$ is locally constant, hence l.c.c.;
 
@@ -131,11 +127,9 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   
   If $Lambda$ is finite as a set, then these two points are additionally equivalent to: 
 
-  3. For every connected component $X_0$ of $X$, there exists a finite etale covering space $U_0 ->> X_0$ and a finite $Lambda$-module (resp. abelian group) $G$ s.t. $cal(F)|_(U_0) cong /*tilde(G_U) =*/ ul(G)_(U_0)$.
+  3. For every connected component $X_0$ of $X$, there exists a finite etale covering space $U_0 ->> X_0$ and a finite $Lambda$-module $G$ s.t. $cal(F)|_(U_0) cong /*tilde(G_U) =*/ ul(G)_(U_0)$.
 ]
 #proof[
-  We will only deal with the case of $Lambda$-modules, since in the abelian group case, l.c.c. sheaves of abelian groups are l.c.c. sheaves of $ZZ\/n$-modules for some $n$, and it is easy to check that under any of (a)(b)(c), $cal(F)$ is $n$-torsion for some $n$. 
-
   (c)$==>$(a) is by definition tautological. 
 
   (a)$==>$(b): We need to show that specialization is compatible with pullbacks: 
@@ -229,9 +223,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 ]
 
 #definition(name: <defn-constructible-sheaf>)[
-  An etale sheaf $cal(F)$ on $X$ of $Lambda$-modules (resp. abelian groups) is called a *constructible sheaf* if there exists a stratification $X = union.sq.big_i X_i$ by finitely many locally closed subschemes $X_i subset X$ s.t. each $cal(F)|_(X_i)$ is an l.c.c. sheaf of $Lambda$-modules (resp. abelian groups). 
-
-  When we simply say a *constructible sheaf*, we refer to a constructible sheaf of abelian groups. 
+  An etale sheaf $cal(F)$ on $X$ of $Lambda$-modules is called a *constructible sheaf* if there exists a stratification $X = union.sq.big_i X_i$ by finitely many locally closed subschemes $X_i subset X$ s.t. each $cal(F)|_(X_i)$ is an l.c.c. sheaf of $Lambda$-modules. 
 ]
 
 #properties(name: <constructible-sheaves-first-props>)[
@@ -247,37 +239,21 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 
     + For any $Y subset X$ an irreducible closed subset with the reduced subscheme structure, there exists $emptyset != V subset Y$ open with $cal(F)|_V$ constructible. 
   
-  + If $f: U -> X$ is etale quasi-compact, then:
-    - $f_! ul(Lambda)$ is a constructible sheaf of $Lambda$-modules. 
-    - $f_! ul(ZZ\/n)$ is a constructible sheaf of abelian groups. 
+  + If $f: U -> X$ is etale quasi-compact, then $f_! ul(Lambda)$ is a constructible sheaf of $Lambda$-modules. 
 
   + For a sheaf $cal(F)$ of $Lambda$-modules, TFAE:
     + $cal(F)$ is constructible;
-    + $cal(F)$ is /*torsion and */noetherian (i.e. any ascending chain of subsheaves of $Lambda$-modules $0 = cal(F)_0 subset cal(F)_1 subset dots.c subset cal(F)$ eventually stabilizes).
+    + $cal(F)$ is noetherian (i.e. any ascending chain of subsheaves of $Lambda$-modules $0 = cal(F)_0 subset cal(F)_1 subset dots.c subset cal(F)$ eventually stabilizes).
     + There exist etale quasi-compact maps $f: U -> X$, $f': U' -> X$ and a right exact sequence:
       $
         f'_! ul(Lambda)_(U') -> f_! ul(Lambda)_U -> cal(F) -> 0
       $
-
-    For a sheaf $cal(F)$ of abelian groups, TFAE: 
-    + $cal(F)$ is constructible;
-    + $cal(F)$ is torsion and noetherian; 
-    + There exist etale quasi-compact maps $f: U -> X$, $f': U' -> X$ and a right exact sequence:
-      $
-        f'_! ul(ZZ\/n)_(U') -> f_! ul(ZZ\/n)_U -> cal(F) -> 0
-      $
-      for some $n >= 1$. 
-
   
-  + Any subsheaf or quotient sheaf of a constructible sheaf of $Lambda$-modules (resp. abelian groups) is constructible. Any extension of constructible sheaves of $Lambda$-modules (resp. abelian groups) is constructible. The constructible sheaves of $Lambda$-modules (resp. abelian groups) on $X$ form an abelian category.
+  + Any subsheaf or quotient sheaf of a constructible sheaf of $Lambda$-modules is constructible. Any extension of constructible sheaves of $Lambda$-modules is constructible. The constructible sheaves of $Lambda$-modules on $X$ form an abelian category.
   
-  + 
-    - Every sheaf $cal(F)$ of $Lambda$-modules is the direct limit of its constructible subsheaves ordered under inclusion. 
-    - Every torsion abelian sheaf $cal(F)$ is the direct limit of its constructible subsheaves ordered under inclusion.
+  + Every sheaf $cal(F)$ of $Lambda$-modules is the direct limit of its constructible subsheaves ordered under inclusion.
 ]
 #proof[
-  One can easily see that all statements here for abelian groups follow from statements for $Lambda$-modules, by taking $Lambda = ZZ\/n$ for a suitable $n$. (6) is slightly nontrivial: for every torsion abelian sheaf $cal(F)$, one can write $cal(F) = dirlim_n cal(F)[n]$, and then write each $cal(F)[n]$ as the directed limit of its constructible subsheaves of $ZZ\/n$-modules. Arguments starting at (4b) are also slightly nontrivial, for one needs to argue that if $cal(F)$ is torsion and noetherian, then since $cal(F) = dirlim_n cal(F)[n!]$, we have $cal(F) = cal(F)[n!]$ for some $n$. Thus $cal(F)$ is a sheaf of $ZZ\/n$-modules for some $n$. 
-
   (1)
   #proof[
     Pick a stratification $X = union.sq.big_i X_i$ by locally closed subschemes s.t. $cal(F)|_(X_i)$ is l.c.c. Then $X' = union.sq.big X'_i$, where $X'_i = X_i times_X X'$, is a stratification of $X'$ by locally closed subschemes. As such, it suffices to show that each $cal(F)|_(X'_i)$ is l.c.c., i.e. to prove the statement for l.c.c. sheaves.
@@ -481,7 +457,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 ]
 
 #proposition(name: <supp-of-constructible-sheaf>)[
-  Let $Lambda$ be a noetherian ring. For a constructible sheaf $cal(F)$ on $X$ of $Lambda$-modules or abelian groups, 
+  Let $Lambda$ be a noetherian ring. For a constructible sheaf $cal(F)$ on $X$ of $Lambda$-modules, 
   $
     supp(cal(F)) = {x in X : cal(F)_(ol(x)) != 0 #[for some geometric point $ol(x)$ above $x$]}
   $
@@ -500,19 +476,16 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 #theorem(name: <finite-morphisms-and-constructible-sheaves>)[
   Let $Lambda$ be a noetherian ring. 
 
-  + Let $f: X -> Y$ be a finite morphism of noetherian schemes. Then an etale sheaf of $Lambda$-modules or abelian groups $cal(F)$ is constructible if and only if $f_* cal(F)$ is constructible.
+  + Let $f: X -> Y$ be a finite morphism of noetherian schemes. Then an etale sheaf of $Lambda$-modules $cal(F)$ is constructible if and only if $f_* cal(F)$ is constructible.
   
-  + 
-    - If $cal(F)$ is a constructible sheaf of $Lambda$-modules, then there exists a finite morphism $g: Z -> X$ and an injection $cal(F) arrow.r.hook g_* ul(M)$ for a finite $Lambda$-module $M$. 
+  + If $cal(F)$ is a constructible sheaf of $Lambda$-modules, then there exists a finite morphism $g: Z -> X$ and an injection $cal(F) arrow.r.hook g_* ul(M)$ for a finite $Lambda$-module $M$. 
 
-    - If $cal(F)$ is a constructible sheaf of abelian groups s.t. $n cal(F) = 0$, then there exists a finite morphism $g: Z -> X$ and an injection $cal(F) arrow.r.hook g_* ul(ZZ\/n)$. 
+    In particular, if $Lambda = ZZ\/n$, then there exists a finite morphism $g: Z -> X$ and an injection $cal(F) arrow.r.hook g_* ul(ZZ\/n)$. 
 ]
 #proof[
   (1) ($<==$) holds since the adjunction map $f^(-1)f_* cal(F) -> cal(F)$ is surjective for $f$ finite, by checking stalks using @stalks-of-finite-pushforward.
   
-  ($==>$) We may check for $Lambda$-modules only, since if $cal(F)$ is a constructible sheaf of abelian groups, it is a constructible sheaf of $ZZ\/n$-modules for some $n$. 
-  
-  We want to invoke @constructible-sheaves-first-props (2). Let $Y' subset Y$ be an irreducible closed subscheme of $Y$ equipped with reduced induced subscheme structure, and we want to show that $(f_* cal(F))|_(Y')$ is l.c.c. on an open subset of $Y'$. Now $(f_* cal(F))|_(Y') = f'_* (cal(F)|_(X'))$ by (Finite) (@pbc-finite), which says that base change holds for finite morphisms, where we form the Cartesian square: 
+  ($==>$) We want to invoke @constructible-sheaves-first-props (2). Let $Y' subset Y$ be an irreducible closed subscheme of $Y$ equipped with reduced induced subscheme structure, and we want to show that $(f_* cal(F))|_(Y')$ is l.c.c. on an open subset of $Y'$. Now $(f_* cal(F))|_(Y') = f'_* (cal(F)|_(X'))$ by (Finite) (@pbc-finite), which says that base change holds for finite morphisms, where we form the Cartesian square: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwxLCJYIl0sWzEsMSwiWSJdLFsxLDAsIlknIl0sWzAsMCwiWCciXSxbMCwxLCJmIiwyXSxbMywyLCJmJyJdLFsyLDFdLFszLDBdXQ==
   #align(center, diagram({
     node((-1, 0), [$X$])
@@ -544,7 +517,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 
   As such, $f_* cal(F)$ is now constructible, hence l.c.c. when restricted to some nonempty open of $V$. We are thereby done.  
   
-  (2) The abelian group case follows from the $Lambda$-module case, by first obtaining an injection $cal(F) arrow.r.hook g_* ul(M)$ for a finite $ZZ\/n$-module $M$, and then noting that every finite $ZZ\/n$-module $M$ can be embedded into some $(ZZ\/n)^(oplus m)$. We first claim that: 
+  (2) The $Lambda = ZZ\/n$ statement follows from the general case, by first obtaining an injection $cal(F) arrow.r.hook g_* ul(M)$ for a finite $ZZ\/n$-module $M$, and then noting that every finite $ZZ\/n$-module $M$ can be embedded into some $(ZZ\/n)^(oplus m)$ (and replacing $Z$ with a finite disjoint union of copies of $Z$). We first claim that: 
 
   - If for each geometric point $ol(x)$ of $X$, we can find a finite $Lambda$-module $G$, a finite morphism $g: Z -> X$ and a morphism $phi: cal(F) -> g_* ul(G)_Z$ s.t. $phi$ induces an injection on stalks $cal(F)_(ol(x)) -> (g_* ul(G)_Z)_(ol(x))$ at $x$, then we are done. 
 
@@ -676,9 +649,5 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 Finally, we note that the constructible sheaves define a thick subcategory of $cAb(X_et, Lambda)$, hence triangulated subcategories of $D^bullet (X_et, Lambda)$: 
 
 #construction(name: <constructible-derived-categories>)[
-  Let $X$ be a noetherian scheme and $Lambda$ be a noetherian ring. By @constructible-sheaves-first-props (5), the full subcategory $cAb_c (X_et, Lambda)$ of $cAb(X_et, Lambda)$ consisting of constructible sheaves of $Lambda$-modules, and the full subcategory $cAb_c (X_et)$ of $cAb(X_et)$ consisting of constructible sheaves of abelian groups are thick subcategories. Thus, for $bullet in {#`blank`, -, +, b}$, we have: 
-
-  - $D^bullet_c (X_et, Lambda)$ is a triangulated subcategory of $D^bullet (X_et, Lambda)$; 
-
-  - $D^bullet_c (X_et)$ is a triangulated subcategory of $D^bullet (X_et)$. 
+  Let $X$ be a noetherian scheme and $Lambda$ be a noetherian ring. By @constructible-sheaves-first-props (5), the full subcategory $cAb_c (X_et, Lambda)$ of $cAb(X_et, Lambda)$ consisting of constructible sheaves of $Lambda$-modules is a thick subcategory. Thus, for $bullet in {#`blank`, -, +, b}$, $D^bullet_c (X_et, Lambda)$ is a triangulated subcategory of $D^bullet (X_et, Lambda)$. 
 ]

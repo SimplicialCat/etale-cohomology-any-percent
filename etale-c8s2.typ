@@ -497,7 +497,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
 ]
 
 #corollary(name: <proper-loc-acyc-bc>)[
-  Let $f: X -> S$ be a proper morphism between locally noetherian schemes that is locally acyclic relative to $cal(K) in D^+_#[tor] (X_et, Lambda)$. Then for every geometric point $ol(s)$ of $S$ and every (algebraic) geometric point $ol(t)$ of $tilde(S)_(ol(s))$, the specialization and cospecialization maps: 
+  Let $Lambda$ be a torsion ring, and let $f: X -> S$ be a proper morphism between locally noetherian schemes that is locally acyclic relative to $cal(K) in D^+ (X_et, Lambda)$. Then for every geometric point $ol(s)$ of $S$ and every (algebraic) geometric point $ol(t)$ of $tilde(S)_(ol(s))$, the specialization and cospecialization maps: 
   $
     sp: (R f_* cal(K))_(ol(s)) -> (R f_* cal(K))_(ol(t)) \
 
@@ -518,7 +518,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
   $
     R Gamma(X times_S tilde(S)_(ol(s)), R j'_* j'^(-1) tilde(cal(K))) -> R Gamma(X_(ol(s)), i'^(-1) R j'_* j'^(-1) tilde(cal(K)))
   $
-  is the base change map for the proper morphism $X times_S tilde(S)_(ol(s)) -> tilde(S)_(ol(s))$ along the closed geometric point $ol(s) -> tilde(S)_(ol(s))$. Here, $tilde(S)_(ol(s))$ is noetherian and $R j'_* j'^(-1) tilde(cal(K)) in D^+_#[tor]$, so proper base change is applicable. Thus this map is an isomorphism too by proper base change. We are thereby done showing that $cosp$ is an isomorphism. 
+  is the base change map for the proper morphism $X times_S tilde(S)_(ol(s)) -> tilde(S)_(ol(s))$ along the closed geometric point $ol(s) -> tilde(S)_(ol(s))$. Here, $tilde(S)_(ol(s))$ is noetherian and $Lambda$ is a torsion ring, so proper base change is applicable. Thus this map is an isomorphism too by proper base change. We are thereby done showing that $cosp$ is an isomorphism. 
 ]
 
 #properties(name: <loc-acyc-compose>)[

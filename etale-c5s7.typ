@@ -600,7 +600,7 @@ Next, we prove vanishing for an affine smooth curve:
   We may then conclude the proof by using the $n$ and $p$ cases, together with the exact sequence $0 -> ZZ\/n -> ZZ\/m n -> ZZ\/m -> 0$. 
 ]
 
-With explicit computations involving constant sheaves done, we dedicate the remainder of this section to higher vanishing of general torsion sheaves. 
+With explicit computations involving constant sheaves done, we dedicate the remainder of this section to higher vanishing of sheaves of $Lambda$-modules for a torsion ring $Lambda$. 
 
 #remark(name: <remark-on-vanishing>)[
   The example of etale cohomology of a curve demonstrates vanishing theorems. 
@@ -611,13 +611,13 @@ With explicit computations involving constant sheaves done, we dedicate the rema
   $
   Now if $X$ has dimension $n$, then $X(CC)$ has real dimension $2n$. As such, RHS vanishes for $q > 2n$. We would expect LHS to vanish for $q > 2n$ too. This gives the expectation of a vanishing theorem: 
 
-  - (Grothendieck vanishing) Let $X$ be a scheme of finite type of dimension $d$ over a separably closed field $k$. Then $H^q_et (X, cal(F)) = 0$ for $q > 2d$ for all torsion $cal(F) in cAb(X_et)$. 
+  - (Grothendieck vanishing) Let $X$ be a scheme of finite type of dimension $d$ over a separably closed field $k$, and let $Lambda$ be a torsion ring. Then $H^q_et (X, cal(F)) = 0$ for $q > 2d$ and all $cal(F) in cAb(X_et, Lambda)$. 
 
   This is demonstrated for a curve over an algebraically closed field, which we just showed to have vanishing cohomology with constant finite coefficients beyond degree $2$. 
 
   We also saw that affine smooth curves over such a field have vanishing cohomology with constant finite coefficients beyond degree $1$. This is an example of a stronger vanishing theorem for affine schemes: 
 
-  - (Artin vanishing) Let $X$ be an affine scheme of finite type of dimension $d$ over a separably closed field $k$. Then $H^q_et (X, cal(F)) = 0$ for $q > d$ for all torsion $cal(F) in cAb(X_et)$. 
+  - (Artin vanishing) Let $X$ be an affine scheme of finite type of dimension $d$ over a separably closed field $k$, and let $Lambda$ be a torsion ring. Then $H^q_et (X, cal(F)) = 0$ for $q > d$ and all $cal(F) in cAb(X_et, Lambda)$. 
 ]
 
 /*

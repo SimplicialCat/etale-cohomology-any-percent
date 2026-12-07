@@ -699,19 +699,19 @@ We now develop the algebraic engine required for spreading the finite etale cove
   is an isomorphism. 
 ]
 
-As a consequence of smooth base change, we show that etale cohomology of torsion sheaves over a separably closed field, with torsion orders invertible in the base field, is inert to base change along an extension of separably closed fields. 
+As a consequence of smooth base change, we show that etale cohomology over a separably closed field, with coefficients in a torsion ring whose torsion order is invertible in the base field, is inert to base change along an extension of separably closed fields. 
 
 #corollary(name: <bc-along-extension-of-sep-cl-fields>)[
-  Let $Omega\/K$ be an extension of separably closed fields, $X$ be a qcqs scheme over $K$, and $X_Omega = X otimes_K Omega$. 
+  Let $Omega\/K$ be an extension of separably closed fields, $Lambda$ be an $n$-torsion ring with $n in K^times$, $X$ be a qcqs scheme over $K$, and $X_Omega = X otimes_K Omega$. 
 
-  Then for any complex $cal(K) in D^+_(#[tor]\/K) (X_et, Lambda)$ (i.e. a bounded below complex whose cohomology sheaves are torsion with torsion orders invertible in $K$), the restriction morphism: 
+  Then for any complex $cal(K) in D^+ (X_et, Lambda)$, the restriction morphism: 
   $
     R Gamma(X, cal(K)) -> R Gamma(X_Omega, cal(K)|_(X_Omega))
   $
   is an isomorphism. 
 ]
 #proof[
-  By the way-out lemma, we may replace $cal(K)$ with a single torsion sheaf $cal(F)$ whose germs have torsion order invertible in $K$, and aim to prove that $H^q (X, cal(F)) -> H^q (X_Omega, cal(F)|_(X_Omega))$ is an isomorphism. 
+  By the way-out lemma, we may replace $cal(K)$ with a single sheaf $cal(F) in cAb(X_et, Lambda)$, and aim to prove that $H^q (X, cal(F)) -> H^q (X_Omega, cal(F)|_(X_Omega))$ is an isomorphism. 
 
   By topological invariance, it is safe to replace $Omega$ with an algebraic closure $ol(Omega)$ and $K$ with its algebraic closure $ol(K)$ in $ol(Omega)$. We may thus assume that $Omega$ and $K$ are both algebraically closed. 
 

@@ -4,9 +4,9 @@
 
 In this section, we apply proper base change to prove higher vanishing of cohomology, with both relative statements (i.e. statements on $R^q f_*$) and absolute statements (i.e. statements on $H^q$), under mild assumptions. 
 
-We will justify our remarks in @remark-on-vanishing, that $H^q (X, cal(F))$ for a torsion sheaf $cal(F)$ vanishes for $q > 2dim(X)$ whenever $X$ is of finite type over an algebraically closed field $k$, and for $q > dim(X)$ under the additional assumption that $X$ is affine. This is important for both a formal reason and a rigorous motivational reason: 
+We will justify our remarks in @remark-on-vanishing, that $H^q (X, cal(F))$ for a torsion ring $Lambda$ and $cal(F) in cAb(X_et, Lambda)$ vanishes for $q > 2dim(X)$ whenever $X$ is of finite type over an algebraically closed field $k$, and for $q > dim(X)$ under the additional assumption that $X$ is affine. This is important for both a formal reason and a rigorous motivational reason: 
 
-- Establishing this will pave our way for transitioning statements on the abelian categories $cAb(X_et)$ to their derived categories $D^bullet (X_et)$, by showing that, under mild hypotheses, certain triangulated functors like $R f_*$ and $R Gamma$ are bounded both above and below on torsion complexes, allowing statements like the projection formula and Kunneth formula to be stated. 
+- Establishing this will pave our way for transitioning statements on the abelian categories $cAb(X_et, Lambda)$ to their derived categories $D^bullet (X_et, Lambda)$, by showing that, under mild hypotheses, when $Lambda$ is a torsion ring, certain triangulated functors like $R f_*$ and $R Gamma$ are bounded both above and below, allowing statements like the projection formula and Kunneth formula to be stated. 
 
 - Once we have established vanishing of $H^q (X, -)$ for $q > 2d$ for $d = dim(X)$, we see that $H^(2d) (X, -): cAb(X_et, ZZ\/n) -> cAb$ is now right exact. 
 
@@ -23,14 +23,14 @@ There is also a historical reason for Artin vanishing to hold a natural place in
 // As in most results in etale cohomology, Artin vanishing is proved by induction on dimension. In our case, all that's needed to bootstrap the induction is one seemingly innocent invocation of proper base change, and some vanishing results in dimension 1. 
 
 #lemma(name: <relative-grothendieck-vanishing-in-dim-1>)[
-  Let $f: X -> Y$ be a proper morphism between locally noetherian schemes whose fibers have dimension $<=1$. Then for all torsion $cal(F) in cAb(X_et)$ and all $q>2$, $R^q f_* cal(F) = 0$. 
+  Let $f: X -> Y$ be a proper morphism between locally noetherian schemes whose fibers have dimension $<=1$. Then for all $n >= 1$, all $cal(F) in cAb(X_et, ZZ\/n)$, and all $q>2$, $R^q f_* cal(F) = 0$. 
 ]
 #proof[
   For every geometric point $ol(y) = Spec(k(y)^sep)$ of $Y$, 
   $
     (R^q f_* cal(F))_(ol(y)) cong H^q (X_(ol(y)), cal(F)|_(X_(ol(y))))
   $
-  by proper base change, since $f$ is proper. $cal(F)|_(X_(ol(y))) in cAb((X_(ol(y)))_et)$ is torsion by @pullback-of-torsion-sheaf, and $X_(ol(y))$ is proper of dimension $<=1$ over the separably closed field $k(y)^sep$. Thus by @grothendieck-vanishing-in-dim-1, $H^q (X_(ol(y)), cal(F)|_(X_(ol(y)))) = 0$ for $q >= 3$. Thus $R^q f_* cal(F)$ has all stalks being zero, and so: 
+  by proper base change, since $f$ is proper. Now $cal(F)|_(X_(ol(y))) in cAb((X_(ol(y)))_et, ZZ\/n)$, and $X_(ol(y))$ is proper of dimension $<=1$ over the separably closed field $k(y)^sep$. Thus by @grothendieck-vanishing-in-dim-1, $H^q (X_(ol(y)), cal(F)|_(X_(ol(y)))) = 0$ for $q >= 3$. Thus $R^q f_* cal(F)$ has all stalks being zero, and so: 
   $
     R^q f_* cal(F) = 0, forall q>=3
   $
@@ -39,9 +39,9 @@ There is also a historical reason for Artin vanishing to hold a natural place in
 #notation(name: <etale-cohomological-dimension>)[
   Let $X$ be a scheme. We denote by: 
   $
-    cd(X) := min({d >= 0 : forall cal(F) in cAb(X_et) #[torsion], forall q > d, H^q (X, cal(F)) = 0}) in NN union {oo}
+    cd(X) := min({d >= 0 : forall n >= 1, forall cal(F) in cAb(X_et, ZZ\/n), forall q > d, H^q (X, cal(F)) = 0}) in NN union {oo}
   $
-  its *etale cohomological dimension*. For a ring $A$, we use $cd(A)$ to denote $cd(Spec(A))$. 
+  its *etale cohomological dimension*. For a ring $A$, we use $cd(A)$ to denote $cd(Spec(A))$. (Equivalently, by forgetting scalars along $ZZ\/n -> Lambda$ where $n Lambda = 0$, $H^q (X, cal(F)) = 0$ for all $q > cd(X)$, every torsion ring $Lambda$, and every $cal(F) in cAb(X_et, Lambda)$.)
 ]
 
 #lemma(name: <cohom-dim-of-rings-props>)[
@@ -66,8 +66,6 @@ There is also a historical reason for Artin vanishing to hold a natural place in
     $
 ]
 #proof[
-  When proving these results, we will use $cal(F) = dirlim_(n>=1) cal(F)[n!]$ for a torsion sheaf $cal(F)$ by definition, and the limit formula @limit-formula-for-sheaves, to reduce to the case of $cal(F)$ being $n$-torsion for a fixed $n$. In this case, any sheaf obtained by applying an additive functor to $cal(F)$ is still $n$-torsion, so we can avoid justifying why the sheaves involved are torsion. We will be using this trick implicitly throughout this proof and will not state it at a use site. 
-
   (1) Let $X = Spec(A)$ and $ol(X) = X otimes_K K^sep$. Let $f: X -> Spec(K)$ be the structure map, and $ol(k): Spec(K^sep) -> Spec(K)$ be a geometric point. Then for $cal(F) in cAb(X_et, ZZ\/n)$, by @stalks-of-derived-lowerstar, since $tilde(Spec(K))_(ol(k)) = Spec(K^sep)$:  
   $
     (R^q f_* cal(F))_(ol(k)) = H^q (X otimes_K K^sep, cal(F)|_(X otimes_K K^sep)) = H^q (ol(X), cal(F)|_(ol(X)))
@@ -94,11 +92,11 @@ There is also a historical reason for Artin vanishing to hold a natural place in
     cd(A) = cd(X) <= sup_i cd(A_i)
   $
 
-  (3) Let $pi: Spec(B) -> Spec(A)$ be a finite map. Then for every $cal(F) in cAb(Spec(B)_et)$ torsion, 
+  (3) Let $pi: Spec(B) -> Spec(A)$ be a finite map. Then for every $cal(F) in cAb(Spec(B)_et, ZZ\/n)$, 
   $
     H^q (Spec(B), cal(F)) cong H^q (Spec(A), pi_* cal(F))
   $
-  with $pi_* cal(F)$ torsion. Thus this cohomology group vanishes for $q > cd(A)$. We may conclude that $cd(B) <= cd(A)$. 
+  with $pi_* cal(F) in cAb(Spec(A)_et, ZZ\/n)$. Thus this cohomology group vanishes for $q > cd(A)$. We may conclude that $cd(B) <= cd(A)$. 
 
   (4) For $d = 0$, $L\/K$ is an algebraic extension, so $L = dirlim_lambda K_lambda$ for finite intermediate extensions $K_lambda\/K$. Thus by (2)(3), $cd(L) <= sup_lambda cd(K_lambda) <= cd(K)$. 
   
@@ -180,7 +178,7 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
   #lemma[
     Suppose that Artin vanishing holds in dimensions $<= d - 1$. 
 
-    Let $K$ be a field, and $j: U -> X$ be an open immersion of regular varieties over $K$ of dimension $d$, whose complement $D = X - U$ is the support of an effective Cartier divisor on $X$. Then for any torsion sheaf $cal(F) in cAb(U_et)$, $R^q j_* cal(F)$ is supported on dimension $<= d - q$. 
+    Let $K$ be a field, and $j: U -> X$ be an open immersion of regular varieties over $K$ of dimension $d$, whose complement $D = X - U$ is the support of an effective Cartier divisor on $X$. Then for any $n >= 1$ and any $cal(F) in cAb(U_et, ZZ\/n)$, $R^q j_* cal(F)$ is supported on dimension $<= d - q$. 
   ]
   #proof[
     When $q = 0$, this result is automatic. We may thus assume $q >= 1$, and since $j$ is an isomorphism on $U$, $(R^q j_* cal(F))|_U = 0$. Thus, it suffices to show that for $x in D$ s.t. $dim(ol({x})) = a > d - q$, we have $(R^q j_* cal(F))_(ol(x)) = 0$. 
@@ -235,7 +233,7 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
       (R^q j_* cal(F))_(ol(x)) &= H^q (Spec(cal(O)_(X,x)^#[sh] [f^(-1)]), cal(F)|_(Spec(cal(O)_(X,x)^#[sh] [f^(-1)]))) \
       &cong H^q (Spec(cal(O)_(Y,y)^#[sh] [f^(-1)]), cal(G))
     $
-    for some torsion sheaf $cal(G)$, where $f$ may be regarded as an element of $frak(p)_y$ since $y$ lies above $x$. We may thus apply the lemma to write: 
+    for some $cal(G) in cAb(Spec(cal(O)_(Y,y)^#[sh] [f^(-1)])_et, ZZ\/n)$, where $f$ may be regarded as an element of $frak(p)_y$ since $y$ lies above $x$. We may thus apply the lemma to write: 
     $
       cal(O)_(Y,y)^#[sh] [f^(-1)] = dirlim_lambda A_lambda
     $
@@ -255,7 +253,7 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
   $
   Since $H^q (X, cal(F)) = H^q (AA^d_K, pi_* cal(F))$ by @pushforward-by-finite-morphism, it suffices to prove $cd(AA^d_K) <= cd(K) + d$. We may thus assume $X = AA^d_K$. 
   
-  By the limit formula @limit-formula-for-sheaves, it suffices to deal with $cal(F) in cAb((AA^d_K)_et, ZZ\/n)$. Take the projection $f: AA^d_K -> AA^(d-1)_(K)$, factored as: 
+  Take $n >= 1$ and $cal(F) in cAb((AA^d_K)_et, ZZ\/n)$, and consider the projection $f: AA^d_K -> AA^(d-1)_(K)$, factored as: 
   // https://q.uiver.app/#r=typst&q=WzAsMyxbMCwxLCJBQV5kX0siXSxbMiwxLCJBQV4oZC0xKV9LIl0sWzEsMCwiQUFeKGQtMSlfSyB0aW1lc19LIFBQXjFfSyJdLFswLDIsImoiXSxbMiwxLCJvbChmKSJdLFswLDEsImYiLDJdXQ==
   #align(center, diagram({
     node((-1, 0), [$AA^d_K$])
@@ -306,7 +304,7 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
   $
     E_2^(p,q) = H^p (AA^(d-1)_K, R^q f_* cal(F)) => H^(p+q) (AA^d_K, cal(F))
   $
-  Since $R^q f_* cal(F)$ is supported in dimension $<= d - q$, by @supp-of-torsion-sheaf-dim, $R^q f_* cal(F) = dirlim_lambda cal(G)_lambda$ where each $cal(G)_lambda$ is a torsion sheaf supported on $Z_lambda$, a closed subscheme of $AA^(d-1)_K$ of dimension $<=d- max(1,q)$. Thus, 
+  Since $R^q f_* cal(F)$ is supported in dimension $<= d - q$, by @supp-of-torsion-sheaf-dim, $R^q f_* cal(F) = dirlim_lambda cal(G)_lambda$ where each $cal(G)_lambda in cAb((AA^(d-1)_K)_et, ZZ\/n)$ is supported on $Z_lambda$, a closed subscheme of $AA^(d-1)_K$ of dimension $<=d- max(1,q)$. Thus, 
   $
     H^p (AA^(d-1)_K, R^q f_* cal(F)) = dirlim_lambda H^p (AA^(d-1)_K, cal(G)_lambda) = dirlim_lambda H^p (Z_lambda, cal(G)_lambda|_(Z_lambda)) = 0
   $
@@ -326,7 +324,7 @@ Once we are done with Artin vanishing, Grothendieck vanishing is merely a formal
   $
 ]
 #proof[
-  Consider the forgetful functor $epsilon: cAb(X_et) -> cAb(X_#[Zar])$ from etale sheaves to Zariski sheaves. Take $cal(F) in cAb(X_et)$ to be a torsion sheaf. As in the proof of @etale-cohom-of-qcoh-sheaf, there is a spectral sequence: 
+  Consider the forgetful functor $epsilon: cAb(X_et) -> cAb(X_#[Zar])$ from etale sheaves to Zariski sheaves. Take $n >= 1$ and $cal(F) in cAb(X_et, ZZ\/n)$. As in the proof of @etale-cohom-of-qcoh-sheaf, there is a spectral sequence: 
   $
     E_2^(p,q) = H^p_#[Zar] (X, R^q epsilon (cal(F))) => H^(p+q)_et (X, cal(F))
   $
@@ -346,12 +344,12 @@ Once we are done with Artin vanishing, Grothendieck vanishing is merely a formal
 #corollary[
   For any scheme $X$ with dimension $d$ of finite type over a separably closed field $k$: 
   
-  + $cd(X) <= 2d$. That is, for any torsion sheaf $cal(F) in cAb(X_et)$, #h(1fr)
+  + $cd(X) <= 2d$. That is, for any torsion ring $Lambda$ and any $cal(F) in cAb(X_et, Lambda)$, #h(1fr)
     $
       H^q (X, cal(F)) = 0, forall q > 2d
     $
 
-  + If we additionally assume that $X$ is affine, then $cd(X) <= d$. That is, for any torsion sheaf $cal(F) in cAb(X_et)$, 
+  + If we additionally assume that $X$ is affine, then $cd(X) <= d$. That is, for any torsion ring $Lambda$ and any $cal(F) in cAb(X_et, Lambda)$, 
     $
       H^q (X, cal(F)) = 0, forall q > d
     $
@@ -362,23 +360,27 @@ Once we are done with Artin vanishing, Grothendieck vanishing is merely a formal
 
 Finally, we prove a relative version of Grothendieck and Artin vanishing. 
 #proposition(name: <relative-artin-grothendieck-vanishing>)[
+  Let $Lambda$ be a torsion ring. 
+
   + (Relative Artin vanishing)
   
-    If $f: X -> Y$ is an affine morphism between finite type $K$-schemes and $cal(F) in cAb(X_et)$ is a torsion sheaf supported on dimension $<=m$, then $R^q f_* cal(F)$ is supported on dimension $<=m-q$. 
+    If $f: X -> Y$ is an affine morphism between finite type $K$-schemes and $cal(F) in cAb(X_et, Lambda)$ is supported on dimension $<=m$, then $R^q f_* cal(F)$ is supported on dimension $<=m-q$. 
 
-    In particular, for any torsion sheaf $cal(F) in cAb(X_et)$, $R^q f_* cal(F) = 0$ for $q > dim(X)$; 
+    In particular, for any $cal(F) in cAb(X_et, Lambda)$, $R^q f_* cal(F) = 0$ for $q > dim(X)$; 
 
   + (Relative Grothendieck vanishing)
 
-    If $f: X -> Y$ is any morphism between finite type $K$-schemes and $cal(F) in cAb(X_et)$ is a torsion sheaf supported on dimension $<=m$, then $R^q f_* cal(F)$ is supported on dimension $<=m - ceil(q\/2)$. 
+    If $f: X -> Y$ is any morphism between finite type $K$-schemes and $cal(F) in cAb(X_et, Lambda)$ is supported on dimension $<=m$, then $R^q f_* cal(F)$ is supported on dimension $<=m - ceil(q\/2)$. 
 
-    In particular, for any torsion sheaf $cal(F) in cAb(X_et)$, $R^q f_* cal(F) = 0$ for $q > 2dim(X)$; 
+    In particular, for any $cal(F) in cAb(X_et, Lambda)$, $R^q f_* cal(F) = 0$ for $q > 2dim(X)$; 
 
   + (Fiberwise Grothendieck vanishing)
 
-    If $f: X -> Y$ is any proper morphism between locally noetherian schemes whose fibers have dimension $<=d$, then for any torsion sheaf $cal(F) in cAb(X_et)$, $R^q f_* cal(F) = 0$ for $q > 2d$. 
+    If $f: X -> Y$ is any proper morphism between locally noetherian schemes whose fibers have dimension $<=d$, then for any $cal(F) in cAb(X_et, Lambda)$, $R^q f_* cal(F) = 0$ for $q > 2d$. 
 ]
 #proof[
+  By forgetting scalars along $ZZ\/n -> Lambda$ where $n Lambda = 0$, we may assume $Lambda = ZZ\/n$. 
+
   In (1)(2), if $cal(F)$ is supported on dimensions $<=m$, by @supp-of-torsion-sheaf-dim, $cal(F) = dirlim_lambda cal(F)_lambda$ in which every $cal(F)_lambda$ is supported on a closed subscheme of $X$ of dimension $<=m$. By @relative-limit-formula-for-sheaves, $R^q f_* cal(F) = dirlim_lambda R^q f_* cal(F)_lambda$, and stalks commute with direct limits, so it suffices to prove the desired vanishing for each $cal(F)_lambda$. Replacing $cal(F)$ with $cal(F)_lambda$, we may assume that $cal(F)$ is supported on a closed subscheme $Z subset X$ of dimension $<=m$. Now: 
   $
     R^q f_* cal(F) = R^q f_* (i_* i^(-1) cal(F)) = R^q (f compose i)_* (i^(-1) cal(F))
@@ -449,5 +451,5 @@ Finally, we prove a relative version of Grothendieck and Artin vanishing.
   $
     (R^q f_* cal(F))_(ol(y)) = H^q (X_(ol(y)), cal(F)|_(X_(ol(y))))
   $
-  where $cal(F)|_(X_(ol(y)))$ is a torsion sheaf on $X_(ol(y))$, a finite type scheme of dimension $<=d$ over the separably closed field $k(y)^sep$. By absolute Grothendieck vanishing, this vanishes for $q>2d$. Thus for $q>2d$, $R^q f_* cal(F) = 0$. 
+  where $cal(F)|_(X_(ol(y))) in cAb((X_(ol(y)))_et, ZZ\/n)$ and $X_(ol(y))$ is a finite type scheme of dimension $<=d$ over the separably closed field $k(y)^sep$. By absolute Grothendieck vanishing, this vanishes for $q>2d$. Thus for $q>2d$, $R^q f_* cal(F) = 0$. 
 ]

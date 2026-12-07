@@ -8,7 +8,7 @@
   (1, (0,), <chapter-intro>),
   (2, (1, "A1", 2, 3, 4, 5), <chapter-etale-morphism>), 
   (3, (1, 2, 3, 4), <chapter-etale-pi1>),
-  (4, (1, 2, 3, 4, 5, 6, 7, 8, 9, "A1"), <chapter-etale-sheaves>), 
+  (4, (1, 2, 3, 4, 5, 6, 7, 8, "A1"), <chapter-etale-sheaves>), 
   (5, (1, 2, 3, 4, 5, 6, 7), <chapter-etale-cohom>), 
   (6, (1, 2, 3, 4, 5, 6, 7, 8, "A1"), <chapter-pbc>), 
   (7, (1, 2, 3), <chapter-lower-shriek>),
@@ -39,7 +39,7 @@
   cA6: "Brown representability"
 )
 #let active-sections = if (compile-cfg.ide-mode) {
-  all-sections.filter(chap => chap.at(0) in (3,))
+  all-sections.filter(chap => chap.at(0) in (6,))
 } else {all-sections}
 
 #let doc-body = for (chap-name, chap-arr, chap-lab) in active-sections {

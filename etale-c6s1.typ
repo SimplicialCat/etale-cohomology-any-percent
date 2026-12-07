@@ -275,7 +275,7 @@ This is the general setup for base change theorems. The proper base change theor
   $
     g^(-1) R^q f_* cal(F) -> R^q f'_* g'^(-1) cal(F)
   $
-  is an isomorphism whenever $cal(F) in cAb(X_et)$ is a torsion sheaf, $f$ is proper, and $Y'$, $Y$ are locally noetherian. 
+  is an isomorphism whenever $Lambda$ is a torsion ring, $cal(F) in cAb(X_et, Lambda)$, $f$ is proper, and $Y'$, $Y$ are locally noetherian. 
 ]
 The locally noetherian hypothesis here is not necessary, and is merely a technical artifact of our methods which can be removed upon some mild strengthening of the results used in the proof. However, the proof in the locally noetherian case captures the spirit of the proof, so we'll stick with it. 
 
@@ -312,14 +312,14 @@ The locally noetherian hypothesis here is not necessary, and is merely a technic
 
   - $BC (X ->^f Y, Y' ->^g Y)$ denotes the proposition:
     $
-      forall q>=0, forall cal(F) in cAb(X_et) #[torsion], BC^q (f, g, cal(F))
+      forall n >= 1, forall q >= 0, forall cal(F) in cAb(X_et, ZZ\/n), BC^q (f, g, cal(F))
     $
-    i.e. the base change theorem holds for the Cartesian square defined by $f$ and $g$ and all torsion sheaves. Similarly, $BC_* (X ->^f Spec(A))$ denotes the proposition: 
+    i.e. the base change theorem holds for the Cartesian square defined by $f$ and $g$ and all sheaves of $ZZ\/n$-modules ($n >= 1$). Similarly, $BC_* (X ->^f Spec(A))$ denotes the proposition: 
     $
-      forall q>=0, forall cal(F) in cAb(X_et) #[torsion], BC^q_* (f, cal(F))
+      forall n >= 1, forall q >= 0, forall cal(F) in cAb(X_et, ZZ\/n), BC^q_* (f, cal(F))
     $
 
-  The proper base change theorem is thus the statement: 
+  Since every torsion ring $Lambda$ satisfies $n Lambda = 0$ for some $n >= 1$, forgetting scalars along $ZZ\/n -> Lambda$ is conservative and commutes with pullbacks and higher direct images. Thus the proper base change theorem is equivalent to the statement: 
   $
     #[$BC (X ->^f Y, Y' ->^g Y)$ holds for all $f$ proper and $Y', Y$ locally noetherian.]
   $
@@ -517,7 +517,7 @@ Among these six points, (Finite) is the easiest to prove, and will be used durin
   $
   is an isomorphism whenever $f$ is finite. 
 
-  (Note that this doesn't even require $cal(F)$ to be a torsion sheaf, contrary to the statement of proper base change.)
+  (Note that this works for any abelian sheaf $cal(F) in cAb(X_et)$ without any torsion condition, contrary to the statement of proper base change.)
 ]
 #proof[
   Since $f_*$ is exact when $f$ is finite, both sides vanish when $q >= 1$. It suffices to prove that the base change morphism: 

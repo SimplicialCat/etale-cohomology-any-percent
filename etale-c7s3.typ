@@ -5,7 +5,7 @@ In this section, we aim to prove the projection formula and the Kunneth formula.
 
 As an application, we will compute the cohomology of $PP^n_k$ and the cohomology with proper support of $AA^n_k$ for a separably closed field $k$. 
 
-The first thing to do is to construct the projection map. Suppose that $f: X -> Y$ is a separated morphism of finite type between noetherian schemes, and $cal(K) in D_#[tor] (X_et, Lambda), cal(L) in D_#[tor] (Y_et, Lambda)$. We aim to construct a projection map: 
+The first thing to do is to construct the projection map. Suppose that $f: X -> Y$ is a separated morphism of finite type between noetherian schemes, and $cal(K) in D(X_et, Lambda), cal(L) in D(Y_et, Lambda)$. We aim to construct a projection map: 
 $
   R f_! cal(K) Lotimes_Lambda cal(L) -> R f_! (cal(K) Lotimes_Lambda f^(-1) cal(L))
 $
@@ -286,7 +286,7 @@ We are now ready to combine the projection morphisms for $R f_*$ and for $f_!$ t
   $
     R f_! cal(K) Lotimes_Lambda cal(L) -> R f_! (cal(K) Lotimes_Lambda f^(-1) cal(L))
   $
-  for $cal(K) in D_#[tor] (X_et, Lambda), cal(L) in D_#[tor] (Y_et, Lambda)$, compatible with composition in $f$, tensors in $cal(L)$ and arbitrary base change. 
+  for $cal(K) in D(X_et, Lambda), cal(L) in D(Y_et, Lambda)$, compatible with composition in $f$, tensors in $cal(L)$ and arbitrary base change. 
 ]
 #proof[
   Pick a compactification $X ->^j ol(X) ->^(ol(f)) Y$ of $f$. We now define the projection map: 
@@ -322,7 +322,7 @@ We are now ready to combine the projection morphisms for $R f_*$ and for $f_!$ t
     where $P$ denotes projection for $R f_(1,*)$ or $R f_(2,*)$, and $P_!$ denotes projection for $j_(X,!)$ or $j_(Y,!)$. 
   ]
   #proof[
-    For $cal(K) in D_#[tor] ((X_1)_et, Lambda)$, the projection isomorphism for $j_(Y,!)$ identifies the common source with
+    For $cal(K) in D((X_1)_et, Lambda)$, the projection isomorphism for $j_(Y,!)$ identifies the common source with
     $
       j_(Y,!) (R f_(1,*) cal(K) Lotimes_Lambda j_Y^(-1) cal(L)).
     $
@@ -356,7 +356,7 @@ With the projection map defined, we are now ready to prove the projection formul
   $
     R f_! cal(K) Lotimes_Lambda cal(L) -> R f_! (cal(K) Lotimes_Lambda f^(-1) cal(L))
   $
-  for $cal(K) in D_#[tor] (X_et, Lambda), cal(L) in D_#[tor] (Y_et, Lambda)$ is a quasi-isomorphism. 
+  for $cal(K) in D(X_et, Lambda), cal(L) in D(Y_et, Lambda)$ is a quasi-isomorphism. 
 ]
 #proof[
   Pick a compactification $X ->^j ol(X) ->^(ol(f)) Y$ of $f$. Then the projection for $R f_!$ is just the projection for $R ol(f)_*$ and that for $j_!$ chained. The projection for $j_!$ is already an isomorphism, so it suffices to prove the $R ol(f)_*$ part. We may thus replace $f$ with $ol(f)$, and assume that $f$ is proper. We aim to prove that the projection: 
@@ -367,9 +367,9 @@ With the projection map defined, we are now ready to prove the projection formul
   $
     R Gamma(X_(ol(y)), cal(K)|_(X_(ol(y)))) Lotimes_Lambda cal(L)_(ol(y)) -> R Gamma(X_(ol(y)), cal(K)|_(X_(ol(y))) Lotimes_Lambda ul(cal(L)_(ol(y))))
   $
-  is a quasi-isomorphism. This follows from the following lemma, where each fiber $X_(ol(y))$ is qcqs, and $R Gamma(X_(ol(y)), -)$ is bounded above on torsion complexes by Grothendieck vanishing: 
+  is a quasi-isomorphism. This follows from the following lemma, where each fiber $X_(ol(y))$ is qcqs, and $R Gamma(X_(ol(y)), -)$ is bounded above on $D(X_(ol(y),et), Lambda)$ by Grothendieck vanishing: 
   #lemma(name: <projection-formula-for-global-sections>)[
-    (Projection formula for global sections) Let $X$ be a qcqs scheme s.t. $R Gamma(X, -)$ is bounded above on $D_#[tor] (X_et, Lambda)$. Then for any $cal(K) in D_#[tor] (X_et, Lambda), M in D (Lambda)$, the projection map: 
+    (Projection formula for global sections) Let $X$ be a qcqs scheme s.t. $R Gamma(X, -)$ is bounded above on $D(X_et, Lambda)$. Then for any $cal(K) in D(X_et, Lambda), M in D(Lambda)$, the projection map: 
     $
       R Gamma(X, cal(K)) Lotimes_Lambda M -> R Gamma(X, cal(K) Lotimes_Lambda ul(M))
     $
@@ -394,7 +394,7 @@ With the projection map defined, we are now ready to prove the projection formul
 
     Let $T$ be the property on $D(Lambda)$ such that $T(M)$ is the statement: 
 
-    - For all $cal(K) in D_#[tor] (X_et, Lambda)$, the projection map: #h(1fr)
+    - For all $cal(K) in D(X_et, Lambda)$, the projection map: #h(1fr)
       $
         R Gamma(X, cal(K)) Lotimes_Lambda M -> R Gamma(X, cal(K) Lotimes_Lambda ul(M))
       $
@@ -407,7 +407,7 @@ With the projection map defined, we are now ready to prove the projection formul
     - For arbitrary direct sums, we need to use a limit formula: 
 
       #proposition(name: <derived-bounded-limit-formula-for-direct-sum>)[
-        Let $X$ be a qcqs scheme s.t. $R Gamma(X, -)$ is bounded above on $D_#[tor] (X_et, Lambda)$. Then for any $cal(K)_i in D_#[tor] (X_et, Lambda)$ the canonical map: 
+        Let $X$ be a qcqs scheme s.t. $R Gamma(X, -)$ is bounded above on $D(X_et, Lambda)$. Then for any $cal(K)_i in D(X_et, Lambda)$ the canonical map: 
         $
           oplus.big_i R Gamma(X, cal(K)_i) -> R Gamma(X, oplus.big_i cal(K)_i)
         $
@@ -424,7 +424,7 @@ With the projection map defined, we are now ready to prove the projection formul
         $
         is an isomorphism. Thus, to prove the desired isomorphism, we may argue for each degree separately, and truncate all complexes so that we may assume that each $cal(K)_i$ is supported on $[a,b]$. This uniformly bounded case then follows from @derived-absolute-limit-formula-composite.
       ]
-      The proposition above is applicable since $R Gamma(X, -)$ is bounded above on torsion complexes by hypothesis. Now $Lotimes_Lambda$ is a left adjoint, and hence commutes with all direct sums. Hence: 
+      The proposition above is applicable since $R Gamma(X, -)$ is bounded above on $D(X_et, Lambda)$ by hypothesis. Now $Lotimes_Lambda$ is a left adjoint, and hence commutes with all direct sums. Hence: 
       $
         R Gamma(X, cal(K)) Lotimes_Lambda (oplus.big_i M_i) = oplus.big_i (R Gamma(X, cal(K)) Lotimes_Lambda M_i)
       $
@@ -496,7 +496,7 @@ Next, from the projection formula, we derive the Kunneth formula.
   $
     R f_! (p_1^(-1) cal(K)_1 Lotimes_Lambda p_2^(-1) cal(K)_2) cong R f_(1,!) cal(K)_1 Lotimes_Lambda R f_(2,!) cal(K)_2
   $
-  for $cal(K)_1 in D_#[tor] ((X_1)_et, Lambda), cal(K)_2 in D_#[tor] ((X_2)_et, Lambda)$. This isomorphism is compatible with arbitrary base changes, is symmetric in $f_1$ and $f_2$, is compatible with $3 times 3$ Cartesian squares, and is associative w.r.t. triple products. 
+  for $cal(K)_1 in D((X_1)_et, Lambda), cal(K)_2 in D((X_2)_et, Lambda)$. This isomorphism is compatible with arbitrary base changes, is symmetric in $f_1$ and $f_2$, is compatible with $3 times 3$ Cartesian squares, and is associative w.r.t. triple products. 
 ]
 #proof[
   We construct this isomorphism first: 

@@ -70,16 +70,6 @@ We begin by defining the derived categories of etale sheaves.
 
   - $D^bullet (X_et, Lambda)$ for $bullet in {#`blank`, -, +, b}$, as the derived category of $cAb(X_et, Lambda)$ consisting of all/bounded above/bounded below/bounded complexes, respectively. 
 
-  The torsion sheaves give rise to a thick subcategory of $cAb(X_et, Lambda)$. Given an extension of sheaves: 
-  $
-    cal(F) -> cal(G) -> cal(H)
-  $
-  we see that if $cal(F)$ and $cal(H)$ are torsion, then so is $cal(G)$ by @torsion-sheaves-first-props (3). 
-
-  Thus, $cAb_#[tor] (X_et, Lambda)$, consisting of all torsion sheaves in $cAb(X_et, Lambda)$, defines a thick subcategory of $cAb(X_et, Lambda)$: 
-
-  Thus, $D^bullet_#[tor] (X_et, Lambda)$ are triangulated subcategories of $D^bullet (X_et, Lambda)$ for $bullet in {#`blank`, -, +, b}$. 
-
   Recall that we have argued that $cAb(X_et, Lambda)$ is a Grothendieck category. Thus, every complex in the unbounded derived category $D(X_et, Lambda)$ admits a quasi-isomorphism to a K-injective complex of injective objects. (See #cite-stacks("079P", [Theorem 19.12.6]).) This allows right derived functors of any left exact functor from $cAb(X_et, Lambda)$ to be defined, not only on the bounded below derived category $D^+ (X_et, Lambda)$, but also on the unbounded derived category $D(X_et, Lambda)$.#footnote[This generalization is essential when we eventually state the projection and Kunneth formulas, which involve a (right) derived push forward together with a (left) derived tensor. The tensor is defined for $D^-$, so it is absolutely necessary that we are able to apply a right derived functor to a complex in $D^-$.]
 
   /*We thus have functors: 
@@ -388,13 +378,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
 ]
 
 #remark[
-  There is one more compatibility result that has to be established. There are two ways to define $R f_*$ and $R Gamma(U, -)$. We take $R f_*$ as an example: 
-
-  - As the right derived functor of $f_*: cAb(X_et, Lambda) -> cAb(Y_et, Lambda)$; 
-
-  - By first forgetting to sheaves of abelian groups, then right deriving $f_*: cAb(X_et) -> cAb(Y_et)$, and finally equipping the result with a $Lambda$-module structure by functoriality. 
-
-  Why do these two approaches agree? In other words, why do we have diagrams 
+  There is one more compatibility result that has to be established: compatibility of the derived functors $R f_*$ and $R Gamma(U, -)$ with the forgetful functor $iota: D(-, Lambda) -> D(-)$ to complexes of abelian sheaves (resp. abelian groups). That is, why do the diagrams: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJEKFhfZXQsIExhbWJkYSkiXSxbMCwxLCJEKFhfZXQpIl0sWzEsMCwiRChMYW1iZGEpIl0sWzEsMSwiRChaWikiXSxbMSwzLCJSIEdhbW1hXlpaIChVLCAtKSIsMl0sWzAsMiwiUiBHYW1tYV5MYW1iZGEgKFUsIC0pIl0sWzAsMSwiaW90YSIsMl0sWzIsMywiaW90YSJdXQ==
   #align(center, diagram({
     node((-1, -1), [$D(X_et, Lambda)$])
@@ -418,7 +402,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
     edge((-1, -1), (-1, 0), [$iota$], label-side: right, "->")
     edge((0, -1), (0, 0), [$iota$], label-side: left, "->")
   }))
-  that commute, where $iota$ is the forgetful functor? 
+  commute? 
 
   The forgetful functor $iota$ has the left adjoint $ul(Lambda) Lotimes_ZZ -$. Thus, 
   $

@@ -54,13 +54,11 @@ In this section, we use devissage arguments with constructible sheaves to prove 
     i.e. if the base change theorem holds for the upper and lower small squares, then it holds for the large rectangle. 
 ]
 #proof[
-  (1) We first show that the base change map: 
+  (1) Let $n >= 1$ and $cal(F) in cAb(Z_et, ZZ\/n)$. We want to show that the base change map: 
   $
     g^(-1) R^q (h compose f)_* cal(F) -> R^q (h' compose f')_* g''^(-1) cal(F)
   $
-  is an isomorphism for $cal(F) in cAb(Z_et)$ where $cal(F)$ is $n$-torsion for a fixed $n >= 1$. 
-
-  Let $cal(F) in cAb(Z_et)$ be $n$-torsion, and consider the Leray spectral sequence (@derived-lower-star-first-props (1)): 
+  is an isomorphism. Consider the Leray spectral sequence (@derived-lower-star-first-props (1)): 
   $
     R^p h_* (R^q f_* cal(F)) ==> R^(p+q) (h compose f)_* cal(F)
   $
@@ -68,11 +66,11 @@ In this section, we use devissage arguments with constructible sheaves to prove 
   $
     g^(-1) (R^p h_* (R^q f_* cal(F))) ==> g^(-1) (R^(p+q) (h compose f)_* cal(F))
   $
-  Meanwhile, by base change theorems along both squares on left and right: 
+  Meanwhile, since $R^q f_* cal(F) in cAb(X_et, ZZ\/n)$, by the base change theorems along both the left and right squares: 
   $
     g^(-1) (R^p h_* (R^q f_* cal(F))) cong R^p h'_* (g'^(-1) (R^q f_* cal(F))) cong R^p h'_* (R^q f'_* (g''^(-1) cal(F)))
   $
-  where since $times n: cal(F) -> cal(F)$ is zero, so is $times n: R^q f_* cal(F) -> R^q f_* cal(F)$, and so $cal(F)$ and $R^q f_* cal(F)$ are both $n$-torsion, and base change theorems are applicable. By @base-change-naturality, the Leray spectral sequence is compatible with base change maps, so this spectral sequence turns via base change isomorphisms into: 
+  By @base-change-naturality, the Leray spectral sequence is compatible with base change maps, so this spectral sequence turns via base change isomorphisms into: 
   $
     R^p h'_* (R^q f'_* (g''^(-1) cal(F))) ==> g^(-1) (R^(p+q) (h compose f)_* cal(F))
   $
@@ -82,19 +80,11 @@ In this section, we use devissage arguments with constructible sheaves to prove 
   $
   Thus the base change map $g^(-1) (R^q (h compose f)_* cal(F)) -> R^q (h' compose f')_* (g''^(-1) cal(F))$ is an isomorphism. 
 
-  Next, we consider general torsion sheaves $cal(F) in cAb(Z_et)$. By definition of torsion sheaves, $cal(F) = dirlim_(n>=1) cal(F)[n]$. Write $cal(F) = dirlim_i cal(F)_i$, where each $cal(F)_i$ is $n_i$-torsion for some $n_i$, and apply @relative-limit-formula-for-sheaves and the result for torsion sheaves annihilated by a fixed integer: 
-  $
-    & g^(-1) (R^q (h compose f)_* cal(F)) cong g^(-1) (R^q (h compose f)_* (dirlim_(i in I) cal(F)_i)) \
-    cong& dirlim_(i in I) g^(-1) (R^q (h compose f)_* cal(F)_i) #[by @relative-limit-formula-for-sheaves and $g^(-1)$ being a left adjoint] \
-    cong& dirlim_(i in I) R^q (h' compose f')_* (g''^(-1) cal(F)_i) #[by result for $n$-torsion sheaves] \
-    cong& R^q (h' compose f')_* (g''^(-1) cal(F)) #[by @relative-limit-formula-for-sheaves and $g''^(-1)$ being a left adjoint]
-  $
-
-  (2) is very easy: By @base-change-naturality, the base change is compatible with vertical concatenation of Cartesian squares, so we may write down: 
+  (2) is very easy: for any $n >= 1$ and $cal(F) in cAb(X_et, ZZ\/n)$, by @base-change-naturality, the base change is compatible with vertical concatenation of Cartesian squares, so we may write down: 
   $
     (g compose h)^(-1) R^q f_* cal(F) cong h^(-1) g^(-1) R^q f_* cal(F) cong h^(-1) R^q f'_* (g'^(-1) cal(F)) cong R^q f''_* (h'^(-1) g'^(-1) cal(F)) cong R^q f''_* (g' compose h')^(-1) cal(F)
   $
-  where since $cal(F)$ is torsion, $g'^(-1) cal(F)$ is torsion by @pullback-of-torsion-sheaf, so that base change is applicable. 
+  since $g'^(-1) cal(F) in cAb(X'_et, ZZ\/n)$ so that base change along the upper square is applicable. 
 ]
 
 This argument for (Comp) is mainly done through a spectral sequence argument, which becomes almost trivial when viewed in the derived category: 
@@ -103,7 +93,7 @@ $
 $
 where in the derived category, the Leray spectral sequence is really just $R(h compose f)_* = R h_* compose R f_*$. 
 
-Next, we will demonstrate the power of constructible sheaves, when we perform the critical devissage required to reduce arbitrary torsion sheaves to $ul(ZZ\/n)$. 
+Next, we will demonstrate the power of constructible sheaves, when we perform the critical devissage required to reduce arbitrary sheaves in $cAb(X_et, ZZ\/n)$ to $ul(ZZ\/n)$. 
 
 First, we prove an abstract lemma that serves as the framework of devissage. 
 #lemma(name: <abstract-devissage>)[
@@ -228,10 +218,10 @@ First, we prove an abstract lemma that serves as the framework of devissage.
   $
     res_(cal(F))^(q,tilde(X)): H^q (tilde(X), cal(F)) -> H^q (tilde(X)_0, cal(F)|_(tilde(X)_0))
   $
-  is bijective for all torsion $cal(F) in cAb(tilde(X)_et)$. 
+  is bijective for all $n >= 1$ and all $cal(F) in cAb(tilde(X)_et, ZZ\/n)$. 
 ]
 #proof[
-  The same hypothesis holds for all finite $tilde(X)$ over $X$. Thus, we may assume that $tilde(X) = X$, and focus on sheaves over $X$. 
+  The same hypothesis holds for all finite $tilde(X)$ over $X$. Thus, we may assume that $tilde(X) = X$, fix $n >= 1$, and focus on sheaves in $cAb(X_et, ZZ\/n)$.
 
   Now for $h: tilde(X) -> X$ base changing to $h_0: tilde(X)_0 -> X_0$, 
   $
@@ -249,17 +239,18 @@ First, we prove an abstract lemma that serves as the framework of devissage.
     $
     are bijective for $q = 0$ and surjective for $q >= 1$. 
 
-  We now apply the abstract devissage @abstract-devissage to the restriction map $res^(q,X): H^q (X, -) -> H^q (X_0, (-)|_(X_0))$, defined on torsion sheaves on $X$. 
+  We now apply the abstract devissage @abstract-devissage to the restriction map $res^(q,X): H^q (X, -) -> H^q (X_0, (-)|_(X_0))$, defined on $cAb(X_et, ZZ\/n)$. 
 
   - By @limit-formula-for-sheaves, both functors commute with directed limits. Both functors vanish for $q < 0$. 
 
-  - Every torsion abelian sheaf is the directed limit of its constructible subsheaves by @constructible-sheaves-first-props (6). 
+  - Every sheaf in $cAb(X_et, ZZ\/n)$ is the directed limit of its constructible subsheaves by @constructible-sheaves-first-props (6). 
 
-  - Let $cal(F)$ be a constructible sheaf on $X$. Then: 
+  - Let $cal(F) in cAb(X_et, ZZ\/n)$ be a constructible sheaf on $X$. Then: 
 
     - By @finite-morphisms-and-constructible-sheaves (2), there exists $h: tilde(X) -> X$ finite and an embedding $cal(F) arrow.hook h_* ul(ZZ\/n)$. Now $res^(q,X)$ on $h_* ul(ZZ\/n)$ is bijective for $q = 0$ and surjective for $q >= 1$; 
 
-    - Let $cal(F)$ be $n$-torsion, and embed $cal(F) arrow.hook cal(I)$ for an injective sheaf $cal(I)$ of $ZZ\/n$-modules. Then $H^q (X, cal(I)) = 0$ for $q >= 1$ by @etale-zn-sheaves-first-props (3). Thus $res^(q,X)$ is injective on $cal(I)$ for $q >= 1$. 
+    - Embed $cal(F) arrow.hook cal(I)$ for an injective object $cal(I) in cAb(X_et, ZZ\/n)$. Then $H^q (X, cal(I)) = 0$ for $q >= 1$ by #todo(). // c4sA1-11-m001: injectives in cAb(X_et, ZZ/n) are Gamma(X, -)-acyclic
+      Thus $res^(q,X)$ is injective on $cal(I)$ for $q >= 1$. 
 
     This constructs the required embeddings in @abstract-devissage with injective/surjective transformations.
 
@@ -267,6 +258,6 @@ First, we prove an abstract lemma that serves as the framework of devissage.
   $
     res_(cal(F))^(q,tilde(X)): H^q (tilde(X), cal(F)) -> H^q (tilde(X)_0, cal(F)|_(tilde(X)_0))
   $
-  is bijective for all torsion $cal(F) in cAb(tilde(X)_et)$. 
+  is bijective for all $n >= 1$ and all $cal(F) in cAb(tilde(X)_et, ZZ\/n)$. 
 
 ]

@@ -213,7 +213,7 @@ Next, we establish a limit formula for base change, involving passage to the lim
     in which $h: Y'' -> Y'$ is surjective etale. Then base change holds for the lower square if and only if it holds for the whole rectangle. 
   ]
   #proof[
-    ($==>$) is just (Comp) @pbc-comp (2), so it suffices to show ($<==$). For any torsion $cal(F) in cAb(X_et)$, we need to show that the base change map: 
+    ($==>$) is just (Comp) @pbc-comp (2), so it suffices to show ($<==$). For any $n >= 1$ and any $cal(F) in cAb(X_et, ZZ\/n)$, we need to show that the base change map: 
     $
       g^(-1) R^q f_* cal(F) -> R^q f'_* g'^(-1) cal(F)
     $
@@ -221,11 +221,11 @@ Next, we establish a limit formula for base change, involving passage to the lim
     $
       h^(-1) g^(-1) R^q f_* cal(F) -> h^(-1) R^q f'_* g'^(-1) cal(F)
     $
-    is an isomorphism. Now by @pbc-etale-bc, the base change morphism $h^(-1) R^q f'_* g'^(-1) cal(F) -> R^q f''_* h'^(-1) g'^(-1) cal(F)$ is an isomorphism (where $g'^(-1) cal(F)$ is torsion by @pullback-of-torsion-sheaf). By naturality of the base change morphism, composing this isomorphism with the morphism above gives: 
+    is an isomorphism. Now by @pbc-etale-bc, the base change morphism $h^(-1) R^q f'_* g'^(-1) cal(F) -> R^q f''_* h'^(-1) g'^(-1) cal(F)$ is an isomorphism. By naturality of the base change morphism, composing this isomorphism with the morphism above gives: 
     $
       h^(-1) g^(-1) R^q f_* cal(F) -> h^(-1) R^q f'_* g'^(-1) cal(F) ->^tilde R^q f''_* h'^(-1) g'^(-1) cal(F)
     $
-    which is the base change morphism for the torsion sheaf $cal(F)$ along the large rectangle, hence an isomorphism. Thus $h^(-1) g^(-1) R^q f_* cal(F) -> h^(-1) R^q f'_* g'^(-1) cal(F)$ is an isomorphism and we are done. 
+    which is the base change morphism for $cal(F)$ along the large rectangle, hence an isomorphism. Thus $h^(-1) g^(-1) R^q f_* cal(F) -> h^(-1) R^q f'_* g'^(-1) cal(F)$ is an isomorphism and we are done. 
   ]
   Now pick a cover ${Y''_i}$ of $Y'$ by affine opens $Y''_i$, each with image in $Y$ contained in some affine open of $Y$. Taking $Y'' = union.sq.big_i Y''_i$, and by the previous lemma, we may replace $g: Y' -> Y$ with $Y'' -> Y$. From the disjoint union structure, it suffices to show that base change holds along $f: X -> Y$ and $Y''_i -> Y$ for each $i$. In other words, we are free to assume that $Y'$ is affine with image in $Y$ contained in an affine open $Y_1$. Now $g: Y' -> Y$ factors as $Y' ->^(g_1) Y_1 ->^i Y$. Consider the diagram of successive base changes: 
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwxLCJYXzEiXSxbMSwxLCJZXzEiXSxbMCwyLCJYIl0sWzEsMiwiWSJdLFsxLDAsIlknIl0sWzAsMCwiWCciXSxbMiwzLCJmIl0sWzAsMSwiZiciXSxbMSwzLCJpIl0sWzAsMiwiaSciLDJdLFs1LDQsImYnJyJdLFs0LDEsImdfMSJdLFs1LDAsImcnXzEiLDJdXQ==
@@ -285,17 +285,17 @@ Next, we establish a limit formula for base change, involving passage to the lim
       edge((0, -1), (0, 0), [$g'_(lambda,mu)$], label-side: right, "->")
       edge((0, -2), (0, -1), [$h'_lambda$], label-side: right, "->")
     }))
-    where each $g_mu$ is finite type. Since (Reduce) holds when $g$ is finite type, we see that base change along $f$ and $g_mu$, i.e. along the bottom square in the diagram above, holds. We now invoke the limit formula for base change (@limit-formula-for-base-change): 
+    where each $g_mu$ is finite type. Since (Reduce) holds when $g$ is finite type, we see that base change along $f$ and $g_mu$, i.e. along the bottom square in the diagram above, holds. For any $n >= 1$ and any $cal(F) in cAb(X_et, ZZ\/n)$, we now invoke the limit formula for base change (@limit-formula-for-base-change): 
     $
       R^q f'_* g'^(-1) cal(F) &= dirlim_lambda h_lambda^(-1) R^q f'_(lambda,*) g'^(-1)_lambda cal(F) #[by limit formula for base change] \
       &= dirlim_lambda h_lambda^(-1) g_lambda^(-1) R^q f_* cal(F) \
-      & #[since base change holds along $f$ and $g_lambda$, and $g'^(-1)_lambda cal(F)$ is torsion by @pullback-of-torsion-sheaf] \
+      & #[since base change holds along $f$ and $g_lambda$] \
       &= dirlim_lambda g^(-1) R^q f_* cal(F) = g^(-1) R^q f_* cal(F)
     $
     Hence base change holds along $f$ and $g$. 
     #suppress-qed
   ]
-  We may thus assume that $g$ is of finite type. By @stalks-detects-properties and @very-dense-sets-of-pts, it suffices to prove that for any finite type point $y' in Y'$, the base change map $g^(-1) R^q f_* cal(F) -> R^q f'_* g'^(-1) cal(F)$ for torsion $cal(F)$ is an isomorphism at $ol(y') = Spec(k(y')^sep)$ where $k(y')^sep$ is a fixed separable closure of $k(y')$. Let $y = g(y')$, and $ol(y) = Spec(k(y)^sep)$ where $k(y)^sep$ is the separable closure of $k(y)$ in $k(y')^sep$. (This explicit choice is so that the stalk of $R^q f_* cal(F)$ at $g(ol(y'))$ is explicitly computed using the strict henselization of $cal(O)_(Y,y)$ w.r.t. $k(y) -> k(y)^sep$.)
+  We may thus assume that $g$ is of finite type. Let $n >= 1$ and $cal(F) in cAb(X_et, ZZ\/n)$. By @stalks-detects-properties and @very-dense-sets-of-pts, it suffices to prove that for any finite type point $y' in Y'$, the base change map $g^(-1) R^q f_* cal(F) -> R^q f'_* g'^(-1) cal(F)$ is an isomorphism at $ol(y') = Spec(k(y')^sep)$ where $k(y')^sep$ is a fixed separable closure of $k(y')$. Let $y = g(y')$, and $ol(y) = Spec(k(y)^sep)$ where $k(y)^sep$ is the separable closure of $k(y)$ in $k(y')^sep$. (This explicit choice is so that the stalk of $R^q f_* cal(F)$ at $g(ol(y'))$ is explicitly computed using the strict henselization of $cal(O)_(Y,y)$ w.r.t. $k(y) -> k(y)^sep$.)
 
   Now compute: 
   $

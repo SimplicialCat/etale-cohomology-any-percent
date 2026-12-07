@@ -2,7 +2,7 @@
 
 #date[
   #set align(left) 
-  Throughout this chapter and onwards, we will make frequent and often essential use of the language of the derived category. 
+  Throughout this chapter and onwards, we will make frequent and often essential use of the language of the derived category. Throughout this chapter, the coefficient ring $Lambda$ is assumed to be a torsion ring. 
 ]
 
 In this chapter, we want to construct compactly supported cohomology, i.e. the functors $R Gamma_c$ and $R f_!$. As usual, we will first explain the motivations behind a concept, before introducing it. 
@@ -367,7 +367,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
     edge((-1, 0), (-1, 1), [$j_X$], label-side: right, "->")
     edge((0, 0), (0, 1), [$j_Y$], label-side: left, "->")
   }))
-  in which horizontal morphisms are proper and vertical morphisms are open immersions, and all schemes are noetherian, for $cal(K) in D_#[tor] (X_(1,et), Lambda)$ the canonical map: 
+  in which horizontal morphisms are proper and vertical morphisms are open immersions, and all schemes are noetherian, for $cal(K) in D(X_(1,et), Lambda)$ the canonical map: 
   $
     j_(Y,!) R f_(1,*) cal(K) -> R f_(2,*) j_(X,!) cal(K)
   $
@@ -380,7 +380,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
   $
   and hence an isomorphism. Thus, take the complementary closed immersion $i: Z -> Y_2$ of $j_Y: Y_1 -> Y_2$, and it suffices to show that $j_(Y,!) R f_(1,*) cal(K) -> R f_(2,*) j_(X,!) cal(K)$ when pulled back along $i$ is still an isomorphism. 
 
-  Note that $i^(-1) j_(Y,!) = 0$, and so $i^(-1) j_(Y,!) R f_(1,*) cal(K) = 0$. On the other hand, since $cal(K) in D_#[tor] (X_(1,et), Lambda)$, by @torsion-sheaves-first-props, $j_(X,!) cal(K) in D_#[tor] (X_(2,et), Lambda)$ is torsion. Since $f_2$ is proper and all schemes involved are noetherian, proper base change is applicable. We form the Cartesian square by $f_2$ and $i$: 
+  Note that $i^(-1) j_(Y,!) = 0$, and so $i^(-1) j_(Y,!) R f_(1,*) cal(K) = 0$. On the other hand, since $f_2$ is proper, all schemes involved are noetherian, and $Lambda$ is a torsion ring, proper base change is applicable to $j_(X,!) cal(K) in D(X_(2,et), Lambda)$. We form the Cartesian square by $f_2$ and $i$: 
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJYXzEiXSxbMCwxLCJYXzIiXSxbMSwxLCJZXzIiXSxbMSwwLCJZXzEiXSxbMSwyLCJaIl0sWzAsMiwiVyJdLFswLDMsImZfMSJdLFsxLDIsImZfMiIsMl0sWzAsMSwial9YIiwyXSxbMywyLCJqX1kiXSxbNSw0LCJmJyIsMl0sWzQsMiwiaSIsMl0sWzUsMSwiaSciXV0=
   #align(center, diagram({
     node((0, 0), [$X_1$])
@@ -430,7 +430,7 @@ We are now ready to prove the well-definedness of $R f_!$.
   $
     R ol(f)_(1,*) j_(1,!) cal(K) -> R ol(f)_(2,*) j_(2,!) cal(K)
   $
-  for $cal(K) in D_#[tor] (X_et, Lambda)$. 
+  for $cal(K) in D(X_et, Lambda)$. 
 ]
 #proof[
   - Step 1. Construction of an isomorphism when there is a morphism $phi: ol(X)_1 -> ol(X)_2$ of compactifications. 
@@ -459,7 +459,7 @@ We are now ready to prove the well-definedness of $R f_!$.
 
   - Step 2. Functoriality of this construction. 
 
-    Denote by $R(phi)$ the natural isomorphism $R ol(f)_(1,*) j_(1,!) -> R ol(f)_(2,*) j_(2,!)$ between functors $D_#[tor] (X_et, Lambda) -> D(Y_et, Lambda)$, which is induced by a morphism $phi: ol(X)_1 -> ol(X)_2$ of compactifications. Suppose that we have a chain of morphisms of compactifications: 
+    Denote by $R(phi)$ the natural isomorphism $R ol(f)_(1,*) j_(1,!) -> R ol(f)_(2,*) j_(2,!)$ between functors $D(X_et, Lambda) -> D(Y_et, Lambda)$, which is induced by a morphism $phi: ol(X)_1 -> ol(X)_2$ of compactifications. Suppose that we have a chain of morphisms of compactifications: 
     // https://q.uiver.app/#r=typst&q=WzAsNSxbMCwxLCJYIl0sWzIsMSwiWSJdLFsxLDAsIm9sKFgpXzEiXSxbMSwyLCJvbChYKV8zIl0sWzEsMSwib2woWClfMiJdLFswLDIsImpfMSJdLFswLDMsImpfMyIsMl0sWzIsMSwib2woZilfMSJdLFszLDEsIm9sKGYpXzMiLDJdLFswLDQsImpfMiIsMV0sWzQsMSwib2woZilfMiIsMV0sWzIsNCwicGhpIiwxXSxbNCwzLCJwc2kiLDFdXQ==
     #context align(center, diagram({
       node((0, 1), [$X$])
@@ -503,11 +503,11 @@ We are now ready to prove the well-definedness of $R f_!$.
 
     By @open-proper-compat, the left/right squares and the large rectangle induce natural isomorphisms: 
     $
-      q_1: j_(2,!) -> R phi_* j_(1,!): D_#[tor] (X_et, Lambda) -> D(ol(X)_(2,et), Lambda) \
+      q_1: j_(2,!) -> R phi_* j_(1,!): D(X_et, Lambda) -> D(ol(X)_(2,et), Lambda) \
 
-      q_2: j_(3,!) -> R psi_* j_(2,!): D_#[tor] (X_et, Lambda) -> D(ol(X)_(3,et), Lambda) \
+      q_2: j_(3,!) -> R psi_* j_(2,!): D(X_et, Lambda) -> D(ol(X)_(3,et), Lambda) \
 
-      q_3: j_(3,!) -> R psi_* R phi_* j_(1,!): D_#[tor] (X_et, Lambda) -> D(ol(X)_(3,et), Lambda)
+      q_3: j_(3,!) -> R psi_* R phi_* j_(1,!): D(X_et, Lambda) -> D(ol(X)_(3,et), Lambda)
     $
     By @open-proper-compat-naturality, this construction is compatible with horizontal concatenation. Therefore: 
     $
@@ -599,23 +599,6 @@ We are now ready to prove the well-definedness of $R f_!$.
     We are thereby done. 
 ]
 
-Finally, we prove a lemma stating that $R f_*$ for proper $f$ preserves torsion complexes, thus completing the construction of $R f_!$ as a functor on $D_#[tor]$. 
-
-#lemma(name: <derived-lower-shriek-preserves-torsion>)[
-  For $f: X -> Y$ proper between noetherian schemes, $R f_*$ sends complexes in $D_#[tor] (X_et, Lambda)$ to complexes in $D_#[tor] (Y_et, Lambda)$. 
-]
-#proof[
-  By @derived-artin-grothendieck-vanishing, $R f_*$ is bounded both above and below. Thus, given a complex $cal(K) in D_#[tor] (X_et, Lambda)$ and a fixed $q$, there exists some truncation $sigma_([a,b]) (cal(K)) in D^b_#[tor] (X_et, Lambda)$ s.t. $R f_* (sigma_([a,b]) cal(K)) -> R f_* cal(K)$ induces an isomorphism on $h^q$. 
-
-  Thus, it suffices to prove that $R f_*$ sends $D^b_#[tor]$ to $D_#[tor]$. By truncation triangles, it suffices to prove that $R f_*$ sends $cAb_#[tor] (X_et, Lambda)$ to $D_#[tor] (Y_et, Lambda)$. 
-  
-  Denote by $T_n (cal(F))$ the $n$-torsion of a sheaf $cal(F)$ (because the notation $cal(F)[n]$ is taken by shifts of complexes). For every torsion sheaf $cal(F) in cAb_#[tor] (X_et, Lambda)$, by @relative-limit-formula-for-sheaves, 
-  $
-    R^q f_* cal(F) = R^q f_* (dirlim_n T_n (cal(F))) = dirlim_n R^q f_* (T_n (cal(F)))
-  $
-  is a direct limit of torsion sheaves, hence torsion. Thus, the cohomology sheaves of $R f_* cal(F)$ are torsion, and hence $R f_* cal(F)$ is in $D_#[tor] (Y_et, Lambda)$. 
-]
-
 #definition(name: <defn-derived-pushforward-with-proper-support>)[
   Let $f: X -> Y$ be a separated morphism of finite type between noetherian schemes. Pick any compactification: 
   $
@@ -623,12 +606,12 @@ Finally, we prove a lemma stating that $R f_*$ for proper $f$ preserves torsion 
   $
   We define the functor $R f_!$ to be: 
   $
-    R f_!: D_#[tor] (X_et, Lambda) &-> D_#[tor] (Y_et, Lambda) \
+    R f_!: D(X_et, Lambda) &-> D(Y_et, Lambda) \
     cal(K) &|-> R ol(f)_* j_! cal(K)
   $
-  By @derived-lower-shriek-well-defined and @derived-lower-shriek-preserves-torsion, this functor is well-defined and independent from the compactification chosen. In particular, for any compactification $X ->^j ol(X) ->^(ol(f)) Y$ of $f$, there exists a natural isomorphism: 
+  By @derived-lower-shriek-well-defined, this functor is well-defined and independent from the compactification chosen. In particular, for any compactification $X ->^j ol(X) ->^(ol(f)) Y$ of $f$, there exists a natural isomorphism: 
   $
-    R ol(f)_* j_! cong R f_!: D_#[tor] (X_et, Lambda) &-> D_#[tor] (Y_et, Lambda)
+    R ol(f)_* j_! cong R f_!: D(X_et, Lambda) &-> D(Y_et, Lambda)
   $
   compatible with the isomorphisms in @derived-lower-shriek-well-defined. 
 
@@ -638,14 +621,14 @@ Finally, we prove a lemma stating that $R f_*$ for proper $f$ preserves torsion 
 #definition(name: <defn-cohomology-with-proper-support>)[
   Suppose that $X$ is a separated scheme of finite type over $Spec(k)$, with $k$ a separably closed field. Let $f: X -> Spec(k)$ be the structure map. $R Gamma_c (X, -)$ is defined to be the functor: 
   $
-    D_#[tor] (X_et, Lambda) ->^(R f_!) D_#[tor] (Spec(k)_et, Lambda) ->^tilde D_#[tor] (Lambda)
+    D(X_et, Lambda) ->^(R f_!) D(Spec(k)_et, Lambda) ->^tilde D(Lambda)
   $
 
   This functor is called *cohomology with proper support*. 
 ]
 
 #notation(name: <proper-support-cohomology-notation>)[
-  For a sheaf $cal(F) in cAb_#[tor] (X_et, Lambda)$: 
+  For a sheaf $cal(F) in cAb(X_et, Lambda)$: 
 
   - Given a separated morphism $f: X -> Y$ of finite type between noetherian schemes, we write: #h(1fr)
     $
@@ -664,7 +647,7 @@ Finally, we prove a lemma stating that $R f_*$ for proper $f$ preserves torsion 
 
     - The notation $f_! cal(F) := h^0 (R f_! cal(F))$ clashes with the notation for the functor $f_!$ defined in @etale-lower-shriek-defn. However, these notations are consistent. We will show that for a morphism $f: X -> Y$ that is separated and etale between noetherian schemes: #h(1fr)
       $
-        R f_! = f_!: D_#[tor] (X_et, Lambda) -> D_#[tor] (Y_et, Lambda)
+        R f_! = f_!: D(X_et, Lambda) -> D(Y_et, Lambda)
       $
       where $R f_!$ is pushforward with proper support defined above, and $f_!$ is as defined in @etale-lower-shriek-defn. 
 
