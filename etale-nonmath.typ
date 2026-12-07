@@ -12,7 +12,7 @@
 ]
 
 #let disclosure-of-ai-usage = [
-  This document was prepared with help from the following AI models: ChatGPT 6.2 Astra, ChatGPT 6.2 Sol, ChatGPT 6.1 Sol, ChatGPT 6 Astra, ChatGPT 5.6 Sol, ChatGPT 5.6 Terra, ChatGPT 5.5, Gemini 3.1, DeepSeek V4 Pro. 
+  This document was prepared with help from the following AI models: Gemini 4 Neon, ChatGPT 6.2 Astra, ChatGPT 6.2 Sol, ChatGPT 6.1 Sol, ChatGPT 6 Astra, ChatGPT 5.6 Sol, ChatGPT 5.6 Terra, ChatGPT 5.5, Gemini 3.1, DeepSeek V4 Pro. 
 
   Regarding their role, I asked them to help me understand the underlying ideas for many proofs and also to explain details of proofs that I did not understand. I also used them to do hard work such as finding and correcting typos, finding sketchy paragraphs that require attention, and proposing resolutions of questionable paragraphs and todos. 
 
