@@ -4,7 +4,7 @@
   // even minor version number = release build
   let version = (1, 1, 3)
   // When print-mode is true, all theorem boxes will be white for printing on white paper
-  let print-mode = true
+  let print-mode = false
   // When html-mode is true, we will #set page(height: auto) and emit one continuous large page
   let html-mode = false
   // When ide-mode is true, we will only compile a few sections
@@ -23,7 +23,7 @@
 
   (
       version: version
-    , print-mode: true or print-mode and not ide-mode
+    , print-mode: print-mode and not ide-mode
     , html-mode: html-mode and not print-mode and not ide-mode
     , ide-mode: ide-mode
     , distribute-sources: distribute-sources and not ide-mode
