@@ -30,7 +30,7 @@ We first perform some reductions.
 #proof[
   Local acyclicity is etale local on both source and target. Thus, it suffices to show that every $AA^d_S -> S$ is locally acyclic, since any smooth morphism $X -> S$ Zariski locally factors as $X ->^j AA^d_S -> S$ with $j$ etale. 
 
-  Thus, it suffices to show that every $AA^d_(ZZ[n^(-1)]) -> Spec(ZZ[n^(-1)])$ is universally locally acyclic relative to $ul(ZZ\/n)$. By @loc-acyc-and-base-change, it suffices to show that: 
+  Thus, it suffices to show that every $AA^d_(ZZ[n^(-1)]) -> Spec(ZZ[n^(-1)])$ is universally locally acyclic relative to $ul(ZZ\/n)$. Since both schemes are noetherian, by @loc-acyc-and-base-change, it suffices to show that: 
 
   - For every $A$ being the normalization of an integral finite type $ZZ[n^(-1)]$-algebra $A_0$ in the algebraic closure of its field of fractions, $AA^d_A -> Spec(A)$ is locally acyclic relative to $ul(ZZ\/n)$. 
 
@@ -672,7 +672,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
 
   Base change holds along any etale morphism and is compatible with vertical concatenation of diagrams, so the statement is etale local on both $S$ and $S'$. Base changing the whole diagram to each element of an affine cover of $S$, we may assume that $S$ is affine. Then base changing $X' -> S'$ further to each element of an affine cover of $S'$, we may assume that $S'$ is affine too. Thus $S' -> S$ is qcqs smooth, and in particular of finite presentation.
 
-  Write $S = invlim_lambda S_lambda$ where each $S_lambda$ is an affine scheme of finite type over $ZZ$. By @passage-to-limit-of-morphisms and @passage-to-limit-of-properties (3), there exists some index $mu$ and a smooth morphism $S'_lambda -> S_lambda$ that base changes to $S' -> S$.
+  Write $S = invlim_lambda S_lambda$ where each $S_lambda$ is an affine scheme of finite type over $ZZ[n^(-1)]$. By @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (3c), there exists some index $mu$ and a finitely presented smooth morphism $S'_mu -> S_mu$ that base changes to $S' -> S$.
 
   Now apply @loc-acyc-and-base-change (2)$==>$(1) to the Cartesian diagram:
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJYJyJdLFsxLDAsIlMnIl0sWzIsMCwiUydfbXUiXSxbMiwxLCJTX211Il0sWzEsMSwiUyJdLFswLDEsIlgiXSxbNSw0LCJmIiwyXSxbMCwxLCJmJyJdLFsxLDQsImciXSxbMCw1LCJnJyIsMl0sWzEsMl0sWzQsM10sWzIsM11d
@@ -691,7 +691,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
     edge((1, 1), (2, 1), "->")
     edge((2, 0), (2, 1), "->")
   }))
-  in which $S_mu$ is noetherian, every scheme is qcqs, and most importantly, $S'_mu -> S_mu$ is universally locally acyclic relative to $ul(ZZ\/n)$ by @loc-acyc-of-smooth-maps. We may thus conclude that for all $cal(K) in D^+ (X_et, Lambda)$, the base change map: 
+  in which $S_mu$ and $S'_mu$ are noetherian, every scheme is qcqs, and most importantly, $S'_mu -> S_mu$ is universally locally acyclic relative to $ul(ZZ\/n)$ by @loc-acyc-of-smooth-maps. We may thus conclude that for all $cal(K) in D^+ (X_et, Lambda)$, the base change map: 
   $
     g^(-1) R f_* cal(K) -> R f'_* g'^(-1) cal(K)
   $

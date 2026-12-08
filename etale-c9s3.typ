@@ -659,7 +659,7 @@ The generic base change theorem has profound implications.
   (Generic universal local acyclicity) Let $k$ be any field and $g: S -> Spec(k)$ be any finite type morphism. Let $Lambda$ be an $n$-torsion noetherian ring with $n in k^times$. Then $g$ is universally locally acyclic relative to every $cal(K) in D^b_#[ctf] (S_et, Lambda)$. 
 ]
 #proof[
-  By @loc-acyc-and-base-change, and Step 3 and the early half of Step 4 in the proof of @rel-bc-reductions, it suffices to show that for every Cartesian diagram: 
+  Since $Spec(k)$ and $S$ are noetherian (as $g$ is of finite type), by @loc-acyc-and-base-change, and Step 3 and the early half of Step 4 in the proof of @rel-bc-reductions, it suffices to show that for every Cartesian diagram: 
   #align(center, diagram({
     node((0, 0), [$X$])
     node((1, 0), [$Y$])

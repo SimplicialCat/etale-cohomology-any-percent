@@ -185,8 +185,7 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
   $
   Here, the first map is a conventional base change map, and the second map is a projection map for $R f'_*$. 
 
-  // Reviewer: Check whether the cited proper base-change theorem covers this choice of base change, particularly when the new base is not locally noetherian.
-  By proper base change and the projection formula, such a relative base change map is an isomorphism whenever $f$ is proper. 
+  By proper base change (@derived-base-changes (3)) and the projection formula (@projection-formula, applied Zariski locally on affine opens of $Y'$), such a relative base change map is an isomorphism whenever $f$ is proper and $Y, Y'$ are locally noetherian. 
 
   By naturalities of base change maps and projection maps, the relative base change map enjoys the following naturality statements: 
 
@@ -240,7 +239,7 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
     of the relative base change of the right square w.r.t. $cal(L)$ and the relative base change of the left square w.r.t. $f'^(-1) cal(L)$. 
 ]
 
-Proper base change gives a condition on $f$ so that the relative base change map is an isomorphism, namely $f$ being proper. It is thus natural to study the problem in the $g$-aspect. That is, we want to ask for a condition on $g$, so that the relative base change map established above is an isomorphism. 
+Proper base change gives a condition on $f$ so that the relative base change map is an isomorphism, namely $f$ being proper (over locally noetherian bases). It is thus natural to study the problem in the $g$-aspect. That is, we want to ask for a condition on $g$, so that the relative base change map established above is an isomorphism. 
 
 To establish the main result, we need some preliminary statements. Firstly, we need an embedding result to use for @abstract-devissage. 
 
@@ -338,7 +337,7 @@ To establish the main result, we need some preliminary statements. Firstly, we n
 The main reduction result is now stated in the following theorem. 
 
 #theorem(name: <rel-bc-reductions>)[
-  Let $Lambda$ be a torsion noetherian ring. Suppose that $g: S' -> S$ is a morphism for $S$ noetherian, and $cal(L)_S in D^b_#[ctf] (S'_et, Lambda)$. Then TFAE: 
+  Let $Lambda$ be a torsion noetherian ring. Suppose that $g: S' -> S$ is a morphism between noetherian schemes, and $cal(L)_S in D^b_#[ctf] (S'_et, Lambda)$. Then TFAE: 
 
   + For every morphism $f: X -> Y$ of qcqs $S$-schemes, base change along $g$ to form the following Cartesian square: 
     $
@@ -379,7 +378,7 @@ The main reduction result is now stated in the following theorem.
   Step 1. It suffices to deal with the case where $X -> Y$ is of finite presentation. 
 
   #proof_[Proof of Step 1][
-    Note that $f: X -> Y$ is qcqs, and so by @relative-approx, we may write $X = invlim_lambda X_lambda$ as a projective limit of finite presentation $Y$-schemes with affine transition morphisms. We thus have the following Cartesian diagram of $S$-schemes: 
+    Note that $f: X -> Y$ is qcqs, and so by @relative-approx, we may write $X = invlim_lambda X_lambda$ as a projective limit of finite presentation $Y$-schemes with affine transition morphisms. Since $S$ and $S'$ are noetherian (hence qcqs), $Y'$ and each $X'_lambda$ are also qcqs. We thus have the following Cartesian diagram of $S$-schemes: 
     // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJYJyJdLFsxLDAsIlgnX2xhbWJkYSJdLFsyLDAsIlknIl0sWzAsMSwiWCJdLFsxLDEsIlhfbGFtYmRhIl0sWzIsMSwiWSJdLFsyLDUsImciXSxbMSw0LCJnJ19sYW1iZGEiXSxbMCwzLCJnJyIsMl0sWzQsNSwiZl9sYW1iZGEiLDJdLFszLDQsImhfbGFtYmRhIiwyXSxbMCwxLCJoJ19sYW1iZGEiXSxbMSwyLCJmJ19sYW1iZGEiXV0=
     #align(center, diagram({
       node((0, 0), [$X'$])
@@ -429,7 +428,7 @@ The main reduction result is now stated in the following theorem.
   Step 2. It suffices to deal with the case where $f: X -> Y$ is between finite type $S$-schemes. 
 
   #proof_[Proof of Step 2][
-    By Step 1, we may assume that $f: X -> Y$ is of finite presentation between qcqs $S$-schemes. By @passage-to-limit-of-morphisms and @relative-approx, we may write $Y = invlim_i Y_i$ with $Y_i$ being finite type $S$-schemes for $i >= 0$, and we have a finite type morphism $f_0: X_0 -> Y_0$ whose base change along $Y -> Y_0$ is just $f: X -> Y$. Let $f_i: X_i -> Y_i$ be the base change of $f_0$ along $Y_i -> Y_0$. 
+    By Step 1, we may assume that $f: X -> Y$ is of finite presentation between qcqs $S$-schemes. By @passage-to-limit-of-morphisms and @relative-approx, we may write $Y = invlim_i Y_i$ with $Y_i$ being finite type $S$-schemes for $i >= 0$, and we have a finite type morphism $f_0: X_0 -> Y_0$ whose base change along $Y -> Y_0$ is just $f: X -> Y$. Let $f_i: X_i -> Y_i$ be the base change of $f_0$ along $Y_i -> Y_0$. Since $S$ and $S'$ are noetherian, all $X_i, Y_i$ and their base changes $X'_i, Y'_i$ are noetherian (in particular qcqs). 
 
     We now have a cube with Cartesian faces: 
     // https://q.uiver.app/#r=typst&q=WzAsOCxbMCwwLCJYJyJdLFsyLDAsIlknIl0sWzEsMSwiWCdfaSJdLFszLDEsIlknX2kiXSxbMCwyLCJYIl0sWzIsMiwiWSJdLFsxLDMsIlhfaSJdLFszLDMsIllfaSJdLFszLDcsImdfKFlfaSkiLDEseyJsYWJlbF9wb3NpdGlvbiI6MjB9XSxbMSw1LCJnX1kiLDEseyJsYWJlbF9wb3NpdGlvbiI6ODB9XSxbMiw2LCJnXyhYX2kpIiwxLHsibGFiZWxfcG9zaXRpb24iOjIwfV0sWzAsNCwiZ19YIiwxLHsibGFiZWxfcG9zaXRpb24iOjgwfV0sWzQsNSwiZiIsMSx7ImxhYmVsX3Bvc2l0aW9uIjozMH1dLFswLDEsImYnIiwxXSxbNiw3LCJmX2kiLDFdLFsyLDMsImYnX2kiLDEseyJsYWJlbF9wb3NpdGlvbiI6ODB9XSxbNSw3LCJoX2kiLDFdLFsxLDMsImgnX2kiLDFdLFs0LDYsImtfaSIsMV0sWzAsMiwiaydfaSIsMV1d
@@ -493,7 +492,7 @@ The main reduction result is now stated in the following theorem.
   #proof_[Proof of Step 3][
     By Step 2, we may assume that $f: X -> Y$ is between finite type $S$-schemes. 
 
-    Suppose that $f$ is additionally separated. Since $S$ is noetherian, so are $X$ and $Y$. Thus we may pick a compactification $X ->^j ol(X) ->^(ol(f)) Y$. Now the relative base change for $cal(L)_(ol(X))$ along $j$ is an isomorphism by hypothesis, and that for $cal(L)_Y$ along $ol(f)$ is an isomorphism by proper base change. Thus the relative base change along $f$ for $cal(L)_Y$ is an isomorphism, and we are done. 
+    Suppose that $f$ is additionally separated. Since $S$ and $S'$ are noetherian, $X, Y$ and their base changes $X', Y'$ are also noetherian. Thus we may pick a compactification $X ->^j ol(X) ->^(ol(f)) Y$. Now the relative base change for $cal(L)_(ol(X))$ along $j$ is an isomorphism by hypothesis, and that for $cal(L)_Y$ along $ol(f)$ is an isomorphism by proper base change and the projection formula (@relative-base-change-constr, as $Y$ and $Y'$ are noetherian). Thus the relative base change along $f$ for $cal(L)_Y$ is an isomorphism, and we are done. 
 
     For the general case, we use noetherian induction to patch together cases for affine $X$. For a closed subset $Z subset X$ equipped with the reduced substructure, let $i_Z: Z -> X$ be its inclusion, and $P(Z)$ denote the statement: 
 
@@ -524,7 +523,7 @@ The main reduction result is now stated in the following theorem.
   #proof[
     Let's assume for now that every finite $Lambda$-module embeds into a finite free $Lambda$-module. 
 
-    Let $f: X -> Y$ be an open immersion between finite type $S$-schemes. In particular, $X, Y$ are noetherian. We want to show that the relative base change: 
+    Let $f: X -> Y$ be an open immersion between finite type $S$-schemes. Since $S$ and $S'$ are noetherian, $X, Y, X', Y'$ are all noetherian (in particular qcqs). We want to show that the relative base change: 
     $
       g_Y^(-1) R f_* cal(F) Lotimes_Lambda cal(L)_Y -> R f'_* (g_X^(-1) cal(F) Lotimes_Lambda cal(L)_X)
     $

@@ -101,7 +101,7 @@ Local acyclicity is a sort of compatibility condition between the cohomology of 
 We are now ready to establish the relation between local acyclicity and base change. 
 
 #theorem(name: <loc-acyc-and-base-change>)[
-  Let $Lambda$ be a torsion noetherian ring. Let $g: S' -> S$ be a morphism with $S$ noetherian, and $cal(L)_S in D^b_#[ctf] (S'_et, Lambda)$. 
+  Let $Lambda$ be a torsion noetherian ring. Let $g: S' -> S$ be a morphism between noetherian schemes, and $cal(L)_S in D^b_#[ctf] (S'_et, Lambda)$. 
   
   Then among the following statements, (1)$==>$(2)$==>$(3), and (3)$==>$(1) whenever every finite $Lambda$-module embeds into a finite free $Lambda$-module. 
 
