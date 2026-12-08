@@ -1,6 +1,6 @@
 #import "void-import.typ": *
 
-Recall that for a scheme $X$, we have $Et_X$, the category of all etale maps ${f: Z -> X}$. We then introduced the notion of an etale #furi[recouvrement][cover]. We also have the category $FEt_X$ consisting of all finite etale maps ${f: Z -> X}$. In this setting, the notion of etale #furi[revêtement][covering] space refers to a morphism in $FEt_X$.
+Recall that for a scheme $X$, we have $Et_X$, the category of all etale maps ${f: Z -> X}$. We then introduced the notion of an etale #furi[recouvrement][cover]. We also have the category $FEt_X$ consisting of all finite etale maps ${f: Z -> X}$. In this setting, the notion of etale #furi[revêtement][covering] space refers to an object of $FEt_X$.
 
 The etale fundamental group aims to solve the following classification problem: 
 #question[
@@ -25,7 +25,7 @@ $
 
 One might imagine what the group $pi_1^et (X, ol(x))$ could possibly look like. The intuition comes from the case where $X = Spec(K)$ is the spectrum of a field. 
 #example(name: <pi1et-motivation-eg>)[
-  When $X = Spec(K)$ is a field, any object $Z in FEt_X$ is a disjoint union $union.sq.big_i Spec(L_i)$, where $L_i\/K$ is a finite separable extension. From Galois theory, a finite separable extension $L\/K$ with a chosen embedding $L -> K^sep$ corresponds to the open subgroup $Gal(K^sep\/L)$ of the absolute Galois group $Gal(K^sep\/K)$. With $L\/K$ as an abstract field extension, this open subgroup is only determined up to conjugacy. Therefore, the connected objects of $FEt_X$ are equivalent to conjugacy classes of open subgroups of $Gal(K^sep\/K)$, which are further equivalent to finite discrete transitive $Gal(K^sep\/K)$-sets.   Taking the disjoint union of the various $Spec(L_i)$'s corresponds to taking the disjoint union of the corresponding $Gal(K^sep\/K)$-sets, so in summary, we may conclude that 
+  When $X = Spec(K)$ for a field $K$, any object $Z in FEt_X$ is a disjoint union $union.sq.big_i Spec(L_i)$, where $L_i\/K$ is a finite separable extension. From Galois theory, a finite separable extension $L\/K$ with a chosen embedding $L -> K^sep$ corresponds to the open subgroup $Gal(K^sep\/L)$ of the absolute Galois group $Gal(K^sep\/K)$. With $L\/K$ as an abstract field extension, this open subgroup is only determined up to conjugacy. Therefore, the connected objects of $FEt_X$ are equivalent to conjugacy classes of open subgroups of $Gal(K^sep\/K)$, which are further equivalent to finite discrete transitive $Gal(K^sep\/K)$-sets.   Taking the disjoint union of the various $Spec(L_i)$'s corresponds to taking the disjoint union of the corresponding $Gal(K^sep\/K)$-sets, so in summary, we may conclude that 
   $
     FEt_X &-> GSet(Gal(K^sep\/K))^#[fin,cont] \
     union.sq.big_i Spec(L_i) &|-> union.sq.big_i Gal(K^sep\/K)\/Gal(K^sep\/L_i)
@@ -153,12 +153,12 @@ The theory of etale fundamental groups can still be developed in a non-noetheria
   + Fix a geometric point $ol(x)$ of $X$. For a morphism $g: Z -> Z'$ in $FEt_X$, if $F_(ol(x)) (g): F_(ol(x)) (Z) -> F_(ol(x)) (Z')$ is a bijection, then $g$ is an isomorphism. 
 
     #proof[
-      Since $g$ is finite etale, $g$ is an isomorphism $<==>$ $deg(g) = 1$, which is equivalent to the cardinality of geometric fibers of $g$ being $1$, i.e. fibers of $F_(ol(x)) (g)$ having cardinality $1$. 
+      Since $g$ is finite etale, $g$ is an isomorphism $<==>$ $g$ has degree $1$ over every connected component of $Z'$. Since $X$ is connected and $Z'$ is finite etale over $X$, every connected component of $Z'$ contains a geometric point $ol(z')$ lying above $ol(x)$, and its fiber under $g$ has cardinality $1$, since $g: F_(ol(x)) (Z) -> F_(ol(x)) (Z')$ is bijective. Thus $g$ has degree $1$ over this connected component. This concludes the proof. 
     ]
   
   + If $Z in FEt_X$ is connected, then any $X$-endomorphism $g: Z -> Z$ is an isomorphism. 
     #proof[
-      The finite etale map $g$ has nonempty open and closed image in connected $Z$, hence is surjective. Therefore $F_(ol(x))(g)$ is a surjection between finite sets of equal cardinality, hence a bijection. Thus $F_(ol(x)) (g)$ is bijective, and by (3) $g$ is an isomorphism. 
+      If $Z = emptyset$ there's nothing to prove. Otherwise, the finite etale map $g$ has nonempty open and closed image in connected $Z$, hence is surjective. Therefore $F_(ol(x))(g)$ is a surjection between finite sets of equal cardinality, hence a bijection. Thus $F_(ol(x)) (g)$ is bijective, and by (3) $g$ is an isomorphism. 
     ]
 ]
 
@@ -175,6 +175,6 @@ The theory of etale fundamental groups can still be developed in a non-noetheria
     $
       Aut(Spec(K^sep)\/Spec(K))^opp cong Gal(K^sep\/K)
     $
-    ($K^sep$ is not _finite_ etale over $K$. However, this relation holds whenever you replace $K^sep$ with a finite Galois extension $L\/K$.) We mentally want the absolute Galois group, since in @pi1et-motivation-eg, we expect $pi_1^et (Spec(K))$ to be the absolute Galois group $Gal(K^sep\/K)$. 
+    ($K^sep$ is not _finite_ etale over $K$ in general. However, this relation holds whenever you replace $K^sep$ with a finite Galois extension $L\/K$.) We mentally want the absolute Galois group, since in @pi1et-motivation-eg, we expect $pi_1^et (Spec(K))$ to be the absolute Galois group $Gal(K^sep\/K)$. 
   ]
 ]

@@ -8,7 +8,7 @@ We now introduce first properties of etale fundamental groups.
     $
       pi_1^et (X, ol(x)) cong pi_1^et (X, ol(x'))
     $
-    The choice of the path $eta$ is not unique, but the isomorphisms $pi_1^et (X, ol(x)) cong pi_1^et (X, ol(x'))$ obtained this way differ only by conjugation (i.e. inner automorphisms of $pi_1^et (X, ol(x))$). 
+    The choice of the path $eta$ is not unique in general, but the isomorphisms $pi_1^et (X, ol(x)) cong pi_1^et (X, ol(x'))$ obtained this way differ only by conjugation (i.e. inner automorphisms of $pi_1^et (X, ol(x))$). 
     #proof[
       That for different choices of $eta$, the isomorphisms constructed differ by an inner automorphism is entirely a formal consequence: Suppose that we are given different paths $eta, eta': F_(ol(x)) -> F_(ol(x'))$. Then $gamma := eta^(-1) compose eta' in Aut(F_(ol(x))) = pi_1^et (X, ol(x))$. Now for any element $delta$ of $pi_1^et (X, ol(x))$, the isomorphism defined by $eta'$ sends it to: 
       $
@@ -18,7 +18,7 @@ We now introduce first properties of etale fundamental groups.
 
       It remains to show that there indeed exists a path, i.e. a natural isomorphism $eta: F_(ol(x)) -> F_(ol(x'))$. We first construct $eta$ on the full subcategory of $FEt_X$ consisting of the Galois covering spaces. 
       
-      Let ${(X_i, ol(x_i))}_(i in I)$ be the directed system of pointed Galois coverings of $(X, ol(x))$. Suppose that we are given a system of geometric points ${ol(x'_i) in F_(ol(x'))(X_i)}_(i in I)$. We are then able to define maps: 
+      Let ${(X_i, ol(x_i))}_(i in I)$ be the projective system of pointed Galois coverings of $(X, ol(x))$. Suppose that we are given a system of geometric points ${ol(x'_i) in F_(ol(x'))(X_i)}_(i in I)$. We are then able to define maps: 
       $
         eta_i: F_(ol(x)) (X_i) -> F_(ol(x')) (X_i), sigma(ol(x_i)) |-> sigma(ol(x'_i)), forall sigma in Aut(X_i\/X)
       $
@@ -45,7 +45,7 @@ We now introduce first properties of etale fundamental groups.
         A projective limit of nonempty finite sets with surjective transition maps must be nonempty. 
       ]
       #proof[
-        Let ${X_i}_(i in I)$ be a projective limit of nonempty finite sets with transition maps $f_(i,j): X_j -> X_i$. The projective limit is the subset: 
+        Let ${X_i}_(i in I)$ be a projective system of nonempty finite sets with transition maps $f_(i,j): X_j -> X_i$. The projective limit is the subset: 
         $
           invlim_(i in I) X_i = {(x_i)_(i in I) in product_(i in I) X_i : f_(i,j)(x_j) = x_i, forall i<=j} = inter.big_(i<=j) C_(i,j)
         $
@@ -62,7 +62,7 @@ We now introduce first properties of etale fundamental groups.
       $
         eta_i : F_(ol(x)) (X_i) -> F_(ol(x')) (X_i)
       $
-      Let $Z in FEt_X$ be a Galois cover. Suppose that $Z cong X_i$ over $X$, forgetting about the pointed structure of $X_i$. Then we define $eta_Z : F_(ol(x)) (X_i) -> F_(ol(x')) (X_i)$ to be $eta_i$. This definition is independent of the choice of $i$: another choice $j$ corresponds to an isomorphism $(X_i, ol(x_i)) -> (X_j, ol(x_j))$, and naturality of ${eta_i}$ gives the same definition of $eta_Z$. The naturality of ${eta_Z}$ follows from that of ${eta_i}$. We have thus defined $eta$ on the full subcategory of $FEt_X$ consisting of Galois coverings. 
+      Let $Z in FEt_X$ be a Galois cover. Suppose that $Z cong X_i$ over $X$, forgetting about the pointed structure of $X_i$. Then, picking an $X$-isomorphism $phi: Z -> X_i$, we define $eta_Z : F_(ol(x)) (Z) -> F_(ol(x')) (Z)$ to be $F_(ol(x')) (phi^(-1)) compose eta_i compose F_(ol(x)) (phi)$. This is independent of the choice of $phi$, since any two choices differ by an element of $Aut(X_i\/X)$ and $eta_i$ is $Aut(X_i\/X)$-equivariant. This definition is independent of the choice of $i$: another choice $j$ corresponds to an isomorphism $(X_i, ol(x_i)) -> (X_j, ol(x_j))$, and naturality of ${eta_i}$ gives the same definition of $eta_Z$. The naturality of ${eta_Z}$ follows from that of ${eta_i}$. We have thus defined $eta$ on the full subcategory of $FEt_X$ consisting of Galois coverings. 
 
       The rest of the proof that passes from Galois coverings to general coverings is identical to the last part of the proof for @pi1et-as-invlim. As such, you can skip the rest of the proof if you want. 
 
@@ -91,7 +91,7 @@ We now introduce first properties of etale fundamental groups.
 
         Now we could prove $eta_Y$ is injective by hand. But instead let's just invoke the very deep theorem that a surjective map between finite sets of the same size is bijective and call it a day. 
 
-      - ${eta_Y}$ is natural: Given a morphism $g: Y_1 -> Y$ in $FEt_X$, there exists a common Galois covering $Z$: 
+      - ${eta_Y}$ is natural: Given a morphism $g: Y_1 -> Y$ in $FEt_X$, working on each connected component of $Y_1$ (which maps into a single connected component of $Y$), we may assume $Y_1$ and $Y$ are connected. Then there exists a common Galois covering $Z$: 
         // https://q.uiver.app/#r=typst&q=WzAsNCxbMSwwLCJZIl0sWzIsMSwiWCJdLFsxLDIsIllfMSJdLFswLDEsIloiXSxbMywwLCJmIl0sWzMsMiwiZl8xIiwyXSxbMCwxXSxbMiwxXV0=
         #context align(center, diagram({
           node((0, -1), [$Y$])
@@ -281,7 +281,7 @@ By translating these algebraic results into the language of etale covering space
     $
       pi_1^et (X, ol(x)) ->^(alpha_*) pi_1^et (Y, ol(y)) ->^(beta_*) pi_1^et (Z, ol(z)) -> 1
     $
-    is exact if and only if for every connected $Y' in FEt_Y$, $Y'$ is the base change of some $Z' in FEt_Z$ if and only if $X' = Y' times_Y X in FEt_X$ has a connected component that is just $X$. 
+    is exact if and only if for every connected $Y' in FEt_Y$, $Y'$ is the base change of some $Z' in FEt_Z$ (necessarily connected for $Y'$ to be connected) if and only if $X' = Y' times_Y X in FEt_X$ has a connected component that is just $X$. 
   /*
   + $alpha_*$ is surjective if and only if $alpha^(-1)$ sends transitive $pi_1 (Y)$-sets to transitive $pi_1 (X)$-sets, if and only if $Y' in FEt_Y$ connected $==>$ $X times_Y Y' in FEt_X$ connected.
   
@@ -302,7 +302,7 @@ By translating these algebraic results into the language of etale covering space
 Using the functoriality for $pi_1^et$, we may obtain various methods to obtain information on $pi_1^et$ for various types of schemes. The first case we'll deal with is base changes that separably close the base field. 
 
 #corollary[
-  Let $k$ be a field, and fix a separable closure $k^sep$. Let $X$ be a geometrically connected#footnote[The equivalence of the two statements for geometric connectivity is an exercise in @cite-hartshorne-ag[Section II.4].] (i.e. $X_(k^sep) = X otimes_k k^sep$ connected, or $X_L = X otimes_k L$ connected for every field extension $L\/k$) scheme of finite type over $k$.
+  Let $k$ be a field, and fix a separable closure $k^sep$. Let $X$ be a geometrically connected#footnote[The equivalence of the two statements for geometric connectivity is proved in #cite-stacks("0387")[Lemma 33.7.7].] (i.e. $X_(k^sep) = X otimes_k k^sep$ connected, or $X_L = X otimes_k L$ connected for every field extension $L\/k$) scheme of finite type over $k$.
   
   Fix a geometric point $ol(x): Spec(Omega) -> X_(k^sep) -> X -> Spec(k)$ for a separably closed extension $Omega$ of $k^sep$. Then the morphisms $X_(k^sep) -> X -> Spec(k)$ induce an exact sequence: 
   $
@@ -320,7 +320,7 @@ Using the functoriality for $pi_1^et$, we may obtain various methods to obtain i
   #proof[
     Since we have exactness on the right, we may use @pi1et-mor-props (4). 
 
-    Given $Spec(L) in FEt_(Spec(k))$, i.e. $L\/k$ a finite separable extension, the base change $X_L times_X X_(k^sep) cong X times_k Spec(L) times_k Spec(k^sep) = X times_k union.sq.big_([L:k]) Spec(k^sep) = union.sq.big_([L:k]) X_(k^sep)$ is just a disjoint union of copies of $X_(k^sep)$. 
+    Given a connected $Spec(L) in FEt_(Spec(k))$, i.e. $L\/k$ a finite separable extension, the base change $X_L times_X X_(k^sep) cong X times_k Spec(L) times_k Spec(k^sep) = X times_k union.sq.big_([L:k]) Spec(k^sep) = union.sq.big_([L:k]) X_(k^sep)$ is just a disjoint union of copies of $X_(k^sep)$. 
 
     Conversely, suppose that $X' in FEt_X$ is connected and $X'_(k^sep) = X' otimes_k k^sep = X' times_X X_(k^sep) in FEt_(X_(k^sep))$ has a connected component that is just $X_(k^sep)$. 
 
@@ -353,7 +353,7 @@ Using the functoriality for $pi_1^et$, we may obtain various methods to obtain i
   $
     1 -> pi_1^et (X_(k^sep), ol(x)) -> pi_1^et (X, ol(x)) ->^q underbrace(Gal(k^sep\/k), pi_1^et (Spec(k), Spec(k^sep))) -> 1
   $
-  if $y in X(k)$ is a $k$-point of $X$, then $y_*: Gal(k^sep\/k) -> pi_1^et (X, ol(x))$ is a section of $q$ compatible with $pi_1$-conjugation.
+  if $y in X(k)$ is a $k$-point of $X$, then $y$ induces a section $Gal(k^sep\/k) -> pi_1^et (X, ol(y))$, and choosing a path in $X_(k^sep)$ from the geometric point $ol(y)$ over $y$ to $ol(x)$ yields a section $y_*: Gal(k^sep\/k) -> pi_1^et (X, ol(x))$ of $q$, well-defined up to conjugation by $pi_1^et (X_(k^sep), ol(x))$.
   
   There is a conjecture that if $X$ is a so-called "smooth proper hyperbolic curve" over a number field $k$, then all sections of $q$, up to conjugation by the geometric fundamental group, arise from $k$-points. This is called Grothendieck's section conjecture.
 ]
@@ -365,7 +365,7 @@ The next case we'll deal with is computing $pi_1^et$ for a normal scheme.
   $
     ol(eta): Spec(K^sep) -> Spec(K) ->^eta X
   $
-  be the generic point. Then the induced morphism:
+  be the geometric generic point. Then the induced morphism:
   $
     eta_*: underbrace(Gal(K^sep\/K), pi_1^et (Spec(K), Spec(K^sep))) -> pi_1^et (X, ol(eta))
   $
@@ -434,7 +434,7 @@ This proposition gives a method to compute $pi_1^et (X)$ in principle, but often
 ]
 
 #example[
-  Suppose that $U subset Spec(cal(O)_K)$ is a nonempty open subset of the spectrum of the ring of integers of a global field $K$. Then by the previous proposition, we see that: 
+  Suppose that $U subset Spec(cal(O)_K)$ is a nonempty open subset of the spectrum of the ring of integers#footnote[The ring of integers of a function field needs to be defined with respect to a choice of a nonempty finite set of places at infinity of the underlying projective curve.] of a global field $K$. Then by the previous proposition, we see that: 
   $
     pi_1^et (U) cong Gal(K_U^"ur"\/K)
   $

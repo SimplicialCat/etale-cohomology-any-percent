@@ -22,7 +22,7 @@ The arguments in this section mostly follow the Stacks Project.
   (Local structure of etale morphisms) For any morphism $f: X -> Y$ etale at $x$ with $y = f(x)$, there exist affine opens $x in U = Spec(B) subset X$, $y in V = Spec(A) subset Y$ s.t. $f(U) subset V$ and $f: Spec(B) -> Spec(A)$ is isomorphic to a standard etale morphism. 
 ]
 #proof[
-  Since etaleness is local on base and source, by shrinking $X, Y$ around $x, y$, we may assume that $X = Spec(B), Y = Spec(A)$ are affine. Etaleness is local on source, so we may shrink $X, Y$ appropriately to assume that $f$ is etale. 
+  Since etaleness is local on base and source, by shrinking $X, Y$ around $x, y$, we may assume that $X = Spec(B), Y = Spec(A)$ are affine. The etale locus is open, so we may shrink $X, Y$ appropriately to assume that $f$ is etale. 
 
   Now $f$ is of finite presentation, so by @absolute-noetherian-approx, @passage-to-limit-of-morphisms and @passage-to-limit-of-properties (3d), we may assume that $f$ comes from base changing an etale morphism $f_0: X_0 -> Y_0$ where $X_0, Y_0$ are affine schemes of finite type over $ZZ$. Base changing a standard etale along an affine morphism still gives a standard etale. Thus, we may replace $f$ with $f_0$ and assume that $X, Y$ are of finite type over $ZZ$ too, in particular noetherian. 
 
@@ -33,7 +33,7 @@ The arguments in this section mostly follow the Stacks Project.
     $
       X = Spec(B) ->^j Z = Spec(C) ->^(ol(f)) Y = Spec(A)
     $
-    with $j$ an open immersion and $ol(f)$ finite. Replacing $f$ with $ol(f)$, we may assume that $f$ is finite and etale at $x$ (and drop the assumption that $f$ is globally etale). Let $x in X, y in Y$ correspond to prime ideals $frak(q) subset B, frak(p) subset A$. Now consider the fiber $X_y$, being the spectrum of: 
+    with $j$ an open immersion and $ol(f)$ finite. Since restricting a standard etale morphism to a principal affine open of its source is still standard etale, it suffices to show that $ol(f)$ is standard etale around $x$, since then we can further shrink around $x$ within $X$ and show that $f$ is standard etale around $x$. Replacing $f$ with $ol(f)$, we may assume that $f$ is finite and etale at $x$ (and drop the assumption that $f$ is globally etale). Let $x in X, y in Y$ correspond to prime ideals $frak(q) subset B, frak(p) subset A$. Now consider the fiber $X_y$, being the spectrum of: 
     $
       B otimes_A k(y) = product_(i=1)^m T_i
     $
@@ -73,9 +73,9 @@ The arguments in this section mostly follow the Stacks Project.
 
       Now consider $D_(frak(r)) -> B_(frak(r)) -> B_(frak(r))\/frak(r) B_(frak(r)) = k(x)$. Its image contains $k(y)$ and the image $alpha$ of $b$, so it is surjective. Thus $B_(frak(r)) = D_(frak(r)) + frak(r) B_(frak(r))$, and Nakayama's lemma applied to the finite $D_(frak(r))$-module $B_(frak(r))\/D_(frak(r))$ gives $D_(frak(r)) = B_(frak(r)) = B_(frak(q))$.
 
-    - Since $D_(frak(r)) = B_(frak(r))$, by spreading out (say by @passage-to-limit-of-morphisms (3)), there exists a function $u in D$ s.t. $D_u = B_u$. 
+    - Since $D_(frak(r)) = B_(frak(r))$, by spreading out (say by @passage-to-limit-of-properties (3e)), there exists a function $u in D - frak(r)$ s.t. $D_u = B_u$. 
 
-    Thus, shrinking $Spec(B)$ to $Spec(B_u)$, we have an open immersion $Spec(B) -> Spec(A[T]\/I)$. By shrinking $B$ further, we may assume that $B$ is a principal affine open of $Spec(A[T]\/I)$. That is, there exists a polynomial $h(T) in A[T]$ s.t.: 
+    Thus, shrinking $Spec(B)$ to $Spec(B_u)$, we have an open immersion $Spec(B) -> Spec(A[T]\/I)$. By shrinking $B$ further, we may assume that $Spec(B)$ is a principal affine open of $Spec(A[T]\/I)$. That is, there exists a polynomial $h(T) in A[T]$ s.t.: 
     $
       B cong A[T]_(h(T))\/I
     $
@@ -112,7 +112,9 @@ The arguments in this section mostly follow the Stacks Project.
     $
       Spec(B) = Spec(A[T]_(h(T))\/I) ->^i Spec(A[T]_(h(T)g'(T))\/g(T)) ->^(f') Spec(A)
     $
-    Here, $f'$ is a standard etale morphism, hence etale (since $g'(T)$ is invertible in $A[T]_(h(T)g'(T))\/g(T)$). Meanwhile, $f$ is also etale. Thus the closed immersion $i$ is in fact etale. It is thus an open and closed immersion. Thus $Spec(B)$ is a standard affine open of $Spec(A[T]_(g'(T)h(T))\/g(T)) = Spec((A[T]\/g(T))_(g'(T)h(T)))$, in which $B$ is obtained from $(A[T]\/g(T))_(g'(T)h(T))$ by inverting a certain idempotent $[e(T)] in (A[T]\/g(T))_(g'(T)h(T))$. Thus $B cong (A[T]\/g(T))_(e(T)g'(T)h(T))$, and $Spec(B) -> Spec(A)$ is standard etale. 
+    Here, $f'$ is a standard etale morphism, hence etale (since $g'(T)$ is invertible in $A[T]_(h(T)g'(T))\/g(T)$). Meanwhile, $f$ is also etale. Thus the closed immersion $i$ is in fact etale. It is thus an open and closed immersion. 
+
+    Thus $Spec(B)$ is a standard affine open of $Spec(A[T]_(g'(T)h(T))\/g(T)) = Spec((A[T]\/g(T))_(g'(T)h(T)))$, in which $B$ is obtained from $(A[T]\/g(T))_(g'(T)h(T))$ by inverting a certain idempotent $[e(T)] (g'(T)h(T))^(-k) in (A[T]\/g(T))_(g'(T)h(T))$ for some $e(T) in A[T]$ and $k >= 0$. Since $g'(T)h(T)$ is already invertible in this ring, $B cong (A[T]\/g(T))_(e(T)g'(T)h(T))$, and $Spec(B) -> Spec(A)$ is standard etale. 
     #suppress-qed
   ]
   This proves the local structure of etale morphisms. 

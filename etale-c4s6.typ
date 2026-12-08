@@ -99,27 +99,20 @@
   $
   where $#[pr]_k: U_(i_0,dots.c,i_(p+1)) -> U_(i_0,dots.c,cancel(i_k),dots.c,i_(p+1))$ omits the $k$-th factor.
 
-  We recognize this complex from topology - it is essentially the simplicial chain complex of a simplex. We thus admit its exactness, where a contracting homotopy in positive degrees is constructed in the same way as in topology./*More explicitly, fix $V in Et_X$ and, for each $a: V -> U$, put:
-  $
-    S_a = union.sq.big_(i in I) {t in Hom_X (V, U_i): u_i compose t = a},
-  $
-  where $u_i: U_i -> U$ are the covering maps. Grouping generators by their composite $a: V -> U$, the evaluated chain complex is the direct sum of complexes with terms:
-  $
-    C_(a,p) = ZZ[S_a^(p+1)], quad p >= 0,
-  $
-  whose boundary is alternating deletion of entries. If $S_a = emptyset$, this summand is zero. Otherwise, choose $s_a in S_a$. Let $epsilon: C_(a,bullet) -> ZZ[0]$ send every degree-$0$ generator to $1$ and vanish in positive degrees, where $ZZ[0]$ is concentrated in degree $0$. Define $iota: ZZ[0] -> C_(a,bullet)$ by $1 |-> [s_a]$. These are chain maps with $epsilon compose iota = id$.
+  Exactness of presheaves is checked objectwise, so fix $V in Et_X$ and write $u_i: U_i -> U$ for the covering maps. Every generator $[i_0,dots.c,i_p; f]$ determines a composite $a: V -> U$ via $U_(i_0,dots.c,i_p) -> U$. Since each face map $#[pr]_k$ is a morphism over $U$, the boundary $partial$ preserves $a$, and the evaluated complex splits as a direct sum over $a in Hom_X (V, U)$.
 
-  Define a homotopy by prepending the chosen vertex:
+  For each $a in Hom_X (V, U)$, put:
   $
-    h_p: C_(a,p) &-> C_(a,p+1), \
-    [s_0,dots.c,s_p] &|-> [s_a,s_0,dots.c,s_p].
+    S_a = union.sq.big_(i in I) {t in Hom_X (V, U_i): u_i compose t = a}
   $
-  In $partial h_p$, deleting the first entry gives the original generator, while the remaining terms cancel those of $h_(p-1) partial$. Thus:
+  By the universal property of the fiber product, the $a$-summand has degree-$p$ term $ZZ[S_a^(p+1)]$ for $p >= 0$, with basis elements written $[s_0,dots.c,s_p]$ and boundary given by alternating deletion of entries (essentially the simplicial chain complex of the simplex on $S_a$).
+
+  If $S_a = emptyset$, this summand is zero. Otherwise, choose a vertex $s_a in S_a$ and define linear maps by prepending $s_a$:
   $
-    partial h_0 &= id - iota compose epsilon, \
-    partial h_p + h_(p-1) partial &= id quad (p >= 1).
+    h_p: ZZ[S_a^(p+1)] &-> ZZ[S_a^(p+2)] \
+    [s_0,dots.c,s_p] &|-> [s_a,s_0,dots.c,s_p]
   $
-  This exhibits a retraction up to chain homotopy onto $ZZ[0]$, so every summand is exact in positive degrees. Their direct sum is therefore exact in positive degrees as well. The choices need not be natural in $V$, since exactness of presheaves is checked objectwise.*/
+  for $p >= 0$. These satisfy $partial h_p + h_(p-1) partial = id$ for all $p >= 1$. Thus each summand, and hence their direct sum, is exact in positive degrees.
 
   (2) follows from (1): $caron(H)^p (U, -)$ is a $delta$-functor, by taking the direct limit of the long exact sequences for each $caron(H)^p (cal(U), -)$ and using (Ab5) of $cAb$, and for injective $cal(I) in cPAb(X_et)$, $caron(H)^p (U, cal(I)) = 0$ as a direct limit of zeroes. 
 ]

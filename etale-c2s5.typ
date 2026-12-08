@@ -21,7 +21,7 @@ It will turn out that such rings are a special type of local rings characterized
 
   + (Hensel's lemma) For any monic $f(T) in A[T]$ and any root $a_0 in k$ of $ol(f)$ with $ol(f)'(a_0) != 0$ (i.e. $a_0$ is not a repeated root), there exists $a in A$ s.t. $a_0 = ol(a)$ and $f(a) = 0$. 
   
-  + (Strong Hensel's lemma) For any monic $f in A[T]$ and any factorization $ol(f) (T) = g_0 (T) h_0 (T) in k[T]$ with $gcd(g_0, h_0) = 1$, there exists a factorization $f(T) = g(T)h(T) in A[T]$ s.t. $ol(g) = g_0$ and $ol(h) = h_0$. 
+  + (Strong Hensel's lemma) For any monic $f in A[T]$ and any factorization $ol(f) (T) = g_0 (T) h_0 (T) in k[T]$ with $gcd(g_0, h_0) = 1$, there exists a factorization $f(T) = g(T)h(T) in A[T]$ s.t. $ol(g) = g_0, ol(h) = h_0$ and $deg(g) = deg(g_0), deg(h) = deg(h_0)$. 
 
   + For every etale morphism $alpha: X -> S = Spec(A)$, consider its base change to the special fiber $alpha_0: X_0 -> S_0 = Spec(k)$. Then the natural map: 
     $
@@ -86,7 +86,7 @@ It will turn out that such rings are a special type of local rings characterized
     $
       C = (A[T_1, dots.c, T_n])/((f_1 (T_1), dots.c, f_n (T_n))) ->> B
     $
-    in which $C$ is a finite free $A$-algebra. Thus by the free case, $C$ factors as $C = product_i C_i$, a finite product of local $A$-algebras. Then as a quotient of $C$, $B$ must factor as $product_i C_i\/I_i$, also a finite product of local $A$-algebras. 
+    in which $C$ is a finite free $A$-algebra. Thus by the free case, $C$ factors as $C = product_i C_i$, a finite product of local $A$-algebras. Then as a quotient of $C$, $B$ must factor as $product_i C_i\/I_i$, which after omitting any zero factors (where $I_i = C_i$) is also a finite product of local $A$-algebras. 
 
     We may now assume that $B$ is finite free over $A$. Pick a basis $B = oplus.big_(i=1)^n A e_i$, and so there are structure constants: 
     $
@@ -146,7 +146,7 @@ It will turn out that such rings are a special type of local rings characterized
     $
       B_0 = B_(1,0) times dots.c times B_(m,0)
     $
-    a product of artinian local $k$-algebras. This corresponds to a complete system of orthogonal idempotents $[e_1], dots.c, [e_m] in Idem(B_0)$. Lift them to idempotents $e_1, dots.c, e_m in Idem(B)$. Then $e_i e_j$ for $i != j$ are idempotents reducing to $0$, hence are $0$, and $sum_(i=1)^m e_i$ is an idempotent reducing to $1$, hence $1$. Thus, the factorization of $B_0$ lifts to a factorization: 
+    a product of artinian local $k$-algebras. This corresponds to a complete system of orthogonal idempotents $epsilon_(1,0), dots.c, epsilon_(m,0) in Idem(B_0)$. Lift them to idempotents $epsilon_1, dots.c, epsilon_m in Idem(B)$. Then $epsilon_i epsilon_j$ for $i != j$ are idempotents reducing to $0$, hence are $0$, and $sum_(i=1)^m epsilon_i$ is an idempotent reducing to $1$, hence $1$. Thus, the factorization of $B_0$ lifts to a factorization: 
     $
       B = B_1 times dots.c times B_m
     $
@@ -176,7 +176,12 @@ It will turn out that such rings are a special type of local rings characterized
       g(X) = det(X id - T : B_1 times dots.c times B_ell) \
       h(X) = det(X id - T : B_(ell+1) times dots.c times B_m)
     $
-    These are the characteristic polynomials of $T$ on these factors. Then $g(X) h(X) = det(X id - T : B) = f(X)$, and taking the reductions gives $g_0 = g mod frak(m), h_0 = h mod frak(m)$. (In this step, we use the assumption that $g_0, h_0$ are monic.)
+    These are the characteristic polynomials of $T$ on these factors. Then $g(X) h(X) = det(X id - T : B) = f(X)$, and taking the reductions gives $g_0 = g mod frak(m), h_0 = h mod frak(m)$. (In this step, we use the assumption that $g_0, h_0$ are monic.) Furthermore, 
+    $
+      deg(g) = sum_(i=1)^ell "rk"_A (B_i) = sum_(i=1)^ell dim_k (B_(i,0)) = deg(g_0) \
+      deg(h) = sum_(i=ell+1)^m "rk"_A (B_i) = sum_(i=ell+1)^m dim_k (B_(i,0)) = deg(h_0)
+    $
+    Thus, strong Hensel's lemma is satisfied.
     #suppress-qed
   ]
 
@@ -574,7 +579,7 @@ Next, we prove some miscellaneous properties of henselizations and strict hensel
     $
       A^#[h] -> B^#[h], A^#[sh] -> B^#[sh]
     $
-    are both inclusions. 
+    are both inclusions (where $A^#[sh] -> B^#[sh]$ is induced by any choice of embedding $k(A)^sep arrow.hook k(B)^sep$ extending the residue-field inclusion $k(A) arrow.hook k(B)$). 
 ]
 #proof[
   (1) Since localization commutes with directed limits, for the limit part, it suffices to show that $S^(-1) B_(frak(q)) = Frac(B_(frak(q)))$ for every pointed etale morphism $(Spec(B), frak(q)) -> (Spec(A), frak(m))$. 

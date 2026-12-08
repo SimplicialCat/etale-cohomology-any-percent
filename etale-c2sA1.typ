@@ -181,7 +181,7 @@ This section is a short interlude on radicial morphisms. They are somewhat oppos
 
   - If $a$ has a $p$-th root in $k(frak(p))$, then: #h(1fr)
     $
-      k(frak(p))[T]\/(T^p - a) cong k(frak(p))[T]\/((T - a^(1\/p))^p)
+      Spec(k(frak(p))[T]\/(T^p - a)) cong Spec(k(frak(p))[T]\/((T - a^(1\/p))^p))
     $
     is a single nonreduced point with residue field $k(frak(p))$. Otherwise, $k(frak(p))[T]\/(T^p - a)$ is a purely inseparable extension of $k(frak(p))$. 
 

@@ -16,7 +16,7 @@ We now want to generalize the notion of a Galois extension of fields, and the ac
   #example[
     Consider the example of $X = Spec(K)$. A finite etale covering $Z -> X$ must have $Z = Spec(A)$ for $A = product_i L_i$.
     
-    Then condition (1) for $Spec(A)$ is equivalent to $A = L$ a finite separable extension, and condition (2') is:
+    Then for nonempty $Spec(A)$, condition (1) is equivalent to $A = L$ being a finite separable extension, and condition (2') is:
     $
       \#Aut(L\/K) = \#Hom_K (L, ol(K))
     $
@@ -104,7 +104,7 @@ With the Galois closure construction done, we now generalize the construction of
     $
     is surjective. 
 
-  + $(Y, pi)$ is the quotient of $Z$ by $G$. 
+  + $(Y, pi)$ is the quotient of $Z$ by $G$.
 ]
 #proof[
   (1) For any $b in B$, $product_(sigma in G) (X - sigma(b)) in A[X]$, so $pi$ is integral. 
@@ -151,6 +151,12 @@ With the Galois closure construction done, we now generalize the construction of
 
   - The map $f^\#: cal(O)_X -> f_* cal(O)_Z$ is $G$-invariant under the action of $G$ on $cal(O)_Z$. Thus, it factors through the subsheaf $(f_* cal(O)_Z)^G = (g_* pi_* cal(O)_Z)^G = g_* ((pi_* cal(O)_Z)^G) = g_* cal(O)_Y$. This defines the morphism $g^\#: cal(O)_X -> g_* cal(O)_Y$ on structure sheaves. 
 
+  - To verify that $g$ is a morphism of locally ringed spaces, for any $y in Y$, choose $z in Z$ with $pi(z) = y$ by surjectivity of $pi$. On stalks, we have:
+    $
+      pi_z^\# compose g_y^\# = f_z^\#: cal(O)_(X,g(y)) -> cal(O)_(Y,y) -> cal(O)_(Z,z)
+    $
+    Since $f_z^\#$ and $pi_z^\#$ are local homomorphisms, $g_y^\# (frak(m)_(g(y))) subset (pi_z^\#)^(-1) (frak(m)_z) = frak(m)_y$. Thus $g_y^\#$ is local.
+
   This constructs the morphism $g$.
 ]
 
@@ -173,6 +179,12 @@ With the Galois closure construction done, we now generalize the construction of
   - Since $Y = Z\/G$ as topological spaces, the $G$-invariant map $f: Z -> X$ on topological spaces descends to some $g: Y -> X$. 
 
   - The map $f^\#: cal(O)_X -> f_* cal(O)_Z$ is $G$-invariant under the action of $G$ on $cal(O)_Z$. Thus, it factors through the subsheaf $(f_* cal(O)_Z)^G = (g_* pi_* cal(O)_Z)^G = g_* ((pi_* cal(O)_Z)^G) = g_* cal(O)_Y$. This defines the morphism $g^\#: cal(O)_X -> g_* cal(O)_Y$ on structure sheaves. 
+
+  - To verify that $g$ is a morphism of locally ringed spaces, for any $y in Y$, choose $z in Z$ with $pi(z) = y$ by surjectivity of $pi$. On stalks, we have:
+    $
+      pi_z^\# compose g_y^\# = f_z^\#: cal(O)_(X,g(y)) -> cal(O)_(Y,y) -> cal(O)_(Z,z)
+    $
+    Since $f_z^\#$ and $pi_z^\#$ are local homomorphisms, $g_y^\# (frak(m)_(g(y))) subset (pi_z^\#)^(-1) (frak(m)_z) = frak(m)_y$. Thus $g_y^\#$ is local.
 
   This defines the descent $g$.
 
@@ -205,12 +217,29 @@ With the Galois closure construction done, we now generalize the construction of
     $
       CC[y] -> CC[z], y |-> z^n
     $
-    under the action of $mu_n$, the group of $n$-th roots of unity, on $CC[z]$ defined by $sigma, z |-> sigma z$. Then this map ramifies above $y = 0 in Y$ but is still admissible (as $CC[z]^(mu_n) = CC[z^n]$). 
+    under the action of $mu_n$, the group of $n$-th roots of unity, on $CC[z]$ defined by $sigma, z |-> sigma z$. Then for $n > 1$, this map ramifies above $y = 0 in Y$ but is still admissible (as $CC[z]^(mu_n) = CC[z^n]$). 
   ]
   Given an admissible map $pi: Z -> Y$, the *inertia group* $I_G (z)$ at $z in Z$ is defined to be the kernel: 
   $
     I_G (z) = ker(G_z ->> Aut(k(z)\/k(pi(z))))
   $
+]
+
+#lemma(name: <admissible-quotient-geom-fibers>)[
+  Let $pi: Z -> Y = Z\/G$ be an admissible quotient by a finite group $G$. Then for any geometric point $ol(y): Spec(Omega) -> Y$, the group $G$ acts transitively on the geometric fiber $pi^(-1) (ol(y)) = Hom_Y (ol(y), Z)$. 
+  
+  Moreover, $pi^(-1) (ol(y))$ is nonempty whenever $pi$ is etale or $Omega$ is algebraically closed.
+]
+#proof[
+  Let $y in Y$ be the image of $ol(y)$, and take two geometric points $ol(z_1), ol(z_2) in Hom_Y (ol(y), Z)$ lying over $z_1, z_2 in pi^(-1) (y)$.
+  
+  @admissible-grp-action-equiv-defns (2) allows us to invoke the statements in @affine-sch-quotient. By @affine-sch-quotient (2), there exists $g_1 in G$ s.t. $g_1 (z_1) = z_2$. Replacing $ol(z_1)$ by $g_1 (ol(z_1))$, we may assume that $z_1 = z_2 = z$.
+
+  Then $ol(z_1)$ and $ol(z_2)$ correspond to two $k(y)$-embeddings $psi_1, psi_2: k(z) arrow.r.hook Omega$. By @affine-sch-quotient (3), $k(z)\/k(y)$ is algebraic and normal, so the images of both $psi_1$ and $psi_2$ are the splitting field of the minimal polynomials of all $alpha in k(z)$ over $k(y)$ in $Omega$.
+
+  Now that $psi_1$ and $psi_2$ have the same image, $tau := psi_1^(-1) compose psi_2$ lies in $Aut(k(z)\/k(y))$ and satisfies $psi_2 = psi_1 compose tau$. By @affine-sch-quotient (3), $G_z -> Aut(k(z)\/k(y))$ is surjective, and so there exists $g_2 in G_z$ whose induced automorphism $g_2^\#$ on $k(z)$ equals $tau$. Then $g_2 (ol(z_1)) = ol(z_2)$, proving transitivity.
+
+  For nonemptiness, pick $z in pi^(-1) (y)$ by surjectivity of $pi$ (@affine-sch-quotient (2)). Since $k(z)\/k(y)$ is algebraic, the embedding $k(y) arrow.r.hook Omega$ extends to $k(z) arrow.r.hook Omega$ whenever $Omega$ is algebraically closed, or whenever $pi$ is etale (as $k(z)\/k(y)$ is then finite separable and $Omega$ is separably closed).
 ]
 
 We now establish Galois theory for etale covering spaces: 
@@ -242,7 +271,7 @@ We now establish Galois theory for etale covering spaces:
 
   (1) //This question is local in nature, so we may assume that $Z = Spec(B)$ is affine and $Y = Spec(A), A = B^G$. //Fix a point $frak(q) in Spec(B)$ lying above $frak(p) in Spec(A)$. We intend to perform a base change along $A -> A_(frak(p))^"sh"$, the strict henselization of $A$ at $frak(p)$. 
   //Denote $R = A_(frak(p))^"sh"$ and $S = B otimes_A A_(frak(p))^"sh"$. 
-  We intend to perform a base change to a strict henselization of a local ring of $A$ to reduce to the case that $Y = Spec(A)$ with $A$ a strictly henselian local ring. 
+  We intend to perform a base change to a strict henselization of a local ring of $Y$ to reduce to the case that $Y = Spec(A)$ with $A$ a strictly henselian local ring. 
 
   #lemma[
     Let $pi: Z -> Y = Z\/G$ be admissible, and $g: Y' -> Y$ be flat. We perform a base change: 
@@ -295,7 +324,7 @@ We now establish Galois theory for etale covering spaces:
   
   Since $B$ is a finite $A$-algebra with $A$ henselian, $B$ has finitely many maximal ideals ${frak(n)_1, dots.c, frak(n)_r}$ all lying above $frak(m)$, s.t. 
   $
-    B = B_(frak(n)_1) times dots.c B_(frak(n)_r)
+    B = B_(frak(n)_1) times dots.c times B_(frak(n)_r)
   $
   Since $G$ acts on the primes ${frak(n)_1, dots.c, frak(n)_r}$ lying above $frak(m)$ transitively, for a fixed maximal $frak(n) in Spec(B)$, the value of an element $b in B^G$ on the component $B_(frak(n))$ determines all other components. As such, $B^G = B_(frak(n))^(G_(frak(n)))$. However, $k(frak(m)) = A\/frak(m)$ is separably closed, and so $k(frak(n))\/k(frak(m))$ is a purely inseparable finite normal extension. It thus has trivial automorphism group. Thus, $I_G (frak(n)) = ker(G_(frak(n)) -> Aut(k(frak(n))\/k(frak(m)))) = G_(frak(n))$. 
 
@@ -338,23 +367,29 @@ We now establish Galois theory for etale covering spaces:
 
   Next, every inertia group for $pi$ is trivial. Indeed:
   
-  - Let $z in Z$ and $sigma in I_G (z)$. Choose a geometric point $ol(z)$ over $z$. Since $sigma$ fixes $z$ and acts trivially on $k(z)$, it fixes $ol(z)$ (which is really an embedding of $k(z)$ into a separably closed field). As $sigma$ and $id_Z$ are both $X$-automorphisms of the connected finite etale cover $Z -> X$, @fet-first-props (1) gives $sigma = id_Z$. Thus $I_G (z) = {1}$ for all $z$, and (1) implies that $pi: Z -> Z\/G$ is finite etale. 
+  - Let $z in Z$ and $sigma in I_G (z)$. Choose a geometric point $ol(z)$ over $z$. Since $sigma$ fixes $z$ and acts trivially on $k(z)$, it fixes $ol(z)$ (which is really an embedding of $k(z)$ into a separably closed field). As $sigma$ and $id_Z$ are both $X$-automorphisms of the connected finite etale cover $Z -> X$, @fet-first-props (1) gives $sigma = id_Z$. Thus $I_G (z) = {1}$ for all $z$, and $pi$ is finite (over each affine open $U = Spec(A) subset X$ with preimage $V = Spec(B)$, the finite map $A -> B$ factors through $B^G$, so $B$ is finite over $B^G$ on the affine open cover ${Spec(B^G)}$ of $Z\/G$). Hence (1) implies that $pi: Z -> Z\/G$ is finite etale. 
 
   The structure morphism $Z -> X$ is $G$-invariant, so by the quotient property of @affine-sch-quotient (4), it descends uniquely to a morphism $q: Z\/G -> X$ with $Z -> Z\/G ->^q X$ equal to the original map $Z -> X$. We aim to show that $q$ is finite etale. 
   
-  - Since the claim is local on $X$, fix $x in X$ and base change to $X' = Spec(cal(O)_(X,x)^#[sh])$. The morphism $X' -> Spec(cal(O)_(X,x))$ is faithfully flat. By the flat base-change lemma above, the base change of $Z\/G$ is the quotient of $Z times_X X'$ by $G$. Since $X'$ is strictly henselian, the finite etale covering $Z times_X X' -> X'$ is a finite disjoint union of copies of $X'$, on which $G$ acts by permuting the components. Its quotient is therefore again a finite disjoint union of copies of $X'$, so the base change of $q$ is finite etale. By @fpqc-descent-of-properties (2) and (6), $q: Z\/G -> X$ is finite etale.
+  - Since the claim is local on $X$, fix $x in X$ and base change to $X' = Spec(cal(O)_(X,x)^#[sh])$. The morphism $X' -> Spec(cal(O)_(X,x))$ is faithfully flat. By the flat base-change lemma above, the base change of $Z\/G$ is the quotient of $Z times_X X'$ by $G$. Since $X'$ is strictly henselian, the finite etale covering $Z times_X X' -> X'$ is a finite disjoint union of copies of $X'$, on which $G$ acts by permuting the components. Its quotient is therefore again a finite disjoint union of copies of $X'$, so the base change of $q$ is finite etale. By @fpqc-descent-of-properties (6), the base change of $q$ to $Spec(cal(O)_(X,x))$ is etale.
+
+    Checking locally, $Z -> Z\/G -> X$ becomes $Spec(B) -> Spec(B^G) -> Spec(A)$ in which $B$ is finite over $A$. Thus $B^G$ is finite over $A$ (as an $A$-submodule of the finite $A$-module $B$ over noetherian $A$), and so $q$ is finite between noetherian schemes. Thus by @passage-to-limit-of-properties (3d), $q$ is etale over some open neighborhood of $x in X$. Since $x in X$ was arbitrary, we may conclude that $q: Z\/G -> X$ is etale, hence finite etale.
 
   Thus, $Z\/G in FEt_X$ and $pi: Z -> Z\/G$ is a morphism in $FEt_X$. 
 
-  // Reviewer: For geometric points, also use normality of the residue extension and surjectivity of the stabilizer map on residue-field automorphisms.
-  Finally, the given action defines an inclusion $G -> Aut(Z\/(Z\/G))^opp$. Conversely, any automorphism of $Z$ over $Z\/G$ preserves every fiber of $pi$, and by @affine-sch-quotient (2) these fibers are exactly the $G$-orbits. Pick a geometric point $ol(y)$ of $Z\/G$ and a geometric point $ol(z)$ of $Z$ above it. Then for any $gamma in Aut(Z\/(Z\/G))^opp$, $gamma(ol(z)) = g(ol(z))$ for some $g in G$. By @fet-first-props (1), $gamma = g$. Thus $G -> Aut(Z\/(Z\/G))^opp$ is an isomorphism. 
+  Finally, the given action defines an inclusion $G -> Aut(Z\/(Z\/G))^opp$. Conversely, any automorphism of $Z$ over $Z\/G$ preserves every geometric fiber of $pi$, and by @admissible-quotient-geom-fibers, these geometric fibers are nonempty and $G$ acts transitively on them. Pick a geometric point $ol(y)$ of $Z\/G$ and a geometric point $ol(z)$ of $Z$ above it. Then for any $gamma in Aut(Z\/(Z\/G))^opp$, $gamma(ol(z)) = g(ol(z))$ for some $g in G$. By @fet-first-props (1), $gamma = g$. Thus $G -> Aut(Z\/(Z\/G))^opp$ is an isomorphism. 
 
   (3) Let $G = Aut(Z\/X)^opp$. Since $Z -> X$ is connected finite etale, $G$ acts faithfully on every geometric fiber by @fet-first-props (1).
 
-  ($<==$) If $Z\/G overset(->, tilde) X$, then for any geometric point $ol(x) -> X$, the fiber $F_(ol(x)) (Z)$ is a single $G$-orbit by @affine-sch-quotient (2). Thus $G$ acts transitively on $F_(ol(x)) (Z)$, so $Z\/X$ is Galois.
+  ($<==$) If $Z\/G overset(->, tilde) X$, then for any geometric point $ol(x) -> X$, the fiber $F_(ol(x)) (Z)$ is a single $G$-orbit by @admissible-quotient-geom-fibers. Thus $G$ acts transitively on $F_(ol(x)) (Z)$, so $Z\/X$ is Galois.
 
-  // Reviewer: The orbit identification on geometric fibers uses the residue-field argument above as well as transitivity on primes.
-  ($==>$) Suppose that $Z\/X$ is Galois. By (2) applied to $G <= Aut(Z\/X)^opp$, the quotient $Z -> Z\/G$ exists as an etale covering and $Z\/G -> X$ lies in $FEt_X$. For any geometric point $ol(x) -> X$, @affine-sch-quotient (2) identifies the fibers of $Z -> Z\/G$ with the $G$-orbits in $F_(ol(x)) (Z)$. Since $Z\/X$ is Galois, this action is transitive, so:
+  ($==>$) Suppose that $Z\/X$ is Galois. By (2) applied to $G <= Aut(Z\/X)^opp$, the quotient $Z -> Z\/G$ exists as an etale covering and $Z\/G -> X$ lies in $FEt_X$. 
+  
+  For any geometric point $ol(x) -> X$, we claim that the geometric fibers of $Z -> Z\/G$ above $ol(x)$ are exactly the $G$-orbits in $F_(ol(x)) (Z)$.
+  
+  - Indeed, by @admissible-quotient-geom-fibers, each geometric fiber of $Z -> Z\/G$ above $ol(x)$ is nonempty and contained in a single $G$-orbit in $F_(ol(x)) (Z)$. On the other hand, $Z -> Z\/G$ is $G$-invariant, so each element of a $G$-orbit in $F_(ol(x)) (Z)$ lies above the same geometric point of $Z\/G$.
+
+  Since $Z\/X$ is Galois, this action is transitive, so:
   $
     \#F_(ol(x)) (Z\/G) = 1
   $

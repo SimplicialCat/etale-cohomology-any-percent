@@ -8,9 +8,9 @@ In this chapter, we will establish basic results of etale cohomology, and explor
 
 - Limit formulas: They are formulas allowing us to compute: #h(1fr)
   $
-    H^q (X, dirlim_i cal(F)_i) #[#h(10%) and #h(10%)] H^q (invlim_i X_i, u_(i_0)^(-1) cal(F))
+    H^q (X, dirlim_i cal(F)_i) #[#h(10%) and #h(10%)] H^q (invlim_i X_i, v_0^(-1) cal(F)_0)
   $
-  from cohomology of their parts. Limit formulas are of theoretic importance, in the sense that they allow for _devissage_ on sheaves of $Lambda$-modules for a torsion ring $Lambda$. One will observe later that for a noetherian torsion ring $Lambda$ (in particular $Lambda = ZZ\/n$), every sheaf in $cAb(X_et, Lambda)$ is a filtered colimit of a certain type of sheaves called constructible sheaves, which are in turn reduced to $ul(ZZ\/n)$. This allows us to reduce statements on general sheaves over a torsion ring to statements on $ul(ZZ\/n)$. 
+  from cohomology of their parts. Limit formulas are of theoretic importance, in the sense that they allow for _devissage_ on sheaves of $Lambda$-modules for a torsion ring $Lambda$. One will observe later that for a noetherian torsion ring $Lambda$ (in particular $Lambda = ZZ\/n$), every sheaf in $cAb(X_et, Lambda)$ on a noetherian scheme $X$ is a filtered colimit of a certain type of sheaves called constructible sheaves, which are in turn reduced to $ul(ZZ\/n)$. This allows us to reduce statements on general sheaves over a torsion ring to statements on $ul(ZZ\/n)$. 
 
 - Cohomology of $cal(M)_et$, and first cohomology of $GG_m$ and $ul(M)$: 
 
@@ -34,7 +34,7 @@ In this chapter, we will establish basic results of etale cohomology, and explor
 
 - Cohomology of curves: 
 
-  We will explicitly compute $H^q_et (X, ul(ZZ\/n))$ for a nonsingular curve $X$ over an algebraically closed field $k$. This is of both theoretic and pedagogical significance. The cohomology of curves will be the motivating example of many future results, such as vanishing theorems and Poincare duality. It will also be a key input to proper base change. 
+  We will explicitly compute $H^q_et (X, ul(ZZ\/n))$ for a projective smooth curve $X$ over an algebraically closed field $k$ when $n in k^times$, and establish higher vanishing results for curves. This is of both theoretic and pedagogical significance. The cohomology of curves will be the motivating example of many future results, such as vanishing theorems and Poincare duality. It will also be a key input to proper base change. 
 
 == Limit formulas <sect-limit-formulas>
 
@@ -142,7 +142,7 @@ We first discuss the limit formula for sheaves on a fixed scheme.
     $
       E_2^(p,q) = caron(H)^p (U, ul(H)^q (cal(I))) => H^(p+q) (U, cal(I))
     $
-    By the inductive hypothesis, for $0 < q < n$ and any qcqs $U in Et_X$, $ul(H)^q (cal(I))(U) = H^q (U, cal(I)) = 0$. As usual, the directed system of etale covers of $U$ has a cofinal subsystem $cal(S)$ consisting of etale covers of the form ${U_i -> U}_(1<=i<=n)$ with finitely many maps in which each $U_i$ is affine. For each such $cal(U) = {U_i -> U}_(1<=i<=n) in cal(S)$, since $U$ is qcqs and every $U_i$ is affine, each:
+    By the inductive hypothesis, for $0 < q < n$ and any qcqs $U in Et_X$, $ul(H)^q (cal(I))(U) = H^q (U, cal(I)) = 0$. As usual, the directed system of etale covers of $U$ has a cofinal subsystem $cal(S)$ consisting of etale covers of the form ${U_i -> U}_(1<=i<=m)$ with finitely many maps in which each $U_i$ is affine. For each such $cal(U) = {U_i -> U}_(1<=i<=m) in cal(S)$, since $U$ is qcqs and every $U_i$ is affine, each:
     $
       U_(i_0,dots.c,i_p) = U_(i_0) times_U dots.c times_U U_(i_p)
     $

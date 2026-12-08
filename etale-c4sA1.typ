@@ -123,7 +123,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
 
   Let $X, Y, Z$ denote schemes and $f: X -> Y, g: Y -> Z$ denote scheme morphisms. Let $Lambda$ denote a coefficient ring. Then: 
 
-  + (Functoriality) There are triangulated functors: #h(1fr)
+  + (Functoriality) There are triangulated functors as well as bifunctors triangulated in both slots: #h(1fr)
     $
       R f_*: D(X_et, Lambda) -> D(Y_et, Lambda) \
       f^(-1): D(Y_et, Lambda) -> D(X_et, Lambda) \
@@ -305,7 +305,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
     &= Hom_Lambda (cal(P), cal(I)) = RHom_Lambda (cal(K), cal(L))
   $
 
-  For (3), we only need to prove the $RHHom$ versions, since the $RHom$ versions follow by applying $R Gamma(X, -)$ and using (5a)(5d). 
+  For (3), we only need to prove the $RHHom$ versions, since the $RHom$ versions follow by applying derived global sections ($R Gamma(Y, -)$ for (3a), and $R Gamma(X, -)$ for (3b)(3c)) and using (5a)(5d). 
 
   (3b) is proved in the same way as (2c): we replace $cal(L)$ with a quasi-isomorphic K-flat complex $cal(P)$, and $cal(M)$ with a quasi-isomorphic K-injective complex $cal(I)$, and: 
   $

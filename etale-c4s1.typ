@@ -88,7 +88,7 @@ Before we start our exposition on the etale site, we will define the general not
   $
     p_(13)^* eta_(i,k) = p_(23)^* eta_(j,k) compose p_(12)^* eta_(i,j)
   $
-  holds on $LIsom_(X_i times_X X_j times_X X_k)$. Then there exists a unique $cal(F) in cSh(LIsom_X)$ and an isomorphism $cal(F)|_(X_i) cong cal(F)_i$ compatible with $eta_(i,j)$. In other words, there is an equivalence of categories
+  holds on $LIsom_(X_i times_X X_j times_X X_k)$. Then there exists $cal(F) in cSh(LIsom_X)$ with isomorphisms $cal(F)|_(X_i) cong cal(F)_i$ compatible with $eta_(i,j)$, and $cal(F)$ is unique up to a unique isomorphism compatible with these identifications. In other words, there is an equivalence of categories
   $
     cSh(X_topp) cong cSh(X_LIsom) cong "DD"(g_i) = {(cal(F)_i, eta_(i,j)) "s.t." dots.c}
   $

@@ -14,7 +14,7 @@ Keep Typst syntax sound, and don't touch parts irrelevant to the requested chang
 
 When the author requests only part of a proposal, apply that part in the original sentence. Preserve its wording, including abbreviations and punctuation outside the requested fix. Preserve an equation used as a sentence or a noun phrase unless the author specifically approved changing it.
 
-When rewriting or inserting long passages (from a finding or an author comment requesting a longer rewrite), match the language, wording, punctuation, and indentation style of the rest of the book, split long arguments into digestible paragraphs instead of a single dense block, and maintain a comfortable balance of prose, inline formulas, and block formulas (using display blocks to give mild emphasis to key formulas and avoid intimidating walls of prose).
+When rewriting or inserting long passages (from a finding or an author comment requesting a longer rewrite), match the language, wording, punctuation, and indentation style of the rest of the book, prefer splitting sentences with periods over using semicolons, split long arguments into digestible paragraphs instead of a single dense block, and maintain a comfortable balance of prose, inline formulas, and block formulas (using display blocks to give mild emphasis to key formulas and avoid intimidating walls of prose).
 
 Preserve formula spaces unless their removal is necessary for the requested correction. When writing Typst, use `$a_b (c)$` to keep `(c)` at normal size after subscript `b`. In `$a_b(c)$`, the entire `b(c)` is subscripted. Use the same separation after superscripts when the argument belongs on the baseline.
 

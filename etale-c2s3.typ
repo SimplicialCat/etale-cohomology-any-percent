@@ -139,9 +139,9 @@ The infinitesimal lifting criterion states that, among morphisms locally of fini
   $
   as indicated in the previous lemma. Now: 
 
-  - There exists a unique $h_(alpha,beta) in cal(H)(U_(alpha,beta))$ s.t. $u_alpha|_(U_(alpha,beta)) = Phi(h_(alpha,beta)) (u_beta|_(U_(alpha,beta)))$. They formally satisfy the cocycle condition, thus defining a Cech cocycle: 
+  - There exists a unique $h_(alpha,beta) in cal(H)(U_(alpha,beta))$ s.t. $u_alpha|_(U_(alpha,beta)) = Phi(h_(alpha,beta)) (u_beta|_(U_(alpha,beta)))$. They formally satisfy the cocycle condition, thus defining a Cech 1-cocycle, hence a class: 
     $
-      (h_(alpha,beta)) in caron(H)^1_#[Zar] ({U_alpha}, cal(H))
+      [(h_(alpha,beta))] in caron(H)^1_#[Zar] ({U_alpha}, cal(H))
     $
 
   - Now $Spec(A)$ is an affine scheme, and ${U_alpha}$ is an affine cover. Since $f$ is locally of finite presentation, $Omega_(X\/Y)$ is a quasi-coherent sheaf on $X$ of finite presentation. Thus: 

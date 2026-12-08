@@ -25,10 +25,10 @@ As we stated at the beginning of the previous section, we will develop different
 As such, to establish $cAb(X_et)$ as a well-behaved abelian category, our goal is to establish the following constructions and results: 
 
 - Sheafification; 
-- $cAb(X_et)$ being an abelian category (a.k.a. defining kernels, cokernels and images); 
+- $cAb(X_et)$ being an abelian category (in particular, defining kernels, cokernels and images); 
 - $cAb(X_et)$ having enough injectives. 
 
-Our first goal is the sheafification. We first establish presheaves as an abelian category. 
+Our first goal is the sheafification. We will then establish presheaves of abelian groups as an abelian category. 
 
 #construction(name: <constr-zeroth-cech-cohom>)[
   Given any etale cover $cal(U) = {U_i -> U}_i$ in $Et_X$ and $cal(G) in cPSh(X_et)$, we define the *zeroth Cech cohomology* of $cal(G)$ w.r.t. $cal(U)$, denoted $caron(H)^0 (cal(U), cal(G))$, to be the equalizer: 
@@ -81,7 +81,7 @@ Our first goal is the sheafification. We first establish presheaves as an abelia
 
       - Suppose that our ambient Grothendieck universe is $cal(W)$, where#footnote[We use $cal(W)$ instead of the customary $cal(U)$ since $cal(U)$ has been used to denote an etale cover in this context.] our sets/abelian groups are $cal(W)$-sets/abelian groups, and schemes are $cal(W)$-schemes. Then the category $cPSh(X_et)$ or $cPAb(X_et)$ is generally not even locally $cal(W)$-small. Indeed, $Et_X$ generally has the same cardinality as $cal(W)$, so a hom-set between two presheaves may have too many possibilities. 
 
-        This subtlety makes hom-sets of internal Hom sheaves poorly defined. To counteract this, we fix two Grothendieck universes $cal(W) in cal(W)'$, and require: 
+        This subtlety means that hom-sets of presheaves (and sections of internal Hom presheaves) may fail to be $cal(W)$-small. To counteract this, we fix two Grothendieck universes $cal(W) in cal(W)'$, and require: 
         $
           cPSh(X_et) = "Fun"((Et_X^opp)_((cal(W))), cSet_((cal(W)'))) \
           cPAb(X_et) = "Fun"((Et_X^opp)_((cal(W))), cAb_((cal(W)')))
@@ -96,13 +96,13 @@ Our first goal is the sheafification. We first establish presheaves as an abelia
 
         - Etale covers $cal(U) = {U_i -> U}$ in which every $U_i$ is affine and has image contained in an affine open of $U$, and whose morphisms are chosen without repetition from a fixed set of representatives of affine etale morphisms into affine opens of $U$. 
 
-        By picking sufficiently small affine opens and then removing duplicates, we see that every etale cover of $U$ may be refined by one in $cal(S)$. On the other hand, the affine opens of $U$ form a $cal(W)$-set, and for each affine open $Spec(A) subset U$, any etale $A$-algebra is of finite presentation over $A$, hence isomorphic to a quotient of some $A[x_1, dots.c, x_k]$. There are thus at most $max(aleph_0, abs(A))$, hence a $cal(W)$-set of them. In other words, every cover in $cal(S)$ has its morphisms chosen among a $cal(W)$-set. $cal(S)$ is thus a $cal(W)$-set. 
+        By picking sufficiently small affine opens and then removing duplicates, we see that every etale cover of $U$ may be refined by one in $cal(S)$. On the other hand, the affine opens of $U$ form a $cal(W)$-set, and for each affine open $Spec(A) subset U$, any etale $A$-algebra is of finite presentation over $A$, hence isomorphic to a quotient of some $A[x_1, dots.c, x_k]$. There are thus at most $max(aleph_0, abs(A))$, hence a $cal(W)$-set of them. In other words, every cover in $cal(S)$ has its morphisms chosen from a fixed $cal(W)$-set $cal(R)$. Taking each cover in $cal(S)$ to be indexed by its subset of $cal(R)$, we see that $cal(S)$ is a $cal(W)$-set. 
 
         Now that every etale cover of $U$ may be refined by one in $cal(S)$, the directed limit: 
         $
           dirlim_(cal(U)) caron(H)^0 (cal(U), cal(G)) = dirlim_(cal(U) in cal(S)) caron(H)^0 (cal(U), cal(G))
         $
-        is a colimit indexed by a $cal(W)_0$-small category for every universe $cal(W)_0$ containing $U$. The family $cal(S)$ does not depend on the choice of the universe $cal(W)$, so the dependence of Cech cohomology on the ambient universe $cal(W)$ is removed. Thus, Cech cohomology on the etale site is really a canonical construction, independent of the size of an ambient universe.
+        is a colimit indexed by a $cal(W)_0$-small category for every universe $cal(W)_0$ containing $U$. In particular, choosing the representatives explicitly as spectra of etale quotients $A[X_1, dots.c, X_k]\/I$ yields a family $cal(S)$ contained in every universe $cal(W)_0$ containing $U$, and cofinal among all $cal(W)$-small etale covers for every universe $cal(W)$ containing $U$. By cofinality, the colimit is therefore canonically independent of both $cal(W)$ and the choice of $cal(S)$. Thus, Cech cohomology on the etale site is really a canonical construction, independent of the size of an ambient universe.
   ]
 ]
 
@@ -136,7 +136,7 @@ Our first goal is the sheafification. We first establish presheaves as an abelia
   $
     s_(lambda_i (k))|_(W_(i,k)) = t_(lambda_i (k))|_(W_(i,k)) in cal(G)(W_(i,k)), forall k in K_i
   $
-  Let $K = union.sq.big_(i in I) K_i$. Then $cal(W) = {W_(i,k) -> U_i -> U}_(k in K)$ refines $cal(V)$ (with map $lambda = union.sq.big_(i in I) lambda_i : K -> J$ on indices). By the unfolded condition above, passing from $cal(V)$ to $cal(W)$ shows that $s = t in caron(H)^0 (U, cal(G))$. 
+  Let $K = union.sq.big_(i in I) K_i$. Then $cal(W) = {W_(i,k) -> U_i -> U}_((i,k) in K)$ refines $cal(V)$ (with map $lambda = union.sq.big_(i in I) lambda_i : K -> J$ on indices). By the unfolded condition above, passing from $cal(V)$ to $cal(W)$ shows that $s = t in caron(H)^0 (U, cal(G))$. 
 
   (2) Note that there exists a natural map $cal(G)(U) -> cal(G)^+ (U)$, hence a natural presheaf morphism: 
   $
@@ -152,7 +152,7 @@ Our first goal is the sheafification. We first establish presheaves as an abelia
 
   We claim that the family ${s_(i,j) in cal(G)(U_(i,j))}_(i,j)$ defines an element of $caron(H)^0 (cal(U)', cal(G))$, where $cal(U)' = {U_(i,j) -> U_i -> U}_(i,j)$ is the joined etale cover. 
 
-  For this, we must show that $s_(i,j)$ and $s_(i',j')$ are compatible on $U_(i,j) times_U U_(i',j')$. Since $theta$ is injective, it suffices to show that $theta(s_(i,j)) = theta(s_(i',j'))$ when restricted to an element of $cal(G)^+ (U_(i,j) times_U U_(i',j'))$. 
+  For this, we must show that $s_(i,j)$ and $s_(i',j')$ are compatible on $U_(i,j) times_U U_(i',j')$. Since $theta$ is injective, it suffices to show that $theta(s_(i,j)) = theta(s_(i',j'))$ when restricted to $U_(i,j) times_U U_(i',j')$ (as elements of $cal(G)^+ (U_(i,j) times_U U_(i',j'))$). 
 
   However, by assumption $s_i = s_(i')$ when restricted to $U_i times_U U_(i')$ (as elements of $cal(G)^+ (U_i times_U U_(i'))$). By unfolding the definitions, $theta(s_(i,j)) = s_i|_(U_(i,j))$ and the same goes for the primed version. We are thereby done showing compatibility. As such, there exists a well-defined section $s in cal(G)^+ (U)$ s.t. $s|_(U_(i,j)) = s_(i,j) = s_i|_(U_(i,j))$. By separatedness, $s|_(U_i) = s_i$, and gluing is verified. 
 ]
@@ -214,7 +214,7 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
 
   However, we consider the two steps taken in the construction of $(-)^+$. Since limits and colimits in $cPSh(X_et)$ and $cPAb(X_et)$ are taken section-wise, it suffices to work on a fixed $U in Et_X$. Now: 
   
-  - $caron(H)^0 (cal(U), cal(F)) = ker(product_i cal(F)(U_i) -> product_(i,j) cal(F)(U_i times_U U_j))$ is an equalizer, which is a limit. Of course it commutes with any limits. 
+  - $caron(H)^0 (cal(U), cal(F)) = ker(product_i cal(F)(U_i) arrows.rr product_(i,j) cal(F)(U_i times_U U_j))$ is an equalizer, which is a limit. Of course it commutes with any limits. 
 
   - $cal(F)^+ (U) = dirlim_(cal(U)) caron(H)^0 (cal(U), cal(F))$ is a filtered colimit, and it commutes with finite limits. 
 ]
@@ -233,7 +233,7 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
     
     In other words, morphisms from $ul(ZZ)_(!,V)$ detect sections on $V$. This construction has mild importance in the general theory. 
 
-  + For any abelian group $M$, we define the *constant sheaf* $ul(M)_X$ associated with $M$ on $X$ to be the sheafification of the presheaf $ul(M)_(X,0)$ sending every nonempty $U$ to $M$ and the empty scheme to $0$, with identity restrictions. 
+  + For any abelian group $M$, we define the *constant sheaf* $ul(M)_X$ associated with $M$ on $X$ to be the sheafification of the presheaf $ul(M)_(X,0)$ sending every nonempty $U$ to $M$ and the empty scheme to $0$, with identity restrictions between nonempty etale opens. 
 
     /*
     #lemma[
@@ -296,7 +296,7 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
       $
       This gives a natural morphism $caron(H)^0 (cal(U), ul(M)_(X,0)) -> C(U; M_#[disc])$, easily seen to be compatible with the morphisms within the directed system. Thus, we have a natural morphism: 
       $
-        ul(M)_X(U) = dirlim_(cal(U)) caron(H)^0 (cal(U), ul(M)_(X,0)) -> C(U; M_#[disc])
+        ul(M)_X (U) = dirlim_(cal(U)) caron(H)^0 (cal(U), ul(M)_(X,0)) -> C(U; M_#[disc])
       $
       This morphism is surjective, since given any $f in C(U; M_#[disc])$, with the Zariski covering $cal(U)_f = {f^(-1)(x) -> U}_(x in im(f))$, the element $(x)_x in caron(H)^0 (cal(U)_f, ul(M)_(X,0))$ is sent to $f$. It is injective, since if $mu = (m_i)_(i in I) in caron(H)^0 (cal(U), ul(M)_(X,0))$ is sent to $0$, this means that $U_(mu,x) = emptyset$ for all $0 != x in M$, i.e. every $m_i = 0$. We are thereby done. The result on induced morphisms is just unfolding the definition of the adjunction isomorphism for sheafification. 
     ]

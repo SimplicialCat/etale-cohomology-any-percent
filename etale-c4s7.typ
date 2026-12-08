@@ -123,7 +123,7 @@ Let $i: Z arrow.r.hook X$ be a closed immersion, and $j: U = X - Z arrow.r.hook 
   $
   Thus, it suffices to prove that there is a natural isomorphism $f^(-1) g_* cal(F)' cong g'_* f'^(-1) cal(F)'$. Indeed, given $V in Et_U$, by @pullback-along-etale-morphism, the sections of both LHS and RHS on $V$ are naturally identified with $cal(F)'(V times_X X')$, and we are done. 
 
-  (2) follows from (4). By base changing along the inclusion of a geometric point, we see that if we form the base change $f_(ol(x)): f^(-1) (ol(x)) -> ol(x)$, then: 
+  (2) follows from (4). By base changing along the inclusion of a geometric point $ol(x)$, we see that if we form the base change $f_(ol(x)): f^(-1) (ol(x)) -> ol(x)$, then: 
   $
     (f_! cal(H))_(ol(x)) = f_(ol(x),!) (cal(H)|_(f^(-1)(ol(x))))
   $
@@ -176,7 +176,7 @@ Let $i: Z arrow.r.hook X$ be a closed immersion, and $j: U = X - Z arrow.r.hook 
 
   (3) also follows from (2), once we establish a lemma about the stalks of $i_*$. 
   #lemma[
-    Let $i: Z -> X$ be a closed immersion. Then for any geometric point $ol(x)$ of $X$ lying above $x$: 
+    Let $i: Z -> X$ be a closed immersion. Then for any algebraically closed geometric point $ol(x)$ of $X$ lying above $x$: 
     $
       (i_* cal(F))_(ol(x)) = cases(
         cal(F)_(ol(z)) &\, x in i(Z), 
@@ -209,7 +209,7 @@ Let $i: Z arrow.r.hook X$ be a closed immersion, and $j: U = X - Z arrow.r.hook 
 
   //   Lift monic $f(t) in C[t]$ and $g(t) in C[t]$ to $tilde(f)(t), tilde(g)(t) in B[t]$. The algebra $(B[t]\/tilde(f)(t))_(tilde(g)(t) tilde(f)'(t))$ is etale over $B$. Its reduction modulo $I$ is $(C[t]\/f(t))_(g(t))$, because $f'(t)$ is already invertible there. Thus this additional localization gives the required etale lift.
   // ]
-  The result then follows from (2) by taking stalks. Indeed, for a geometric point $ol(x)$ of $X$: 
+  The result then follows from (2) by taking stalks. Indeed, for an algebraically closed geometric point $ol(x)$ of $X$: 
 
   - If $x in U$, the sequence on stalks is: #h(1fr)
     $
@@ -272,7 +272,7 @@ Furthermore, for a separated etale morphism $f$, we may identify $f_! cal(H)$ wi
   $
     f_! cal(H)(V_X) = {s in cal(H)(V_U) : supp(s) -> V_U -> V_X #[is proper]} subset cal(H)(V_U) = f_* cal(H)(V_X)
   $
-  /*The choice of the closed subscheme structure on $supp(s)$ here is irrelevant. Indeed, $f$ being a quasi-compact separated etale morphism is separated of finite type. Now $supp(s) -> V_U$ is a closed immersion and $V_U -> V_X$ is separated of finite type. Thus, $supp(s) -> V_X$ is automatically separated of finite type, so we may replace "proper" in the condition above by "universally closed". Now any closed subscheme structure on $supp(s)$ differs from the reduced one by a nilpotent thickening, which is a universal homeomorphism, which does not affect universal closedness. */Note that $supp(s) -> V_U$ is a closed immersion. Since $U -> X$ is quasi-compact etale, so is $V_U -> V_X$. Thus, $V_U -> V_X$ has finite fibers. Thus, $supp(s) -> V_X$ always has finite fibers. By #cite-stacks("02LS")[Lemma 37.44.1], a morphism of schemes is finite if and only if it is proper and has finite fibers. Thus, the word "proper" in the condition may be replaced with "finite". This condition is also independent from the closed subscheme structure on $supp(s)$, since finiteness is not affected by a nilpotent thickening. 
+  /*The choice of the closed subscheme structure on $supp(s)$ here is irrelevant. Indeed, $f$ being a quasi-compact separated etale morphism is separated of finite type. Now $supp(s) -> V_U$ is a closed immersion and $V_U -> V_X$ is separated of finite type. Thus, $supp(s) -> V_X$ is automatically separated of finite type, so we may replace "proper" in the condition above by "universally closed". Now any closed subscheme structure on $supp(s)$ differs from the reduced one by a nilpotent thickening, which is a universal homeomorphism, which does not affect universal closedness. */Note that $supp(s) -> V_U$ is a closed immersion. Since $U -> X$ is quasi-compact etale, so is $V_U -> V_X$. Thus, $V_U -> V_X$ has finite fibers. Thus, $supp(s) -> V_X$ always has finite fibers. By #cite-stacks("02LS")[Lemma 37.44.1], a morphism of schemes is finite if and only if it is proper and has finite fibers. Thus, the word "proper" in the condition may be replaced with "finite". This condition is also independent from the closed subscheme structure on $supp(s)$. Indeed, for any closed subscheme structure on $supp(s)$, $supp(s) -> V_U$ is a closed immersion, and $V_U -> V_X$ is separated of finite type as a base change of the quasi-compact separated etale morphism $f$. Thus, $supp(s) -> V_X$ is automatically separated of finite type with finite fibers, so finiteness (equivalently, properness) reduces to universal closedness, which disregards nilpotent thickenings. 
 
   Furthermore, the proposed condition is local in $V_X$. Indeed, suppose that $phi_X: W_X -> V_X$ is etale, and let $phi_U: W_U -> V_U$ be its base change. Then for $s in cal(H)(V_U)$: 
   $

@@ -51,7 +51,7 @@ Mimicking the topological case, we define the etale fundamental group:
   #example[
     In the example $X = Spec(K)$, $I$ is the category of all finite intermediate Galois extensions $K subset L subset K^sep$. We then see that:
     $
-      pi_1^et (Spec(K), Spec(K^sep)) = invlim_(i in I) Gal(L\/K) = Gal(K^sep\/K)
+      pi_1^et (Spec(K), Spec(K^sep)) = invlim_(L in I) Gal(L\/K) = Gal(K^sep\/K)
     $
     is the absolute Galois group of $K$.
   ]

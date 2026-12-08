@@ -283,7 +283,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
 #proof[
   The previous proposition is just this theorem in the case that $S', S$ are affine. This reduction to the affine case is not very central, so I will skip some details. 
 
-  Cover $S$ by affine opens ${S_i}$, and for each $S_i$, pick finitely many affine opens ${S'_(i,j)}$ covering $f^(-1) (S_i)$, and take $S'_i = union.sq.big_j S'_(i,j)$. Since $S'_i$ is a _finite disjoint_ union of affine schemes, it is affine. In other words, we have jointly surjective local isomorphisms ${lambda_i: S'_i -> S'}_i$ and faithfully flat morphisms ${f_i: S'_i -> S_i}$ between affine schemes. 
+  Cover $S$ by affine opens ${S_i}$, and for each $S_i$, pick finitely many affine opens ${U_(i,k)}$ covering $f^(-1) (S_i)$, and take $S'_i = union.sq.big_k U_(i,k)$. Since $S'_i$ is a _finite disjoint_ union of affine schemes, it is affine. In other words, we have jointly surjective local isomorphisms ${lambda_i: S'_i -> S'}_i$ and faithfully flat morphisms ${f_i: S'_i -> S_i}$ between affine schemes. 
 
   Full faithfulness: 
   #proof[

@@ -36,7 +36,7 @@ Let $Omega$ be a separably closed field.
 
   On the other hand, fix $x in X$, and let $U = Spec(A) subset X$ be any affine open around $x$. Then $U$ has only closed points. Since $A\/Omega$ is finite type, $A$ is noetherian. This combined with the fact that $U$ has only closed points shows that $A$ is artinian. Thus $U$ is a finite discrete scheme, and so ${x}$ is an open subset of $U$, hence an open subset of $X$. 
 
-  In other words, every point of $X$ is open and closed, and has residue field $Omega$. Thus, 
+  In other words, every point of $X$ is open and closed, and has residue field $Omega$. By @etale-local-properties (4), $X$ is also reduced. Thus,
   $
     X cong union.sq.big_(x in X) Spec(Omega)
   $
@@ -249,7 +249,7 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
     $
       U' = SPec((cal(O)_U [T])/((T^n - s)))
     $
-    which is a finite etale covering of $U$. Recall that it is etale, since $(T^n - s)' = n T^(n-1)$ where $n in cal(O)_X^times$ and so $n in cal(O)_U^times$, and so $gcd(T^n - s, n T^(n-1)) = 1$. 
+    which is a finite etale covering of $U$ (see @kummer-and-artin-schreier-coverings).
 
     Now $s|_(U') = T^n$, and we are done. 
 
@@ -275,8 +275,9 @@ We state the rest of this section in terms of $cAb(X_et)$ only. You should keep 
 
     For this, we use the same strategy as in the Kummer sequence, but in this case, for $s in cal(O)_U (U)$, we use the *Artin-Schreier* covering, a finite etale covering: 
     $
-      U' = Spec((cal(O)_U [T])/((T^p - T - s)))
+      U' = SPec((cal(O)_U [T])/((T^p - T - s)))
     $
+    (also see @kummer-and-artin-schreier-coverings).
 ]
 
 Finally, there is this alternative method of proving that $cAb(X_et)$ has enough injectives, which we promised earlier. 
@@ -341,7 +342,9 @@ Finally, there is this alternative method of proving that $cAb(X_et)$ has enough
   $
     cal(F)(U) -> product_(x in X) (ol(x)_* I (cal(F)_(ol(x))))(U) = product_(x in X) product_(ol(u) in f^(-1)(ol(x))) I(cal(F)_(ol(x)))
   $
-  is injective. If $s in cal(F)(U)$ is sent to zero, then for every $ol(u) in f^(-1)(ol(x))$, the germ $s_(ol(u)) = 0$. Every point of $U$ has a geometric point $ol(u)$ of this shape lying above it, so by @vanishing-stalks-spreads-out, $s = 0$. Thus, $gamma$ is injective. 
+  is injective. If $s in cal(F)(U)$ is sent to zero, then for every $ol(u) in f^(-1)(ol(x))$, the germ $s_(ol(u)) = 0$. Every point of $U$ has a geometric point $ol(u)$ of this shape lying above it, so by @vanishing-stalks-spreads-out, $s = 0$. Thus, $gamma$ is injective.
+
+  Moreover, since $ol(x)_*$ has an exact left adjoint $ol(x)^(-1)$, it preserves injectives. Because each $I(cal(F)_(ol(x)))$ is injective in $cAb cong cAb(ol(x)_et)$, the target $product_(x in X) ol(x)_* I(cal(F)_(ol(x)))$ is a direct product of injective objects and is hence injective.
 ]
 
 // Other than this injective Godement resolution, there is in fact an acyclic Godement resolution: 

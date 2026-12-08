@@ -108,7 +108,7 @@ In this section, we will establish:
 ]
 
 #lemma[
-  $f_(cPSh)^(-1)$ is the left adjoint to $f_*$ on $cPSh(X_et)$ and $cPAb(X_et)$, i.e.:
+  $f_(cPSh)^(-1)$ is the left adjoint to $f_*$ between $cPSh(Y_et)$ and $cPSh(X_et)$, and between $cPAb(Y_et)$ and $cPAb(X_et)$, i.e.:
   $
     Hom_cPSh (f_cPSh^(-1) cal(G), cal(F)) = Hom_cPSh (cal(G), f_* cal(F))
   $

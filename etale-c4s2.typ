@@ -13,7 +13,7 @@ is exact. Replacing $cSet$ with $cAb$, we get $cPAb(X_et)$ and $cAb(X_et)$.
 As usual, once we have introduced an object, we study its first properties. In the case of etale sheaves, we may use the analogy with topological sheaves to have an expectation of what constructions we need. Namely, we need: 
 - Examples of etale sheaves; 
 - Sheafification; 
-- $cAb(X_et)$ being an abelian category (a.k.a. defining kernels, cokernels and images); 
+- $cAb(X_et)$ being an abelian category (in particular, defining kernels, cokernels and images); 
 - $cAb(X_et)$ having enough injectives; 
 - The adjoint pair $f_*: cAb(X_et) arrows.rl cAb(Y_et): f^(-1)$ for a morphism $f: X -> Y$ between schemes. 
 
@@ -183,7 +183,7 @@ We will deal with these topics in this section and the following few sections. O
   We now aim to prove (c) from the following weaker condition (d): 
   #[
     #set enum(numbering: _ => "(d)")
-    + The sheaf condition holds for $cal(F)$ w.r.t. all etale covers ${U_i -> U}_(i in I)$ in which $U$ and every $U_i$ are affine, i.e. for all etale $V -> U$ in which $V$ is a disjoint union of affine schemes. 
+    + The sheaf condition holds for $cal(F)$ w.r.t. all etale covers ${U_i -> U}_(i in I)$ in which $U$ and every $U_i$ are affine, i.e. for all surjective etale $V -> U$ in which $U$ is affine and $V$ is a disjoint union of affine schemes. 
   ]
   
   Suppose that $U$ is affine and $W -> U$ is an arbitrary etale cover. Cover $W$ by affine opens ${V_i}_(i in I)$ and take $V = union.sq.big_(i in I) V_i$ and we have $V ->> W ->> U$ in $Et_X$. Consider the following diagram in which parallelograms commute: 
@@ -372,12 +372,12 @@ We will deal with these topics in this section and the following few sections. O
 
   - The sheaf $GG_a = cal(O)_(X,et): Et_X^opp -> cAb, Z |-> cal(O)_Z (Z)$, sending every etale scheme over $X$ to its global functions. 
 
-  - The multiplicative group sheaf $GG_m$. It is the etale sheaf associated with the abelian group scheme $GG_(m,X) = X otimes_ZZ Spec(ZZ[x, y]\/(x y - 1))$: 
+  - The multiplicative group sheaf $GG_m$. It is the etale sheaf associated with the abelian group scheme $GG_(m,X) = X otimes_ZZ ZZ[x, y]\/(x y - 1)$: 
     $
       GG_m: Et_X^opp -> cAb, Z |-> Hom_X (Z, GG_(m,X)) = Hom(Z, GG_(m,ZZ)) = cal(O)_Z (Z)^times
     $
 
-  - The sheaf $mu_n$ of $n$-th roots of unity. It is the etale sheaf associated with the abelian group scheme $mu_(n,X) = X otimes_ZZ Spec(ZZ[x]\/(x^n-1))$: 
+  - The sheaf $mu_n$ of $n$-th roots of unity. It is the etale sheaf associated with the abelian group scheme $mu_(n,X) = X otimes_ZZ ZZ[x]\/(x^n-1)$: 
     $
       mu_n: Et_X^opp -> cAb, Z |-> Hom_X (Z, mu_(n,X)) = Hom(Z, mu_(n,ZZ)) = {omega in cal(O)_Z (Z) : omega^n = 1}
     $
