@@ -83,7 +83,7 @@
   
   By @open-proper-compat, there is a natural quasi-isomorphism: 
   $
-    k_! R ol(f)_* cal(K) ->^tilde R tilde(f)_* ell_! cal(K)
+    k_! R ol(f)_* j_! cal(K) ->^tilde R tilde(f)_* ell_! j_! cal(K)
   $
   Thus, by definition, 
   $
@@ -223,7 +223,7 @@
   $
   while the isomorphism defined by the upper compactification is: 
   $
-    R ol(g)_* k_! R ol(f)_* j_! &-->^(R ol(g)_* k_! T(id_X, phi, j', j)) R ol(g)_* k_! R ol(f)_* R phi_* j'_! = R ol(g)_* k_! R ol(f)'_* j'_! \
+    R ol(g)_* k_! R ol(f)_* j_! &-->^(R ol(g)_* k_! R ol(f)_* T(id_X, phi, j', j)) R ol(g)_* k_! R ol(f)_* R phi_* j'_! = R ol(g)_* k_! R ol(f)'_* j'_! \
     &-->^(R ol(g)_* T(id_Y, psi, k', k) R ol(f)'_* j'_!) R ol(g)_* R psi_* k'_! R ol(f)'_* j'_! = R ol(g)'_* k'_! R ol(f)'_* j'_! \
     &-->^(R ol(g)'_* T(ol(f)', tilde(f)', ell', k') j'_!) R ol(g)'_* R tilde(f)'_* ell'_! j'_! = R ol(g)_* R tilde(f)_* R chi_* ell'_! j'_! \
     &-->^(R ol(g)_* R tilde(f)_* T(id_X, chi, ell' compose j', ell compose j)^(-1)) R ol(g)_* R tilde(f)_* ell_! j_!
@@ -231,7 +231,7 @@
   In other words, we need to prove the equality: 
   $
     & R ol(g)_* R tilde(f)_* T(id_X, chi, ell' compose j', ell compose j) compose R ol(g)_* T(ol(f), tilde(f), ell, k) j_! \
-    =& R ol(g)'_* T(ol(f)', tilde(f)', ell', k') j'_! compose R ol(g)_* T(id_Y, psi, k', k) R ol(f)'_* j'_! compose R ol(g)_* k_! T(id_X, phi, j', j)
+    =& R ol(g)'_* T(ol(f)', tilde(f)', ell', k') j'_! compose R ol(g)_* T(id_Y, psi, k', k) R ol(f)'_* j'_! compose R ol(g)_* k_! R ol(f)_* T(id_X, phi, j', j)
   $
   Abbreviating $D(X_et, Lambda)$ by $D(X)$, we may form the following diagram: 
   // https://q.uiver.app/#r=typst&q=WzAsMTIsWzAsMiwiRChYKSJdLFszLDIsIkQoWSkiXSxbNiwyLCJEKFopIl0sWzIsMSwiRChvbChYKScpIl0sWzUsMSwiRChvbChZKScpIl0sWzQsMCwiRCh0aWxkZShYKScpIl0sWzAsNiwiRChYKSJdLFszLDYsIkQoWSkiXSxbNiw2LCJEKFopIl0sWzIsNSwiRChvbChYKSkiXSxbNSw1LCJEKG9sKFkpKSJdLFs0LDQsIkQodGlsZGUoWCkpIl0sWzAsMSwiUiBmXyEiLDFdLFsxLDIsIlIgZ18hIiwxXSxbMCwzLCJqJ18hIiwxXSxbMyw1LCJlbGwnXyEiLDFdLFszLDEsIlIgb2woZiknXyoiLDFdLFsxLDQsImsnXyEiLDFdLFs0LDIsIlIgb2woZyknXyoiLDFdLFs1LDQsIlIgdGlsZGUoZiknXyoiLDFdLFs2LDcsIlIgZl8hIiwxXSxbNyw4LCJSIGdfISIsMV0sWzYsOSwial8hIiwxXSxbOSwxMSwiZWxsXyEiLDFdLFs5LDcsIlIgb2woZilfKiIsMV0sWzcsMTAsImtfISIsMV0sWzEwLDgsIlIgb2woZylfKiIsMV0sWzExLDEwLCJSIHRpbGRlKGYpXyoiLDFdLFswLDYsIiIsMSx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRvdWJsZSBiYXJyZWQifX19XSxbMSw3LCIiLDEseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkb3VibGUgYmFycmVkIn19fV0sWzIsOCwiIiwxLHsic3R5bGUiOnsiYm9keSI6eyJuYW1lIjoiZG91YmxlIGJhcnJlZCJ9fX1dLFszLDksInBoaSIsMV0sWzQsMTAsInBzaSIsMV0sWzUsMTEsImNoaSIsMSx7ImxhYmVsX3Bvc2l0aW9uIjo4MH1dXQ==
@@ -361,7 +361,7 @@
       edge((0, 0), (1, 0), [$t_i$], label-side: left, "->")
       edge((0, 0), (0, 1), [$s_i$], label-side: left, "->")
     }))
-    Now $phi_i, s_i$ are proper and $ell_i$ is an open immersion, so $q_i$ is a morphism between $tilde(X)_i$ schemes that are separated of finite type. Thus $q_i$ is separated of finite type, and we may form a compactification $ol(X) ->^(ell'_i) tilde(X)'_i ->^(h_i) T_i$ of $q_i$. Take $tilde(f)'_i = t_i compose h_i: tilde(X)'_i -> ol(Y)$ and $chi_i = s_i compose h_i: tilde(X)'_i -> tilde(X)_i$. Then since $t_i$ is proper, $ol(X) ->^(ell'_i) tilde(X)'_i ->^(t_i compose h_i) ol(Y)$ is a compactification of $k compose ol(f): ol(X) -> ol(Y)$ that fits in the commutative diagram: 
+    Now $phi_i, s_i$ are proper and $ell_i$ is an open immersion, so $q_i$ is a morphism between $tilde(X)_i$ schemes that are separated of finite type. Thus $q_i$ is separated of finite type, and we may form a compactification $ol(X) ->^(ell'_i) tilde(X)'_i ->^(h_i) T_i$ of $q_i$. Take $tilde(f)'_i = t_i compose h_i: tilde(X)'_i -> ol(Y)$ and $chi'_i = s_i compose h_i: tilde(X)'_i -> tilde(X)_i$. Then since $t_i$ is proper, $ol(X) ->^(ell'_i) tilde(X)'_i ->^(t_i compose h_i) ol(Y)$ is a compactification of $k compose ol(f): ol(X) -> ol(Y)$ that fits in the commutative diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJvbChYKSJdLFsxLDAsInRpbGRlKFgpJ19pIl0sWzIsMCwib2woWSkiXSxbMCwxLCJvbChYKV9pIl0sWzEsMSwidGlsZGUoWClfaSJdLFsyLDEsIm9sKFkpX2kiXSxbMCwzLCJwaGlfaSIsMl0sWzIsNSwicHNpX2kiXSxbMyw0LCJlbGxfaSIsMl0sWzQsNSwidGlsZGUoZilfaSIsMl0sWzAsMSwiZWxsIl0sWzEsMiwidGlsZGUoZiknX2kiXSxbMSw0LCJjaGlfaSJdXQ==
     #align(center, diagram({
       node((-1, 0), [$ol(X)$])
@@ -376,9 +376,9 @@
       edge((0, 1), (1, 1), [$tilde(f)_i$], label-side: right, "->")
       edge((-1, 0), (0, 0), [$ell'_i$], label-side: left, "->")
       edge((0, 0), (1, 0), [$tilde(f)'_i$], label-side: left, "->")
-      edge((0, 0), (0, 1), [$chi_i$], label-side: left, "->")
+      edge((0, 0), (0, 1), [$chi'_i$], label-side: left, "->")
     }))
-    Picking a compactification $tilde(X)$ of $ol(X) -> ol(Y)$ dominating both $tilde(X)'_1$ and $tilde(X)'_2$ concludes the proof. 
+    Picking a compactification $tilde(X)$ of $ol(X) -> ol(Y)$ dominating both $tilde(X)'_1$ and $tilde(X)'_2$ concludes the proof, with $chi_i: tilde(X) -> tilde(X)_i$ given by composing $chi'_i$ with the domination morphism $tilde(X) -> tilde(X)'_i$. 
   ]
 
   (2) We construct a base change isomorphism as follows: Pick a compactification $X ->^j ol(X) ->^(ol(f)) Y$ of $f$, and form a Cartesian diagram: 
@@ -499,7 +499,7 @@
       edge((-2, 1), (0, 1), [$BC(g'_1,g_1,f'_1,f_1)$], label-side: right, "->")
       edge((-2, -1), (0, -1), [$j'_Y^(-1) BC(g'_2,g_2,f'_2,f_2) j_(X,!)$], label-side: left, "->")
       edge((-2, -1), (-2, 1), [$g_1^(-1) BC(j_X, j_Y, f_1, f_2) j_(X,!)$], label-side: center, "->")
-      edge((0, -1), (2, 0), [$j'_Y^(-1) R f'_(2,*) BC_! (g_1', g_2', j'_X, j_X)$], label-side: center, "->")
+      edge((0, -1), (2, 0), [$j'_Y^(-1) R f'_(2,*) BC_! (g'_1, g'_2, j'_X, j_X)$], label-side: center, "->")
       edge((2, 0), (0, 1), [$BC(j'_X, j'_Y, f'_1, f'_2) j'_(X,!) g'_1^(-1)$], label-side: center, "->")
     }, label-size: 0.8em, spacing: (3.5em, 3em), crossing-fill: thm-box-curr-color()))
 
@@ -510,7 +510,7 @@
       node((2, 0), [$j'_Y^(-1) R f'_(2,*) j'_(X,!) g'_1^(-1)$])
       node((0, -1), [$j'_Y^(-1) R f'_(2,*) g'_2^(-1) j_(X,!)$])
       node((-2, 0), [$R f'_(1,*) j'_X^(-1) g'_2^(-1) j_(X,!)$])
-      edge((0, -1), (2, 0), [$j'_Y^(-1) R f'_(2,*) BC_! (g_1', g_2', j'_X, j_X)$], label-side: center, "->")
+      edge((0, -1), (2, 0), [$j'_Y^(-1) R f'_(2,*) BC_! (g'_1, g'_2, j'_X, j_X)$], label-side: center, "->")
       edge((2, 0), (0, 1), [$BC(j'_X, j'_Y, f'_1, f'_2) j'_(X,!) g'_1^(-1)$], label-side: center, "->")
       edge((0, -1), (-2, 0), [$BC(j'_X, j'_Y, f'_1, f'_2) g'_2^(-1) j_(X,!)$], label-side: center, "->")
       edge((-2, 0), (0, 1), [$R f'_(1,*) j'_X^(-1) BC_!  (g'_1, g'_2, j'_X, j_X)$], label-side: center, "->")

@@ -4,11 +4,11 @@
 
 The last remaining point of the six points we stated at the beginning of this chapter is (Seed). It is a statement regarding properties of the restriction $H^q (X, ul(ZZ\/n)) -> H^q (X_0, ul(ZZ\/n))$ whenever $X -> PP^1_A$ is finite, for a noetherian strictly henselian local ring $A$. 
 
-In other words, all that remains to be proved to obtain the general proper base change theorem is a statement on the very concrete case of a projective $1$-dimensional space. 
+In other words, all that remains to be proved to obtain the general proper base change theorem is a statement on the very concrete case of a projective scheme of relative dimension at most $1$ over $A$. 
 
 To prove necessary results, we will largely arrange our proof in two steps: 
 
-+ Pass from an object on $X_0 = X otimes_A k$ to $X_n = X otimes_A A\/frak(m)^(n+1)$ via topological invariance, then pass to the limit and get an object on $hat(X) = X otimes_A hat(A)$. 
++ Pass from an object on $X_0 = X otimes_A k$ to $X_n = X otimes_A A\/frak(m)^(n+1)$ via topological invariance and vanishing obstruction, then pass to the limit and get an object on $hat(X) = X otimes_A hat(A)$. 
 
 + Pass an object from the completion $hat(A)$ to the henselian local ring $A$. 
 
@@ -92,7 +92,7 @@ We now prove precursors for degrees 0, 1 and 2 of (Seed) separately, since we ex
     
     By @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2e), up to truncating the directed set ${lambda}$, we may assume that $X -> Spec(A)$ is obtained by base changing from some proper $X_lambda -> Spec(A_lambda)$. We write $X_mu = X_lambda otimes_(A_lambda) A_mu$ for $mu >= lambda$, and $X_(mu,0)$ for its base change to the closed point of $Spec(A_mu)$. 
 
-    By @passage-to-limit-of-properties (2a)(3d), 
+    By @passage-to-limit-of-morphisms (1)(2)(3) and @passage-to-limit-of-properties (2a)(3d), 
     $
       FEt_X cong dirlim_(mu>=lambda) FEt_(X_mu) \
       FEt_(X_0) cong dirlim_(mu>=lambda) FEt_(X_(mu,0))
@@ -113,18 +113,18 @@ We now prove precursors for degrees 0, 1 and 2 of (Seed) separately, since we ex
     $
       cal(F)_m cong hat(cal(F)) otimes_(hat(A)) A\/frak(m)^(m+1)
     $
-    Now by the theorem on formal functions (as in @grothendieck-existence-thm), 
+    Now by full faithfulness in @grothendieck-existence-thm, 
     $
       Hom_(cal(O)_(hat(X))) (hat(cal(F)) otimes_(cal(O)_(hat(X))) hat(cal(F)), hat(cal(F))) cong invlim_(m>=0) Hom_(cal(O)_(X_m)) (cal(F)_m otimes_(cal(O)_(X_m)) cal(F)_m, cal(F)_m)
     $
-    so the multiplication on each $cal(F)_m$ lifts to $hat(cal(F))$. Associativity, commutativity and the unit follow from lifting the corresponding relations from each $X_m$ via the theorem on formal functions. For example, commutativity is checked by lifting the symmetric isomorphism through: 
+    so the multiplication on each $cal(F)_m$ lifts to $hat(cal(F))$. Similarly, the unit lifts via:
     $
-      & Hom_(cal(O)_(hat(X))) (HHom_(cal(O)_(hat(X))) (hat(cal(F)) otimes_(cal(O)_(hat(X))) hat(cal(F)), hat(cal(F))), HHom_(cal(O)_(hat(X))) (hat(cal(F)) otimes_(cal(O)_(hat(X))) hat(cal(F)), hat(cal(F)))) \
-      cong& invlim_(m>=0) Hom_(cal(O)_(X_m)) (HHom_(cal(O)_(X_m)) (cal(F)_m otimes_(cal(O)_(X_m)) cal(F)_m, cal(F)_m), HHom_(cal(O)_(X_m)) (cal(F)_m otimes_(cal(O)_(X_m)) cal(F)_m, cal(F)_m))
+      Hom_(cal(O)_(hat(X))) (cal(O)_(hat(X)), hat(cal(F))) cong invlim_(m>=0) Hom_(cal(O)_(X_m)) (cal(O)_(X_m), cal(F)_m)
     $
+    Associativity, commutativity and the unit axioms then follow from faithfulness in @grothendieck-existence-thm. For example, if $mu: hat(cal(F)) otimes_(cal(O)_(hat(X))) hat(cal(F)) -> hat(cal(F))$ is the lifted multiplication and $tau$ swaps the two tensor factors, then $mu$ and $mu compose tau$ agree modulo $frak(m)^(m+1)$ for all $m >= 0$, so $mu = mu compose tau$ by faithfulness.
     We won't check other ring axioms as that is just routine. Thus $hat(cal(F))$ is identified as a coherent sheaf of $cal(O)_(hat(X))$-algebras s.t. $cal(F)_m cong hat(cal(F)) otimes_(hat(A)) A\/frak(m)^(m+1)$. Put $hat(Y) = SPec(hat(cal(F)))$, and so $hat(phi): hat(Y) -> hat(X)$ is a finite map, base changing to every $phi_m$. Etaleness is governed by the following lemma and we are done.  
     #lemma[
-      If $(A, frak(m))$ is a noetherian complete local ring and $f: X -> Y$ is a finite morphism between proper $A$-schemes, s.t. for all $m>=0$ the base change $f_m: X_m -> Y_m$ along $Spec(A\/frak(m)^(m+1)) -> Spec(A)$ is etale, then $f$ is finite etale. 
+      If $(A, frak(m))$ is a noetherian local ring and $f: X -> Y$ is a finite morphism between proper $A$-schemes, s.t. for all $m>=0$ the base change $f_m: X_m -> Y_m$ along $Spec(A\/frak(m)^(m+1)) -> Spec(A)$ is etale, then $f$ is finite etale. 
     ]
     #proof[
       Pick $y in Y_0$, and pick an affine neighborhood $y in Spec(B) subset Y$, pulling back to $Spec(C) subset X$ with $C$ a finite $B$-algebra. Let $y$ correspond to a prime ideal $frak(q) subset B$. 

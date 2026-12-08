@@ -23,7 +23,7 @@ In this section, we are finally ready to explicitly compute the first nontrivial
     H^2_et (X, ZZ\/p) = 0
   $
 
-- If $X$ is an affine curve over an algebraically closed field $k$, then for any $n >= 1$, 
+- If $X$ is an affine smooth curve over an algebraically closed field $k$, then for any $n >= 1$, 
   $
     H^2_et (X, ZZ\/n) = 0
   $
@@ -434,7 +434,7 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
     - $F: V_#[nil] -> V_#[nil]$ is nilpotent. 
   ]
   #proof[
-    Since each $F^m$ is $p^m$-linear, the subsets $im(F^m)$ and $ker(F^m)$ are in fact $k$-linear subspaces of $V$. Indeed, if $v = F^m w in im(F^m)$, then $c v = F^m (c^(1\/p^m) w) in im(F^m)$. If $v in ker(F^m)$, then $F^m (c v) = c^(p^m) F^m(v) = 0$ and so $c v in ker(F^m)$. 
+    Since each $F^m$ is $p^m$-linear, the subsets $im(F^m)$ and $ker(F^m)$ are in fact $k$-linear subspaces of $V$. Indeed, if $v = F^m w in im(F^m)$, then $c v = F^m (c^(1\/p^m) w) in im(F^m)$. If $v in ker(F^m)$, then $F^m (c v) = c^(p^m) F^m (v) = 0$ and so $c v in ker(F^m)$. 
 
     Take: 
     $

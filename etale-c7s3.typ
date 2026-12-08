@@ -44,7 +44,7 @@ To establish these compatibilities, the best way is to construct the projection 
 
   We now verify the compatibilities for this map. 
 
-  - The projection map is compatible with composition of $f$. Suppose we have another scheme morphism $g: Y -> Z$. Then the consecutive projections: 
+  - The projection map is compatible with composition of $f$. Suppose we have another scheme morphism $g: Y -> Z$ and $cal(L) in D(Z_et, Lambda)$. Then the consecutive projections: 
     $
       R g_* R f_* cal(K) Lotimes_Lambda cal(L) -> R g_* (R f_* cal(K) Lotimes_Lambda g^(-1) cal(L)) -> R g_* R f_* (cal(K) Lotimes_Lambda f^(-1) g^(-1) cal(L))
     $
@@ -174,7 +174,7 @@ To establish these compatibilities, the best way is to construct the projection 
   $
   compatible with base change. This projection isomorphism is defined in @derived-functoriality-etale (4b), as the adjoint of the isomorphism: 
   $
-    RHHom_Lambda (f^(-1) (-), f^(-1) cal(L)) -->^tilde f^(-1) RHHom_Lambda (-, cal(L))
+    RHHom_Lambda (f^(-1) cal(L), f^(-1) (-)) -->^tilde f^(-1) RHHom_Lambda (cal(L), -)
   $
 
   - The projection is compatible with composition in $f$. Indeed, given another etale morphism $g: Y -> Z$, to show that the composition of projections: #h(1fr)
@@ -183,7 +183,7 @@ To establish these compatibilities, the best way is to construct the projection 
     $
     is just projection along $g compose f$, by adjunction it suffices to show that the composition: 
     $
-      RHHom_Lambda (f^(-1) g^(-1) (-), f^(-1) g^(-1) cal(L)) -> f^(-1) RHHom_Lambda (g^(-1) (-), g^(-1) cal(L)) -> f^(-1) g^(-1) RHHom_Lambda (-, cal(L))
+      RHHom_Lambda (f^(-1) g^(-1) cal(L), f^(-1) g^(-1) (-)) -> f^(-1) RHHom_Lambda (g^(-1) cal(L), g^(-1) (-)) -> f^(-1) g^(-1) RHHom_Lambda (cal(L), -)
     $
     is just the same isomorphism for $g compose f$. But this is automatic. 
 
@@ -214,8 +214,8 @@ To establish these compatibilities, the best way is to construct the projection 
 
     // https://q.uiver.app/#r=typst&q=WzAsOCxbMCwwLCJSIGcnXyogUkhIb21fTGFtYmRhIChwXigtMSkgY2FsKEwpLCAtKSJdLFsyLDAsIlIgZydfKiBSSEhvbV9MYW1iZGEgKHBeKC0xKSBjYWwoTCksIC0pIl0sWzAsMSwiUiBnJ18qIGYnXigtMSkgUkhIb21fTGFtYmRhIChnXigtMSkgY2FsKEwpLCAtKSJdLFswLDIsImZeKC0xKSBSIGdfKiBSSEhvbV9MYW1iZGEgKGdeKC0xKSBjYWwoTCksIC0pIl0sWzAsMywiZl4oLTEpIFJISG9tX0xhbWJkYSAoY2FsKEwpLCBSIGdfKiAoLSkpIl0sWzIsMSwiUkhIb21fTGFtYmRhIChmXigtMSkgY2FsKEwpLCBSIGcnXyogZideKC0xKSAoLSkpIl0sWzIsMiwiUkhIb21fTGFtYmRhIChmXigtMSkgY2FsKEwpLCBmXigtMSkgUiBnXyogKC0pKSJdLFsyLDMsImZeKC0xKSBSSEhvbV9MYW1iZGEgKGNhbChMKSwgUiBnXyogKC0pKSJdLFswLDEsIiIsMCx7InN0eWxlIjp7ImJvZHkiOnsibmFtZSI6ImRvdWJsZSBiYXJyZWQifX19XSxbMCwyXSxbMiwzXSxbMyw0XSxbMSw1XSxbNSw2XSxbNiw3XSxbNCw3LCIiLDIseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkb3VibGUgYmFycmVkIn19fV1d
     #context align(center, diagram({
-      node((0, 0), [$R g'_* RHHom_Lambda (p^(-1) cal(L), -)$])
-      node((2, 0), [$R g'_* RHHom_Lambda (p^(-1) cal(L), -)$])
+      node((0, 0), [$R g'_* RHHom_Lambda (p^(-1) cal(L), f'^(-1) (-))$])
+      node((2, 0), [$R g'_* RHHom_Lambda (p^(-1) cal(L), f'^(-1) (-))$])
       node((0, 1), [$R g'_* f'^(-1) RHHom_Lambda (g^(-1) cal(L), -)$])
       node((0, 2), [$f^(-1) R g_* RHHom_Lambda (g^(-1) cal(L), -)$])
       node((0, 3), [$f^(-1) RHHom_Lambda (cal(L), R g_* (-))$])
@@ -263,9 +263,9 @@ To establish these compatibilities, the best way is to construct the projection 
       // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJSSEhvbV9MYW1iZGEgKGZeKC0xKSBjYWwoTClfMSBMb3RpbWVzX0xhbWJkYSBmXigtMSkgY2FsKEwpXzIsIGZeKC0xKSAoLSkpIl0sWzEsMCwiUkhIb21fTGFtYmRhIChmXigtMSkgY2FsKEwpXzEsIFJISG9tX0xhbWJkYShmXigtMSkgY2FsKEwpXzIsIGZeKC0xKSAoLSkpKSJdLFsxLDEsIlJISG9tX0xhbWJkYSAoZl4oLTEpIGNhbChMKV8xLCBmXigtMSkgUkhIb21fTGFtYmRhKGNhbChMKV8yLCAtKSkiXSxbMSwyLCJmXigtMSkgUkhIb21fTGFtYmRhIChjYWwoTClfMSwgUkhIb21fTGFtYmRhKGNhbChMKV8yLCAtKSkiXSxbMCwyLCJmXigtMSkgUkhIb21fTGFtYmRhIChjYWwoTClfMSBMb3RpbWVzX0xhbWJkYSBjYWwoTClfMiwgLSkiXSxbMCwxLCJSSEhvbV9MYW1iZGEgKGZeKC0xKSAoY2FsKEwpXzEgTG90aW1lc19MYW1iZGEgY2FsKEwpXzIpLCBmXigtMSkgKC0pKSJdLFswLDFdLFsxLDJdLFsyLDNdLFszLDRdLFswLDUsInRpbGRlIiwyXSxbNSw0XV0=
       #align(center, diagram({
         node((0, 0), [$RHHom_Lambda (f^(-1) cal(L)_1 Lotimes_Lambda f^(-1) cal(L)_2, f^(-1) (-))$])
-        node((1, 0), [$RHHom_Lambda (f^(-1) cal(L)_1, RHHom_Lambda(f^(-1) cal(L)_2, f^(-1) (-)))$])
-        node((1, 1), [$RHHom_Lambda (f^(-1) cal(L)_1, f^(-1) RHHom_Lambda(cal(L)_2, -))$])
-        node((1, 2), [$f^(-1) RHHom_Lambda (cal(L)_1, RHHom_Lambda(cal(L)_2, -))$])
+        node((1, 0), [$RHHom_Lambda (f^(-1) cal(L)_1, RHHom_Lambda (f^(-1) cal(L)_2, f^(-1) (-)))$])
+        node((1, 1), [$RHHom_Lambda (f^(-1) cal(L)_1, f^(-1) RHHom_Lambda (cal(L)_2, -))$])
+        node((1, 2), [$f^(-1) RHHom_Lambda (cal(L)_1, RHHom_Lambda (cal(L)_2, -))$])
         node((0, 2), [$f^(-1) RHHom_Lambda (cal(L)_1 Lotimes_Lambda cal(L)_2, -)$])
         node((0, 1), [$RHHom_Lambda (f^(-1) (cal(L)_1 Lotimes_Lambda cal(L)_2), f^(-1) (-))$])
         edge((0, 0), (1, 0), "->")
@@ -682,14 +682,14 @@ Next, from the projection formula, we derive the Kunneth formula.
     $
       bullet -->^(BC_4^T) bullet -->^(BC_2^T) bullet -->^(P'(h_2)) bullet -->^(BC_3^T) bullet -->^(P(s_2)) bullet -->^(BC_1^T) bullet
     $
-    We may now eliminate $BC_(1,2,4)^T$ and conclude that it suffices to show that path (1''): 
+    We may now eliminate $BC_(1,2,4)^T$ and conclude that it suffices to show that path (2''): 
     $
       & R p_(2,!) R g_(1,!) s_1^(-1) cal(K)_1 Lotimes R h_(2,!) cal(K)_2 \
       -->^(P'(h_2)) & R h_(2,!) (h_2^(-1) R p_(2,!) R g_(1,!) s_1^(-1) cal(K)_1 Lotimes cal(K)_2) \
       -->^(BC_3^T) & R h_(2,!) (R s_(2,!) g_2^(-1) R g_(1,!) s_1^(-1) cal(K)_1 Lotimes cal(K)_2) \
       -->^(P(s_2)) & R h_(2,!) R s_(2,!) (g_2^(-1) R g_(1,!) s_1^(-1) cal(K)_1 Lotimes s_2^(-1) cal(K)_2)
     $
-    is the same as path (2''): 
+    is the same as path (1''): 
     $
       & R p_(2,!) R g_(1,!) s_1^(-1) cal(K)_1 Lotimes R h_(2,!) cal(K)_2 \
       -->^(P(p_2)) & R p_(2,!) (R g_(1,!) s_1^(-1) cal(K)_1 Lotimes p_2^(-1) R h_(2,!) cal(K)_2) \
@@ -697,14 +697,14 @@ Next, from the projection formula, we derive the Kunneth formula.
       -->^(P'(g_2)) & R p_(2,!) R g_(2,!) (g_2^(-1) R g_(1,!) s_1^(-1) cal(K)_1 Lotimes s_2^(-1) cal(K)_2) \
       -->^c & R h_(2,!) R s_(2,!) (g_2^(-1) R g_(1,!) s_1^(-1) cal(K)_1 Lotimes s_2^(-1) cal(K)_2)
     $
-    However, by definition, path (1'') is the Kunneth of the lower left square applied to $R g_(1,!) s_1^(-1) cal(K)_1$ and $cal(K)_2$, and path (2'') is the Kunneth of that square but transposed. Their equality is exactly what symmetry of the Kunneth of the lower left square means.  
+    However, by definition, path (2'') is the Kunneth of the lower left square applied to $R g_(1,!) s_1^(-1) cal(K)_1$ and $cal(K)_2$, and path (1'') is the Kunneth of that square but transposed. Their equality is exactly what symmetry of the Kunneth of the lower left square means.  
   ]
 
   We now start to prove the symmetry and $3 times 3$ compatibility statements. 
 
   - Step 1. Suppose that in the given Cartesian diagram, $f_2$ is an open immersion. Then we claim that the Kunneth map in this case is symmetric. #h(1fr)
   
-    Indeed, upon pulling back along a complementary closed immersion of $f_2$, both sides of the Kunneth map become zeroes, and so the Kunneth map is obtained by applying $f_(2,!)$ to its pullback along $f_2^(-1)$. Thus by compatibility of the Kunneth map with base change, it suffices to prove the symmetry of the Kunneth map on the diagram base changed along $f_2$. 
+    Indeed, upon pulling back along a complementary closed immersion of $f_2$, both sides of the Kunneth map become zeroes, and so the Kunneth map is obtained by applying $f_(2,!)$ to its pullback along $f_2$. Thus by compatibility of the Kunneth map with base change, it suffices to prove the symmetry of the Kunneth map on the diagram base changed along $f_2$. 
     
     That is, it suffices to show that the Kunneth map is symmetric when $f_2 = p_1 = id$ and $p_2 = f_1$. Indeed, in this case the Kunneth map is: 
     $
@@ -820,7 +820,7 @@ As an application of the Kunneth formula, we are now ready to compute the cohomo
       H^1_c (AA^1_k, mu_n) = coker(H^0 (PP^1_k, mu_n) -> H^0 (Spec(k), mu_n)) = 0
     $
 
-  - There is a canonical isomorphism $H^2_c (AA^1_k, mu_n) cong H^2 (PP^1_k, mu_n) cong ZZ\/n$, where the last step is due to @cohom-of-proj-curve (1). 
+  - There is a canonical isomorphism $H^2_c (AA^1_k, mu_n) cong H^2 (PP^1_k, mu_n) cong ZZ\/n$, where the last step follows from @cohom-of-proj-curve (1) after passing to the algebraic closure $ol(k)$ via topological invariance. 
 
   Hence, we are done computing $H^q_c (AA^1_k, mu_n)$ and have obtained a canonical isomorphism: 
   $
@@ -862,6 +862,11 @@ As an application of the Kunneth formula, we are now ready to compute the cohomo
   - For $q = 2d$, $H^(2d-1) (PP^(d-1)_k, ul(ZZ\/n)) = 0$ and $H^(2d) (PP^(d-1)_k, ul(ZZ\/n)) = 0$. Thus, we have a canonical isomorphism: 
     $
       H^(2d) (PP^d_k, ul(ZZ\/n)) cong H^(2d)_c (AA^d_k, ul(ZZ\/n)) cong mu_n^(otimes -d)
+    $
+
+  - For $q > 2d$, $H^q_c (AA^d_k, ul(ZZ\/n)) = 0$ by (1) and $H^q (PP^(d-1)_k, ul(ZZ\/n)) = 0$ by the inductive hypothesis. Thus,
+    $
+      H^q (PP^d_k, ul(ZZ\/n)) = 0
     $
 
   We are thereby done. 

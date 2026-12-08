@@ -156,7 +156,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
     $
       eta^n_A: S^n (A) cong dirlim_lambda S^n (A_lambda) -> T^n (A) cong dirlim_lambda T^n (A_lambda)
     $
-    is the directed limit of the $eta^n_lambda$'s, which are injective maps. By (Ab5) of $cal(B)$, $eta^n_A$ is injective. 
+    is the directed limit of the $eta^n_(A_lambda)$'s, which are injective maps. By (Ab5) of $cal(B)$, $eta^n_A$ is injective. 
 
   - For every $A in cal(A)_0$, embed it as $A arrow.hook D$ so that $eta^n_D$ is surjective, and form the cokernel $0 -> A -> D -> R -> 0$. Now consider the commutative diagram with exact rows: 
     // https://q.uiver.app/#r=typst&q=WzAsMTIsWzAsMCwiZG90cy5jIl0sWzEsMCwiU14obi0xKSAoUikiXSxbMiwwLCJTXm4gKEEpIl0sWzMsMCwiU15uIChDKSJdLFs0LDAsIlNebiAoUikiXSxbNCwxLCJTXm4gKFIpIl0sWzAsMSwiZG90cy5jIl0sWzEsMSwiVF4obi0xKSAoUikiXSxbMiwxLCJUXm4gKEEpIl0sWzMsMSwiVF5uIChDKSJdLFs1LDAsImRvdHMuYyJdLFs1LDEsImRvdHMuYyJdLFswLDFdLFsxLDJdLFsyLDNdLFszLDRdLFs2LDddLFs3LDhdLFs4LDldLFs5LDVdLFsxLDcsImV0YV4obi0xKV9SIiwxLHsic3R5bGUiOnsidGFpbCI6eyJuYW1lIjoiaG9vayIsInNpZGUiOiJ0b3AifSwiaGVhZCI6eyJuYW1lIjoiZXBpIn19fV0sWzIsOCwiZXRhXm5fQSIsMSx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Imhvb2siLCJzaWRlIjoidG9wIn19fV0sWzMsOSwiZXRhXm5fQyIsMSx7InN0eWxlIjp7InRhaWwiOnsibmFtZSI6Imhvb2siLCJzaWRlIjoidG9wIn0sImhlYWQiOnsibmFtZSI6ImVwaSJ9fX1dLFs0LDUsImV0YV5uX1IiLDEseyJzdHlsZSI6eyJ0YWlsIjp7Im5hbWUiOiJob29rIiwic2lkZSI6InRvcCJ9fX1dLFs0LDEwXSxbNSwxMV1d
@@ -194,7 +194,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
     $
       eta^n_A: S^n (A) cong dirlim_lambda S^n (A_lambda) -> T^n (A) cong dirlim_lambda T^n (A_lambda)
     $
-    is the directed limit of the $eta^n_lambda$'s, which are bijective maps. By (Ab5) of $cal(B)$, $eta^n_A$ is bijective. 
+    is the directed limit of the $eta^n_(A_lambda)$'s, which are bijective maps. By (Ab5) of $cal(B)$, $eta^n_A$ is bijective. 
 
   We have thus shown $P(n)$. We may conclude the proof by induction.
 
@@ -210,7 +210,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
     // &&& BC^q_(*,#[surj])(tilde(X) -> X -> Spec(A), cal(F))))
     ==> & (forall tilde(X) -> X #[finite], BC_* (tilde(X) -> Spec(A)))
   $
-  In plain English, given $X -> Spec(A)$ for $A$ strictly henselian noetherian and $X$ noetherian, if for all finite $tilde(X) -> X$, the base change map: 
+  In plain English, given $X -> Spec(A)$ for $A$ strictly henselian noetherian and $X$ noetherian, if for all finite $tilde(X) -> X$ and all $n >= 1$, the base change map: 
   $
     res_(ul(ZZ\/n))^(q,tilde(X)): H^q (tilde(X), ul(ZZ\/n)) -> H^q (tilde(X)_0, ul(ZZ\/n))
   $

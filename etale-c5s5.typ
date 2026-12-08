@@ -229,7 +229,7 @@ We now start the proof. We first prove a lemma for limit arguments.
       edge((1, 1), (2, 1 + 0.12), "->", $beta_(2,2)$, label-side: right)
       edge((1, 1), (2, 1 - 0.12), "->", $beta_(2,1)$, label-side: left)
     }))
-    in which the rows are equalizers and every diagram commutes. The maps $g_(1,2,3)$ are injective by faithfulness, and we have $g_2 (u_V) = u'_V = alpha_2 (u')$. Now: 
+    in which the rows are equalizers and every parallelogram commutes. The maps $g_(1,2,3)$ are injective by faithfulness, and we have $g_2 (u_V) = u'_V = alpha_2 (u')$. Now: 
     $
       g_3 (beta_(1,1) (u_V)) = beta_(2,1) (g_2 (u_V)) = beta_(2,1) (alpha_2 (u')) = beta_(2,2) (alpha_2 (u')) = beta_(2,2) (g_2 (u_V)) = g_3 (beta_(1,2) (u_V))
     $
@@ -239,11 +239,13 @@ We now start the proof. We first prove a lemma for limit arguments.
     $
     and so $u' = g_1 (u)$. Thus $u'$ is in the image of $Hom_X (Y, Z) -> Hom_(X') (Y', Z')$, concluding the proof of full faithfulness. 
 
-    (Essential surjectivity) Let $Y' in Et_(X')^#[aff]$. For every point $x in X$, let $ol(x)$ be a geometric point above $x$. Topological invariance holds for $tilde(f)_(ol(x)): tilde(X)_(ol(x)) times_X X' -> tilde(X)_(ol(x))$. Thus, there exists some $tilde(Y)_(ol(x)) in Et_(tilde(X)_(ol(x)))$ s.t. $X' times_X tilde(Y)_(ol(x)) cong tilde(X)_(ol(x)) times_X Y'$. By @passage-to-limit-of-properties (1a)(3d), there exists an affine etale neighborhood $(V, ol(v)) -> (X, ol(x))$ and an affine etale $Y_V in Et_V^#[aff]$ s.t. $tilde(Y)_(ol(x)) = tilde(X)_(ol(x)) times_V Y_V$. Let $Y'_V = X' times_X Y_V$. Then, 
+    (Essential surjectivity) Let $Y' in Et_(X')^#[aff]$. For every point $x in X$, let $ol(x)$ be a geometric point above $x$. Topological invariance holds for $tilde(f)_(ol(x)): tilde(X)_(ol(x)) times_X X' -> tilde(X)_(ol(x))$. Thus, there exists some $tilde(Y)_(ol(x)) in Et_(tilde(X)_(ol(x)))$ s.t. $X' times_X tilde(Y)_(ol(x)) cong tilde(X)_(ol(x)) times_X Y'$. By @top-invariance-et-to-et-aff, $tilde(Y)_(ol(x))$ is affine, and hence is of finite presentation over $tilde(X)_(ol(x))$. 
+
+    By @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (1a)(3d), there exists an affine etale neighborhood $(V, ol(v)) -> (X, ol(x))$ and an affine etale $Y_V in Et_V^#[aff]$ s.t. $tilde(Y)_(ol(x)) = tilde(X)_(ol(x)) times_V Y_V$. Let $Y'_V = X' times_X Y_V$. Then, 
     $
       tilde(X)_(ol(x)) times_V Y'_V cong tilde(X)_(ol(x)) times_V (X' times_X Y_V) cong X' times_X tilde(Y)_(ol(x)) cong tilde(X)_(ol(x)) times_X Y'
     $
-    Hence, by @passage-to-limit-of-morphisms (3), upon shrinking $V$, we may assume $V times_X Y' cong Y'_V := X' times_X Y_V$. 
+    Note that $V times_X Y'$ and $Y'_V$ are etale, hence of finite presentation, over $V times_X X'$. By @passage-to-limit-of-morphisms (2) and @passage-to-limit-of-properties (3e), upon shrinking $V$ further, we may assume $V times_X Y' cong Y'_V := X' times_X Y_V$ over $V times_X X'$. 
 
     Repeat this process for every point $x in X$ and pick a finite subcover. We see that there exists a surjective affine etale $V ->> X$ and an affine etale $Y_V in Et_V^#[aff]$ s.t.: 
     $
@@ -297,7 +299,7 @@ We now start the proof. We first prove a lemma for limit arguments.
 
     Thus, replacing $f$ with $tilde(f)_(ol(x))$, we may assume that $f: Spec(A') = X' -> X = Spec(A)$ is a finite universal homeomorphism in which $A$ is a strictly henselian local ring with $dim(A) <= d$. As observed above, $A'$ is also a strictly henselian local ring. Take $U = Spec(A) - frak(m)_A, U' = Spec(A') - frak(m)_(A')$ to be the punctured spectra, so $f_U: U' -> U$ is another universal homeomorphism. 
     
-    Note that as a punctured spectrum, $dim(U) = dim(X) - 1 <= d - 1$. Hence, the inductive hypothesis gives topological invariance for $f_U$. 
+    If $dim(X) = 0$, then $U$ and $U'$ are empty, so topological invariance holds trivially for $f_U$. Otherwise, since $U$ is the punctured spectrum of $X$, $dim(U) = dim(X) - 1 <= d - 1$, and hence the inductive hypothesis gives topological invariance for $f_U$. 
 
     Now: 
 

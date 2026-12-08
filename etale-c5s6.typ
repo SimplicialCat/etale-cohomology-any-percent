@@ -2,7 +2,7 @@
 
 == $Spec(K)_et$
 
-In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X_et)$ when $X = Spec(K)$ is the spectrum of a field $K$. 
+In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X_et)$ when $X = Spec(K)$ is the spectrum of a field $K$.
 
 #theorem(name: <struct-of-spec-k-et>)[
   The stalk at $overline(x)$, i.e. $cal(F) |-> cal(F)_(overline(x)) = dirlim_(L\/K #[finite Galois]) cal(F)(Spec(L))$, induces an equivalence of categories: 
@@ -53,7 +53,7 @@ In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X
     $
     since every element of $M$ is fixed by some $Gal_L$ for some finite separable $L\/K$. 
 
-  - By the sheaf conditions, for any $cal(F) in cSh(Spec(K)_et)$, $cal(F)$ is determined by the $cal(F)(Spec(L))$'s. Furthermore, for a Galois extension $N\/L$, $cal(F)(Spec(L)) = cal(F)(Spec(N))^(Gal(N\/L))$. In particular $cal(F)(Spec(L)) -> cal(F)(Spec(N))$ is injective. By taking Galois closures, $cal(F)$ has injective restriction maps. Now consider: 
+  - By the sheaf conditions, for any $cal(F) in cSh(Spec(K)_et)$, $cal(F)$ is determined by the $cal(F)(Spec(L))$'s. Furthermore, for a Galois extension $N\/L$, $cal(F)(Spec(L)) = cal(F)(Spec(N))^(Gal(N\/L))$. In particular $cal(F)(Spec(L)) -> cal(F)(Spec(N))$ is injective. Taking Galois closures, we see that the restriction maps of $cal(F)$ along finite separable field extensions are injective. Now consider: 
     $
       M = cal(F)_(ol(x)) = dirlim_(L\/K #[finite separable]) cal(F)(Spec(L))
     $
@@ -76,16 +76,16 @@ In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X
   // https://q.uiver.app/#r=typst&q=WzAsMyxbMCwwLCJjQWIoU3BlYyhLKV9ldCkiXSxbMiwwLCJHTW9kKEcpXlwiZGlzYyxjb250XCIiXSxbMSwyLCJjQWIiXSxbMCwyLCJHYW1tYShTcGVjKEspLCAtKSIsMl0sWzEsMiwiVCB8LT4gVF5HIl0sWzAsMSwidGlsZGUiXV0=
   #align(center, diagram({
     node((-1, -1), [$cAb(Spec(K)_et)$])
-    node((1, -1), [$AMod(G)^"disc,cont"$])
+    node((1, -1), [$AMod(Gal_K)^"disc,cont"$])
     node((0, 0), [$cAb$])
     edge((-1, -1), (0, 0), [$Gamma(Spec(K), -)$], label-side: right, "->")
-    edge((1, -1), (0, 0), [$T |-> T^G$], label-side: left, "->")
+    edge((1, -1), (0, 0), [$T |-> T^(Gal_K)$], label-side: left, "->")
     edge((-1, -1), (1, -1), [$tilde$], label-side: left, "->")
   }))
 
   Hence there is an isomorphism of $delta$-functors: 
   $
-    H^q_et (Spec(K), cal(F)) cong H^q_"cont" (G, cal(F)_(overline(x)))// =: H^q (K, cal(F)_(overline(x)))
+    H^q_et (Spec(K), cal(F)) cong H^q_"cont" (Gal_K, cal(F)_(overline(x)))// =: H^q (K, cal(F)_(overline(x)))
   $
   // where $H^n (K, cal(F)_(overline(x)))$ is called Galois cohomology. Here, $H^n_"cont"$ denotes the continuous group cohomology. 
   between etale cohomology and continuous group cohomology. 
@@ -94,35 +94,25 @@ In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X
 From facts on etale cohomology, we may derive facts on continuous Galois cohomology: 
 
 #corollary(name: <galois-cohom-props>)[
-  0. /*Recall that for $M in AMod(G)^"disc,cont"$, we have: 
+  Let $K$ be a field.
+  
+  0. There is a natural isomorphism for any discrete $Gal_K$-module $M$: #h(1fr)
     $
-      M = union.big_(K^sep\/L\/K "fin") M^(Gal(K^sep\/L))
-    $
-    Thus, we have an*/ There is a natural isomorphism for any discrete $Gal_K$-module $M$: #h(1fr)
-    $
-      H^q (Gal_K, M) cong dirlim_(L\/K #[finite Galois]) H^q (Gal(L\/K), M^(Gal(K^sep\/L)))
+      H^q_"cont" (Gal_K, M) cong dirlim_(L\/K #[finite Galois]) H^q (Gal(L\/K), M^(Gal(K^sep\/L)))
     $
   
   + (Limit formulas)
-    + For a filtered colimit $M = colim_i M_i$ of discrete continuous $G$-modules, there is an isomorphism: 
+    + For a filtered colimit $M = colim_i M_i$ of discrete continuous $Gal_K$-modules, there is an isomorphism: 
       $
-        colim_i H^q_"cont" (G, M_i) overset(->, tilde) H^q_"cont" (G, M)
+        colim_i H^q_"cont" (Gal_K, M_i) overset(->, tilde) H^q_"cont" (Gal_K, M)
       $
 
     + For a separable algebraic extension $K\/K_0$, $Gal_K$ is a closed subgroup of $Gal_(K_0) = Gal(K^sep\/K_0)$, and for $N in AMod(Gal(K^sep\/K_0))^"disc,cont"$, we have: 
       $
-        colim_(K\/K_i\/K_0 \ K_i\/K_0 #[finite]) H^q_"cont" (Gal(K^sep\/K_i), N) overset(->, tilde) H^q_"cont" (Gal_K, N)
+        colim_(K\/K_i\/K_0 \ K_i\/K_0 #[finite]) H^q_"cont" (Gal_(K_i), N) overset(->, tilde) H^q_"cont" (Gal_K, N)
       $
   
   + (Hilbert 90) #h(1fr)
-  
-    // $G = Gal(K^sep\/K)$ acts on $(K^sep)^times, K^sep$, and: 
-    // + (Hilbert 90) $H^1_"cont" (G, (K^sep)^times) = 0$ and $H^2_"cont" (G, (K^sep)^times) = "Br"(K)$ the (absolute) Brauer group. 
-
-    // + 
-    //   $
-    //   H^n_"cont" (G, K^sep) = cases(K &\, n = 0 , 0 &\, n >= 1)
-    //   $
 
     + (Additive Hilbert 90 / Cohomology of $GG_a = cal(O)_(Spec(K),et)$) #h(1fr)
       $
@@ -135,7 +125,7 @@ From facts on etale cohomology, we may derive facts on continuous Galois cohomol
       $
       // (as it is $H^1_et (Spec(K), GG_m) = Pic(Spec(K)) = 0$)
 
-  + ($H^1$ of constant sheaf) If $G$ acts on $M$ trivially, then: 
+  + ($H^1$ of constant sheaf) If $Gal_K$ acts on an abelian group $M$ trivially, then: 
     $
       H^1_"cont" (Gal_K, M) = Hom_"cont" (Gal_K, M)
     $

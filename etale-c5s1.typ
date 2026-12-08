@@ -374,7 +374,15 @@ Next, we deal with the limit formula for schemes.
     $
       caron(H)^p (U, cal(F)) = dirlim_(cal(U)) dirlim_(j>=k') caron(H)^p (cal(U)_j, cal(F)_j) = dirlim_((k', cal(U),j) \ j>=k'>=k) caron(H)^p (cal(U)_j, cal(F)_j) = dirlim_(j>=k) caron(H)^p (U_j, cal(F)_j)
     $
-    where the last two equalities follow by abstract categorical arguments. 
+    where the last two equalities follow by reindexing the colimits together with descent of refinements.
+
+    Indeed, let $cal(V) -> cal(U)$ be a refinement between covers in $cal(S)$ descending to $cal(V)_(k_2)$ and $cal(U)_(k_1)$, and pick a common stage $k_0 >= k_1, k_2$. Note that $U = invlim_(j>=k_0) U_j$, and the terms of $cal(V)_(k_0)$ and $cal(U)_(k_0)$ are finitely presented over $U_(k_0)$. By @passage-to-limit-of-morphisms (2), each of the finitely many component morphisms:
+    $
+      V_beta -> U_(tau(beta))
+    $
+    over $U$ descends to a $U_(j_beta)$-morphism for some $j_beta >= k_0$.
+
+    Taking a common upper bound $j$ of the $j_beta$'s, we obtain a refinement $cal(V)_j -> cal(U)_j$ whose induced map on Cech cohomology represents that of $cal(V) -> cal(U)$. 
   ]
 
   Step 3. Proof for the general case. The case $q = 0$ is Step 1, and the case $q = 1$ follows from Step 2 and $caron(H)^1 = H^1$. Suppose that the theorem holds whenever $q < n$, and we want to deal with degree $n$ cohomology. 
@@ -485,15 +493,15 @@ We apply these limit formulas to compute stalks of pushforwards of etale sheaves
   $
   where the strict henselization is taken w.r.t. the inclusion $k(x) -> k(x)^sep subset Omega$, where $k(x)^sep$ is the separable closure of $k(x)$ within $Omega$.
   
-  Now consider the directed limit: 
+  Now consider the filtered colimit: 
   $
-    dirlim_((Spec(C),ol(u)) -> (X,ol(x)) #[etale]) C = dirlim_((Spec(C),ol(u)) -> (X,ol(x)) #[etale]) cal(O)_(Spec(C),u)
+    dircolim_((Spec(C),ol(u)) -> (X,ol(x)) #[etale]) C = dircolim_((Spec(C),ol(u)) -> (X,ol(x)) #[etale]) cal(O)_(Spec(C),u)
   $
-  of etale neighborhoods of $(X, ol(x))$. 
+  over affine etale neighborhoods of $(X, ol(x))$. 
   
-  For any etale neighborhood $(Spec(B), frak(q)) -> (Spec(cal(O)_(X,x)), frak(m)_x)$ with inclusion $phi: k(frak(q)) -> k(x)^sep$, defining a stage $B_(frak(q))$ in the directed limit defining $cal(O)_(X,x)^#[sh]$, by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (3d), $(Spec(B), frak(q)) -> (Spec(cal(O)_(X,x)), frak(m)_x)$ comes from base changing an etale map $(Spec(C), frak(r)) -> (Spec(A), x)$ for an affine neighborhood $x in Spec(A) subset X$. Furthermore, the compatible inclusion $k(frak(q)) -> k(x)^sep$ uniquely defines a geometric point of $Spec(C)$ above $frak(r)$ lying above $ol(x)$. Thus, 
+  For any etale neighborhood $(Spec(B), frak(q)) -> (Spec(cal(O)_(X,x)), frak(m)_x)$ with inclusion $phi: k(frak(q)) -> k(x)^sep$, defining a stage $B_(frak(q))$ in the filtered colimit defining $cal(O)_(X,x)^#[sh]$, by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (3d), $(Spec(B), frak(q)) -> (Spec(cal(O)_(X,x)), frak(m)_x)$ comes from base changing an etale map $(Spec(C), frak(r)) -> (Spec(A), x)$ for an affine neighborhood $x in Spec(A) subset X$. Furthermore, the compatible inclusion $k(frak(q)) -> k(x)^sep$ uniquely defines a geometric point of $Spec(C)$ above $frak(r)$ lying above $ol(x)$. Thus, 
   $
-    cal(O)_(X,ol(x)) = cal(O)_(X,x)^#[sh] = dirlim_((Spec(B),frak(q),phi)) B_(frak(q)) = dirlim_((Spec(C),ol(u)) -> (X,ol(x)) #[etale]) cal(O)_(Spec(C),u) = dirlim_((Spec(C),ol(u)) -> (X,ol(x)) #[etale]) C
+    cal(O)_(X,ol(x)) = cal(O)_(X,x)^#[sh] = dircolim_((Spec(B),frak(q),phi)) B_(frak(q)) = dircolim_((Spec(C),ol(u)) -> (X,ol(x)) #[etale]) cal(O)_(Spec(C),u) = dircolim_((Spec(C),ol(u)) -> (X,ol(x)) #[etale]) C
   $  
 
   Denote: 
@@ -506,7 +514,7 @@ We apply these limit formulas to compute stalks of pushforwards of etale sheaves
   $
   is an inverse limit of a cofinal system of etale neighborhoods of $(X, ol(x))$ under affine transition morphisms. 
 
-  In other words, the strict henselization of the local ring at $x$ is the directed limit of the coordinate rings of affine etale neighborhoods of $(X, ol(x))$. It is to the etale topology what the local ring is to the Zariski topology. 
+  In other words, the strict henselization of the local ring at $x$ is the filtered colimit of the coordinate rings of affine etale neighborhoods of $(X, ol(x))$. It is to the etale topology what the local ring is to the Zariski topology. 
 ]
 
 #theorem(name: <limit-formula-for-schemes>)[
@@ -563,7 +571,7 @@ We apply these limit formulas to compute stalks of pushforwards of etale sheaves
   $
     lim_((U,ol(u)) -> (Y,ol(y)) \ #[affine etale nbhds]) X times_Y U = X times_Y lim_((U,ol(u)) -> (Y,ol(y)) \ #[affine etale nbhds]) U = X times_Y tilde(Y)_(ol(y))
   $
-  with transition morphisms all affine, and each $X times_Y U$ qcqs over the affine scheme $U$, hence qcqs. As such, the limit formula of schemes (@limit-formula-for-schemes) may be applied, and we see that:
+  with transition morphisms all affine, and each $X times_Y U$ qcqs over the affine scheme $U$, hence qcqs. Fix an affine open neighborhood $U_0 subset Y$ of the image of $ol(y)$. The affine etale neighborhoods factoring through $U_0$ form a cofinal subsystem with final object $U_0$. On this subsystem, every $cal(F)|_(X times_Y U)$, as well as $cal(F)|_(X times_Y tilde(Y)_(ol(y)))$, is pulled back from $cal(F)|_(X times_Y U_0)$. As such, the limit formula of schemes (@limit-formula-for-schemes) may be applied to this subsystem, and we see that:
   $
     (R^q f_* cal(F))_(ol(y)) = H^q (X times_Y tilde(Y)_(ol(y)), cal(F)|_(X times_Y tilde(Y)_(ol(y))))
   $
@@ -799,7 +807,7 @@ Next, absolute and relative limit formulas at the complex level may also be esta
   $
   to denote the statement that: 
 
-  - For every degree $q in ZZ$, the induced map: 
+  - For every degree $q in ZZ$, the directed limit $dirlim_(i in I) h^q (K_i)$ exists in $cal(A)$ and the induced map: 
     $
       dirlim_(i in I) h^q (K_i) -> h^q (K)
     $

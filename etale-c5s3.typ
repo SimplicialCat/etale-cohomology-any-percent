@@ -81,7 +81,7 @@
     $
       (M otimes_A A') otimes_A A' -->^(phi otimes id) A' otimes_A A' -->^(times u) A' otimes_A A' -->^(id otimes phi^(-1)) A' otimes_A (M otimes_A A')
     $
-    Then we have an isomorphism $tilde(phi): M otimes_A tilde(A)' -> tilde(A')$ obtained as $phi otimes_(A') id_(tilde(A)')$. We then see that the canonical descent datum $tilde(eta): (M otimes_A tilde(A)') otimes_A tilde(A)' -> tilde(A)' otimes_A (M otimes_A tilde(A)')$ is just $eta$ tensored with $tilde(A)' otimes_A tilde(A)'$ w.r.t. $A' otimes_A A'$, and is thus:
+    Then we have an isomorphism $tilde(phi): M otimes_A tilde(A)' -> tilde(A)'$ obtained as $phi otimes_(A') id_(tilde(A)')$. We then see that the canonical descent datum $tilde(eta): (M otimes_A tilde(A)') otimes_A tilde(A)' -> tilde(A)' otimes_A (M otimes_A tilde(A)')$ is just $eta$ tensored with $tilde(A)' otimes_A tilde(A)'$ w.r.t. $A' otimes_A A'$, and is thus:
     $
       (M otimes_A tilde(A)') otimes_A tilde(A)' -->^(tilde(phi) otimes id) tilde(A)' otimes_A tilde(A)' -->^(times tilde(u)) tilde(A)' otimes_A tilde(A)' -->^(id otimes tilde(phi)^(-1)) tilde(A)' otimes_A (M otimes_A tilde(A)')
     $
@@ -91,7 +91,7 @@
   $
     Phi: caron(H)^1_et (X, GG_m) -> Pic(X)
   $
-  Finally, we show that $Phi$ is surjective. Given any $[M] in Pic(X)$, $M$ is a locally free $A$-module of rank 1. Therefore, there exists a Zariski cover $Spec(A') ->> Spec(A)$ and an isomorphism $phi: M otimes_A A' -> A'$, obtained by taking the disjoint union of a cover of $X$ by affine opens that trivialize $M$. Let $cal(U) = {Spec(A') -> Spec(A)}$, and let $u in (A'')^times$ be the element s.t. the canonical descent datum $M' otimes_A A' -> A' otimes_A M'$ is: 
+  Finally, we show that $Phi$ is surjective. Given any $[M] in Pic(X)$, $M$ is a locally free $A$-module of rank 1. Therefore, there exist an etale cover $Spec(A') ->> Spec(A)$ and an isomorphism $phi: M otimes_A A' -> A'$, obtained by taking the disjoint union of a finite cover of $X$ by affine opens that trivialize $M$. Let $cal(U) = {Spec(A') -> Spec(A)}$, and let $u in (A'')^times$ be the element s.t. the canonical descent datum $M' otimes_A A' -> A' otimes_A M'$ is: 
   $
     M' otimes_A A' -->^(phi otimes id) A'' -->^(times u) A'' -->^(id otimes phi^(-1)) A' otimes_A M'
   $

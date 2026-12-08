@@ -47,7 +47,7 @@
   $
     cal(F) = dirlim_lambda cal(F)_lambda
   $
-  in which every $supp(cal(F)_lambda) subset Z$ for a dimension $0$ subscheme $Z$ of $X$, i.e. a finite set of closed points. By @pushforward-by-closed-immersion (1), @pushforward-by-finite-morphism and @struct-of-spec-omega-et, 
+  in which every $supp(cal(F)_lambda) subset Z$ for a dimension $0$ subscheme $Z$ of $X$, i.e. a finite set of closed points. By @pushforward-by-closed-immersion (2), @pushforward-by-finite-morphism and @struct-of-spec-omega-et, 
   $
     H^q (X, cal(F)_lambda) = 0, forall q>=1
   $
@@ -62,7 +62,7 @@
   Furthermore, if $"char"(k) = p > 0$ and $cal(F) = ul(ZZ\/p^a)$, then the same vanishing holds for $q = 2$. 
 ]
 #proof[
-  By topological invariance, since $ol(k)\/k$ is a purely inseparable extension, we may base change to $ol(k)$ and assume that $k$ is algebraically closed. Take the normalization $nu: tilde(X) -> X$, which is a finite surjection. Then $tilde(X)$ is a smooth curve over $k$, and $nu$ is an isomorphism over the regular locus of $X$. Thus, the unit map $cal(F) -> nu_* nu^(-1) cal(F)$ is injective, and an isomorphism over the regular locus of $X$. We may thus form an exact sequence: 
+  By topological invariance, since $ol(k)\/k$ is a purely inseparable extension, we may base change $X$ to $ol(k)$ and replace the resulting scheme with its reduction (which remains irreducible, hence an integral curve over $ol(k)$), and thus assume that $k$ is algebraically closed. Take the normalization $nu: tilde(X) -> X$, which is a finite surjection. Then $tilde(X)$ is a smooth curve over $k$, and $nu$ is an isomorphism over the regular locus of $X$. Thus, the unit map $cal(F) -> nu_* nu^(-1) cal(F)$ is injective, and an isomorphism over the regular locus of $X$. We may thus form an exact sequence: 
   $
     0 -> cal(F) -> nu_* nu^(-1) cal(F) -> cal(R) -> 0
   $

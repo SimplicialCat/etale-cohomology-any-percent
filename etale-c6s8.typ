@@ -100,7 +100,7 @@ There is also a historical reason for Artin vanishing to hold a natural place in
 
   (4) For $d = 0$, $L\/K$ is an algebraic extension, so $L = dirlim_lambda K_lambda$ for finite intermediate extensions $K_lambda\/K$. Thus by (2)(3), $cd(L) <= sup_lambda cd(K_lambda) <= cd(K)$. 
   
-  In the case $d >= 1$, we may pick a chain of field extensions $L = L_d\/L_(d-1)\/dots.c\/L_0 = K$ in which each step is of transcendence degree 1. If we are done with the degree 1 case, we may apply it inductively to obtain the general case. Thus, we may assume $d = 1$ and $L\/K$ is of transcendence degree 1. Now: 
+  If $d = oo$, the bound is automatic. In the case $1 <= d < oo$, we may pick a chain of field extensions $L = L_d\/L_(d-1)\/dots.c\/L_0 = K$ in which each step is of transcendence degree 1. If we are done with the degree 1 case, we may apply it inductively to obtain the general case. Thus, we may assume $d = 1$ and $L\/K$ is of transcendence degree 1. Now: 
   $
     L = dirlim_lambda A_lambda
   $
@@ -146,11 +146,13 @@ The technical engine of Artin vanishing is the following proposition:
     $
       cal(O)_(ol(X),ol(x)) = dirlim_(L\/K #[finite separable]) cal(O)_(X_L,x_L)
     $
-    Since strict henselization commutes with direct limits, 
+    Fix a separable closure $k(ol(x)) -> k(ol(x))^sep$ (i.e. a geometric point above $ol(x)$). Since each $X_L -> X$ is finite etale, each $k(x_L)$ is finite separable over $k(x)$, and hence $k(ol(x)) = dirlim_L k(x_L)$ is separable algebraic over $k(x)$ and over every $k(x_L)$. Thus $k(ol(x))^sep$ serves compatibly as a common separable closure of $k(x)$, each $k(x_L)$, and $k(ol(x))$.
+
+    Taking strict henselizations w.r.t. these compatible embeddings, and using that strict henselization commutes with direct limits (@henselization-and-directed-limits), we have:
     $
       cal(O)_(ol(X),ol(x))^#[sh] = dirlim_(L\/K #[finite separable]) cal(O)_(X_L,x_L)^#[sh]
     $
-    However, each $X_L$ is etale over $X$, so there is a natural isomorphism $cal(O)_(X_L,x_L)^#[sh] cong cal(O)_(X,x)^#[sh]$. Thus, we have obtained an isomorphism: 
+    Moreover, since each $X_L$ is etale over $X$, the local maps induce compatible natural isomorphisms $cal(O)_(X,x)^#[sh] cong cal(O)_(X_L,x_L)^#[sh]$. Thus, we have obtained an isomorphism: 
     $
       cal(O)_(ol(X),ol(x))^#[sh] cong cal(O)_(X,x)^#[sh]
     $
@@ -191,7 +193,7 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
     By @artin-vanishing-engine, there exists a finite type regular scheme $Y$ over $K(t_1, dots.c, t_a)^sep$ of dimension $<=d-a$ that is also an $X$-scheme, and a closed point $y in Y$ lying above $x in X$ s.t. the local map induces an isomorphism $cal(O)_(X,x)^#[sh] -> cal(O)_(Y,y)^#[sh]$. 
 
     #lemma[
-      Let $k$ be a separably closed field, $Y = Spec(A)$ be a finite type affine regular scheme over $k$ of dimension $d$, and $y in Y$ be a point. 
+      Let $k$ be a field, $Y = Spec(A)$ be a finite type affine regular scheme over $k$ of dimension $d$, and $y in Y$ be a point. 
       
       Then for $0 != f in frak(m)_y subset cal(O)_(Y,y)$, $cal(O)_(Y,y)^#[sh] [f^(-1)]$ is a directed limit of finite type $k(s)$-algebras of dimension $<=d-1$. 
     ]

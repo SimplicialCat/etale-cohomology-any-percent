@@ -3,8 +3,10 @@
 
 Usage:
     python3 tools/qa_gui.py --findings qa/findings.json --decisions qa/decisions.json
+    python3 tools/qa_gui.py --lan
 
-The server binds to 127.0.0.1 by default. Findings are never modified; only
+The server binds to 127.0.0.1 by default; pass --lan (or --host 0.0.0.0) to listen on all
+interfaces so it is reachable over the LAN as well. Findings are never modified; only
 qa/decisions.json is written. Press F to accept and J to reject.
 """
 from __future__ import annotations
@@ -14,6 +16,7 @@ import difflib
 import html
 import json
 import os
+import socket
 import subprocess
 import sys
 import threading
@@ -530,22 +533,53 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+def detect_lan_ip() -> str | None:
+    """Return the primary non-loopback IPv4 address for LAN access, if available."""
+    for probe in (("10.255.255.255", 1), ("192.0.2.1", 80)):
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+                sock.connect(probe)
+                ip = sock.getsockname()[0]
+                if ip and not ip.startswith("127."):
+                    return ip
+        except OSError:
+            continue
+    return None
+
+
 def main() -> None:
     global FINDINGS_PATH, DECISIONS_PATH, RENDER_DIR
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--findings", default=str(FINDINGS_PATH))
     parser.add_argument("--decisions", default=str(DECISIONS_PATH))
     parser.add_argument("--render-dir", default=str(RENDER_DIR))
-    parser.add_argument("--host", default="127.0.0.1")
+    bind_group = parser.add_mutually_exclusive_group()
+    bind_group.add_argument("--host", default=None, help="address to bind (default: 127.0.0.1)")
+    bind_group.add_argument(
+        "--lan",
+        action="store_true",
+        help="listen on all interfaces (0.0.0.0) so the UI is reachable on the LAN as well",
+    )
     parser.add_argument("--port", type=int, default=8769)
     args = parser.parse_args()
+    host = "0.0.0.0" if args.lan else (args.host or "127.0.0.1")
     FINDINGS_PATH = Path(args.findings).expanduser().resolve()
     DECISIONS_PATH = Path(args.decisions).expanduser().resolve()
     RENDER_DIR = Path(args.render_dir).expanduser().resolve()
     if not FINDINGS_PATH.is_file():
         raise SystemExit(f"missing findings file: {FINDINGS_PATH}")
-    print(f"Typo review: http://{args.host}:{args.port}/", flush=True)
-    ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()
+    server = ThreadingHTTPServer((host, args.port), Handler)
+    port = server.server_port
+    if host in ("0.0.0.0", "::", ""):
+        print(f"Typo review (local): http://127.0.0.1:{port}/", flush=True)
+        lan_ip = detect_lan_ip()
+        if lan_ip:
+            print(f"Typo review (LAN):   http://{lan_ip}:{port}/", flush=True)
+        else:
+            print(f"Typo review (LAN):   http://{host}:{port}/", flush=True)
+    else:
+        print(f"Typo review: http://{host}:{port}/", flush=True)
+    server.serve_forever()
 
 
 if __name__ == "__main__":

@@ -282,7 +282,7 @@ The locally noetherian hypothesis here is not necessary, and is merely a technic
 #construction[
   We will consider the case of proper base change, where $Y = Spec(A), Y' = ol(y) = Spec(k)$, where $(A, frak(m), k)$ is a strictly henselian local ring. In this case, $X -> Spec(A)$ is proper, and $X' = X_0$ is its special fiber. Then the base change morphism is a morphism in $cAb(Spec(k)_et)$, where $k$ is separably closed, so it is really a morphism on stalks. 
   
-  In other words, the base change morphism in this case is: 
+  In other words, the source of the base change morphism in this case is: 
   $
     (g^(-1) R^q f_* cal(F))_(ol(y)) = (R^q f_* cal(F))_(ol(y)) = H^q (X times_A tilde(Spec(A))_(ol(y)), cal(F)|_(X times_A tilde(Spec(A))_(ol(y)))) = H^q (X, cal(F))
   $

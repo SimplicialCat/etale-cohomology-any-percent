@@ -9,7 +9,7 @@ In this chapter, we want to construct compactly supported cohomology, i.e. the f
 
 Etale cohomology was introduced as an analog of singular cohomology in positive characteristics, and to solve the Weil conjectures. For this, we need an analog of Poincare duality, and an analog of the Lefschetz trace formula. 
 
-We recall the statements of Poincare duality and the Lefschetz trace formula in singular cohomology, and replace all homologies with cohomologies since in the etale setting, we only have a cohomology theory. 
+We recall the statements of Poincare duality and the Lefschetz trace formula in singular cohomology, and replace all homologies with cohomologies since in our treatment of the etale setting, we only work with a cohomology theory. 
 
 Let $X$ be a compact connected orientable smooth $n$-dimensional manifold without boundary. 
 
@@ -23,11 +23,11 @@ Let $X$ be a compact connected orientable smooth $n$-dimensional manifold withou
   $
   is a perfect pairing. 
 
-- For compact $X$, the singular Lefschetz trace formula says that if a map $f: X -> X$ has the Lefschetz number: 
+- For compact $X$, the singular Lefschetz trace formula says that for a map $f: X -> X$ with isolated fixed points, the Lefschetz number: 
   $
     Lambda_f = sum_(i=0)^n (-1)^i tr(f_*: H_i (X, QQ))
   $
-  nonzero, then $f$ has a fixed point. By the universal coefficient theorem over $QQ$, $f^*$ on $H^i (X, QQ)$ is dual to $f_*$ on $H_i (X, QQ)$. Compactness gives $H^i (X, QQ) = H^i_c (X, QQ)$, so: 
+  equals the sum of the local fixed-point indices of $f$. In particular, for any map $f: X -> X$, if $Lambda_f$ is nonzero then $f$ has a fixed point (the Lefschetz fixed-point theorem). By the universal coefficient theorem over $QQ$, $f^*$ on $H^i (X, QQ)$ is dual to $f_*$ on $H_i (X, QQ)$. Compactness gives $H^i (X, QQ) = H^i_c (X, QQ)$, so: 
   $
     Lambda_f = sum_(i=0)^n (-1)^i tr(f^*: H^i_c (X, QQ))
   $
@@ -351,7 +351,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
 
   Thus, $b$ must have a unique section, which is $t$. Now for a horizontal or vertical concatenation of commutative squares, the diagonal maps $t$ defined for the two small squares must compose to $t$ defined for the rectangle, since by the naturality of base change (@base-change-naturality), both their composite and $t$ defined for the rectangle are sections to the base change map of the large rectangle, hence equal by the uniqueness argued above. 
 
-  Thus, the map $j_(Y,!) R f_(1,*) ->^tilde R f_(2,*) j_(X,!)$ is compatible with horizontal and vertical concatenation of commutative squares, by generalities argued for Beck-Chevalley base changes in @bcbc-horizontal-concat and @bcbc-vertical-concat. 
+  Thus, the map $j_(Y,!) R f_(1,*) -> R f_(2,*) j_(X,!)$ is compatible with horizontal and vertical concatenation of commutative squares, by generalities argued for Beck-Chevalley base changes in @bcbc-horizontal-concat and @bcbc-vertical-concat. 
 ]
 
 #proposition(name: <open-proper-compat>)[
@@ -651,7 +651,7 @@ We are now ready to prove the well-definedness of $R f_!$.
       $
       where $R f_!$ is pushforward with proper support defined above, and $f_!$ is as defined in @etale-lower-shriek-defn. 
 
-    - Although $Gamma_c (X, -)$ and $f_!$ are left exact functors, $R Gamma_c (X, -)$ and $R f_!$, or $H^q_c (X, -)$ and $R^q f_!$, are not their derived functors. 
+    - Although $Gamma_c (X, -)$ and $f_!$ are left exact functors, $R Gamma_c (X, -)$ and $R f_!$, or $H^q_c (X, -)$ and $R^q f_!$, are not their derived functors in general. 
 
       As such, there is a slight abuse of notation. You should keep this point in mind. 
   ]

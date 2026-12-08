@@ -85,7 +85,7 @@ We first classify pointed etale $G$-torsors over $X$ by $Hom_#[cont] (pi_1^et (X
     $
     since finite etale coverings of $X$ are equivalent to finite discrete $pi_1^et (X, ol(x))$-sets. 
 
-    It can be checked that this map $Y_rho times_X X_G -> Y_rho times_X Y_rho$ is a right $G$-action (by checking under $F_(ol(x))$). Therefore, $(Y_rho, ol(y)_rho)$ has the structure of a pointed etale $G$-torsor. 
+    It can be checked that the second projection $Y_rho times_X X_G -> Y_rho$ of this map defines a right $G$-action on $Y_rho$ whose induced map $(y, g) |-> (y, y g)$ is the isomorphism $Y_rho times_X X_G -> Y_rho times_X Y_rho$ above (by checking under $F_(ol(x))$). Therefore, $(Y_rho, ol(y)_rho)$ has the structure of a pointed etale $G$-torsor. 
 
   Step 3. These two constructions invert each other. 
 
@@ -169,20 +169,20 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
 
     - $alpha_(i,j)|_(U_(i,j,k)) + alpha_(j,k)|_(U_(i,j,k))$ corresponds to the map: #h(1fr)
       $
-        (psi_(j,k)^((2)))^(-1)|_(U_(i,j,k) times G) compose psi_(j,k)^((1))|_(U_(i,j,k) times G) compose (psi_(i,j)^((2)))^(-1)|_(U_(i,j,k) times G) compose psi_(i,j)^((1))|_(U_(i,j,k) times G)
+        (psi_(j,k)^((2)))^(-1)|_(Y_(i,j,k)) compose psi_(j,k)^((1))|_(U_(i,j,k) times G) compose (psi_(i,j)^((2)))^(-1)|_(Y_(i,j,k)) compose psi_(i,j)^((1))|_(U_(i,j,k) times G)
       $
       which is: 
       $
         (psi_(i,j,k)^((3)))^(-1) compose psi_(i,j,k)^((2)) compose (psi_(i,j,k)^((2)))^(-1) compose psi_(i,j,k)^((1)) = (psi_(i,j,k)^((3)))^(-1)  compose psi_(i,j,k)^((1))
       $
-      which is just $(psi_(i,k)^((2)))^(-1)|_(U_(i,j,k) times G) compose psi_(i,k)^((1))|_(U_(i,j,k) times G)$, corresponding to $alpha_(i,k)|_(U_(i,j,k))$. 
+      which is just $(psi_(i,k)^((2)))^(-1)|_(Y_(i,j,k)) compose psi_(i,k)^((1))|_(U_(i,j,k) times G)$, corresponding to $alpha_(i,k)|_(U_(i,j,k))$. 
 
       Hence, we have the cocycle conditions: 
       $
         alpha_(i,j)|_(U_(i,j,k)) + alpha_(j,k)|_(U_(i,j,k)) = alpha_(i,k)|_(U_(i,j,k))
       $
   
-  Thus, $(alpha_(i,j))$ defines a Cech 1-cycle, hence a class in $caron(H)^1 (cal(U), ul(G))$. Thus we have a class $alpha in caron(H)^1 (X, ul(G))$. 
+  Thus, $(alpha_(i,j))$ defines a Cech 1-cocycle, hence a class in $caron(H)^1 (cal(U), ul(G))$. Thus we have a class $alpha in caron(H)^1 (X, ul(G))$. 
 
   - $alpha$ is independent from the choice of sections $s_i$. Given another set of sections $s'_i: U_i -> Y_i$, defining trivializations: 
     $
@@ -246,7 +246,7 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
 
   Note that $eta$ is $G$-equivariant. By fpqc descent of morphisms, $Y$ carries a right $G$-action. Furthermore, $Y times_X X_G -> Y times_X Y$ is an isomorphism upon base changing to $X'$, hence an isomorphism. Thus, $Y$ is an etale $G$-torsor over $X$, which we shall denote by $Y_alpha$. 
 
-  - The isomorphism class of $Y_alpha$ is independent from the representative $[alpha_(X')] in caron(H)^1 ({X'}, ul(G))$. Indeed, for another representative $tilde(alpha)_(X')$, $tilde(alpha)_(X') - alpha_(X') = beta|_(p_2) - beta|_(p_1)$ for some $beta in ul(G)(X')$. 
+  - The isomorphism class of $Y_alpha$ is independent from the cocycle representative $alpha_(X') in ul(G)(X'')$ of $[alpha_(X')] in caron(H)^1 ({X'}, ul(G))$. Indeed, for another representative $tilde(alpha)_(X')$, $tilde(alpha)_(X') - alpha_(X') = beta|_(p_2) - beta|_(p_1)$ for some $beta in ul(G)(X')$. 
 
     $beta$ induces an automorphism $psi: X'_G -> X'_G$ by addition of $beta$. Then $tilde(alpha)_(X') - alpha_(X') = beta|_(p_2) - beta|_(p_1)$ gives a commutative diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJYJ19HIHRpbWVzX1ggWCciXSxbMCwxLCJYJ19HIHRpbWVzX1ggWCciXSxbMSwwLCJYJyB0aW1lc19YIFgnX0ciXSxbMSwxLCJYJyB0aW1lc19YIFgnX0ciXSxbMCwyLCJldGEiXSxbMSwzLCJ0aWxkZShldGEpIiwyXSxbMCwxLCJiZXRhIiwyXSxbMiwzLCJiZXRhIl1d
@@ -282,7 +282,7 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
 
   - Fix $alpha in caron(H)^1 (X, ul(G))$, and we need to prove $alpha(Y_alpha) = alpha$. 
 
-    Suppose that $alpha$ is represented by $alpha_(X') in caron(H)^1 ({X'}, ul(G))$ for an etale cover $X' ->> X$ with $X'$ noetherian. Then by definition, $Y_alpha$ has a trivialization: 
+    Suppose that $alpha$ is represented by $[alpha_(X')] in caron(H)^1 ({X'}, ul(G))$ with cocycle representative $alpha_(X') in ul(G)(X'')$ for an etale cover $X' ->> X$ with $X'$ noetherian. Then by definition, $Y_alpha$ has a trivialization: 
     $
       psi: X' times G cong X' times_X Y_alpha
     $
@@ -324,11 +324,11 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
 
     Now $X' -> X$ trivializes $Y_rho$. Indeed, 
     $
-      F_(ol(x)) (X' times_X Y) cong F_(ol(x)) (X') times F_(ol(x)) (Y) cong Q times G_rho = union.sq.big_(g in G) {(q, rho_Q (q) + g) : q in Q}
+      F_(ol(x)) (X' times_X Y_rho) cong F_(ol(x)) (X') times F_(ol(x)) (Y_rho) cong Q times G_rho = union.sq.big_(g in G) {(q, rho_Q (q) + g) : q in Q}
     $
     partitions into left $Q$-orbits (i.e. $pi_1^et (X,ol(x))$-orbits) isomorphic to $Q$, inducing a trivialization: 
     $
-      phi: X' times G -> X' times_X Y
+      phi: X' times G -> X' times_X Y_rho
     $
     which, on $F_(ol(x))$, is: 
     $
@@ -344,7 +344,7 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
       Q times Q times G &-> Q times Q times G \
       (q_1, q_2, g) &|-> (q_1, q_2, g + rho_Q (q_1)) |-> (q_1, q_2, g + rho_Q (q_1) - rho_Q (q_2))
     $
-    which is addition by the element $rho_Q (q_1) - rho_Q (q_2) in G$. Thus, for $q_1, q_2 in Q$, $c_rho in caron(H)^1 (X, ul(G))$ is represented by the class $alpha_rho in ul(G)(X'')$, which is a locally constant function $alpha_rho: X'' = X' times_X X' -> G$ characterized by: 
+    which is addition by the element $rho_Q (q_1) - rho_Q (q_2) in G$. Thus, for $q_1, q_2 in Q$, $c_rho in caron(H)^1 (X, ul(G))$ is represented by the cocycle $alpha_rho in ul(G)(X'')$, which is a locally constant function $alpha_rho: X'' = X' times_X X' -> G$ characterized by: 
     $
       alpha_rho (q_1 ol(x'), q_2 ol(x')) = rho_Q (q_1) - rho_Q (q_2)
     $
