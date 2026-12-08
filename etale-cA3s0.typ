@@ -352,7 +352,7 @@ The proofs in this appendix are purely formal and categorical, so you are encour
     edge((0.5, 0.15), (0.5, -0.15), "=>", $p'$, label-side: center, label-size: 0.8em)
     edge((0.5, 1.15), (0.5, 0.85), "=>", $p$, label-side: center, label-size: 0.8em)
   }, crossing-fill: thm-box-curr-color(), spacing: 6em))
-  Then $q, q'$ induce natural transformations $q^L: h^L -> g^L, q'^L: g'^L -> h'^L$, and the composition: 
+  Suppose that $g, h, g', h'$ have left adjoints $g^L, h^L, g'^L, h'^L$, respectively. Then $q, q'$ induce natural transformations $q^L: h^L -> g^L, q'^L: g'^L -> h'^L$, and the composition: 
   $
     h^L phi -->^(h^L p) h^L f -->^(q^L f) g^L f -->^(BC(f,f',g,g',s)) f' g'^L -->^(f'q'^L) f' h'^L -->^(p'h'^L) phi' h'^L
   $

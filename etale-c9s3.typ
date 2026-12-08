@@ -38,7 +38,6 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
   #notation[
     An open subset $U subset S$ for which the theorem above holds will be called an *$(f, cal(K), S)$-good* open for the duration of this proof. It can be seen that: 
 
-    // Reviewer: Goodness quantifies over arbitrary base changes. Check that the proper base-change theorem cited here covers the new base, or supply an approximation argument.
     - When $f$ is proper, $S$ itself is $(f, cal(K), S)$-good. (This is due to proper base change and finiteness of $R f_*$ (@finiteness-of-lower-shriek).)
 
     - For $X ->^f Y ->^g Z$, if $U subset S$ is $(f, cal(K), S)$ good, then $U$ is $(g_U, R f_(U,*) (cal(K)|_(X_U)), S)$-good if and only if it is $(g compose f, cal(K), S)$-good. One can check this from the definition. 
@@ -65,7 +64,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
     ($==>$) is tautological, so we only prove ($<==$). 
     We reduce to the case that $X$ is affine first. Suppose that the case where $X$ and $Y$ are both affine has been dealt with, and so has the case where $f$ is an open immersion. Put: 
     $
-      cal(S) = {Z subset X #[closed]: #[there exists an $(f, i_(Z,*) cal(K)_Z, S)$-good dense open of $S$ for all $cal(K)_Z in D^b_c (Z_et, Lambda)$]}
+      cal(S) = {Z subset X #[closed]: #[for all $cal(K)_Z in D^b_c (Z_et, Lambda)$, there exists an $(f, i_(Z,*) cal(K)_Z, S)$-good dense open of $S$]}
     $
     where $i_Z: Z -> X$ is the closed immersion where $Z$ is given the reduced substructure. We want to perform noetherian induction with $cal(S)$ to show that $X in cal(S)$. Suppose that $Z subset X$ is closed and for any proper closed $W subset.neq Z$, $W in cal(S)$. We aim to show that $Z in cal(S)$ as well. 
     
@@ -139,7 +138,9 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
     - Finally, $W_lambda -> X'_lambda$ can also be taken to be dominant. Indeed, take its schematic image $W_lambda -> ol(W_lambda) -> X'_lambda$. Now since $W_L -> X'_L$ is dominant, by base changing to $L$ we see that $(ol(W)_lambda)_L -> (X'_lambda)_L$ is the identity. Now $L\/Frac(T_lambda)$ is a purely inseparable extension and defines a universal homeomorphism, so $ol(W_lambda) -> X'_lambda$ is dominant on the generic fiber over $T_lambda$. Thus there exists a principal affine open $T_mu subset T_lambda$ (also being a scheme in the family ${T_lambda}$) s.t. $(ol(W)_lambda) times_(T_lambda) T_mu -> X'_mu$ is the identity. However this closed immersion is exactly the schematic image of $W_mu -> X'_mu$, so $W_mu -> X'_mu$ must be dominant. 
 
-    Now shrinking $S$ to $S_lambda$, we may assume that $T_lambda -> S$ is surjective. It is also finite radicial, hence a universal homeomorphism. By topological invariance, we may further base change $S$ to $T_lambda$ and replace $X_lambda$ with $X'_lambda$ without changing the problem. That is, we replace $S$ with $T_lambda$ and $f: X -> Y$ with $X'_lambda -> Y'_lambda$ (and note that $W_lambda$ is a dense open of $X'_lambda$ smooth over $T_lambda$), and we are done. 
+    Now shrinking $S$ to $S_lambda$, we may assume that $T_lambda -> S$ is surjective. It is also finite radicial, hence a universal homeomorphism. Next, let $Y'_lambda subset Y_lambda$ be the schematic image of the quasi-compact morphism $X'_lambda -> X_lambda -> Y_lambda$. Since formation of schematic images commutes with restriction to the open subscheme $X_lambda subset Y_lambda$, we have $X'_lambda = Y'_lambda times_(Y_lambda) X_lambda$, so $X'_lambda -> Y'_lambda$ is a dominant open immersion into the affine scheme $Y'_lambda$. Moreover, since $X'_lambda -> X_lambda$ is surjective and $X_lambda -> Y_lambda$ is dominant, $Y'_lambda -> Y_lambda$ is a surjective closed immersion, hence a universal homeomorphism.
+
+    By topological invariance, we may base change $S$ to $T_lambda$ and replace $f: X -> Y$ with $X'_lambda -> Y'_lambda$ (and note that $W_lambda$ is a dense open of $X'_lambda$ smooth over $T_lambda$), and we are done. 
   ]
   Let $W subset X$ be a dense open s.t. $W -> S$ is smooth. Let $cal(K) in D^b_c (X_et, Lambda)$ and we aim to find an $(f, cal(K), S)$-good dense open of $S$. By truncation on $cal(K)$, it suffices to show that for any constructible sheaf $cal(F)$ of $Lambda$-modules on $X$, there is an $(f, cal(F), S)$-good dense open of $S$. 
 
@@ -477,15 +478,30 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
       R f_* ul(ZZ\/ell) cong RHHom_(ZZ\/ell) (R f_! ul(ZZ\/ell), ul(ZZ\/ell))(-d)[-2d]
     $
 
-    - Note that $RHHom_(ZZ\/ell) (R f_! ul(ZZ\/ell), ul(ZZ\/ell)) = HHom_(ZZ\/ell) (R f_! ul(ZZ\/ell), ul(ZZ\/ell))$. Indeed, for a single l.c.c. sheaf $cal(G)$ of $ul(ZZ\/ell)$-modules, by @lcc-and-injective-has-no-higher-ext, $RHHom_(ZZ\/ell) (cal(G), ul(ZZ\/ell)) = HHom_(ZZ\/ell) (cal(G), ul(ZZ\/ell))$. Thus using truncations, we have: 
+    - Put $DD(-) := RHHom_(ZZ\/ell) (-, ul(ZZ\/ell))$. We claim that for any bounded complex $cal(K) in D^b (S_et, ZZ\/ell)$ whose cohomology sheaves are all l.c.c., and every $m in ZZ$, there is a canonical isomorphism: #h(1fr)
       $
-        RHHom_(ZZ\/ell) (R f_! ul(ZZ\/ell), ul(ZZ\/ell)) = HHom_(ZZ\/ell) (R f_! ul(ZZ\/ell), ul(ZZ\/ell))
+        h^(-m) (DD(cal(K))) cong HHom_(ZZ\/ell) (h^m (cal(K)), ul(ZZ\/ell))
       $
-      by gluing degree by degree. 
 
-    Hence, we have canonical isomorphisms: 
+      Indeed, for a single l.c.c. sheaf $cal(G)$ of $ZZ\/ell$-modules, $ZZ\/ell$ is a field (hence an injective $ZZ\/ell$-module), so @lcc-and-injective-has-no-higher-ext gives $EExt^i_(ZZ\/ell) (cal(G), ul(ZZ\/ell)) = 0$ for all $i >= 1$. Thus $DD(cal(G)) cong HHom_(ZZ\/ell) (cal(G), ul(ZZ\/ell))$ is concentrated in degree $0$, and hence $DD(cal(G)[-m]) cong HHom_(ZZ\/ell) (cal(G), ul(ZZ\/ell))[m]$ is concentrated in degree $-m$.
+
+      By induction on $b - a$ using the canonical truncation triangles $tau_(<=b-1) cal(K) -> cal(K) -> h^b (cal(K))[-b] ->^(+1)$, it follows that if $cal(K) in D_([a,b]) (S_et, ZZ\/ell)$ has l.c.c. cohomology sheaves, then $DD(cal(K)) in D_([-b,-a]) (S_et, ZZ\/ell)$.
+
+      Now fix $m in ZZ$ and apply the contravariant triangulated functor $DD$ to the two canonical truncation triangles:
+      $
+        tau_(<=m) cal(K) -> cal(K) -> tau_(>=m+1) cal(K) ->^(+1) \
+        tau_(<=m-1) cal(K) -> tau_(<=m) cal(K) -> h^m (cal(K))[-m] ->^(+1)
+      $
+      Since $DD(tau_(>=m+1) cal(K)) in D_(<= -m-1)$ and $DD(tau_(<=m-1) cal(K)) in D_(>= -m+1)$, taking $h^(-m)$ of the resulting distinguished triangles yields canonical isomorphisms:
+      $
+        h^(-m) (DD(cal(K))) ->^tilde h^(-m) (DD(tau_(<=m) cal(K))) \
+        HHom_(ZZ\/ell) (h^m (cal(K)), ul(ZZ\/ell)) cong h^(-m) (DD(h^m (cal(K))[-m])) ->^tilde h^(-m) (DD(tau_(<=m) cal(K)))
+      $
+      Combining these gives the desired canonical isomorphism $h^(-m) (DD(cal(K))) cong HHom_(ZZ\/ell) (h^m (cal(K)), ul(ZZ\/ell))$.
+
+    Applying this to $cal(K) = R f_! ul(ZZ\/ell)$ with $m = 2d - q$ and taking $h^q$ of the Poincare duality isomorphism above, we obtain canonical isomorphisms: 
     $
-      R^q f_* ul(ZZ\/ell) cong HHom_(ZZ\/ell)(R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) (-d)
+      R^q f_* ul(ZZ\/ell) cong h^(q-2d) (RHHom_(ZZ\/ell) (R f_! ul(ZZ\/ell), ul(ZZ\/ell))) (-d) cong HHom_(ZZ\/ell) (R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) (-d)
     $
     Thus $R^q f_* ul(ZZ\/ell)$ vanishes unless $0<=q<=2d$, and is l.c.c. (since $R^(2d-q) f_! ul(ZZ\/ell)$ is l.c.c. and a common etale cover trivializing $R^(2d-q) f_! ul(ZZ\/ell)$ and the Tate twist $ul(ZZ\/ell)(-d)$ also trivializes $R^q f_* ul(ZZ\/ell)$). Furthermore, for any $g: S' -> S$, the canonical map $g^(-1) HHom_(ZZ\/ell) (R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) -> HHom_(ZZ\/ell) (g^(-1) R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell))$ is an isomorphism. (This is not in general true, but in this case we can check by pulling back along a trivializing etale cover, after which everything is constant, and then apply @surjective-pullback-conservative.) Thus the base change map: 
     $
@@ -504,7 +520,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
   This projection map is an isomorphism. /*Indeed, by picking a basis we may assume that $ul(M) = ul(ZZ\/ell)^(oplus I)$. Then by @limit-formula-for-sheaves, 
   $
     R^q f_(1,*) ul(M) cong (R^q f_(1,*) ul(ZZ\/ell))^(oplus I) cong R^q f_(1,*) ul(ZZ\/ell) otimes_(ZZ\/ell) ul(M)
-  $*/Indeed, $id$ is universally locally acyclic relative to $ul(M)$ (say by @loc-acyc-of-smooth-maps), and the desired projection isomorphism follows from @loc-acyc-and-base-change. 
+  $*/Indeed, write $M = dirlim_i M_i$ as the filtered colimit of its finite-dimensional $ZZ\/ell$-subspaces. For each $i$, $ul(M_i)$ is a finite direct sum of copies of $ul(ZZ\/ell)$, so the projection map is an isomorphism for $ul(M_i)$. Since tensor products commute with colimits and $R^q f_(1,*)$ commutes with directed limits by @relative-limit-formula-for-sheaves, taking the directed limit over $i$ yields the desired isomorphism on every cohomology sheaf. 
 
 
   However, $R^q f_(1,*) ul(ZZ\/ell)$ are l.c.c. sheaves of $ul(ZZ\/ell)$-modules. Hence $R^q f_(1,*) ul(M)$ are l.c.c. sheaves of $Lambda$-modules, trivialized by the same finite etale coverings of $S$ trivializing $R^q f_(1,*) ul(ZZ\/ell)$. Base change compatibility of $R^q f_(1,*) ul(ZZ\/ell)$ also passes to $R^q f_(1,*) ul(M)$. Hence, we conclude that: 
@@ -513,7 +529,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
   That is, in a fully self-contained statement: 
   
-  - Suppose that $S$ is noetherian, $f: X -> S$ is a quasi-compact separated smooth morphism of pure relative dimension with $X$ connected, and $Lambda$ is an $ell$-torsion noetherian ring for a prime number $ell$. Suppose that we have a Galois etale covering space $pi: X_1 -> X$, with $f_1: X_1 ->^pi X -> S$. 
+  - Suppose that $S$ is noetherian, $f: X -> S$ is a quasi-compact separated smooth morphism of pure relative dimension with $X$ connected, and $Lambda$ is an $ell$-torsion noetherian ring for a prime number $ell in cal(O)_S^times$. Suppose that we have a Galois etale covering space $pi: X_1 -> X$, with $f_1: X_1 ->^pi X -> S$. 
   
     Then after shrinking $S$ so that every $R^q f_(1,!) ul(ZZ\/ell)$ is l.c.c., for any $cal(F) in cAb(X_et, Lambda)$, an l.c.c. sheaf of $Lambda$-modules trivialized by $pi$, $S$ is $(f_1, pi^(-1) cal(F), S)$-good. 
 
@@ -600,7 +616,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
   Summarizing the discussion above, we have shown that: 
 
-  - Suppose that $f: X -> S$ is a separated smooth morphism of pure relative dimension with $X$ connected, and $Lambda$ is an $ell$-torsion noetherian ring for a prime number $ell$. Suppose that we have a Galois etale covering space $pi: X_1 -> X$, with $f_1: X_1 ->^pi X -> S$. 
+  - Suppose that $f: X -> S$ is a separated smooth morphism of pure relative dimension with $X$ connected, and $Lambda$ is an $ell$-torsion noetherian ring for a prime number $ell in cal(O)_S^times$. Suppose that we have a Galois etale covering space $pi: X_1 -> X$, with $f_1: X_1 ->^pi X -> S$. 
   
     Then after shrinking $S$ so that every $R^q f_(1,!) ul(ZZ\/ell)$ is l.c.c., for any $cal(F) in cAb(X_et, Lambda)$, an l.c.c. sheaf of $Lambda$-modules trivialized by $pi$, $S$ is $(f, cal(F), S)$-good. 
 
@@ -681,7 +697,9 @@ The generic base change theorem has profound implications.
   $
   is an isomorphism. 
 
-  For this, we intend to use a generation argument such as @cpct-generation-of-triangulated-cat. Unfortunately $D^b_c$ does not have arbitrary direct sums, so we need to relax the conditions to $cal(K) in D(S_et, Lambda)$ to be any complex. Now by (2) of the previous corollary, every pushforward in question here is compatible with changing the base field from $k$ to its algebraic closure $ol(k)$. Thus by base changing to $ol(k)$, we may assume that $k$ is algebraically closed. Now: 
+  First, since $cal(K) in D^b_#[ctf] (S_et, Lambda)$, resolving $f^(-1) cal(K)_Y$ by a bounded complex of constructible flat sheaves via @resolution-of-ctf-complexes shows that $g_X^(-1) cal(F) Lotimes_Lambda f^(-1) cal(K)_Y in D^b_c (X_et, Lambda)$. Thus by (2) of the previous corollary, every pushforward in question here is compatible with changing the base field from $k$ to its algebraic closure $ol(k)$. Base changing to $ol(k)$ and using @surjective-pullback-conservative, we may assume that $k$ is algebraically closed.
+
+  Next, we intend to use a generation argument such as @cpct-generation-of-triangulated-cat. Unfortunately $D^b_c$ does not have arbitrary direct sums, so we now relax the condition on $cal(K)$ and allow any complex $cal(K) in D(S_et, Lambda)$. Now: 
   
   - In $g_Y^(-1) R f_(0,*) cal(F) Lotimes_Lambda cal(K)_Y -> R f_* (g_X^(-1) cal(F) Lotimes_Lambda f^(-1) cal(K)_Y)$, both sides are triangulated functors in $cal(K)$; 
 
@@ -772,7 +790,7 @@ We also establish a sort of generic base change for $R f^!$.
     edge((2, 0), (2, 1), [$g$], label-side: left, "->")
     edge((0, 0), (0, 1), [$g_X$], label-side: right, "->")
   }))
-  in which $g(S') subset U$, the base change map
+  in which $S'$ is noetherian and $g(S') subset U$, the base change map
   $
     g_X^(-1) R f^! cal(K) -> R f'^! g_Y^(-1) cal(K)
   $
@@ -910,8 +928,7 @@ Finally, as an application, we prove the preservation of $D^b_#[ctf]$ under the 
 
     - If $cal(F), cal(G) in cAb(X_et, Lambda)$ are constructible flat with $cal(F)$ l.c.c., then $RHHom_Lambda (cal(F), cal(G)) in D^b_#[ctf]$. 
 
-    // Reviewer: Check the choice of constant module componentwise. On a disconnected base, stalks may have different ranks on different components.
-    Pick an etale cover $j: U -> X$ with $U$ affine s.t. $j^(-1) cal(F)$ is constant. Now suppose that we can show that $j^(-1) RHHom_Lambda (cal(F), cal(G)) in D^b_#[ctf]$. Then: 
+    Since $X$ is noetherian, it is a finite disjoint union of its connected components, so working componentwise we may assume $X$ is connected. Then we may pick an etale cover $j: U -> X$ s.t. $j^(-1) cal(F)$ is constant, and we may assume that $U$ is affine by replacing it with the disjoint union of finitely many affine opens whose images cover $X$. Now suppose that we can show that $j^(-1) RHHom_Lambda (cal(F), cal(G)) in D^b_#[ctf]$. Then: 
 
     - $j^(-1) EExt^q_Lambda (cal(F), cal(G))$ are constructible and vanish outside finitely many values of $q$. 
 

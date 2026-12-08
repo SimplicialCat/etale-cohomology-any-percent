@@ -99,7 +99,7 @@ The proof first reduces to the module category $AMod(R)$ by the Gabriel-Popescu 
   s.t. $Q$ is left adjoint to $R G$, and $R G$ is fully faithful. 
 ]
 #proof[
-  The Grothendieck abelian category $cal(A)$ has enough injectives. The rest is formal from @gabriel-popescu. 
+  Note that the Grothendieck abelian category $cal(A)$ makes $D(cal(A))$ have enough K-injective resolutions. The rest is formal from @gabriel-popescu. 
 ]
 
 Next, we give the bootstrapping compact case Brown representability theorem. 

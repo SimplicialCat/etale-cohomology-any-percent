@@ -138,17 +138,19 @@ Finally, we study properties on the limit that pass to some finite stage.
 
   (3d) follows from (3a) and (3h), since etaleness is just unramifiedness and flatness. 
 
-  For (3c), by @equiv-defns-of-smooth (3), locally around every point of $X$, $f$ factors as $U ->^j AA^d_Y -> Y$ for $j$ etale. We may take $U$ to be an affine open. 
+  For (3c), by @equiv-defns-of-smooth (3), locally around every point of $X$, $f$ factors as $U ->^j AA^d_Y -> Y$ for $j$ etale for some affine open $U$. Since $X$ is qcqs, we may pick finitely many affine opens $U_1, dots.c, U_m$ covering $X$, with inclusions $ell_k: U_k -> X$ and etale charts $U_k ->^(j_k) AA^d_Y -> Y$.
 
-  The open immersion $U -> X$ is of finite presentation. Thus, by @passage-to-limit-of-morphisms (1), applied to $X = invlim_i X_i$, there exists some finite stage $i$ s.t. $U -> X$ comes from base changing a morphism of finite presentation $U_i -> X_i$. By increasing $i$, we may assume that $U_i -> X_i$ is an open immersion by (3f). 
-  
-  Now $j$ is a morphism of finite presentation. Thus, by increasing $i$, we may assume that $j$ comes from base changing an $S_i$-morphism $j_i: U_i -> AA^d_(Y_i)$. By (3d), $j_i$ is etale for sufficiently large $i$. Now: 
+  By @passage-to-limit-of-morphisms (1) applied to the finite set of schemes $U_1, dots.c, U_m$ of finite presentation over $Y$, and (2) applied to the finite set of morphisms $ell_1, dots.c, ell_m, j_1, dots.c, j_m$ over $Y$, we may pick a finite stage $i$ so that for every $1 <= k <= m$, there exist morphisms:
   $
-    U_i ->^(j_i) AA^d_(Y_i) -> Y_i
+    ell_(k,i): U_(k,i) -> X_i \
+    j_(k,i): U_(k,i) -> AA^d_(Y_i)
   $
-  and $f_i|_(U_i)$ both base change to $f|_U$ in the limit. By @passage-to-limit-of-morphisms (3), they agree upon base changing to a finite stage. Thus, there exists a finite stage $i$ s.t. $f_i|_(U_i)$ is smooth of relative dimension $d$. 
-
-  Since $X$ is qcqs, we may cover it by affine opens with etale charts, and take the upper bound of the finite stages to descend smoothness on these finitely many charts. This concludes the proof of (3c). 
+  of $Y_i$-schemes that base change to $ell_k, j_k$, respectively. For $i' >= i$, denote their base changes along $Y_(i') -> Y_i$ by: 
+  $
+    ell_(k,i'): U_(k,i') -> X_(i') \
+    j_(k,i'): U_(k,i') -> AA^d_(Y_(i'))
+  $
+  By (3d) and (3f), up to replacing $i$ with some $i' >= i$, we may assume that the $ell_(k,i)$'s are all open immersions, and the $j_(k,i)$'s are all etale. By (3g) applied to $union.sq.big_(k=1)^m U_(k,i) -> X_i$, up to replacing $i$ with some $i' >= i$, we may assume that the $U_(k,i)$'s, when regarded as open subsets of $X_i$, cover $X_i$. Thus at this stage $i$, $X_i$ has an open cover that admits etale charts to $AA^d_(Y_i)$. Thus $X_i -> Y_i$ is smooth of relative dimension $d$.
 ]
 
 #remark[

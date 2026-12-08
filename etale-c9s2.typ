@@ -158,6 +158,72 @@ We are now motivated to find a right adjoint $R f^!$ to $R f_!$ for any $f: X ->
   for all $cal(K) in D(Y_et, Lambda)$, which we call the *purity map*. The purity map is compatible with compositions, since the trace map is.
 ]
 
+#remark(name: <lower-upper-shrieks-and-forgetting-coeffs>)[
+  Let $Lambda -> A$ be a morphism of torsion coefficient rings, and $f: X -> Y$ be separated of finite type between noetherian schemes. As in @derived-pushforward-and-forgetting-coeffs, we want to establish the compatibility of $R f^!$ with the forgetful functor $iota: D(-, A) -> D(-, Lambda)$. We will use $R f^!_A$ and $R f^!_Lambda$ (resp. $R f_!^A$ and $R f_!^Lambda$) to denote $R f^!$ (resp. $R f_!$) defined with coefficients $A$ and $Lambda$, respectively.
+
+  First of all, there is a canonical isomorphism:
+  $
+    iota compose R f_!^A cong R f_!^Lambda compose iota
+  $
+  since we may pick a compactification $X ->^j ol(X) ->^(ol(f)) Y$ of $f$, and note that $R ol(f)_*$ is compatible with forgetting coefficients according to @derived-pushforward-and-forgetting-coeffs, and $j_!$ is compatible with forgetting coefficients termwise.
+
+  We want to show that there is a canonical isomorphism:
+  $
+    iota compose R f^!_A cong R f^!_Lambda compose iota
+  $
+  i.e. applying $R f^!$ commutes with forgetting coefficients. Indeed, $iota$ has the left adjoint $ul(A) Lotimes_Lambda -$. Thus,
+  $
+    iota compose R f^!_A tack R f^A_! (ul(A) Lotimes_Lambda -)
+  $
+  while:
+  $
+    R f^!_Lambda compose iota tack ul(A) Lotimes_Lambda R f^Lambda_! (-)
+  $
+  Now there is a natural comparison morphism:
+  $
+    ul(A) Lotimes_Lambda R f^Lambda_! (-) -> R f^A_! (ul(A) Lotimes_Lambda -)
+  $
+  constructed as adjoint to $R f^Lambda_! (-) -> R f^Lambda_! iota (ul(A) Lotimes_Lambda -) cong iota R f^A_! (ul(A) Lotimes_Lambda -)$. Unfolding the definitions, we see that upon forgetting under $iota$, this map becomes exactly the projection isomorphism:
+  $
+    iota(ul(A) Lotimes_Lambda R f^Lambda_! (-)) cong R f^Lambda_! iota (ul(A) Lotimes_Lambda -) = iota R f^A_! (ul(A) Lotimes_Lambda -)
+  $
+  Since $iota$ is conservative, we have a canonical natural isomorphism $ul(A) Lotimes_Lambda R f^Lambda_! (-) cong R f^A_! (ul(A) Lotimes_Lambda -)$ between the two left adjoints, and they induce a canonical natural isomorphism:
+  $
+    iota compose R f^!_A cong R f^!_Lambda compose iota
+  $
+  Thus, $R f^!$ is also compatible with forgetting coefficients.
+
+  Furthermore, the purity map is also compatible with forgetting coefficients. This can be checked by unfolding the definitions, where the key compatibility is that the trace map is compatible with the projection formula and forgetting coefficients, as in @trace-map-with-coefficients./*Indeed, let $gamma: iota compose R f_!^A ->^tilde R f_!^Lambda compose iota$ and $beta: iota compose R f^!_A ->^tilde R f^!_Lambda compose iota$ denote the canonical isomorphisms constructed above, and let $eta_A: R f_!^A R f^!_A -> id$ and $eta_Lambda: R f_!^Lambda R f^!_Lambda -> id$ be the adjunction counits. By construction, $beta$ is induced by the inverse of the comparison isomorphism $ul(A) Lotimes_Lambda R f_!^Lambda (-) ->^tilde R f_!^A (ul(A) Lotimes_Lambda -)$, which is adjoint to:
+  $
+    R f_!^Lambda (-) -> R f_!^Lambda iota (ul(A) Lotimes_Lambda -) -->^(gamma^(-1)) iota R f_!^A (ul(A) Lotimes_Lambda -)
+  $
+  Chasing the identity of $iota R f^!_A cal(K)$ through these adjunctions (using the triangle identity for $ul(A) Lotimes_Lambda - tack.l iota$) shows that $beta$ is compatible with the counits:
+  $
+    (R f_!^Lambda iota R f^!_A -->^(R f_!^Lambda (beta)) R f_!^Lambda R f^!_Lambda iota -->^(eta_Lambda iota) iota) = (R f_!^Lambda iota R f^!_A -->^(gamma^(-1) R f^!_A) iota R f_!^A R f^!_A -->^(iota (eta_A)) iota)
+  $
+  Consequently, for any $cal(F) in D(X_et, A)$, $cal(K) in D(Y_et, A)$, and any morphism $u: cal(F) -> R f^!_A cal(K)$ with adjunct $v = eta_A compose R f_!^A (u): R f_!^A cal(F) -> cal(K)$, the composite $beta compose iota(u): iota cal(F) -> R f^!_Lambda (iota cal(K))$ has $R f_!^Lambda tack.l R f^!_Lambda$-adjunct:
+  $
+    R f_!^Lambda (iota cal(F)) -->^(gamma^(-1)) iota (R f_!^A cal(F)) -->^(iota(v)) iota cal(K)
+  $
+
+  Now suppose that $Lambda -> A$ is a morphism of $n$-torsion noetherian rings and $f: X -> Y$ is separated smooth of relative dimension $d$ between noetherian $ZZ[n^(-1)]$-schemes. By @trace-map-with-coefficients, both $Tr^A_(X\/Y)$ and $Tr^Lambda_(X\/Y)$ are constructed by applying $- Lotimes_(ZZ\/n) cal(K)$ (resp. $- Lotimes_(ZZ\/n) iota cal(K)$) and the projection formula to $Tr^(ZZ\/n)_(X\/Y): R f_!^(ZZ\/n) ul(ZZ\/n)(d)[2d] -> ul(ZZ\/n)$. Under the canonical identification $iota(f^(-1) cal(K)(d)[2d]) cong f^(-1) (iota cal(K))(d)[2d]$, the composite:
+  $
+    R f_!^Lambda (f^(-1) (iota cal(K))(d)[2d]) cong R f_!^Lambda (iota(f^(-1) cal(K)(d)[2d])) -->^(gamma^(-1)) iota(R f_!^A (f^(-1) cal(K)(d)[2d])) -->^(iota(Tr^A_(X\/Y))) iota cal(K)
+  $
+  is therefore $Tr^Lambda_(X\/Y)$ for $iota cal(K)$. Taking adjuncts via the compatibility above, the diagram:
+  #align(center, diagram({
+    node((0, 0), [$iota(f^(-1) cal(K)(d)[2d])$])
+    node((2, 0), [$iota R f^!_A cal(K)$])
+    node((0, 1), [$f^(-1) (iota cal(K))(d)[2d]$])
+    node((2, 1), [$R f^!_Lambda (iota cal(K))$])
+    edge((0, 0), (2, 0), [$iota(t^A_(X\/Y))$], label-side: left, "->")
+    edge((0, 1), (2, 1), [$t^Lambda_(X\/Y)$], label-side: right, "->")
+    edge((0, 0), (0, 1), [$tilde$], label-side: right, "->")
+    edge((2, 0), (2, 1), [$beta$], label-side: left, "->")
+  }))
+  commutes in $D(X_et, Lambda)$.*/
+]
+
 We now state the general strategy for proving Poincare duality. We are going to fully exploit compatibility with composition of the purity map. For any smooth morphism $f: X -> Y$, we'll see that to show that $t_(X\/Y)$ is an isomorphism, it suffices to work etale locally on $X$. Thus we may assume that $f$ factors as $f: X -> AA^d_Y ->^p Y$ with $X -> AA^d_Y$ etale. The purity map for an etale morphism is the identity, so it suffices to show that the purity map:
 $
   t_(AA^d_Y\/Y): p^(-1) cal(K)(d)[2d] -> R p^! cal(K)
@@ -243,60 +309,51 @@ For this, it turns out that we need to establish a special case Gysin purity sta
   $
     j_! ul(ZZ\/n)_(AA^1_Y) -> ul(ZZ\/n)_(PP^1_Y) -> i_* ul(ZZ\/n)_Y ->^(+1)
   $
-  and apply $RHom_(ZZ\/n) (-, ul(ZZ\/n)_(PP^1_Y))$ to get a distinguished triangle:
+  and apply $RHom_(ZZ\/n) (-, ul(ZZ\/n)_(PP^1_Y)(1)[2])$ to get a distinguished triangle:
   $
-    RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)) ->^Q R Gamma(PP^1_Y, ul(ZZ\/n)) ->^res R Gamma(AA^1_Y, ul(ZZ\/n)) ->^(+1)
+    RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)(1)[2]) ->^Q R Gamma(PP^1_Y, ul(ZZ\/n)(1)[2]) ->^res R Gamma(AA^1_Y, ul(ZZ\/n)(1)[2]) ->^(+1)
   $
   We may identify:
+  $
+    R Gamma(PP^1_Y, ul(ZZ\/n)(1)[2]) = R Gamma(Y, R p_* ul(ZZ\/n)(1)[2]) = RHom_(ZZ\/n) (ul(ZZ\/n)_Y, R p_* ul(ZZ\/n)_(PP^1_Y)(1)[2]) \
+    R Gamma(AA^1_Y, ul(ZZ\/n)(1)[2]) = R Gamma(Y, R (p compose j)_* ul(ZZ\/n)(1)[2]) = RHom_(ZZ\/n) (ul(ZZ\/n)_Y, R (p compose j)_* ul(ZZ\/n)_(AA^1_Y)(1)[2])
+  $
+  - Under these identifications, one can check formally that:
 
-  - #h(1fr)
-    $
-      R Gamma(PP^1_Y, ul(ZZ\/n)) = R Gamma(Y, R p_* ul(ZZ\/n)) = RHom_(ZZ\/n) (ul(ZZ\/n)_Y, R p_* ul(ZZ\/n)_(PP^1_Y)) \
-      R Gamma(AA^1_Y, ul(ZZ\/n)) = R Gamma(Y, R (p compose j)_* ul(ZZ\/n)) = RHom_(ZZ\/n) (ul(ZZ\/n)_Y, R (p compose j)_* ul(ZZ\/n)_(AA^1_Y))
-    $
-    Under these identifications, one can check formally that:
-
-    - $res$ is induced by the adjunction unit $R p_* ul(ZZ\/n) -> R(p compose j)_* ul(ZZ\/n)$.
+    - $res$ is induced by the adjunction unit $R p_* ul(ZZ\/n)(1)[2] -> R(p compose j)_* ul(ZZ\/n)(1)[2]$.
 
     - $Q$ is induced by:
       $
-        RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)) -->^(R p_* (-)) RHom_(ZZ\/n) (R p_* i_* ul(ZZ\/n)_Y, R p_* ul(ZZ\/n)_(PP^1_Y)) = RHom_(ZZ\/n) (ul(ZZ\/n)_Y, R p_* ul(ZZ\/n)_(PP^1_Y))
+        RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)(1)[2]) &-->^(R p_* (-)) RHom_(ZZ\/n) (R p_* i_* ul(ZZ\/n)_Y, R p_* ul(ZZ\/n)_(PP^1_Y)(1)[2]) \
+        &= RHom_(ZZ\/n) (ul(ZZ\/n)_Y, R p_* ul(ZZ\/n)_(PP^1_Y)(1)[2])
       $
 
-  - Now we have isomorphisms:
+  - Put $q = p compose j: AA^1_Y -> Y$. Twisting $T$ and the isomorphism in @etale-a1-homotopy-invariance by $(1)[2]$ gives isomorphisms:
     $
-      T: R p_* ul(ZZ\/n)_(PP^1_Y) -> ul(ZZ\/n)_Y (-1)[-2] oplus ul(ZZ\/n)_Y
+      T(1)[2]: R p_* ul(ZZ\/n)_(PP^1_Y)(1)[2] ->^tilde ul(ZZ\/n)_Y oplus ul(ZZ\/n)_Y (1)[2] \
+      u_q: ul(ZZ\/n)_Y (1)[2] ->^tilde R q_* ul(ZZ\/n)_(AA^1_Y)(1)[2]
     $
-    as argued above, and:
-    $
-      R (p compose j)_* ul(ZZ\/n)_(AA^1_Y) -> ul(ZZ\/n)_Y
-    $
-    by $AA^1$-homotopy invariance (@etale-a1-homotopy-invariance). We claim that under these identifications, the unit $R p_* ul(ZZ\/n) -> R(p compose j)_* ul(ZZ\/n)$ is identified with the projection $ul(ZZ\/n)(-1)[-2] oplus ul(ZZ\/n) -> ul(ZZ\/n)$ onto the second factor. For this we need to show the commutativity of:
-    // https://q.uiver.app/#r=typst&q=WzAsMyxbMCwwLCJSIHFfKiB1bChaWlxcL24pXyhBQV4xX1kpIl0sWzIsMCwidWwoWlpcXC9uKV9ZIl0sWzAsMSwiUiBwXyogdWwoWlpcXC9uKV8oUFBeMV9ZKSJdLFsxLDAsInVfcSIsMl0sWzIsMCwiUiBxXyogKHVfaikiXSxbMiwxLCJSIHBfKiAodV8oaV9vbykpIiwyXV0=
+    We claim that under these identifications, the unit $R p_* ul(ZZ\/n)(1)[2] -> R q_* ul(ZZ\/n)(1)[2]$ is identified with the projection $ul(ZZ\/n)_Y oplus ul(ZZ\/n)_Y (1)[2] -> ul(ZZ\/n)_Y (1)[2]$ onto the second factor. For this we need to show the commutativity of:
     #align(center, diagram({
-      node((0, 0), [$R q_* ul(ZZ\/n)_(AA^1_Y)$])
-      node((2, 0), [$ul(ZZ\/n)_Y$])
-      node((0, 1), [$R p_* ul(ZZ\/n)_(PP^1_Y)$])
+      node((0, 0), [$R q_* ul(ZZ\/n)_(AA^1_Y)(1)[2]$])
+      node((2, 0), [$ul(ZZ\/n)_Y (1)[2]$])
+      node((0, 1), [$R p_* ul(ZZ\/n)_(PP^1_Y)(1)[2]$])
       edge((2, 0), (0, 0), [$u_q$], label-side: right, "->")
       edge((0, 1), (0, 0), [$R p_* (u_j)$], label-side: left, "->")
       edge((0, 1), (2, 0), [$R p_* (u_(i_oo))$], label-side: right, "->")
     }))
-    where $u_p, u_q, u_(i_oo)$ are unit maps for the right adjoints $R p_*, R q_*, i_(oo,*)$. This is formal.
+    where $u_j, u_q, u_(i_oo)$ are unit maps for the right adjoints $R j_*, R q_*, i_(oo,*)$. This is formal.
 
-  -
+  - Combining the first two bullets, the distinguished triangle above becomes:
     $
-      RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)) &->^Q R Gamma(PP^1_Y, ul(ZZ\/n)) cong RHom_(ZZ\/n) (ul(ZZ\/n)_Y, R p_* ul(ZZ\/n)_(PP^1_Y)) \
-      &= RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y (-1)[-2] oplus ul(ZZ\/n)_Y) \
-      &-> RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y (-1)[-2])
+      RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)(1)[2]) &->^Q RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y) oplus RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y (1)[2]) \
+      &->^(#[pr]_2) RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y (1)[2]) ->^(+1)
     $
-    is just $Phi$ twisted by $(-1)[-2]$. Indeed, the first line is identified with $R p_* (-)$ as argued in the first bullet, and the second and third lines are induced by $Tr_(PP^1_Y\/Y)$ by definition.
-
-    This composition is an isomorphism due to the distinguished triangle:
+    Since $#[pr]_2$ is the projection onto the second summand (hence admits a section), composing $Q$ with the projection $#[pr]_1$ onto the first summand yields an isomorphism:
     $
-      RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)) ->^Q R Gamma(PP^1_Y, ul(ZZ\/n)) ->^res R Gamma(AA^1_Y, ul(ZZ\/n)) ->^(+1)
+      #[pr]_1 compose Q: RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)(1)[2]) ->^tilde RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y)
     $
-
-    Thus, $Phi: RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)(1)[2]) -> RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y)$ is an isomorphism.
+    By the first bullet, $Q$ is given by $R p_* (-)$ followed by $T(1)[2]$. Since the first component of $T(1)[2]$ is $Tr_(PP^1_Y\/Y)$, the map $#[pr]_1 compose Q$ induces $gamma |-> Tr_(PP^1_Y\/Y) compose R p_* (gamma)$ on $h^0$, which is precisely $Phi$.
 
   Taking $h^0$, we see that:
   $
@@ -414,7 +471,7 @@ We are now ready to prove Poincare duality.
   is an isomorphism for all $cal(K) in D(Y_et, Lambda)$. 
 ]
 #proof[
-  $R p_!$ does not care if the complex is a complex of sheaves of $Lambda$-modules or forgotten to $ZZ\/n$-modules (since lower star doesn't). Thus, we may assume $Lambda = ZZ\/n$. 
+  By @lower-upper-shrieks-and-forgetting-coeffs, $R p^!$ and the purity map are compatible with forgetting coefficients. Also, forgetting coefficients is conservative. Thus, we may forget $Lambda$ to $ZZ\/n$, and assume $Lambda = ZZ\/n$. 
 
   We directly prove the adjunction: 
   $
@@ -579,12 +636,11 @@ We are now ready to prove Poincare duality.
     }, crossing-fill: thm-box-curr-color()))
     All cells except for the lower left one commute by naturality. 
 
-    // Reviewer: Check commutativity via compatibility of base change with the coefficient trace. Equality of derived maps does not follow from stalkwise agreement alone.
-    - For the lower left one, to verify its commutativity, note that everything here is compatible with base change, and so by checking on stalks we may assume that $Y = Spec(k)$ is a geometric point. Now $D(Y_et, ZZ\/n) cong D(ZZ\/n)$ is generated by the compact object $ul(ZZ\/n)$, and both paths of this square preserve arbitrary direct sums. Thus by @cpct-generation-of-triangulated-cat it suffices to check for $cal(K) = ul(ZZ\/n)$. In this case the projection map is the identity, and we need to check that: 
+    - For the lower left one, under the identification $q_1^(-1) p^(-1) cal(K) cong q_2^(-1) p^(-1) cal(K)$, the right path is by definition (@trace-map-with-coefficients) the trace map with coefficients $Tr_(q_2): R q_(2,!) q_2^(-1) (p^(-1) cal(K))(1)[2] -> p^(-1) cal(K)$, while the left path is the composition:
       $
-        R q_(2,!) ul(ZZ\/n)(1)[2] -->^(BC^(-1)) p^(-1) R p_! p^(-1) ul(ZZ\/n)(1)[2] -->^(Tr_p) ul(ZZ\/n)
+        R q_(2,!) q_1^(-1) p^(-1) cal(K)(1)[2] -->^(BC^(-1)) p^(-1) R p_! p^(-1) cal(K)(1)[2] -->^(p^(-1) Tr_p) p^(-1) cal(K)
       $
-      is just $Tr_(q_2)$. This is compatibility with base change of the trace map. 
+      These two maps agree by compatibility of the trace map with base change along $p: AA^1_Y -> Y$ in the Cartesian square defining $q_1, q_2$.
 
     Thus it suffices to prove that the right path is the identity. Indeed, by the defining properties of $c$, 
     $
@@ -637,7 +693,7 @@ We are now ready to prove Poincare duality.
 ]
 
 #theorem(name: <absolute-poincare-duality>)[
-  (Absolute Poincare duality) Let $Lambda$ be an $n$-torsion noetherian ring that is an injective module over itself. Let $k$ be an algebraically closed field s.t. $n in k^times$, and $X$ be a smooth $k$-scheme of pure dimension $d$. Then: 
+  (Absolute Poincare duality) Let $Lambda$ be an $n$-torsion noetherian ring that is an injective module over itself. Let $k$ be an algebraically closed field s.t. $n in k^times$, and $X$ be a quasi-compact separated smooth $k$-scheme of pure dimension $d$. Then: 
 
   + For a complex $cal(K) in D(X_et, Lambda)$, the cup product pairing induces a canonical isomorphism: #h(1fr)
     $
@@ -655,7 +711,23 @@ We are now ready to prove Poincare duality.
     where $cal(F)^caron = HHom_Lambda (cal(F), ul(Lambda))$. 
 ]
 #proof[
-  (1) follows from @relative-poincare-duality and the discussion in @constr-pd-relative-to-absolute. For (2), it suffices to prove that: 
+  (1) follows from @relative-poincare-duality and the discussion in @constr-pd-relative-to-absolute. For (2), we first note that $H^q_c (X, cal(F))$ is a finite $Lambda$-module by @finiteness-of-lower-shriek. Moreover, for any finite $Lambda$-module $M$, the evaluation map:
+  $
+    M -> Hom_Lambda (Hom_Lambda (M, Lambda), Lambda)
+  $
+  is an isomorphism.
+
+  - Indeed, since $Lambda$ is noetherian, $M$ admits a finite presentation $Lambda^m -> Lambda^r -> M -> 0$. Since $Lambda$ is an injective $Lambda$-module, $D(-) = Hom_Lambda (-, Lambda)$ is exact. Comparing the presentation with its image under $D compose D$ via the five lemma reduces to finite free modules, where evaluation is visibly an isomorphism.
+
+  Now combined with (1), once we establish $Ext^(2d-q)_Lambda (cal(F), ul(Lambda)(d)) cong H^(2d-q) (X, caron(cal(F))(d))$, the pairing induces an isomorphism:
+  $
+    H^(2d-q) (X, caron(cal(F))(d)) cong Hom_Lambda (H^q_c (X, cal(F)), Lambda)
+  $
+  Dualizing and composing with the evaluation isomorphism then yields:
+  $
+    H^q_c (X, cal(F)) cong Hom_Lambda (H^(2d-q) (X, caron(cal(F))(d)), Lambda)
+  $
+  showing that the pairing is perfect. Thus, it suffices to prove that: 
   $
     Ext^(2d-q)_Lambda (cal(F), ul(Lambda)(d)) cong H^(2d-q) (X, caron(cal(F))(d))
   $

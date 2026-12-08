@@ -377,7 +377,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
   is surjective, i.e. $cal(J)(V) -> cal(J)(U times_X V)$ is surjective. We are thereby done. 
 ]
 
-#remark[
+#remark(name: <derived-pushforward-and-forgetting-coeffs>)[
   There is one more compatibility result that has to be established: Let $Lambda -> A$ be a morphism of coefficient rings. We want to establish the compatibility of the derived functors $R f_*$ and $R Gamma(U, -)$ with the forgetful functor $iota: D(-, A) -> D(-, Lambda)$ or $iota: D(A) -> D(Lambda)$. That is, why do the diagrams: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwwLCJEKFhfZXQsIExhbWJkYSkiXSxbMCwxLCJEKFhfZXQpIl0sWzEsMCwiRChMYW1iZGEpIl0sWzEsMSwiRChaWikiXSxbMSwzLCJSIEdhbW1hXlpaIChVLCAtKSIsMl0sWzAsMiwiUiBHYW1tYV5MYW1iZGEgKFUsIC0pIl0sWzAsMSwiaW90YSIsMl0sWzIsMywiaW90YSJdXQ==
   #align(center, diagram({

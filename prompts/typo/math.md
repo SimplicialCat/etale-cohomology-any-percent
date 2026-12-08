@@ -21,6 +21,8 @@ For each finding, `old` must be exact text from the file. Do **not** write repla
 
 Check what the author actually claims in context, including established notation and standing hypotheses. Keep shorthand that conveys the correct mathematics. A more explicit derivation or a more formal restatement of a valid argument is optional.
 
+Exception — cheat sheet (`etale-c9s5.typ`, *Etale Cohomology (Any%)*): inspect the cheat sheet at the end of `etale-c9s5.typ` with higher tolerance. It intentionally compresses theorems into a compact reference page and drops routine technical hypotheses (such as qcqs, noetherianity, separated/finite-type, connectedness, or invertibility of torsion orders) for space. Do not report omitted standard hypotheses or abbreviated phrasing there unless there is a clear typo, a genuinely wrong formula/direction, or a flatly misleading definition.
+
 An equation can assert an equality or name the object identified by that equality. Read `Thus $A=0$ vanishes.` as “Thus A, which is zero, vanishes.” Use the same convention for displayed formulas and identifications by isomorphism. Check the identification itself and the claim about the object under that reading.
 
 Respect Typst formula spacing. When writing Typst, `$a_b (c)$` puts only `b` in the subscript and keeps `(c)` at normal size on the baseline; in `$a_b(c)$`, the subscript is `b(c)`. The same rule applies to superscripts. Do not report intentional formula spacing as a mathematical error unless you can name the specific mathematical misparsing it causes.

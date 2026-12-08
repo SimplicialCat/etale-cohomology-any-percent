@@ -206,7 +206,7 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
     $
       pi(f) = sum_(j=0)^(d-1) f_j T^j, sigma(f) = sum_(j>=d) f_j T^(j-d)
     $
-    Let $D = A[T]_(<d)$ be the $A$-module of polynomials in $A[T]$ of degree $<d$. We now aim to find $q in frak(m) A fps(T), a in frak(m) D$ s.t.: 
+    Let $D = A[T]_(<d)$ be the $A$-module of polynomials in $A[T]$ of degree $<d$. We now aim to find $q in frak(m) fps(T), a in frak(m) D$ s.t.: 
     $
       T^d + r(T) = (1 + q(T))(T^d + a(T))
     $
@@ -214,19 +214,19 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
     $
       a = pi(r - a q), q = sigma(r - a q)
     $
-    Put $Phi(a, q) = (pi(r - a q), sigma(r - a q))$ for $q in frak(m) A fps(T), a in frak(m) D$. Then $Phi$ is $frak(m)$-adically contracting on $frak(m) D times frak(m) A fps(T)$: 
+    Put $Phi(a, q) = (pi(r - a q), sigma(r - a q))$ for $q in frak(m) fps(T), a in frak(m) D$. Denote by $frak(m)^N fps(T)$ the ideal of power series in $A fps(T)$ with all coefficients in $frak(m)^N$. Since $A$ is complete, $frak(m) D times frak(m) fps(T)$ is separated and complete for the filtration $frak(m)^N D times frak(m)^N fps(T)$ ($N >= 1$). Moreover, $Phi$ is contracting for this filtration: 
 
-    - If $(a, q) equiv (a', q') mod frak(m)^N$, then: #h(1fr)
+    - If $a - a' in frak(m)^N D$ and $q - q' in frak(m)^N fps(T)$ ($N >= 1$), then: #h(1fr)
       $
-        a q - a' q' = a(q - q') + (a - a')q' in frak(m)^(N+1) A fps(T)
+        a q - a' q' = a(q - q') + (a - a')q' in frak(m)^(N+1) fps(T)
       $
-      Thus $(r - a q) - (r - a' q') in frak(m)^(N+1) A fps(T)$, and so: 
+      Thus $(r - a q) - (r - a' q') in frak(m)^(N+1) fps(T)$, and so: 
       $
         pi(r - a q) - pi(r - a' q') in frak(m)^(N+1) D \
-        sigma(r - a q) - sigma(r - a' q') in frak(m)^(N+1) A fps(T)
+        sigma(r - a q) - sigma(r - a' q') in frak(m)^(N+1) fps(T)
       $
 
-    By Banach-Picard fixed point iteration, $Phi$ has a fixed point, and we are done. 
+    By Banach-Picard fixed point iteration, $Phi$ has a fixed point $(a, q) in frak(m) D times frak(m) fps(T)$, and since $1 + q(T) in A fps(T)^times$, we are done. 
   ]
 
   By this lemma, we may factor: 
@@ -243,7 +243,7 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
       q = sigma(f - b q) \
       r = pi(f - b q)
     $
-    Since $q |-> sigma(f - b q)$ is contracting in the $frak(b)$-adic metric on $B fps(T)$, this has a unique solution.
+    Since $q |-> sigma(f - b q)$ is contracting for the filtration $frak(b)^N fps(T)$ ($N >= 0$) on $B fps(T)$, this has a unique solution.
 
   Applying this to each component of $hat(y) in hat(A_n)^m = B fps(T)^m$ gives unique $hat(q)_i in B fps(T)$ and $hat(y)_i^* in B[T]_(<d)$ s.t.: 
   $

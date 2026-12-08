@@ -5,7 +5,7 @@
 In this section, we write down the six functor formalism, a set of axioms that etale cohomology has been shown to satisfy, to cleanly and elegantly conclude this arduous journey through half a thousand dense pages of mathematics. 
 
 #theorem(name: <six-functor-formalism>)[
-  (The six functor formalism) Etale cohomology is a six functor formalism. That is, given any field $k$ and any $n$-torsion noetherian ring $Lambda$ with $n in k^times$, let $X, Y, Z$ denote separated finite type $k$-schemes, and let $f: X -> Y, g: Y -> Z$ be scheme morphisms. Let $D(X)$ denote $D^b_#[ctf] (X_et, Lambda)$, which is a triangulated category. 
+  (The six functor formalism) Etale cohomology is a six functor formalism. That is, given any field $k$ and any $n$-torsion noetherian ring $Lambda$ with $n in k^times$, let $X, Y, Z$ denote separated finite type $k$-schemes, and let $f: X -> Y, g: Y -> Z$ be morphisms of $k$-schemes. Let $D(X)$ denote $D^b_#[ctf] (X_et, Lambda)$, which is a triangulated category. 
 
   0. There are six functors: #h(1fr)
     $
@@ -259,7 +259,7 @@ As a final gift, the next page contains a cheat sheet for etale cohomology for y
       ]
     ]), 
     box(inset: (x: 6pt, y: 6pt), stroke: black, height: auto, width: 100%)[
-      - l.c.c. sheaves = const. after etale cover, constr. sheaves = l.c.c. on loc. closed stratification
+      - l.c.c. sheaves = const. after etale cover + fin. stalks, constr. sheaves = l.c.c. on loc. closed stratification
       - constr. sheaves closed under ker, coker, extensions, $j_!$ for $j$ q.c. etale, $h_*$ for $h$ finite
       - constr. sheaves resolved on the left by $j_! ul(ZZ\/n)$ for $j$ q.c. etale, and on the right by $h_* ul(ZZ\/n)$ for $h$ finite
     ],

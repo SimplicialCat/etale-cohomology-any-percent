@@ -25,7 +25,7 @@ Each candidate has `old`, `reason`, and a drafted replacement `new`. For each ca
 
 Be concise: give `reason` in one or two sentences, and point to the line that settles it.
 
-Veto a finding when the author's wording already makes a correct claim under the conventions in use. When checking a drafted replacement in Mode 2, check each part of `new`: flag changes made for fluency, formality, or consistency alone, while ensuring the full mathematical correction is present.
+Veto a finding when the author's wording already makes a correct claim under the conventions in use. Also apply higher tolerance to the cheat sheet at the end of `etale-c9s5.typ` (*Etale Cohomology (Any%)*): veto findings there that merely complain about omitted routine technical hypotheses (such as qcqs, noetherianity, separated/finite-type, connectedness, or invertibility of torsion orders) dropped for space, keeping only clear typos, genuinely wrong formulas/directions, or flatly misleading definitions. When checking a drafted replacement in Mode 2, check each part of `new`: flag changes made for fluency, formality, or consistency alone, while ensuring the full mathematical correction is present.
 
 Try both grammatical readings of an equation. It can express a complete assertion or refer to the object it identifies, as in `Thus $A=0$ vanishes.` Veto a finding based solely on that usage. If a symbol or claim is independently wrong, keep only that issue.
 
