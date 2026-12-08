@@ -2,7 +2,7 @@
 
 == Local acyclicity
 
-With the reductions of the last section in mind, we are now ready to introduce local acyclicity. The notion of local acyclicity represents a certain compatibility between special and generic fibers of a morphism, and is the correct compatibility condition required for the relative base change map (w.r.t. a certain complex $cal(L)$) to be universally an isomorphism. 
+With the reductions of the last section in mind, we are now ready to introduce local acyclicity. The notion of local acyclicity represents a certain compatibility between special and generic fibers of a morphism, and universal local acyclicity (relative to a certain complex $cal(L)$) is the correct compatibility condition required for the relative base change map (w.r.t. $cal(L)$) to be universally an isomorphism. 
 
 #definition(name: <defn-local-acyclicity>)[
   Given a morphism of schemes $f: X -> S$ with geometric points $ol(x)$ of $X$ and $ol(s) = f(ol(x))$, and a geometric point $ol(t)$ of $tilde(S)_(ol(s))$ (i.e. a generalization of $ol(s)$), we define the *vanishing cycle variety* to be: 
@@ -139,9 +139,9 @@ We are now ready to establish the relation between local acyclicity and base cha
     In particular, this hypothesis holds if $g_X$ is locally acyclic relative to $cal(L)_X$. 
 ]
 #proof[
-  (1)$==>$(2): Suppose that we can show that $g$ is locally acyclic from (1). Note that condition (1) is preserved under qcqs base change. Thus, for every qcqs morphism $X -> S$, the base change $g_X: X' -> X$ is locally acyclic relative to $cal(L)_X$. Now let $h: X -> S$ be an arbitrary morphism. To show that $g_X: X' -> X$ is locally acyclic relative to $cal(L)_X$, we may use etale locality of local acyclicity: it suffices to show that for any affine open $U subset X$, $g_U: U' -> U$ is locally acyclic relative to $cal(L)_U$. But this has already been proved, since $U -> S$ is qcqs. 
+  (1)$==>$(2): Suppose that we can show that $g$ is locally acyclic relative to $cal(L)_S$ from (1). Note that condition (1) is preserved under qcqs base change. Thus, for every qcqs morphism $X -> S$, the base change $g_X: X' -> X$ is locally acyclic relative to $cal(L)_X$. Now let $h: X -> S$ be an arbitrary morphism. To show that $g_X: X' -> X$ is locally acyclic relative to $cal(L)_X$, we may use etale locality of local acyclicity: it suffices to show that for any affine open $U subset X$, $g_U: U' -> U$ is locally acyclic relative to $cal(L)_U$. But this has already been proved, since $U -> S$ is qcqs. 
 
-  Thus, it suffices to prove that $g$ is locally acyclic. 
+  Thus, it suffices to prove that $g$ is locally acyclic relative to $cal(L)_S$. 
 
   #lemma[
     For a Cartesian diagram, 
@@ -201,7 +201,7 @@ We are now ready to establish the relation between local acyclicity and base cha
   $
     i'^(-1) tilde(cal(L)) -> i'^(-1) R j'_* j'^(-1) tilde(cal(L))
   $
-  is an isomorphism, it suffices to prove that $tilde(g)^(-1) ul(Lambda) Lotimes_Lambda tilde(cal(L)) -> tilde(g)^(-1) R j_* ul(Lambda) Lotimes_Lambda tilde(cal(L))$ is an isomorphism upon pulling back along $i'^(-1)$. That is, we need to show that: 
+  is an isomorphism, it suffices to prove that $tilde(g)^(-1) ul(Lambda) Lotimes_Lambda tilde(cal(L)) -> tilde(g)^(-1) R j_* ul(Lambda) Lotimes_Lambda tilde(cal(L))$ is an isomorphism upon pulling back along $i'^(-1)$. Since $i'^(-1)$ commutes with $Lotimes_Lambda$ and $i'^(-1) tilde(g)^(-1) = g_(ol(s))^(-1) i^(-1)$, it suffices to show that: 
   $
     g_(ol(s))^(-1) i^(-1) ul(Lambda) -> g_(ol(s))^(-1) i^(-1) R j_* ul(Lambda)
   $
@@ -263,7 +263,7 @@ We are now ready to establish the relation between local acyclicity and base cha
 
   Let $ol(x')$ be a geometric point of $X'$ above $x in X$ in the family ${ol(x')}$ above $E$, as in the hypothesis, and so: 
   $
-    (R j'_* j'^(-1) cal(L)_X)_(ol(x')) = R Gamma(xi times_X tilde(X')_(ol(x')), cal(L)_X|_(tilde(X')_(ol(x'))))
+    (R j'_* j'^(-1) cal(L)_X)_(ol(x')) = R Gamma(xi times_X tilde(X')_(ol(x')), cal(L)_X|_(xi times_X tilde(X')_(ol(x'))))
   $
   By @integral-normal-affine-with-ac-func-field, $x$ is always a geometric point of $X$, and:  
   $
@@ -271,7 +271,7 @@ We are now ready to establish the relation between local acyclicity and base cha
   $
   Thus, 
   $
-    (R j'_* j'^(-1) cal(L)_X)_(ol(x')) = R Gamma(xi times_X tilde(X')_(ol(x')), cal(L)_X|_(tilde(X')_(ol(x')))) = R Gamma(xi times_(tilde(X)_x) tilde(X')_(ol(x')), cal(L)_X|_(xi times_(tilde(X)_x) tilde(X')_(ol(x')))) = R Gamma(F_(ol(x'),xi), cal(L)_X|_(F_(ol(x'),xi)))
+    (R j'_* j'^(-1) cal(L)_X)_(ol(x')) = R Gamma(xi times_X tilde(X')_(ol(x')), cal(L)_X|_(xi times_X tilde(X')_(ol(x')))) = R Gamma(xi times_(tilde(X)_x) tilde(X')_(ol(x')), cal(L)_X|_(xi times_(tilde(X)_x) tilde(X')_(ol(x')))) = R Gamma(F_(ol(x'),xi), cal(L)_X|_(F_(ol(x'),xi)))
   $
   and so the stalk of the unit $cal(L)_X -> R j'_* j'^(-1) cal(L)_X$ is the restriction map: 
   $
@@ -428,8 +428,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
 #proof[
   By unfolding the definitions, we see that we may replace $f: X -> S$ with $tilde(f): tilde(X) = X times_S tilde(S)_(ol(s)) -> tilde(S)_(ol(s))$, and $cal(K)$ with $tilde(cal(K)) = cal(K)|_(X times_S tilde(S)_(ol(s)))$. Indeed, 
 
-  // Reviewer: Check quasi-compactness before invoking quasi-finiteness over S. One can first restrict the base to an affine neighborhood of the point.
-  - $tilde(f)$ is locally acyclic relative to $tilde(cal(K))$. Indeed, $tilde(S)_(ol(s)) -> S$ is a projective limit of affine etale neighborhoods of $ol(s)$ with affine transition maps, and these affine etale neighborhoods are quasi-finite over $S$. By @loc-acyc-and-limits-of-qfinite, $tilde(f)$ is locally acyclic relative to $tilde(cal(K))$. 
+  - $tilde(f)$ is locally acyclic relative to $tilde(cal(K))$. Indeed, $tilde(S)_(ol(s)) -> S$ is a projective limit of affine etale neighborhoods of $ol(s)$ with affine transition maps, and these affine etale neighborhoods are locally quasi-finite over $S$. By @loc-acyc-and-limits-of-qfinite, $tilde(f)$ is locally acyclic relative to $tilde(cal(K))$. 
 
   - By @derived-stalks-of-derived-pushforward, we have isomorphisms: 
     $
@@ -439,7 +438,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
 
   - The construction of $cosp$ is only dependent on the map $tilde(f): X times_S tilde(S)_(ol(s))$ and its fibers above $ol(s)$ and $ol(t)$, and so the right side of the diagram passes over. 
 
-  Thus, we may assume that $S$ is the spectrum of a strictly henselian local ring and $ol(s)$ is the closed point of $S$. 
+  Thus, we may assume that $S$ is the spectrum of a strictly henselian local ring and $ol(s)$ lies above the closed point of $S$. 
 
   Form the Cartesian diagram: 
   #align(center, diagram({
@@ -718,7 +717,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
     $
       (R f_* cal(K))_(ol(s)) cong R Gamma(X_(ol(s)), cal(K)|_(X_(ol(s)))) cong A
     $
-    One may check that this isomorphism is exactly the morphism $beta_(ol(s)): A -> (R f_* cal(K))_(ol(s))$. Thus $beta$ is an isomorphism. 
+    One may check that the inverse of this isomorphism is exactly the morphism $beta_(ol(s)): A -> (R f_* cal(K))_(ol(s))$. Thus $beta$ is an isomorphism. 
   ]
 
   Recall that we intend to show that the map $ul(cal(K)_(ol(x))) -> R f_(ol(t),*) (cal(K)|_(X_(ol(t))))$, induced from $ul(cal(K)_(ol(x))) -> cal(K)|_(X_(ol(t)))$, is an isomorphism. Here, $ol(t)$ is an algebraic geometric point of $S$. 
@@ -754,7 +753,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
   Then for any locally constant sheaf $cal(F) in cAb(X_et, Lambda)$ of $Lambda$-modules, $f$ is locally acyclic relative to $cal(F)$. 
 ]
 #proof[
-  Since local acyclicity only depends on the strict local rings, for any geometric point $ol(x)$ of $X$ and $ol(s) = f(ol(x))$, to show that $f$ is locally acyclic relative to $cal(F)$ at $ol(x)$, it suffices to show that $tilde(X)_(ol(x)) -> tilde(S)_(ol(s))$ is locally acyclic relative to $cal(F)|_(tilde(X)_(ol(x)))$. Now $tilde(X)_(ol(x)) -> tilde(S)_(ol(s))$ is locally acyclic, so we may replace $f$ by it, and assume that $X, S$ are spectra of strictly henselian local rings. 
+  Since local acyclicity only depends on the strict local rings, for any geometric point $ol(x)$ of $X$ and $ol(s) = f(ol(x))$, to show that $f$ is locally acyclic relative to $cal(F)$ at $ol(x)$, it suffices to show that $tilde(X)_(ol(x)) -> tilde(S)_(ol(s))$ is locally acyclic relative to $cal(F)|_(tilde(X)_(ol(x)))$. Now $tilde(X)_(ol(x)) -> tilde(S)_(ol(s))$ is locally acyclic relative to $ul(ZZ\/d)$ for every $d | n$, so we may replace $f$ by it, and assume that $X, S$ are spectra of strictly henselian local rings. 
 
   Now $cal(F)$ is a locally constant sheaf of $Lambda$-modules on $X$. Thus by definition there exists an etale cover $U -> X$ s.t. $cal(F)|_U$ is constant. The special fiber of $U -> X$ gives at least a section $s: X -> U$ by @equiv-defns-of-henselian (4), since $X$ is the spectrum of a strictly henselian local ring, so $s^(-1) (cal(F)|_U) = cal(F)$ is constant. Thus $cal(F) = ul(M)$ for a $Lambda$-module $M$. Since $Lambda$ is $n$-torsion, $M$ is an $n$-torsion abelian group, so as abelian groups: 
   $

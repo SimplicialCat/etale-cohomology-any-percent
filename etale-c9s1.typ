@@ -5,7 +5,7 @@ $
   H^q_c (X, QQ) times H^(n-q) (X, QQ) ->^smile H^n_c (X, QQ) ->^Tr QQ
 $
 
-For etale cohomology, the correct analog of an orientable $d$-manifold is a scheme $X$ smooth over $k$ of relative dimension $d$. The coefficient ring $QQ$ will be replaced by a constant torsion sheaf, say $ZZ\/n$ with $n in k^times$, since etale cohomology in non-torsion coefficients, and in coefficients with torsion not invertible in the base field, is very much ill-behaved. 
+For etale cohomology, the correct analog of a complex manifold with complex dimension $d$ (and real dimension $2d$) is a scheme $X$ smooth over $k$ of relative dimension $d$. The coefficient ring $QQ$ will be replaced by a constant torsion sheaf, say $ZZ\/n$ with $n in k^times$, since etale cohomology in non-torsion coefficients, and in coefficients with torsion not invertible in the base field, is very much ill-behaved. 
 
 But even with these seemingly natural modifications done, there is still no canonical trace map $H^(2d)_c (X, ul(ZZ\/n)) -> ZZ\/n$ in this shape. A hint lies in the cohomology of curves. 
 
@@ -15,7 +15,7 @@ But even with these seemingly natural modifications done, there is still no cano
   $
   By the projection formula, we have a canonical isomorphism $H^2 (X, ul(ZZ\/n)) cong mu_n^(otimes -1)$. 
 
-  In other words, there exists no canonical isomorphism $H^2 (X, ul(ZZ\/n)) cong ZZ\/n$, as that requires an artificial choice of a primitive $n$-th root of unity in $k$. 
+  In other words, in general, there exists no canonical isomorphism $H^2 (X, ul(ZZ\/n)) cong ZZ\/n$, as that requires an artificial choice of a primitive $n$-th root of unity in $k$. 
 
 As such, a modification to the shape of the trace morphism is necessary. Instead of a trace morphism $Tr_(X\/k): H^(2d)_c (X, ul(ZZ\/n)) -> ZZ\/n$, the correct shape should be: 
 $
@@ -521,6 +521,8 @@ We now start to glue these constructions by proving compatibility lemmas.
         v_y (Nm_(K(X)\/K(Y))(s)) &= length_(cal(O)_(Y,y)) (B_y\/s B_y) = sum_(x in f^(-1)(y)) length_(cal(O)_(X,x)) (cal(O)_(X,x)\/s cal(O)_(X,x)) \
         &= sum_(x in f^(-1)(y)) v_x (s)
       $
+      Since $K(X)$ is the fraction field of $B_y$, any $0 != s in K(X)$ can be written as $s = a\/b$ with $0 != a, b in B_y$. By multiplicativity of $Nm_(K(X)\/K(Y))$ and additivity of the valuations $v_y$ and $v_x$, the valuation formula above holds for all $0 != s in K(X)$ and every $y in abs(Y)$.
+
       Thus, 
       $
         f_* D = sum_(y in abs(Y)) (sum_(x in f^(-1)(y)) v_x (s)) y = sum_(y in abs(Y)) v_y (Nm_(K(X)\/K(Y)) (s)) y = (Nm_(K(X)\/K(Y))(s))
@@ -588,7 +590,7 @@ We now start to glue these constructions by proving compatibility lemmas.
     $
     It sends units to units, and so induces a map $Nm_f: f_* cal(O)_X^times -> cal(O)_Y^times$ of Zariski sheaves. 
 
-    Next, we extend $Nm_f$ to a map $f_* GG_(m,X) -> GG_(m,Y)$ of etale sheaves. Any affine etale $U in Et_Y$ is regular by @etale-local-properties (2), hence a disjoint union of smooth curves over $k$. Thus, to construct $Nm_f: f_* GG_(m,X) -> GG_(m,Y)$, it suffices to construct it on sections on such a basis of affine $U$. 
+    Next, we extend $Nm_f$ to a map $f_* GG_(m,X) -> GG_(m,Y)$ of etale sheaves. Any affine etale $U in Et_Y$ is regular by @etale-local-properties (1), hence a disjoint union of smooth curves over $k$. Thus, to construct $Nm_f: f_* GG_(m,X) -> GG_(m,Y)$, it suffices to construct it on sections on such a basis of affine $U$. 
     
     Form the base change $f_U: X_U -> U$ of $f$ along $U -> Y$, so $f_U$ is finite flat of rank $r$. By the same argument as in the beginning of (2), $f_(U,*) cal(O)_(X_U)$ is locally free of rank $r$. Thus, we may define a map: 
     $
@@ -628,7 +630,7 @@ We now start to glue these constructions by proving compatibility lemmas.
 
     - Any $cal(L) in Pic(X)$ can be trivialized by a Zariski cover of $X$ coming from a Zariski cover of $Y$. 
 
-      Indeed, for any $y in abs(Y)$, $X times_Y Spec(cal(O)_(Y,y)) = Spec(B_y)$ is a semilocal Dedekind domain, hence a PID and in particular a UFD, and it hence has trivial class group. Thus $cal(L)|_(X times_Y Spec(cal(O)_(Y,y)))$ as a line bundle is necessarily trivial. By spreading out, there exists a Zariski open $V subset Y$ s.t. $cal(L)|_(f^(-1)(V))$ is trivial. 
+      Indeed, for any $y in abs(Y)$, $X times_Y Spec(cal(O)_(Y,y)) = Spec(B_y)$, where $B_y$ is a semilocal Dedekind domain, hence a PID and in particular a UFD, and it hence has trivial class group. Thus $cal(L)|_(X times_Y Spec(cal(O)_(Y,y)))$ as a line bundle is necessarily trivial. By spreading out, there exists a Zariski open $V subset Y$ s.t. $cal(L)|_(f^(-1)(V))$ is trivial. 
 
       Thus, we may take a Zariski cover ${Y_i}$ of $Y$, base changing to ${X_i}$ of $X$ with isomorphisms $phi_i: cal(L)|_(X_i) -> cal(O)_(X_i)$. We have sections $s_(i,j) in cal(O)_(X_(i,j)) (X_(i,j))^times$, defining the transition maps: 
       $
@@ -894,7 +896,6 @@ We now start to glue these constructions by proving compatibility lemmas.
     $
     and so it suffices to prove that $Tr^square_(AA^d_k\/AA^(d-1)_k) diamond.small Tr^compose_(j_(s_1,dots.c,s_(d-1),s_d)) = Tr^square_(AA^d_k\/AA^(d-1)_k) diamond.small Tr^compose_(j_(s_1,dots.c,s_(d-1),s'_d))$. By base changing to stalks, it suffices to show that: 
 
-    // Reviewer: Keep the hypothesis that n is invertible in K. The affine-curve trace lemma invoked in the proof uses it.
     - Let $K$ be an algebraically closed field with $n in K^times$, $U$ a separated finite type $K$-scheme, and $j, j': U -> AA^1_K$ etale morphisms, s.t. $g = p_1 compose j = p_1 compose j': U -> Spec(K)$ for $p_1: AA^1_K -> Spec(K)$. Then: #h(1fr)
       $
         Tr^square_(AA^1_K\/K) diamond.small Tr^compose_j = Tr^square_(AA^1_K\/K) diamond.small Tr^compose_(j')
@@ -977,7 +978,7 @@ We now start to glue these constructions by proving compatibility lemmas.
 
   - For every $1<=t<=T+d$, $s_1^((t-1)), dots.c, s_d^((t-1))$ and $s_1^((t)), dots.c, s_d^((t))$ differ in at most one element. 
 
-  By the previous lemma, each $j_(s_1^((t)), dots.c, s_d^((t))): X -> AA^d_k$ is etale at $x$. Since the etale locus is open, by replacing $X$ with a suitable Zariski open around $x$, we may assume that each $j_(s_1^((t)), dots.c, s_d^((t))): X -> AA^d_k$ is etale. Now by observation (2) and the fact that $s_1^((t-1)), dots.c, s_d^((t-1))$ and $s_1^((t)), dots.c, s_d^((t))$ differ in at most one element, 
+  Shrinking $X$ to a common Zariski open neighborhood of $x$ on which each of the finitely many lifts $s_i^((t)) in frak(m)_x$ is represented by a global section (preserving the equalities between sections above), we see by the previous lemma that each $j_(s_1^((t)), dots.c, s_d^((t))): X -> AA^d_k$ is etale at $x$. Since the etale locus is open, by replacing $X$ with a suitable Zariski open around $x$, we may assume that each $j_(s_1^((t)), dots.c, s_d^((t))): X -> AA^d_k$ is etale. Now by observation (2) and the fact that $s_1^((t-1)), dots.c, s_d^((t-1))$ and $s_1^((t)), dots.c, s_d^((t))$ differ in at most one element, 
   $
     Tr^square_(AA^d_k\/k) diamond.small Tr^compose_(j_(s_1^((t-1)),dots.c,s_d^((t-1)))) = Tr^square_(AA^d_k\/k) diamond.small Tr^compose_(j_(s_1^((t)),dots.c,s_d^((t)))), forall 1<=t<=T+d
   $
@@ -1131,7 +1132,7 @@ We are now ready to glue ${Tr^((1))_(X\/Y)}$ to finally obtain the trace map.
   $
   This map $Tr^((q))_(X\/Y)$ is independent from the choice of the etale cover $q$. Indeed: 
 
-  - Suppose that there is another etale cover $tilde(q): tilde(X)' -> X$ refining $q: X' -> X$ as $tilde(X)' ->^r X' ->^q X$. Then $f compose tilde(q) in cal(S)^((1))$ too, and: 
+  - Suppose that there is another etale cover $tilde(q): tilde(X)' -> X$ refining $q: X' -> X$ as $tilde(X)' ->^r X' ->^q X$. If $r$ is separated and $tilde(X)'$ is noetherian, then $f compose tilde(q) in cal(S)^((1))$ too, and: 
     $
       Tr^((1))_(tilde(X)'\/Y) = Tr^((1))_(X'\/Y) diamond.small Tr^compose_(r:tilde(X)'\/X') = Tr^((q))_(X\/Y) diamond.small Tr^compose_q diamond.small Tr^compose_(r:tilde(X)'\/X') = Tr^((q))_(X\/Y) diamond.small Tr^compose_(tilde(q))
     $
@@ -1263,7 +1264,21 @@ The trace map can now be extended to arbitrary torsion coefficient rings.
   $
     R f_* (cal(K)(m)) = (R f_* cal(K))(m)
   $
-  (The formula for $R f_*$ is not really automatic. In the case that the base scheme $Y$ admits a primitive $n$-th root of unity, this projection is an isomorphism by the non-canonical isomorphism $ul(Lambda)(m) cong ul(Lambda)$. In the general case, adjoining a primitive $n$-th root of unity to the base scheme $Y$ gives a finite etale covering, the Kummer covering. By etale base change, the projection pulled back along the Kummer covering is an isomorphism, so the projection is an isomorphism by @surjective-pullback-conservative.)
+  #remark[
+    The formula $R f_* (cal(K)(m)) = (R f_* cal(K))(m)$ is not really automatic. When the base scheme $Y$ is over $ZZ[n^(-1),zeta_n]$ (i.e. admits a primitive $n$-th root of unity), this projection is an isomorphism by the non-canonical isomorphism $ul(Lambda)(m) cong ul(Lambda)$.
+
+    In the general case, we consider the *cyclotomic covering*: Let $Phi_n (t) in ZZ[t]$ be the $n$-th cyclotomic polynomial, so that $ZZ[n^(-1),zeta_n] = ZZ[n^(-1)][t]\/(Phi_n (t))$, and consider:
+    $
+      Y' := Y times_(Spec(ZZ[n^(-1)])) Spec(ZZ[n^(-1),zeta_n]) -> Y
+    $
+    Since $Phi_n (t)$ is monic of degree $phi(n) >= 1$, the ring map $ZZ[n^(-1)] -> ZZ[n^(-1),zeta_n]$ is finite free of rank $phi(n) >= 1$, hence faithfully flat. Moreover, writing $t^n - 1 = Phi_n (t) g(t)$ in $ZZ[t]$ and differentiating gives:
+    $
+      n t^(n-1) = Phi'_n (t) g(t) + Phi_n (t) g'(t)
+    $
+    Because $n$ and $t$ are invertible in $ZZ[n^(-1),zeta_n]$, the derivative $Phi'_n (t)$ is a unit modulo $Phi_n (t)$. Thus $Spec(ZZ[n^(-1),zeta_n]) -> Spec(ZZ[n^(-1)])$ is standard etale, so its base change $Y' -> Y$ is a finite etale covering with $Y'$ over $ZZ[n^(-1),zeta_n]$. 
+
+    By etale base change, the projection pulled back along the cyclotomic covering is an isomorphism, so the projection is an isomorphism by @surjective-pullback-conservative.
+  ]
 
   Hence in an expression involving Tate twists, we always throw the Tate twists to the far right, and suppress from the notation which part of the expression the Tate twist associates to. 
 ]

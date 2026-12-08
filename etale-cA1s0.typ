@@ -128,7 +128,7 @@ Finally, we study properties on the limit that pass to some finite stage.
     + unramified
 ]
 #proof[
-  See #cite-stacks("081C")[Section 32.8], which contains proofs for all entries but (2e). Also see #cite-stacks("081F")[Lemma 32.13.1] for (2e). 
+  See #cite-stacks("081C")[Section 32.8], which contains proofs for all entries but (2e) and the relative dimension $d$ in (3c). Also see #cite-stacks("081F")[Lemma 32.13.1] for (2e). 
 
   I will prove (3h), (3d) and (3c) myself for self-containment. For (3h), note that: 
   $

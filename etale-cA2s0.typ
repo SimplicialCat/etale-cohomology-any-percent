@@ -57,7 +57,7 @@ Tsen's theorem describes the algebraic properties of the function field of a cur
   $
     f(x_1, dots.c, x_n) = sum_(i=(i_1,dots.c,i_n) \ i_1+dots.c+i_n = d) a_i arrow(x)^i
   $
-  (where we put $x^i = x_1^(i_1) dots.c x_n^(i_n)$.) We want to find a nonzero solution to $f$. We may assume that each $a_i in k[t] subset K$, and that $delta = max_i (deg(a_i))$.
+  (where we put $arrow(x)^i = x_1^(i_1) dots.c x_n^(i_n)$). We want to find a nonzero solution to $f$. We may assume that each $a_i in k[t] subset K$, and that $delta = max_i (deg(a_i))$.
   
   For a fixed $N$, consider indeterminates $y_(j,k), 1<=j<=n, 0<=k<=N$. Let $x_j (arrow(y)) = y_(j,N) t^N + dots.c + y_(j,1) t + y_(j,0)$. Now consider:
   $
@@ -111,7 +111,7 @@ We now apply Tsen's theorem to get consequences for cohomology:
 
     Case 2. $p = "char"(K) > 0$. Consider the Artin-Schreier sequence: 
     $
-      0 -> ZZ\/p -> K^sep -->^(x |-> x^p - x) --> K^sep -> 0
+      0 -> ZZ\/p -> K^sep -->^(x |-> x^p - x) K^sep -> 0
     $
     of $Gal_K$-modules. We have an exact sequence:
     $
@@ -149,7 +149,7 @@ We now apply Tsen's theorem to get consequences for cohomology:
 
     Let $G = Gal(E\/K)$, which is a finite group. It admits a Sylow $p$-subgroup $P$, a finite $p$-group corresponding to an intermediate field extension $E\/F\/K$, i.e. $P = Gal(E\/F)$. We will first show that $res^G_P (alpha_E) in H^q (P, M)$ is zero when passed to a larger Galois extension of $F$. 
 
-    Indeed, a finite $p$-group $P$ acts on the finite abelian $p$-group $M$. Each $P$-orbit in $M$ has order a power of $p$, and these numbers sum to $abs(M)$, a number divisible by $p$. Since $0$ is always fixed by $P$, the number $1$ appears at least once in the orbit sizes, so it must appear more than once. In other words, $M^P subset M$ is nontrivial, so we may pick $M_1 subset M^P subset M$ isomorphic to $ZZ\/p$ as an abelian group. By inductively applying this construction to $M\/M_1$, we may obtain a finite filtration: 
+    Indeed, a finite $p$-group $P$ acts on the finite abelian $p$-group $M$. The case $M = 0$ is automatic, so we may assume $M != 0$. Each $P$-orbit in $M$ has order a power of $p$, and these numbers sum to $abs(M)$, a number divisible by $p$. Since $0$ is always fixed by $P$, the number $1$ appears at least once in the orbit sizes, so it must appear more than once. In other words, $M^P subset M$ is nontrivial, so we may pick $M_1 subset M^P subset M$ isomorphic to $ZZ\/p$ as an abelian group. By inductively applying this construction to $M\/M_1$, we may obtain a finite filtration: 
     $
       0 = M_0 subset M_1 subset dots.c subset M_k = M
     $

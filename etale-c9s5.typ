@@ -156,8 +156,8 @@ As a final gift, the next page contains a cheat sheet for etale cohomology for y
     ],
     box(stroke: black, width: 100%, height: auto, inset: (x: 6pt, y: 6pt))[
       - $f: X -> Y$ loc. of fin. pres, $f$ unramified $:<==> Omega_(X\/Y) = 0$, $f$ etale $:<==>$ flat + unramified \
-      - being noetherian/regular/reduced/normal are etale local properties \
-      - etale morphisms are locally std. etale: $Spec(A[T]_(g(T))\/h(T)) -> Spec(A)$ for $(h(T),h'(T))$ unit in $A[T]_(g(T))$ \
+      - being loc. noetherian/regular/reduced/normal are etale local properties \
+      - etale maps are locally $Spec(A[T]_(g(T))\/h(T)) -> Spec(A)$ for $h(T)$ monic, $(h(T),h'(T))$ unit in $A[T]_(g(T))$ \
       - smooth/unramified/etale morphisms can be tested by infinitesimal lifting criterion \
       - strict henselization is the correct local ring for the etale topology
     ], 

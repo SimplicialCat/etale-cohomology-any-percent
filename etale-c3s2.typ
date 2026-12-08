@@ -137,9 +137,7 @@ With the Galois closure construction done, we now generalize the construction of
 
   - For any $sigma in G - G_z$, i.e. $sigma(frak(q)) != frak(q)$, $b equiv 0 mod sigma^(-1)(frak(q))$, i.e. $sigma(b) equiv 0 mod frak(q)$. 
 
-  Consider the polynomial $product_(sigma in G) (X - sigma(b)) in A[X]$. 
-  // Reviewer: The nonzero image of the chosen primitive element rules out the other Chinese remainder factors.
-  Any $s in Aut(k(z)\/k)$ is determined by $s(ol(b)) in k(z)$. $s(ol(b))$ solves the polynomial $product_(sigma in G) (X - ol(sigma(b)))$, and so there exists $sigma in G$ s.t. $sigma(b) mod frak(q) = s(ol(b)) != 0$. By our choice of $b$, such $sigma$ must have $sigma in G_z$. Thus, $sigma |-> s$ under $G_z -> Aut(k(z)\/k)$, and we have the desired surjection. 
+  Consider the polynomial $product_(sigma in G) (X - sigma(b)) in A[X]$. Any $s in Aut(k(z)\/k)$ is determined by $s(ol(b)) in k(z)$. $s(ol(b))$ solves the polynomial $product_(sigma in G) (X - ol(sigma(b)))$, and so there exists $sigma in G$ s.t. $sigma(b) mod frak(q) = s(ol(b)) != 0$. By our choice of $b$, such $sigma$ must have $sigma in G_z$. Thus, $sigma |-> s$ under $G_z -> Aut(k(z)\/k)$, and we have the desired surjection. 
 
   (4) Firstly, $Z -> Y$ is obviously $G$-invariant. Next, $(-) compose pi: Hom(Y, X) -> Hom(Z, X)$ has image in $Hom(Z, X)^G$, since $pi$ is $G$-invariant. This map is functorial, so it suffices to prove that for each individual $X$, 
   $

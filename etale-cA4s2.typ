@@ -284,7 +284,7 @@ The purpose of the affine Neron blowup is that, whenever $D$ is smooth over $V$ 
 
   Put $K = Frac(V), K' = Frac(V')$. Now: 
 
-  - If $h in J$, then $h in frak(p)_E$ and so $pi.alt^(-1) h in pi.alt^(-1) frak(p)_E subset E^+$. Also $pi.alt^(-1) h in (J E^+: pi.alt^oo) = J^+$. Furthermore, $d(pi.alt^(-1) h) = pi.alt^(-1) d h$. Thus, we have shown that $N subset pi.alt N^+$, and in particular: 
+  - If $h in J$, then $h in frak(p)_E$ and so $pi.alt^(-1) h in pi.alt^(-1) frak(p)_E subset E^+$. Also $pi.alt^(-1) h in (J E^+: pi.alt^oo) = J^+$. Furthermore, $d(pi.alt^(-1) h) = pi.alt^(-1) d h$. Thus, we have shown that $N subset pi.alt N^+$. Moreover, since $E^+ [pi.alt^(-1)] = E[pi.alt^(-1)]$ and $J^+ = (J E^+ : pi.alt^oo)$, we have $J^+ [pi.alt^(-1)] = J[pi.alt^(-1)]$, and hence: 
     $
       N_(K') = N^+_(K')
     $
@@ -321,7 +321,7 @@ The purpose of the affine Neron blowup is that, whenever $D$ is smooth over $V$ 
   $
     J\/J^2 otimes_D k(frak(p)) -> oplus.big_(i=1)^r k(frak(p)) d T_i -> Omega_(D\/V) otimes_D k(frak(p)) -> 0
   $
-  the first map has an image of dimension $r-s$. We may thus pick a set of generators $J = (h_1, dots.c, h_t)$ s.t. $d h_1, dots.c, d h_(r-s)$ is a basis of this image, and $d h_(r-s+1), dots.c,  d h_t = 0 in oplus.big_(i=1)^r k(frak(p)) d T_i$. 
+  the first map has an image of dimension $r-s$. After further shrinking $E$ around $frak(p)_E$ (by inverting an element of $E - frak(p)_E$ to clear denominators in $k(frak(p))$), we may thus pick a set of generators $J = (h_1, dots.c, h_t)$ s.t. $d h_1, dots.c, d h_(r-s)$ is a basis of this image, and $d h_(r-s+1), dots.c,  d h_t = 0 in oplus.big_(i=1)^r k(frak(p)) d T_i$. 
   
   On the other hand, choose a set of generators $frak(p)_E = (pi.alt, g_1, dots.c, g_c)$ as in the proof of @neron-smoothing-smoothness-pass (2). Then since $d g_1, dots.c, d g_c in Omega_(E\/V) otimes_E k(frak(p)_E)$ are linearly independent and $d pi.alt = 0$, 
   $
@@ -401,7 +401,7 @@ The purpose of the affine Neron blowup is that, whenever $D$ is smooth over $V$ 
 
   Put $D = im(phi)$. Then $Frac(D)$ is an intermediate finitely generated extension in $Frac(hat(A_n))\/Frac(R)(arrow(X))$. 
   
-  Since $R[arrow(X)]_((pi,arrow(X)))$ is excellent, the generic fiber $Spec(Frac(hat(A_n))) -> Spec(Frac(R)(arrow(X)))$ is regular. By #cite-stacks("07EQ")[Lemma 15.42.6], $Frac(hat(A_n))\/Frac(R)(arrow(X))$ is a separable extension. 
+  Since $R[arrow(X)]_((pi.alt,arrow(X)))$ is excellent, the generic fiber $Spec(hat(A_n) otimes_(R[arrow(X)]) Frac(R)(arrow(X))) -> Spec(Frac(R)(arrow(X)))$ is geometrically regular, and hence so is its localization at the generic point, $Spec(Frac(hat(A_n))) -> Spec(Frac(R)(arrow(X)))$. By #cite-stacks("07EQ")[Lemma 15.42.6], $Frac(hat(A_n))\/Frac(R)(arrow(X))$ is a separable extension. 
   
   Thus $Frac(D)\/Frac(R)(arrow(X))$ is separably generated, and so by #cite-stacks("07EQ")[Lemma 15.42.6] again, the map $Spec(D) -> Spec(R[arrow(X)])$ is geometrically regular at the generic point of the generic fiber. Thus by @equiv-defns-of-smooth (2), $Spec(D)$ is smooth over $Spec(R[arrow(X)])$ in a dense open set. 
 
@@ -475,8 +475,7 @@ The purpose of the affine Neron blowup is that, whenever $D$ is smooth over $V$ 
     - $Spec(C) -> Spec(R[arrow(X)])$ is smooth on a dense open. Thus $Spec(C_V) -> Spec(V)$, as a localization of this map, is also generically smooth. Since $ker(phi_V) = 0$, the "smooth at $frak(q)$" assumption of @classical-neron-smoothing is satisfied. 
   ]
 
-  // Reviewer: Localize D at the contraction of πÂₙ to D, the image of the polynomial-ring prime. Check the comparison of local rings at that prime when descending smoothness.
-  Summarizing the discussion above, we may apply $C |-> C'$ finitely many times with only harmless extensions to the polynomial system. By @classical-neron-smoothing and the discussion above, we may assume that $Spec(D_V) -> Spec(V)$ is smooth at $frak(p)_V = phi^(-1) (pi.alt hat(A_n)) otimes_(R[arrow(X)]) V$. Now $(D_V)_(frak(p)_V) cong D_(phi^(-1) (pi.alt hat(A_n)))$ by comparing localizations, so $Spec(D) -> Spec(R[arrow(X)])$ is smooth at $phi^(-1) (pi.alt hat(A_n))$. We've thus reduced to the hypothesis. 
+  Summarizing the discussion above, we may apply $C |-> C'$ finitely many times with only harmless extensions to the polynomial system. By @classical-neron-smoothing and the discussion above, we may assume that $Spec(D_V) -> Spec(V)$ is smooth at $frak(p)_V = frak(p) otimes_(R[arrow(X)]) V$, where $frak(p) = pi.alt hat(A_n) inter D in Spec(D)$. Now $(D_V)_(frak(p)_V) cong D_(frak(p))$ by comparing localizations (and the fibers over $(pi.alt) in Spec(R[arrow(X)])$ coincide), so $Spec(D) -> Spec(R[arrow(X)])$ is smooth at $frak(p)$. We've thus reduced to the hypothesis. 
 ]
 
 We continue the setup to turn @artin-approx-smoothing-reduction into a more usable form. 

@@ -23,7 +23,7 @@ The theory of local acyclicity, roughly speaking, consists of the following stat
   $
   is an isomorphism. 
 
-+ (Local acyclicity of smooth morphisms) Given a smooth morphism $f: X -> S$ with $f(x) = s$, an algebraic geometric point $ol(x)$ above $x$, and a pair of algebraic geometric points $ol(s), ol(t)$ of $S$ where $t succ s$, 
++ (Local acyclicity of smooth morphisms) Given a smooth morphism $f: X -> S$ with $f(x) = s$, an algebraic geometric point $ol(x)$ above $x$, the induced geometric point $ol(s) = f(ol(x))$ above $s$, and an algebraic geometric point $ol(t)$ of $tilde(S)_(ol(s))$, 
   $
     H^q (tilde(X)_(ol(x)) times_(tilde(S)_(ol(s))) ol(t), ul(ZZ\/n)) = cases(
       ZZ\/n &\, q = 0, 
@@ -44,7 +44,7 @@ This allows us to ask the question: For a proper morphism $f: X -> S$, when is $
 $
   H^q (X_(ol(s)), ul(ZZ\/n)) ->^tilde H^q (X_(ol(t)), ul(ZZ\/n))
 $
-We will see how this morphism can be expressed by including both geometric fibers in $X times_S tilde(S)_(ol(s))$, then translated through a vanishing cycle construction to the statement (2). Then through devissage arguments, (3) will imply (4). 
+We will see how this morphism can be expressed by pulling back from $X times_S tilde(S)_(ol(s))$ to both geometric fibers, then translated through a vanishing cycle construction to the statement (2). Then through devissage arguments, (3) will imply (4). 
 
 There is a final side remark regarding coefficient rings. 
 
@@ -128,7 +128,7 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
 
   The bounded flat resolutions of complexes in $D^b_#[ctf]$ are especially useful, since tensoring with them commutes with homotopy directed limits, as stated in the following lemma. 
   #lemma(name: <dirhlim-and-bounded-flat-resln>)[
-    Let $T$ be a scheme, and ${cal(M)_i}_(i in I)$ be a directed system in $D_(>=a) (T_et, Lambda)$, with compatible maps to $cal(M) in D_(>=a) (T_et, Lambda)$ s.t.: 
+    Let $T$ be a scheme, and ${cal(M)_i}_(i in I)$ be a directed system in $D(T_et, Lambda)$, with compatible maps to $cal(M) in D(T_et, Lambda)$ s.t.: 
     $
       dirhlim_(i in I) cal(M)_i cong cal(M)
     $
@@ -179,7 +179,7 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
       edge((0, 0), (0, 1), [$g'$], label-side: right, "->")
     }))
   $
-  and $cal(L) in D(Y'_et, Lambda)$, we define a relative base change map w.r.t. $cal(K)$: 
+  and $cal(K) in D(X_et, Lambda), cal(L) in D(Y'_et, Lambda)$, we define a relative base change map w.r.t. $cal(L)$: 
   $
     g^(-1) R f_* cal(K) Lotimes_Lambda cal(L) --> R f'_* g'^(-1) cal(K) Lotimes_Lambda cal(L) --> R f'_* (g'^(-1) cal(K) Lotimes_Lambda f'^(-1) cal(L))
   $
@@ -292,7 +292,7 @@ To establish the main result, we need some preliminary statements. Firstly, we n
   is an isomorphism for all complexes $cal(K) in D(X_et, Lambda), cal(L) in D(Y'_et, Lambda)$. 
 ]
 #proof[
-  It suffices to consider this problem Zariski (or etale) locally on $Y$, by replacing $Y$ with an affine open of it and base changing the whole Cartesian diagram along its open immersion. As such, we may assume $Y = Spec(A)$ and $X = Spec(B)$ are affine, with $B$ an integral $A$-algebra. 
+  It suffices to consider this problem Zariski (or etale) locally on $Y$, by replacing $Y$ with an affine open of it and base changing the whole Cartesian diagram along its open immersion. As such, we may assume $Y = Spec(A)$ and $X = Spec(B)$ are affine, with $B$ an integral $A$-algebra. This problem is also Zariski local in $Y'$, as we may replace $Y'$ by elements of an affine cover of it. Thus we may assume that $Y'$ is affine too. 
   
   Now we may write $B$ as a directed limit of finite $A$-algebras. In other words, we may write $X = invlim_i X_i$ as a projective limit of finite $Y$-schemes. //By limit formulas and $cal(F) = dirlim_(n>=1) cal(F)[n]$, we may assume that $cal(F)$ is $n$-torsion for a fixed $n$, and so all sheaves in question are $n$-torsion. 
   
@@ -607,7 +607,7 @@ The main reduction result is now stated in the following theorem.
 
   Step 5. Concluding the proof. 
   #proof[
-    Let $j: xi -> X$ be the inclusion of the generic point of the normalization of an integral finite type $S$-scheme $X_0$ in the algebraic closure of its function field. We want to reduce to the case that $X_0$ is affine. Indeed, for any affine open $U_0 subset X_0$, form the Cartesian diagram: 
+    Let $j: xi -> X$ be the inclusion of the generic point of the normalization of an integral finite type $S$-scheme $X_0$ in the algebraic closure of its function field. We want to reduce to the case that $X_0$ is affine. Indeed, for any nonempty affine open $U_0 subset X_0$, form the Cartesian diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJQJyJdLFswLDEsInhpIl0sWzEsMSwiVSJdLFsyLDEsIlgiXSxbMiwwLCJYJyJdLFsxLDAsIlUnIl0sWzEsMiwicSIsMl0sWzIsMywiZWxsIiwyXSxbMCw1LCJxJyJdLFs1LDQsImVsbCciXSxbNCwzLCJnX1giXSxbNSwyLCJnX1UiXSxbMCwxLCJnX1AiLDJdXQ==
     #align(center, diagram({
       node((0, 0), [$P'$])

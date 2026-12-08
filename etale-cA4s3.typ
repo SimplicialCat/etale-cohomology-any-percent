@@ -86,9 +86,9 @@ The following lemma is attributed in @cite-Art69 to Tougeron.
   $
 ]
 #proof[
-  We want to apply the previous lemma with $Delta = d_0 frak(m)^N$; it suffices to show that $d_0$ annihilates $coker(J)$. Indeed, let $M$ be the first $m-d$ columns of $J$ and $M^*$ be its adjugate matrix. Pad $M^*$ with $d$ zero rows to get $N$, and then: 
+  We want to apply the previous lemma with $Delta = d_0 frak(m)^N$; it suffices to show that $d_0$ annihilates $coker(J)$. Indeed, let $M$ be the first $m-d$ columns of $J$ and $M^*$ be its adjugate matrix. Pad $M^*$ with $d$ zero rows to get $P$, and then: 
   $
-    J N = d_0 I_(m-d)
+    J P = d_0 I_(m-d)
   $
 ]
 
@@ -206,7 +206,7 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
     $
       pi(f) = sum_(j=0)^(d-1) f_j T^j, sigma(f) = sum_(j>=d) f_j T^(j-d)
     $
-    Let $D = A[T]_(<d)$ be the $A$-module of polynomials in $A$ of degree $<d$. We now aim to find $q in frak(m) A fps(T), a in frak(m) D$ s.t.: 
+    Let $D = A[T]_(<d)$ be the $A$-module of polynomials in $A[T]$ of degree $<d$. We now aim to find $q in frak(m) A fps(T), a in frak(m) D$ s.t.: 
     $
       T^d + r(T) = (1 + q(T))(T^d + a(T))
     $
@@ -236,9 +236,18 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
     hat(a) = T^d + sum_(i=0)^(d-1) hat(a)_i (arrow(X')) T^i, hat(a)_i in frak(b)
   $
 
-  Now perform long division on each component of $hat(y) in hat(A_n) = B fps(T)$ by the monic polynomial $hat(a)$: 
+  We would like to perform long division on each component of $hat(y) in hat(A_n)^m = B fps(T)^m$ by the monic polynomial $hat(a)$, but for power series, there might be no highest degree term to start on. Instead, we perform formal Weierstrass division:
+
+  - Since $B$ is $frak(b)$-adically complete and $hat(a) = T^d + b$ with $b in frak(b) B[T]_(<d)$, using $pi, sigma$ from the previous proof, writing $f = hat(a) q + r$ with $q in B fps(T)$ and $r in B[T]_(<d)$ is equivalent to:
+    $
+      q = sigma(f - b q) \
+      r = pi(f - b q)
+    $
+    Since $q |-> sigma(f - b q)$ is contracting in the $frak(b)$-adic metric on $B fps(T)$, this has a unique solution.
+
+  Applying this to each component of $hat(y) in hat(A_n)^m = B fps(T)^m$ gives unique $hat(q)_i in B fps(T)$ and $hat(y)_i^* in B[T]_(<d)$ s.t.: 
   $
-    hat(y)_i (T) = hat(a) (T) hat(q)_i (T) + hat(y)_i^* (T), hat(y)_i^* (T) = sum_(s=0)^(d-1) hat(y)_(i,s) T^s
+    hat(y)_i (T) = hat(a) (T) hat(q)_i (T) + hat(y)_i^* (T), hat(y)_i^* (T) = sum_(s=0)^(d-1) hat(y)^*_(i,s) T^s
   $
 
   - Introduce indeterminates $A_0, dots.c, A_(d-1)$ and $Z_(i,s)$, and set: #h(1fr)
@@ -267,7 +276,7 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
     $
       g(arrow(X), hat(y)^*) equiv f_i (arrow(X), hat(y)^*) equiv 0 mod hat(a)
     $
-    Thus, uniqueness of long division by the monic polynomial $hat(a)$ implies: 
+    Thus, uniqueness of formal Weierstrass division by $hat(a)$ implies: 
     $
       G_s (arrow(X'), {hat(a)_s}, {hat(y)^*_(i,s)}) = F_(i,s) (arrow(X'), {hat(a)_s}, {hat(y)^*_(i,s)}) = 0
     $

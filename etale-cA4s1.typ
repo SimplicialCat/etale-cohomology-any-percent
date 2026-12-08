@@ -143,7 +143,7 @@ The proof method that we shall adopt is that of @cite-Art69, instead of the more
 
     That is, $frak(p)_0 A_n [arrow(Y)]$ is a radical ideal of $A_n [arrow(Y)]$. 
 
-  - $frak(p)$ is one of the minimal prime ideals of $A_n [arrow(Y)]$ above $frak(p)_0 A_n [arrow(Y)]$. Indeed, the map $Spec(A_n [arrow(Y)]) -> Spec(B_n [arrow(Y)])$ is a projective limit of affine etale maps. Thus its fiber over $frak(p)_0$ is a discrete set, so no prime above $frak(p)_0$ can strictly specialize $frak(p)$. 
+  - $frak(p)$ is one of the minimal prime ideals of $A_n [arrow(Y)]$ above $frak(p)_0 A_n [arrow(Y)]$. Indeed, the map $Spec(A_n [arrow(Y)]) -> Spec(B_n [arrow(Y)])$ is a projective limit of affine etale maps. Thus its fiber over $frak(p)_0$ is a projective limit of finite discrete spaces, hence Hausdorff, so no prime above $frak(p)_0$ can strictly specialize $frak(p)$. 
 
   Let $frak(q)_1 = frak(p), dots.c, frak(q)_e in Spec(A_n [arrow(Y)])$ be the minimal primes above $frak(p)_0 A_n [arrow(Y)]$. Then, by radicality: 
   $

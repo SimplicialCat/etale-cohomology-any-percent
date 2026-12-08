@@ -91,7 +91,7 @@ We first perform some reductions.
     $
       K = Frac(A) = dirlim_lambda Frac(A_lambda)
     $
-    Now $K = Frac(A)$ is the algebraic closure of the fraction field of an integral finite type $ZZ$-algebra. It is thus of finite transcendence degree over $QQ$ or $FF_p$. Pick a transcendence basis $u_1, dots.c, u_t in K$ of $K$ over $QQ$ or $FF_p$, and there is a finite stage $lambda_0$ s.t. $u_1, dots.c, u_t in Frac(A_lambda)$. Truncate the directed system to $lambda >= lambda_0$, and so we may assume that $K\/Frac(A_lambda)$ is algebraic. Since $K$ is algebraically closed, $K = ol(Frac(A_lambda))$. 
+    Now $K = Frac(A)$ is the algebraic closure of the fraction field of an integral finite type $ZZ$-algebra. It is thus of finite transcendence degree over $QQ$ or $FF_p$. Pick a transcendence basis $u_1, dots.c, u_t in K$ of $K$ over $QQ$ or $FF_p$, and there is a finite stage $lambda_0$ s.t. $u_1, dots.c, u_t in Frac(A_(lambda_0))$. Truncate the directed system to $lambda >= lambda_0$, and so we may assume that $K\/Frac(A_lambda)$ is algebraic. Since $K$ is algebraically closed, $K = ol(Frac(A_lambda))$. 
 
   Thus, 
   $
@@ -173,7 +173,7 @@ The $H^1$ case is a lot more involved, and requires a special case of Abhyankar'
   $
 ]
 
-We now develop the algebraic engine required for spreading the finite etale covering on the generic fiber to a codimension $>=2$ open subset.  
+We now develop the algebraic engine required for spreading the finite etale covering on the generic fiber to an open subset whose complement has codimension $>=2$.  
 
 #lemma(name: <zariski-nagata-purity-in-dim-2>)[
   (Zariski-Nagata purity in dimension $2$) Let $(A, frak(m))$ be a regular local domain of dimension $2$, with an inclusion $A arrow.hook B$ for $B$ a normal domain finite over $A$. 
@@ -205,7 +205,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
 
   To proceed we need the following lemma: 
   #lemma[
-    Let $A$ be an integral domain and $B$ be a finite free $A$-algebra with basis $e_1, dots.c, e_r in B$. Then $B\/A$ is finite etale if and only if the discriminant: 
+    Let $A$ be a ring and $B$ be a finite free $A$-algebra with basis $e_1, dots.c, e_r in B$. Then $B\/A$ is finite etale if and only if the discriminant: 
     $
       Delta = det mat(Tr_(B\/A) (e_i e_j))_(1<=i,j<=r) in A
     $
@@ -353,7 +353,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
     (e, f, g) = (1, 1, n), (1, n, 1), (n, 1, 1)
   $
 
-  - In the first two cases $e = 1$. The residue field extensions are of degree $1$ or $n$, which are coprime to the residue characteristic. Hence the residue field extensions are all finite separable. 
+  - In the first two cases $e = 1$. The residue field extensions are of degree $1$ or $n$, and since $n in R^times$, the residue characteristic is either $0$ or coprime to $n$. Hence the residue field extensions are all finite separable. 
   
     Thus $W$ is unramified over $V$. It is also finite free, so $Spec(W) -> Spec(V)$ is finite etale. Thus $D = W otimes_V V'$ is finite etale over $V'$. Meanwhile, 
     $
@@ -402,14 +402,19 @@ We now develop the algebraic engine required for spreading the finite etale cove
     H^1 (Spec(K^sep otimes_A A{T}), ul(ZZ\/n)) = 0
   $
 
-  By @cech-h1-classifies-torsors, every class in this cohomology is represented by an etale $ZZ\/n$-torsor. Let $pi: Z -> Y := Spec(K^sep otimes_A A{T})$ be an etale $ZZ\/n$-torsor. 
+  We would like to use @cech-h1-classifies-torsors to conclude that every class in this cohomology is represented by an etale $ZZ\/n$-torsor over $Spec(K^sep otimes_A A{T})$. However, $Spec(K^sep otimes_A A{T})$ might fail to be noetherian since the tensor product of two noetherian rings need not be noetherian, and so we need a limit argument. By @limit-formula-for-schemes,
+  $
+    H^1 (Spec(K^sep otimes_A A{T}), ul(ZZ\/n)) = dirlim_(L\/K #[finite separable]) H^1 (Spec(L otimes_A A{T}), ul(ZZ\/n))
+  $
+  For each finite separable $L\/K$, let $B$ be the normalization of $A$ in $L$. Then $Spec(L otimes_A A{T}) cong Spec(L otimes_B B{T})$ by @a-braces-t-and-normalization-in-fin-sep-ext. This spectrum is connected (as in @sbc-core-h0) and noetherian (for being finite over $B{T}$, necessarily noetherian by @permanence-of-properties-under-henselization (0)). Thus @cech-h1-classifies-torsors classifies $H^1 (Spec(L otimes_A A{T}), ul(ZZ\/n))$ by etale $ZZ\/n$-torsors over $Spec(L otimes_A A{T})$.
+
+  Now suppose that every etale $ZZ\/n$-torsor over $Spec(K^sep otimes_A A{T})$ is trivial. Then the pullback of any etale $ZZ\/n$-torsor over $Spec(L otimes_A A{T})$ admits a section over $Spec(K^sep otimes_A A{T})$. By @passage-to-limit-of-morphisms (2)(3), this section descends to a section over $Spec(L' otimes_A A{T})$ for some finite separable $L'\/L$. Hence its class vanishes in $H^1 (Spec(L' otimes_A A{T}), ul(ZZ\/n))$, and thus in the limit. Therefore, it suffices to show that every etale $ZZ\/n$-torsor over $Spec(K^sep otimes_A A{T})$ is trivial. Let $pi: Z -> Y := Spec(K^sep otimes_A A{T})$ be an etale $ZZ\/n$-torsor. 
 
   - Since: #h(1fr)
     $
       K^sep otimes_A A{T} = dirlim_(L\/K #[finite separable]) L otimes_A A{T}
     $
-    // Reviewer: Part (2) descends the inverse of the torsor map. Part (3) then descends the two inverse identities.
-    by applying @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2a)(3d) to $pi$, and @passage-to-limit-of-morphisms (1)(3) to the inverse of the torsor isomorphism $Z times ZZ\/n cong Z times_Y Z$, we may assume that $pi$ comes from base changing an etale $ZZ\/n$-torsor $pi^((1)): Z^((1)) -> Y^((1)) := Spec(L otimes_A A{T})$ for a finite separable extension $L\/K$. 
+    by applying @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2a)(3d) to $pi$, and @passage-to-limit-of-morphisms (2)(3) to the $ZZ\/n$-action, the inverse of the torsor isomorphism $Z times ZZ\/n cong Z times_Y Z$, and the identities they satisfy, we may assume that $pi$ comes from base changing an etale $ZZ\/n$-torsor $pi^((1)): Z^((1)) -> Y^((1)) := Spec(L otimes_A A{T})$ for a finite separable extension $L\/K$. 
 
     By @a-braces-t-and-normalization-in-fin-sep-ext, we may safely replace $A$ with the normalization of $A$ in $L$ without affecting the schemes in question. Thus we may assume that $pi$ comes from base changing an etale $ZZ\/n$-torsor: 
     $
@@ -418,7 +423,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
 
   - Since: 
     $
-      Spec(K otimes_A A{T}) = invlim_(U subset Spec(A) #[open]) U times_A Spec(A{T})
+      Spec(K otimes_A A{T}) = invlim_(emptyset != U subset Spec(A) #[principal open]) U times_A Spec(A{T})
     $
     by the same limit argument, we may assume that there exist a dense open $U subset Spec(A)$ and an etale $ZZ\/n$-torsor: 
     $
@@ -453,8 +458,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
     $
     $B$ is a smooth $A$-algebra of relative dimension $1$. By @abhyankar-lemma-special-case, the generic fiber $Spec(K(pi.alt_i^(1\/n))) times_U Z^((3))-> Spec(K(pi.alt_i^(1\/n))) times_A Spec(B)$ extends to a finite etale covering above $Spec(A_(frak(p)_i) [pi.alt_i^(1\/n)]) times_A Spec(B)$. 
 
-    // Reviewer: On the overlap, descend the comparison isomorphism and its inverse using part (2), then their identities using part (3).
-    Hence, $pi'_1: Z'_1 -> Spec(K') times_(A') Spec(B')$ extends to a finite etale covering above $Spec(A'_(frak(q))) times_(A') Spec(B')$. By @passage-to-limit-of-morphisms (1), it extends to a finite etale covering above $V_(frak(q)) times_(A') Spec(B')$ for an open neighborhood $frak(q) in V_(frak(q)) subset Spec(A')$. By @passage-to-limit-of-morphisms (3), this extension agrees with $pi': Z'_1 -> U' times_(A') Spec(B')$ over the intersection $(U' inter V_(frak(q))) times_(A') Spec(B')$, upon shrinking $V_(frak(q))$ around $frak(q)$. 
+    Hence, $pi'_1: Z'_1 -> Spec(K') times_(A') Spec(B')$ extends to a finite etale covering above $Spec(A'_(frak(q))) times_(A') Spec(B')$. By @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2a)(3d), it extends to a finite etale covering above $V_(frak(q)) times_(A') Spec(B')$ for an open neighborhood $frak(q) in V_(frak(q)) subset Spec(A')$. By @passage-to-limit-of-morphisms (2)(3) (descending the comparison isomorphism on the generic fiber, its inverse, and their inverse identities), this extension agrees with $pi': Z' -> U' times_(A') Spec(B')$ over the intersection $(U' inter V_(frak(q))) times_(A') Spec(B')$, upon shrinking $V_(frak(q))$ around $frak(q)$. 
 
     Thus, $pi': Z' -> U' times_(A') Spec(B')$ may be extended by replacing $U'$ with $U' union V_(frak(q))$, thereby removing one height-$1$ prime from $Spec(A') - U'$. Repeating this construction for the finitely many height-$1$ primes in $Spec(A') - U'$ yields a finite etale covering: 
     $
@@ -760,7 +764,7 @@ As a consequence of smooth base change, we show that etale cohomology over a sep
 
 // local acyclicity no longer requires algebraic geometric points
 #corollary[
-  Let $Lambda$ be an $n$-torsion noetherian ring. For a morphism of $ZZ[n^(-1)]$-schemes $f: X -> S$ with geometric points $ol(x)$ of $X$ and $ol(s) = f(ol(x))$, and a complex $cal(K) in D^+ (X_et, Lambda)$, TFAE: 
+  Let $Lambda$ be an $n$-torsion ring. For a morphism of $ZZ[n^(-1)]$-schemes $f: X -> S$ with geometric points $ol(x)$ of $X$ and $ol(s) = f(ol(x))$, and a complex $cal(K) in D^+ (X_et, Lambda)$, TFAE: 
 
   + $f$ is locally acyclic at $ol(x)$ relative to $cal(K)$; 
 

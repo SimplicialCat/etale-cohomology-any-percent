@@ -2,7 +2,7 @@
 
 == Generic base change and finiteness
 
-In this section, we establish the generic base change theorem, that for $f$ a morphism between finite type schemes over a base, the formation of $R f_*$ preserves $D^b_c$ and is compatible with base change, up to shrinking the base to a dense open. As an application, we establish the projection and Kunneth formulas - not for $R f_!$, but for $R f_*$. In the proof of generic base change, Poincare duality will be used to bootstrap the last step, after a chain of reductions. 
+In this section, we establish the generic base change theorem, that for $f$ a morphism between finite type schemes over a base, the formation of $R f_*$ preserves $D^b_c$ and is compatible with base change, up to shrinking the base to a dense open. As an application, we establish the finiteness of Grothendieck's six functors. In the proof of generic base change, Poincare duality will be used to bootstrap the last step, after a chain of reductions. 
 
 The proof method used in this section closely follows that of @cite-lei-fu[Section 9.3] with order rearrangements and minor variations. It is ultimately the method of @cite-SGA4half. 
 
@@ -79,7 +79,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
       - Now $i_* R i^! cal(K) in D^b_c (X_et, Lambda)$, so by @finite-morphisms-and-constructible-sheaves, $R i^! cal(K) in D^b_c (W_et, Lambda)$. Thus since $W in cal(S)$, there exists an $(f, i_* R i^! cal(K), S)$-good dense open $U subset S$. Shrink $S$ to this open as well. 
 
-      - Since $f compose j: V -> Y$ is from an affine scheme $V$ and $dim(V_sigma) <= dim(X_sigma) <= d$, by the affine case, there exists an $(f compose j, j^(-1) cal(K), S)$-good dense open $U subset S$. Since $S$ is already $(j, j^(-1) cal(K), S)$-good, we see that $U$ is $(f, R j_* j^(-1) cal(K), S)$-good. 
+      - Shrink $S$ further to a dense affine open, so that $V$ and $Y$ become affine. Since $f compose j: V -> Y$ is from an affine scheme $V$ and $dim(V_sigma) <= dim(X_sigma) <= d$, by the affine case, there exists an $(f compose j, j^(-1) cal(K), S)$-good dense open $U subset S$. Since $S$ is already $(j, j^(-1) cal(K), S)$-good, we see that $U$ is $(f, R j_* j^(-1) cal(K), S)$-good. 
 
       Now from the triangle, we see that $U$ is $(f, cal(K), S)$-good. Thus $X in cal(S)$. 
     
@@ -100,7 +100,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
   - $f: X -> Y$ is an open immersion between finite type $S$-schemes with $dim(X_sigma) = d$, $Y$ affine and $f$ dominant; 
 
-  - For every noetherian $ZZ[n^(-1)]$-scheme $S$, every general $f: X -> Y$ between finite type $S$-schemes with $dim(X_sigma) <= d-1$, every complex $cal(K) in D^b_c (X_et, Lambda)$ admits an $(f, cal(K), S)$-good dense open of $S$. 
+  - For every noetherian $ZZ[n^(-1)]$-scheme $S$, every morphism $f: X -> Y$ between finite type $S$-schemes with $dim(X_eta) <= d-1$ for every generic point $eta$ of $S$, every complex $cal(K) in D^b_c (X_et, Lambda)$ admits an $(f, cal(K), S)$-good dense open of $S$. 
 
   In the $d <= 0$ case, we claim that $X_sigma = Y_sigma$. 
   
@@ -294,7 +294,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
         &= i^(-1) (AA^m_S - union.big_(j=1)^m pi_j^(-1) (U_j)) #[since $i$ is an immersion] \
         &= i^(-1)((AA^1_S - U_1) times_S dots.c times_S (AA^1_S - U_m)) subset Y
       $
-      For each $j$, the generic point $tau in AA^1_S$ is contained in $U_j$, so the generic fiber $(U_j)_sigma in AA^1_K$ contains the generic point of $AA^1_K$. Thus its complement is a finite set of closed points. In other words, $AA^1_S - U_j -> AA^1_S -> S$ is finite when base changed to the generic point $sigma in S$. By @passage-to-limit-of-properties (2a), upon replacing $S$ by a dense affine open, we may assume $AA^1_S - U_j -> S$ is finite. Hence by shrinking $S$ to a dense affine open finitely many times, we may assume that $AA^1_S - U_j -> S$ is finite for all $j$. Then by the formula above, $Y - V$ is finite over $S$. 
+      For each $j$, the generic point $tau in AA^1_S$ is contained in $U_j$, so the generic fiber $(U_j)_sigma subset AA^1_K$ contains the generic point of $AA^1_K$. Thus its complement is a finite set of closed points. In other words, $AA^1_S - U_j -> AA^1_S -> S$ is finite when base changed to the generic point $sigma in S$. By @passage-to-limit-of-properties (2a), upon replacing $S$ by a dense affine open, we may assume $AA^1_S - U_j -> S$ is finite. Hence by shrinking $S$ to a dense affine open finitely many times, we may assume that $AA^1_S - U_j -> S$ is finite for all $j$. Then by the formula above, $Y - V$ is finite over $S$. 
 
     We are now done with the case that $Y$ is affine. In general, cover $Y$ with finitely many affine opens ${Y_i}$ and base change to $f_i: X_i -> Y_i$. Now for each $Y_i$ there exists an open $V_i subset Y_i$ s.t: 
 
@@ -489,11 +489,11 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
     $
     Thus $R^q f_* ul(ZZ\/ell)$ vanishes unless $0<=q<=2d$, and is l.c.c. (since $R^(2d-q) f_! ul(ZZ\/ell)$ is l.c.c. and a common etale cover trivializing $R^(2d-q) f_! ul(ZZ\/ell)$ and the Tate twist $ul(ZZ\/ell)(-d)$ also trivializes $R^q f_* ul(ZZ\/ell)$). Furthermore, for any $g: S' -> S$, the canonical map $g^(-1) HHom_(ZZ\/ell) (R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) -> HHom_(ZZ\/ell) (g^(-1) R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell))$ is an isomorphism. (This is not in general true, but in this case we can check by pulling back along a trivializing etale cover, after which everything is constant, and then apply @surjective-pullback-conservative.) Thus the base change map: 
     $
-      g^(-1) R f_* ul(ZZ\/ell) -> R f'_* ul(ZZ\/ell)
+      g^(-1) R^q f_* ul(ZZ\/ell) -> R^q f'_* ul(ZZ\/ell)
     $
-    is induced by the base change map: 
+    corresponds under this duality to the inverse of the base change map: 
     $
-      g^(-1) R f_! ul(ZZ\/ell) -> R f'_! ul(ZZ\/ell)
+      g^(-1) R^(2d-q) f_! ul(ZZ\/ell) -> R^(2d-q) f'_! ul(ZZ\/ell)
     $
     which is an isomorphism by proper base change. Thus the formation of $R f_* ul(ZZ\/ell)$ is compatible with base change. That is, we have shown that $S$ is $(f, ul(ZZ\/ell), S)$-good. 
   ]
@@ -513,7 +513,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
   That is, in a fully self-contained statement: 
   
-  - Suppose that $f: X -> S$ is a separated smooth morphism of pure relative dimension with $X$ connected, and $Lambda$ is an $ell$-torsion noetherian ring for a prime number $ell$. Suppose that we have a Galois etale covering space $pi: X_1 -> X$, with $f_1: X_1 ->^pi X -> S$. 
+  - Suppose that $S$ is noetherian, $f: X -> S$ is a quasi-compact separated smooth morphism of pure relative dimension with $X$ connected, and $Lambda$ is an $ell$-torsion noetherian ring for a prime number $ell$. Suppose that we have a Galois etale covering space $pi: X_1 -> X$, with $f_1: X_1 ->^pi X -> S$. 
   
     Then after shrinking $S$ so that every $R^q f_(1,!) ul(ZZ\/ell)$ is l.c.c., for any $cal(F) in cAb(X_et, Lambda)$, an l.c.c. sheaf of $Lambda$-modules trivialized by $pi$, $S$ is $(f_1, pi^(-1) cal(F), S)$-good. 
 
@@ -754,7 +754,7 @@ The generic base change theorem has profound implications.
 
 We also establish a sort of generic base change for $R f^!$. 
 
-#proposition[
+#proposition(name: <generic-base-change-upper-shriek>)[
   Let $S$ be a noetherian $ZZ[n^(-1)]$-scheme, $Lambda$ be an $n$-torsion noetherian ring, $f: X -> Y$ be a separated morphism of finite type $S$-schemes, and $cal(K) in D^b_c (Y_et, Lambda)$. Then there exists a dense open $U$ of $S$ s.t. for any Cartesian diagram: 
   #align(center, diagram({
     node((0, 0), [$X'$])
@@ -850,7 +850,7 @@ Finally, as an application, we prove the preservation of $D^b_#[ctf]$ under the 
     $
     Thus by checking stalks, for every complex $cal(L) in D(Y_et, Lambda)$ supported on $[a',b']$, $h^q (R f_* cal(K) Lotimes_Lambda cal(L)) = 0$ for all $q in.not [a+a',b+b'+d]$. Thus $R f_* cal(K)$ has Tor-amplitude in $[a,b+d]$. 
 
-  Next, $R f^!$ is formal from $R f_!$. 
+  Next, we treat $R f^!$ using the result for $R f_*$ and relative Poincare duality. 
 
   - For a closed immersion $i: Z -> X$ with complementary open immersion $j: U -> X$, we have the sections with support triangle: 
     $
@@ -868,7 +868,7 @@ Finally, as an application, we prove the preservation of $D^b_#[ctf]$ under the 
     $
     By relative Poincare duality, $R p^! cal(K) cong p^(-1) cal(K)(d)[2d]$. Thus $j^(-1) R f^! cal(K) cong R i^! R p^! cal(K) cong R i^! p^(-1) cal(K) (d)[2d]$. Since $R i^!$ is bounded and preserves $D^b_#[ctf]$, the same holds for $j^(-1) R f^!$. 
 
-    Now constructibility can be checked locally, so $R f^!$ preserves $D^b_c$. By checking stalks, we see that $R f^!$ preserves $D^b_#[ctf]$. Cohomological dimension can be checked on stalks, so $R f^!$ is bounded. 
+    Now constructibility can be checked locally, so $R f^!$ sends a complex in $D^b_#[ctf]$ to $D^b_c$. By checking stalks, we see that $R f^!$ preserves $D^b_#[ctf]$. Cohomological dimension can be checked on stalks, so $R f^!$ is bounded. 
 
   The last functor to check is $RHHom_Lambda (-, -)$. 
 
@@ -921,7 +921,7 @@ Finally, as an application, we prove the preservation of $D^b_#[ctf]$ under the 
 
     - By checking stalks, we may upgrade to $RHHom_Lambda (cal(F), cal(G)) in D^b_#[ctf]$. 
 
-    Now $j^(-1) RHHom_Lambda (cal(F), cal(G)) in D^b_#[ctf] cong RHHom_Lambda (j^(-1) cal(F), j^(-1) cal(G))$, so replacing $X$ with $U$ and noting that $j^(-1) cal(F)$ is constant, we only need to show that: 
+    Now $j^(-1) RHHom_Lambda (cal(F), cal(G)) cong RHHom_Lambda (j^(-1) cal(F), j^(-1) cal(G))$, so replacing $X$ with $U$ and noting that $j^(-1) cal(F)$ is constant, we only need to show that: 
 
     - If $cal(G) in cAb(X_et, Lambda)$ is constructible flat, and $M$ is a finite flat $Lambda$-module, then $RHHom_Lambda (ul(M), cal(G)) in D^b_#[ctf]$. 
 

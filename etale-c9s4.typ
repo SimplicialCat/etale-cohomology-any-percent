@@ -247,17 +247,27 @@ To proceed, we need some more limit formulas.
 #proof[
   We perform induction on $d = dim(X)$. Thus, we assume that the biduality map is an isomorphism for all fields $k$ and all separated finite type $k$-schemes $X$ with $dim(X) <= d-1$. 
 
-  We may check after pulling back to $X otimes_k k^sep$. For every finite separable extension $L\/k$, 
+  We may check after pulling back to $X_(k^sep) := X otimes_k k^sep$. Indeed:
+  
+  - Let $L$ range over all finite separable subextensions $L\/k$ in $k^sep$ and write $X_L = X otimes_k L$, with projections $u_L: X_(k^sep) -> X_L$. Since each $X_L$ is finite etale over $X$,
+    $
+      (DD_(X\/k) cal(K))|_(X_L) = RHHom_Lambda (cal(K), R f^! Lambda)|_(X_L) cong RHHom_Lambda (cal(K)|_(X_L), (R f^! Lambda)|_(X_L))
+    $
+    By @finiteness-of-six-functors, $R f^! Lambda in D^b_#[ctf] (X_et, Lambda)$, so the pulled-back complexes $(R f^! Lambda)|_(X_L)$ are uniformly bounded below and satisfy $dirhlim_L u_L^(-1) ((R f^! Lambda)|_(X_L)) = (R f^! Lambda)|_(X_(k^sep))$. Thus, applying @limit-formula-for-hom-and-ext gives:
+    $
+      (DD_(X\/k) cal(K))|_(X_(k^sep)) = dirhlim_L u_L^(-1) (DD_(X\/k) cal(K))|_(X_L) cong RHHom_Lambda (cal(K)|_(X_(k^sep)), (R f^! Lambda)|_(X_(k^sep)))
+    $
+    Moreover, let $f_(k^sep): X_(k^sep) -> Spec(k^sep)$ be the base change of $f$. Applying @generic-base-change-upper-shriek for $R f^!$ over $Spec(k)$ (whose only dense open is $Spec(k)$ itself) yields $(R f^! Lambda)|_(X_(k^sep)) cong R f_(k^sep)^! Lambda$. Substituting this above gives:
+    $
+      (DD_(X\/k) cal(K))|_(X_(k^sep)) cong RHHom_Lambda (cal(K)|_(X_(k^sep)), R f_(k^sep)^! Lambda) = DD_(X_(k^sep)\/k^sep) (cal(K)|_(X_(k^sep)))
+    $
+  By @surjective-pullback-conservative, it suffices to check that the map $cal(K) -> DD_X DD_X cal(K)$ is an isomorphism after pulling back to $X_(k^sep)$. However, as we have shown, this pullback is just the map: 
   $
-    (DD_(X\/k) cal(K))|_(X_L) cong DD_(X_L\/L) (cal(K)|_(X_L))
+    cal(K)|_(X_(k^sep)) -> DD_(X_(k^sep)\/k^sep) DD_(X_(k^sep)\/k^sep) (cal(K)|_(X_(k^sep)))
   $
-  naturally with base change. Thus by @limit-formula-for-hom-and-ext, taking a limit over all $L$, 
-  $
-    (DD_(X\/k) cal(K))|_(X_(k^sep)) cong DD_(X_(k^sep)\/k^sep) (cal(K)|_(X_(k^sep)))
-  $
-  Thus after replacing $k, X$ with $k^sep, X otimes_k k^sep$, we may assume that $k$ is separably closed. By topological invariance we may further replace $k$ with $ol(k)$ to assume that it is algebraically closed. 
+  Thus we may replace $k, X$ with $k^sep, X_(k^sep)$, and assume that $k$ is separably closed. By topological invariance we may further replace $k$ with $ol(k)$ to assume that it is algebraically closed.
 
-    Pick a compactification $X ->^j ol(X) ->^(ol(f)) Spec(k)$. Replacing $ol(X)$ by the schematic closure of $X$, we may assume that $X$ is dense in $ol(X)$, and hence $dim(ol(X)) = dim(X)$.
+  Pick a compactification $X ->^j ol(X) ->^(ol(f)) Spec(k)$. Replacing $ol(X)$ by the schematic closure of $X$, we may assume that $X$ is dense in $ol(X)$, and hence $dim(ol(X)) = dim(X)$.
 
   For every $cal(L) in D^b_#[ctf] (ol(X)_et, Lambda)$, @existence-of-upper-shriek (0)(1)(3) gives a natural isomorphism:
   $
@@ -372,11 +382,11 @@ To proceed, we need some more limit formulas.
 To summarize the discussion: 
 
 #theorem(name: <verdier-duality>)[
-  (Verdier duality) For any field $k$ and any $n$-torsion noetherian ring $Lambda$ s.t. $n in k^times$, for every separated $X$ of finite type over $k$, 
+  (Verdier duality) For any field $k$ and any $n$-torsion noetherian ring $Lambda$ s.t. $n in k^times$, for every separated $X$ of finite type over $k$ with structure map $g: X -> Spec(k)$, 
   $
     DD_X = DD_(X\/k): D^b_#[ctf] (X_et, Lambda)^opp &-> D^b_#[ctf] (X_et, Lambda) \
     
-    cal(K) &|-> RHHom_Lambda (cal(K), R f^! Lambda)
+    cal(K) &|-> RHHom_Lambda (cal(K), R g^! Lambda)
   $
   is identified as a contravariant involution under the biduality map $cal(K) ->^tilde DD_X DD_X cal(K)$. For any morphism $f: X -> Y$ between separated $k$-schemes of finite type, we have natural identifications: 
   $

@@ -82,7 +82,14 @@ This appendix mostly follows the development of #cite-stacks("0GIN")[Section 10.
 #proof[
   We may replace $A, B, C$ with $A_(frak(p)_A), B_(frak(p)_B), C_(frak(p)_C)$ respectively, to assume that $A, B, C$ are local rings, the structure maps $A -> B, A -> C$ are local homomorphisms, and $frak(p)_(A,B,C) = frak(m)_(A,B,C)$. 
 
-  Since strict henselizations are compatible with filtered colimits (@henselization-and-directed-limits and also @artin-mazur-construction) and so are tensors, we may assume that $B$ is a quasi-finite $A$-algebra. 
+  Write $B = dircolim_i B_i$ as a filtered colimit of quasi-finite $A$-algebras, and put $D_i = B_i otimes_A C$, $frak(p)_(B_i) = ker(B_i -> Omega)$, and $frak(p)_(D_i) = ker(D_i -> Omega)$. Since $B$ is local with maximal ideal $ker(B -> Omega)$ and $D = dircolim_i D_i$, localizing each stage gives filtered systems of local rings $(B_i)_(frak(p)_(B_i))$ and $(D_i)_(frak(p)_(D_i))$ with local transition maps whose colimits are $B$ and $D_(frak(p)_D)$, respectively.
+
+  Since strict henselizations are compatible with filtered colimits of local rings with local transition maps (@henselization-and-directed-limits and also @artin-mazur-construction) and so are tensors, we have:
+  $
+    B^#[sh] otimes_(A^#[sh]) C^#[sh] &cong dircolim_i ((B_i)_(frak(p)_(B_i))^#[sh] otimes_(A^#[sh]) C^#[sh]) \
+    D_(frak(p)_D)^#[sh] &cong dircolim_i (D_i)_(frak(p)_(D_i))^#[sh]
+  $
+  Replacing $B$ with a stage $B_i$ (no longer necessarily local, and abbreviating $B_(frak(p)_B)^#[sh]$ as $B^#[sh]$) and $D$ with $D_i$, we may assume that $B$ is a quasi-finite $A$-algebra. 
 
   Consider the canonical map: 
   $
@@ -100,7 +107,7 @@ This appendix mostly follows the development of #cite-stacks("0GIN")[Section 10.
   $
     B^#[sh] otimes_(A^#[sh]) C^#[sh] cong (C^#[sh] otimes_A B)_(ker(A^#[sh] otimes_A B -> Omega))
   $
-  Thus, both sides of the canonical homomorphism $B^#[sh] otimes_(A^#[sh]) C^#[sh] -> D_(frak(p)_D)^#[sh]$ are compatibly localizations of the same ring $C^#[sh] otimes_A B$. To show that it is an isomorphism, it suffices to show that both sides are local. 
+  Thus, both sides of the canonical homomorphism $B^#[sh] otimes_(A^#[sh]) C^#[sh] -> D_(frak(p)_D)^#[sh]$ are compatibly localizations of the same ring $C^#[sh] otimes_A B$. More precisely, $D_(frak(p)_D)^#[sh]$ is the localization of $B^#[sh] otimes_(A^#[sh]) C^#[sh]$ at $frak(q) = ker(B^#[sh] otimes_(A^#[sh]) C^#[sh] -> Omega)$. By @strict-hs-and-qfinite, $A^#[sh] -> B^#[sh]$ is finite, so $C^#[sh] -> B^#[sh] otimes_(A^#[sh]) C^#[sh]$ is finite (hence integral) by base change. Since $frak(q)$ lies over the maximal ideal of $C^#[sh]$, it is a maximal ideal of $B^#[sh] otimes_(A^#[sh]) C^#[sh]$. Hence, if $B^#[sh] otimes_(A^#[sh]) C^#[sh]$ is local, then $frak(q)$ is its unique maximal ideal and localization at $frak(q)$ is an isomorphism. 
   
   Thus it suffices to show that $B^#[sh] otimes_(A^#[sh]) C^#[sh]$ is local. By @strict-hs-and-qfinite, $A^#[sh] -> B^#[sh]$ is finite with a purely inseparable residue field extension. Thus by @tensor-of-local-rings-still-local-criterion, $B^#[sh] otimes_(A^#[sh]) C^#[sh]$ is local, and we are done. 
 ]

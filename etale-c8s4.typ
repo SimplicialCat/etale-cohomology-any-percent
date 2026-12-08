@@ -34,7 +34,7 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
     $
     and an isomorphism $H^2 (X, ul(ZZ\/n)) cong oplus.big_(j=1)^m H^2 (X_j, ul(ZZ\/n))$. $H^0 (X, cal(R))$ is finite since $cal(R)$ has finite stalks and is supported on finitely many closed points over $k$. Thus, it suffices to prove that $H^q (X_j, ul(ZZ\/n))$ are finite for $q=1,2$, and so we may assume that $X$ is integral by replacing $X$ with $X_j$. 
 
-    Now consider the normalization $nu: X' -> X$. Then $nu$ is finite surjective and $X'$ is a smooth projective curve. Since $nu$ is surjective, $ul(ZZ\/n) -> nu_* ul(ZZ\/n)$ is injective by @surjection-has-injective-unit. Thus we may form a short exact sequence: 
+    If $X$ has dimension $0$, then $X cong Spec(k)$ since $X$ is integral and $k$ is algebraically closed, so $H^q (X, ul(ZZ\/n)) = 0$ for $q >= 1$. Thus we may assume that $X$ has dimension $1$. Now consider the normalization $nu: X' -> X$. Then $nu$ is finite surjective and $X'$ is a smooth projective curve. Since $nu$ is surjective, $ul(ZZ\/n) -> nu_* ul(ZZ\/n)$ is injective by @surjection-has-injective-unit. Thus we may form a short exact sequence: 
     $
       0 -> ul(ZZ\/n) -> nu_* ul(ZZ\/n) -> cal(R) -> 0
     $
@@ -152,7 +152,7 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
   $
     R^q f_! j_! ul(ZZ\/n)
   $
-  are all constructible. For every integral closed subscheme $Z subset Y$, $(R^q f_! j_! ul(ZZ\/n))|_Z = R^q f_(Z,!) j_(Z,!) ul(ZZ\/n)$ by proper base change, where $f_Z: AA^1_Z -> Z$, and $j_Z: U_Z -> AA^1_Z$ remains affine etale. Thus by @constructible-sheaves-first-props (2), (upon replacing $f, j$ with $f_Z, j_Z$) we only need to show that there exists an affine open $V subset Y$ s.t.: 
+  are all constructible. For every integral closed subscheme $Z subset Y$, $(R^q f_! j_! ul(ZZ\/n))|_Z = R^q f_(Z,!) j_(Z,!) ul(ZZ\/n)$ by proper base change, where $f_Z: AA^1_Z -> Z$, and $j_Z: U_Z -> AA^1_Z$ remains affine etale. Thus by @constructible-sheaves-first-props (2), (upon replacing $f, j$ with $f_Z, j_Z$) we only need to show that there exists a nonempty affine open $V subset Y$ s.t.: 
   $
     (R^q f_! j_! ul(ZZ\/n))|_V = R^q f_(V,!) j_(V,!) ul(ZZ\/n)
   $
@@ -205,7 +205,7 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
 
   - When $"char"(K) = 0$, $L = K = dirlim_(0 != u in A) A_u$, so the same conclusion as in characteristic $p$ still holds. 
 
-  Applying @passage-to-limit-of-morphisms and @passage-to-limit-of-properties (2e)(3f), we see that there exist $0 != u in A$ and a finite surjective radicial $A_u$-algebra $R$ s.t. $g_R: U_R -> Spec(R)$ admits a compactification: 
+  Applying @passage-to-limit-of-morphisms and @passage-to-limit-of-properties (2a)(2e)(3c)(3f), we see that there exist $0 != u in A$ and a finite surjective radicial $A_u$-algebra $R$ s.t. $g_R: U_R -> Spec(R)$ admits a compactification: 
   $
     g_R: U_R ->^(h_R) U'_R ->^(r_R) Spec(R)
   $

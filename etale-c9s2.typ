@@ -143,7 +143,7 @@ We are now motivated to find a right adjoint $R f^!$ to $R f_!$ for any $f: X ->
     h^q (R f_! (oplus.big_i cal(K)_i)) cong h^q (R f_! (oplus.big_i tau_(>=q-2d) cal(K)_i)) \
     h^q (R f_! cal(K)_i) cong h^q (R f_! (tau_(>=q-2d) cal(K)_i))
   $
-  Thus replacing $cal(K)_i$ with $tau_(>=q-2d)$, we may assume that there exists a fixed $a in ZZ$ s.t. every $cal(K)_i in D_(>=a) (X_et, Lambda)$. Picking a compactification $X ->^j ol(X) ->^(ol(f)) Y$, we see that $j_!$ commutes with direct sums as a left adjoint, and $R ol(f)_*$ commutes with direct sums in this uniformly bounded below situation, according to @derived-relative-limit-formula-composite. We may thus conclude the proof.
+  Thus replacing $cal(K)_i$ with $tau_(>=q-2d) cal(K)_i$, we may assume that there exists a fixed $a in ZZ$ s.t. every $cal(K)_i in D_(>=a) (X_et, Lambda)$. Picking a compactification $X ->^j ol(X) ->^(ol(f)) Y$, we see that $j_!$ commutes with direct sums as a left adjoint, and $R ol(f)_*$ commutes with direct sums in this uniformly bounded below situation, according to @derived-relative-limit-formula-composite. We may thus conclude the proof.
 ]
 
 #construction(name: <purity-map>)[
@@ -222,7 +222,7 @@ For this, it turns out that we need to establish a special case Gysin purity sta
   $
     Tr_(PP^1_Y\/Y): R p_* ul(ZZ\/n) -> ul(ZZ\/n)(-1)[-2]
   $
-  On the other hand, we have an adjunction unit $ul(ZZ\/n) -> i_(oo,*) ul(ZZ\/n)$. Applying $R p_*$ to it gives a natural map:
+  On the other hand, letting $i_oo: Y -> PP^1_Y$ be the infinity section, we have an adjunction unit $ul(ZZ\/n) -> i_(oo,*) ul(ZZ\/n)$. Applying $R p_*$ to it gives a natural map:
   $
     r_oo: R p_* ul(ZZ\/n) -> ul(ZZ\/n)
   $
@@ -278,7 +278,7 @@ For this, it turns out that we need to establish a special case Gysin purity sta
       node((2, 0), [$ul(ZZ\/n)_Y$])
       node((0, 1), [$R p_* ul(ZZ\/n)_(PP^1_Y)$])
       edge((2, 0), (0, 0), [$u_q$], label-side: right, "->")
-      edge((0, 1), (0, 0), [$R q_* (u_j)$], label-side: left, "->")
+      edge((0, 1), (0, 0), [$R p_* (u_j)$], label-side: left, "->")
       edge((0, 1), (2, 0), [$R p_* (u_(i_oo))$], label-side: right, "->")
     }))
     where $u_p, u_q, u_(i_oo)$ are unit maps for the right adjoints $R p_*, R q_*, i_(oo,*)$. This is formal.
@@ -384,7 +384,7 @@ For this, it turns out that we need to establish a special case Gysin purity sta
   $
     Hom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(AA^1_Y) (1)[2]) &-->^(j_! (-)) Hom_(ZZ\/n) (ol(i)_* ul(ZZ\/n)_Y, j_! ul(ZZ\/n)_(AA^1_Y) (1)[2]) \
     &-->^(Tr_(AA^1_Y\/PP^1_Y)) Hom_(ZZ\/n) (ol(i)_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y) (1)[2]) \
-    &-->^Phi Hom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y)
+    &-->^(Phi') Hom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y)
   $
   is exactly the $Phi$ constructed for the $AA^1$-case. The last arrow is the isomorphism of @p1-section-gysin-purity, which we denote by $Phi'$. Thus by @p1-section-gysin-purity, $Phi'$ is an isomorphism. On the other hand, 
 
@@ -475,20 +475,20 @@ We are now ready to prove Poincare duality.
     }))
     It can be checked that by definition of the Kunneth map, the lower left path is the composition: 
     $
-      R r_! q_1^(-1) cal(L) cong R r_! (q_1^(-1) cal(L) Lotimes_(ZZ\/n) q_2^(-1) ul(ZZ\/n)) ->^K R p_! cal(L) Lotimes_(ZZ\/n) R p_! ul(ZZ\/n) -->^(Tr_p) R p_! cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]
+      R r_! q_1^(-1) cal(L) cong R r_! (q_1^(-1) cal(L) Lotimes_(ZZ\/n) q_2^(-1) ul(ZZ\/n)) -->^(K^(-1)) R p_! cal(L) Lotimes_(ZZ\/n) R p_! ul(ZZ\/n) -->^(Tr_p) R p_! cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]
     $
     where $K$ is the Kunneth map. On the other hand, the right path is given by: 
     $
-      R r_! q_1^(-1) cal(L) ->^P R p_! (cal(L) Lotimes_Lambda R q_(1,!) ul(ZZ\/n)) ->^(Tr_(q_1)) R p_! (cal(L) Lotimes_Lambda ul(ZZ\/n)(-1)[-2]) ->^P R p_! cal(L) Lotimes_Lambda ul(ZZ\/n)(-1)[-2]
+      R r_! q_1^(-1) cal(L) -->^(P^(-1)) R p_! (cal(L) Lotimes_Lambda R q_(1,!) ul(ZZ\/n)) ->^(Tr_(q_1)) R p_! (cal(L) Lotimes_Lambda ul(ZZ\/n)(-1)[-2]) -->^(P^(-1)) R p_! cal(L) Lotimes_Lambda ul(ZZ\/n)(-1)[-2]
     $
     Since the Kunneth map is symmetric, it can be defined by projecting onto either factor first. Thus the lower left path factors as: 
     $
-      R r_! (q_1^(-1) cal(L) Lotimes_(ZZ\/n) q_2^(-1) ul(ZZ\/n)) &-->^P R p_! (cal(L) Lotimes_(ZZ\/n) R q_(1,!) q_2^(-1) ul(ZZ\/n)) -->^(BC^(-1)) R p_! (cal(L) Lotimes_(ZZ\/n) p^(-1) R p_! ul(ZZ\/n)) \
-      &-->^P R p_! cal(L) Lotimes_(ZZ\/n) R p_! ul(ZZ\/n) -->^(Tr_p) R p_! cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]
+      R r_! (q_1^(-1) cal(L) Lotimes_(ZZ\/n) q_2^(-1) ul(ZZ\/n)) &-->^(P^(-1)) R p_! (cal(L) Lotimes_(ZZ\/n) R q_(1,!) q_2^(-1) ul(ZZ\/n)) -->^(BC^(-1)) R p_! (cal(L) Lotimes_(ZZ\/n) p^(-1) R p_! ul(ZZ\/n)) \
+      &-->^(P^(-1)) R p_! cal(L) Lotimes_(ZZ\/n) R p_! ul(ZZ\/n) -->^(Tr_p) R p_! cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]
     $
     The last two maps may be swapped by naturality to: 
     $
-      dots.c -->^(Tr_p) R p_! (cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]) -->^(P) R p_! cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]
+      dots.c -->^(Tr_p) R p_! (cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]) -->^(P^(-1)) R p_! cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]
     $
 
     The first projection along $q_1$ may be cancelled with that of the right path, and the last projection along $p$ may also be cancelled. Then also peeling off $R p_!$ and $cal(L) Lotimes_(ZZ\/n) -$, we see that it suffices to check that the composition: 
@@ -513,7 +513,7 @@ We are now ready to prove Poincare duality.
       node((1, 5), [$R p_! cal(L)$])
       node((1, 4), [$R p_! (cal(L) Lotimes_(ZZ\/n) R q_(1,!) ul(ZZ\/n) (1)[2])$])
       node((2, 3), [$R p_! (cal(L) Lotimes_(ZZ\/n) R q_(1,!) R Delta_* ul(ZZ\/n))$])
-      node((2, 4), [$R p_! cal(L) Lotimes_(ZZ\/n) R q_(1,!) ul(ZZ\/n) (1)[2]$])
+      node((2, 4), [$R p_! (cal(L) Lotimes_(ZZ\/n) R q_(1,!) ul(ZZ\/n) (1)[2])$])
       edge((0, 0), (0, 1), [$tilde$], label-side: right, "->")
       edge((0, 1), (0, 2), [$P$], label-side: right, "->")
       edge((0, 2), (0, 3), [$c$], label-side: right, "->")
@@ -661,7 +661,7 @@ We are now ready to prove Poincare duality.
   $
   Take the local-to-global Ext spectral sequence (essentially the Grothendieck-Leray spectral sequence of the composition of derived functors $R Gamma(X, RHHom_Lambda (-, -)) = RHom_Lambda (-, -)$): 
   $
-    E_2^(p,q) = H^p (X, EExt^q_Lambda (cal(F), ul(Lambda)(d))) -> Ext^(p+q)_Lambda (cal(F), ul(Lambda)(d))
+    E_2^(p,q) = H^p (X, EExt^q_Lambda (cal(F), ul(Lambda)(d))) => Ext^(p+q)_Lambda (cal(F), ul(Lambda)(d))
   $
   and we see that it suffices to show that whenever $q>=1$, 
   $
@@ -676,7 +676,7 @@ We are now ready to prove Poincare duality.
     $
   ]
   #proof[
-    Indeed, take an etale cover $U -> X$ s.t. $cal(F)|_U = ul(M)_U$ for some finite $Lambda$-module $M$. Then by @surjective-pullback-conservative it suffices to prove the vanishing of the following sheaf: 
+    Indeed, take an etale cover ${U_i -> X}$ s.t. $cal(F)|_(U_i) cong ul(M_i)_(U_i)$ for some finite $Lambda$-module $M_i$ on each $U_i$. Since $union.sq.big_i U_i -> X$ is surjective, by @surjective-pullback-conservative it suffices to prove, for each $U = U_i$ and $M = M_i$, the vanishing of the following sheaf: 
     $
       EExt^q_Lambda (cal(F), ul(G))|_U cong EExt^q_Lambda (cal(F)|_U, ul(G)_U) cong EExt^q_Lambda (ul(M)_U, ul(G)_U)
     $
@@ -697,7 +697,7 @@ We are now ready to prove Poincare duality.
 ]
 
 #corollary(name: <relative-purity>)[
-  (Relative purity) Let $Lambda$ be an $n$-torsion noetherian ring that is an injective module over itself. Let $S$ be a noetherian $ZZ[n^(-1)]$-scheme. 
+  (Relative purity) Let $Lambda$ be an $n$-torsion noetherian ring. Let $S$ be a noetherian $ZZ[n^(-1)]$-scheme. 
   
   Suppose that $i: X -> Y$ is a closed immersion between separated smooth $S$-schemes $X, Y$ of finite type, with relative dimensions $d-c$ and $d$ respectively. Let $f: Y -> S, f_X: X -> S$ be the structure maps. Then:
   

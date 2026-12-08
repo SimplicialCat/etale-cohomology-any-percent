@@ -22,10 +22,10 @@ The proofs in this appendix are purely formal and categorical, so you are encour
     eta_g g^L compose g^L u_g = id \
     g eta_g compose u_g g = id
   $
-  and the naturality of the unit/counit may be expressed as: Given a natural transformation $q: f_1 -> f_2$, 
+  and the naturality of the unit/counit may be expressed as: Given natural transformations $q: f_1 -> f_2$ between functors into the domain of $g$ and $q': f'_1 -> f'_2$ between functors into the codomain of $g$, 
   $
     q compose eta_g f_1 = eta_g f_2 compose g^L g q \
-    u_g f_2 compose q = g g^L q compose u_g f_1
+    u_g f'_2 compose q' = g g^L q' compose u_g f'_1
   $
 ]
 

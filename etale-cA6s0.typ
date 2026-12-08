@@ -7,7 +7,7 @@ In this appendix, we prove the Brown representability theorem, a formal criterio
 The proof first reduces to the module category $AMod(R)$ by the Gabriel-Popescu theorem, and then uses a compact version of the Brown representability theorem to bootstrap the proof. 
 
 #theorem(name: <gabriel-popescu>)[
-  (Gabriel-Popescu theorem) Let $cal(A)$ be a Grothendieck abelian category. Then there exists a non-commutative ring $R$ and functors: 
+  (Gabriel-Popescu theorem) Let $cal(A)$ be a Grothendieck abelian category. Then there exist a (not necessarily commutative) ring $R$ and functors: 
   $
     Q: AMod(R) arrows.rl cal(A): G
   $
@@ -18,11 +18,11 @@ The proof first reduces to the module category $AMod(R)$ by the Gabriel-Popescu 
   $
     G: cal(A) -> AMod(R), A |-> Hom_(cal(A)) (U, A)
   $
-  Then each $G(A) = Hom_(cal(A)) (U, A)$ is a right $R$-module under composition. On the other hand, to define $Q$, for any $M in AMod(R)$ there is a canonical free resolution: 
+  Then each $G(A) = Hom_(cal(A)) (U, A)$ is a right $R$-module under composition. On the other hand, to define $Q$, for any $M in AMod(R)$ we take the canonical free presentation: 
   $
     R^(oplus K(M)) ->^A R^(oplus M) -> M -> 0
   $
-  in which $K(M) = ker(R^(oplus M) -> M)$. Let $A$ be represented by a matrix $display(mat(r_(m,k))_(k in K(M),m in M))$ where $r_(m,k) in R = End_(cal(A)) (U)$ is an endomorphism of $U$. Then $A$ passes to a morphism: 
+  in which $K(M) = ker(R^(oplus M) -> M)$. Let $A$ be represented by a matrix $display(mat(r_(m,k))_(m in M,k in K(M)))$ where $r_(m,k) in R = End_(cal(A)) (U)$ is an endomorphism of $U$. Then $A$ passes to a morphism: 
   $
     A_U: U^(oplus K(M)) -> U^(oplus M), (u_k) |-> (sum_(k in K(M)) r_(m,k)(u_k))_m
   $
@@ -143,9 +143,9 @@ Next, we give the bootstrapping compact case Brown representability theorem.
     $
     where: 
     $
-      D: oplus.big_(n>=0) F(X_n) -> oplus.big_(n>=0) F(X_n), (a_n)_n |-> (a_n - F(u_(n-1)) a_(n-1))_n \
+      D: & oplus.big_(n>=0) F(X_n) -> oplus.big_(n>=0) F(X_n), (a_n)_n |-> (a_0, (a_n - F(u_(n-1)) a_(n-1))_(n>=1)) \
 
-      D': oplus.big_(n>=0) F(X_n [1]) -> oplus.big_(n>=0) F(X_n [1]), (a_n)_n |-> (a_n - F(u_(n-1) [1]) compose a_(n-1))_n
+      D': & oplus.big_(n>=0) F(X_n [1]) -> oplus.big_(n>=0) F(X_n [1]), (a_n)_n |-> (a_0, (a_n - F(u_(n-1) [1]) compose a_(n-1))_(n>=1))
     $
     Both maps are injective. Indeed, if $(a_n)_n in ker(D)$, then: 
     $
@@ -202,7 +202,7 @@ Next, we give the bootstrapping compact case Brown representability theorem.
 
     Note that the exactness of $Hom_(cal(D)) (P_(n+1), X) -> Hom_(cal(D)) (P_n, X) -> Hom_(cal(D)) (Q_n, X)$, together with the fact that $p_n compose e_n = 0$, gives a lift $p_(n+1): P_(n+1) -> X$ s.t. $p_(n+1) compose u_n = p_n$. 
 
-  We now form the telescope $S_P = oplus.big_(n>=0) P_n -->^(1-sigma) S_P -->^q P_oo$ of $P_0 ->^(u_0) P_1 ->^(u_1) -> dots.c$ and put $j_n: P_n -> P_oo$. Then since $Hom_(cal(D)) (-, X)$ is a contravariant cohomological functor sending direct sums to direct products: 
+  We now form the telescope $S_P = oplus.big_(n>=0) P_n -->^(1-sigma) S_P -->^q P_oo$ of $P_0 ->^(u_0) P_1 ->^(u_1) P_2 -> dots.c$ and put $j_n: P_n -> P_oo$. Then since $Hom_(cal(D)) (-, X)$ is a contravariant cohomological functor sending direct sums to direct products: 
   $
     Hom_(cal(D)) (P_oo, X) -> invlim_(n>=0) Hom_(cal(D)) (P_n, X)
   $
@@ -310,7 +310,7 @@ Next, we give the bootstrapping compact case Brown representability theorem.
 #proof[
   By @gabriel-popescu-derived, we may pick a non-commutative ring $R$ and a pair of triangulated adjoint functors: 
   $
-    Q: D(R) -> D(cal(A)): G
+    Q: D(R) arrows.rl D(cal(A)): G
   $
   where $G$ is fully faithful (i.e. the counit $eta: Q G -> id$ is a natural isomorphism). 
 
@@ -337,7 +337,7 @@ Next, we give the bootstrapping compact case Brown representability theorem.
 
   - Note that $D(cal(A))$ is idempotent complete, meaning every idempotent $e: X -> X$ in $D(cal(A))$ splits as $e: X ->^f Y ->^g X$ s.t. $f compose g = id_Y$.
 
-    Indeed, form the telescope $Y$ of the chain $X ->^e X ->^e -> dots.c$. This is a cone: 
+    Indeed, form the telescope $Y$ of the chain $X ->^e X ->^e X -> dots.c$. This is a cone: 
     $
       oplus.big_(n>=0) X ->^(1-sigma) oplus.big_(n>=0) X ->^q Y ->^(+1)
     $
