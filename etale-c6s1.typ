@@ -275,7 +275,7 @@ This is the general setup for base change theorems. The proper base change theor
   $
     g^(-1) R^q f_* cal(F) -> R^q f'_* g'^(-1) cal(F)
   $
-  is an isomorphism whenever $Lambda$ is a torsion ring, $cal(F) in cAb(X_et, Lambda)$, $f$ is proper, and $Y'$, $Y$ are locally noetherian. 
+  is an isomorphism whenever $Lambda$ is a torsion ring, $cal(F) in cAb(X_et, Lambda)$, $f$ is proper, and $Y$ is locally noetherian. 
 ]
 The locally noetherian hypothesis here is not necessary, and is merely a technical artifact of our methods which can be removed upon some mild strengthening of the results used in the proof. However, the proof in the locally noetherian case captures the spirit of the proof, so we'll stick with it. 
 
@@ -321,7 +321,7 @@ The locally noetherian hypothesis here is not necessary, and is merely a technic
 
   Since every torsion ring $Lambda$ satisfies $n Lambda = 0$ for some $n >= 1$, forgetting scalars along $ZZ\/n -> Lambda$ is conservative and commutes with pullbacks and higher direct images. Thus the proper base change theorem is equivalent to the statement: 
   $
-    #[$BC (X ->^f Y, Y' ->^g Y)$ holds for all $f$ proper and $Y', Y$ locally noetherian.]
+    #[$BC (X ->^f Y, Y' ->^g Y)$ holds for all $f$ proper and $Y$ locally noetherian.]
   $
 ]
 
@@ -427,7 +427,7 @@ There are a few big steps in the proofs of proper base change, each requiring dr
       ==>& (BC_* (X -> Spec(A)) <==> BC_* (X' -> Spec(A)))
     $
 
-  + When $f$ is qcqs and $Y', Y$ are locally noetherian, 
+  + When $f$ is qcqs and $Y$ is locally noetherian, 
     $
       & BC(X ->^f Y, Y' ->^g Y) \
       <==& (BC_* (X times_Y Spec(A) -> Spec(A)), forall Spec(A) -> Y, forall A #[noetherian strictly henselian])
@@ -444,7 +444,7 @@ We first state the last part of the proof, to demonstrate how the six points sta
 #proof[
   By (Seed) and (Dev), $BC_* (PP^1_A -> Spec(A))$ holds for any noetherian strictly henselian $A$. 
 
-  Our first step is showing that $BC(PP^n_Y -> Y, Y' ->^g Y)$ holds for all $n >= 1$ and locally noetherian $Y, Y'$. That is, proper base change holds for projective spaces. By (Reduce), it suffices to prove $BC_* (PP^n_A -> Spec(A))$ for all noetherian strictly henselian $A$. Now there is a finite surjection:
+  Our first step is showing that $BC(PP^n_Y -> Y, Y' ->^g Y)$ holds for all $n >= 1$ and locally noetherian $Y$. That is, proper base change holds for projective spaces. By (Reduce), it suffices to prove $BC_* (PP^n_A -> Spec(A))$ for all noetherian strictly henselian $A$. Now there is a finite surjection:
   $
     underbrace(PP^1_A times_A dots.c times_A PP^1_A, #[$n$ copies]) -> PP^n_A, ((X_1:Y_1), dots.c, (X_n:Y_n)) |-> (F_0:F_1:dots.c:F_n)
   $
@@ -458,7 +458,7 @@ We first state the last part of the proof, to demonstrate how the six points sta
   $
   in which every step is of the shape $PP^1_(tilde(Y)) -> tilde(Y)$ for some noetherian $tilde(Y)$. By (Comp), we are allowed to assume $n = 1$ and we want to show that base change holds along $PP^1_Y -> Y$, i.e. $BC(PP^1_Y -> Y, Y' ->^g Y)$. However, by (Reduce), it suffices to show that $BC_* (PP^1_A -> Spec(A))$ holds for all noetherian strictly henselian $A$, which is what we already have.
 
-  Next, for any projective#footnote[Our notion of a morphism $f: X -> Y$ being *projective* means that $f$ factors as $X -> PP^n_Y -> Y$ where $X -> PP^n_Y$ is a closed immersion. This notion agrees with the notion in @cite-hartshorne-ag, and is referred to as *H-projective* in the Stacks Project.] $f: X ->^i PP^n_Y -> Y$, where $i$ is a closed immersion, to show that base change holds for $f$, it suffices to show that for all noetherian strictly henselian $A$ and any closed immersion $i: X -> PP^n_A$, $BC_* (X ->^i PP^n_A -> Spec(A))$ holds. Now $BC(i, PP^n_k -> PP^n_A)$ holds from (Finite), and we just proved that $BC_* (PP^n_A -> Spec(A))$ holds, and all schemes involved are noetherian, so by (Comp) $BC_* (X -> Spec(A))$ holds. Therefore, $BC(X ->^f Y, Y' ->^g Y)$ holds whenever $f$ is projective and $Y, Y'$ are locally noetherian.
+  Next, for any projective#footnote[Our notion of a morphism $f: X -> Y$ being *projective* means that $f$ factors as $X -> PP^n_Y -> Y$ where $X -> PP^n_Y$ is a closed immersion. This notion agrees with the notion in @cite-hartshorne-ag, and is referred to as *H-projective* in the Stacks Project.] $f: X ->^i PP^n_Y -> Y$, where $i$ is a closed immersion, to show that base change holds for $f$, it suffices to show that for all noetherian strictly henselian $A$ and any closed immersion $i: X -> PP^n_A$, $BC_* (X ->^i PP^n_A -> Spec(A))$ holds. Now $BC(i, PP^n_k -> PP^n_A)$ holds from (Finite), and we just proved that $BC_* (PP^n_A -> Spec(A))$ holds, and all schemes involved are noetherian, so by (Comp) $BC_* (X -> Spec(A))$ holds. Therefore, $BC(X ->^f Y, Y' ->^g Y)$ holds whenever $f$ is projective and $Y$ is locally noetherian.
 
   We now deal with the general case $BC(X ->^f Y, Y' ->^g Y)$ for $f$ proper. By (Reduce), it suffices to prove $BC_* (X -> Spec(A))$ for all $X -> Spec(A)$ proper and all noetherian strictly henselian local rings $A$. For this, we invoke Chow's lemma. 
 

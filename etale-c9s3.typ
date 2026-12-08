@@ -35,10 +35,21 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
     is an isomorphism. 
 ]
 #proof[
-  #notation[
+  #notation(name: <good-open-basic-points>)[
     An open subset $U subset S$ for which the theorem above holds will be called an *$(f, cal(K), S)$-good* open for the duration of this proof. It can be seen that: 
 
-    - When $f$ is proper, $S$ itself is $(f, cal(K), S)$-good. (This is due to proper base change and finiteness of $R f_*$ (@finiteness-of-lower-shriek).)
+    - Once we know $R f_(U,*) (cal(K)|_(X_U)) in D^b_c ((Y_U)_et, Lambda)$, to check that $U subset S$ is $(f, cal(K), S)$-good, it suffices to verify the base change isomorphism for morphisms $g: S' -> S$ with $g(S') subset U$ that are of finite type (in particular, with $S'$ noetherian).
+
+      Indeed, replacing $S$ with $U$, base change is compatible with vertical concatenation and holds along open immersions. Covering $S$ by affine opens $S_i$ and each $g^(-1)(S_i)$ by affine opens $S'_(i,j)$, we may assume that $S = Spec(A)$ and $S' = Spec(A')$ are affine (note that any finite type $S_i$-scheme is also of finite type over $S$, as $S$ is noetherian). Write $A' = dirlim_lambda A'_lambda$ as the filtered colimit of its finite type $A$-subalgebras, and put $S'_lambda = Spec(A'_lambda)$ with base-changed Cartesian diagrams $f'_lambda: X'_lambda -> Y'_lambda$, projections $h_lambda: Y' -> Y'_lambda$, and base change maps $g_(X,lambda): X'_lambda -> X$, $g_(Y,lambda): Y'_lambda -> Y$.
+
+      Since $S$ is noetherian, each $S'_lambda$ is noetherian and of finite type over $S$. Moreover, all schemes $X'_lambda, Y'_lambda, X', Y'$ are qcqs with affine transition maps. Since $cal(K) in D^b_c (X_et, Lambda)$ is bounded below, @derived-limit-formula-for-base-change gives for every $q in ZZ$:
+      $
+        h^q (R f'_* g_X^(-1) cal(K)) &cong dirlim_lambda h^q (h_lambda^(-1) R f'_(lambda,*) g_(X,lambda)^(-1) cal(K)) \
+        &cong dirlim_lambda h^q (h_lambda^(-1) g_(Y,lambda)^(-1) R f_* cal(K)) = h^q (g_Y^(-1) R f_* cal(K))
+      $
+      where the second isomorphism uses base change for each finite type $S'_lambda -> S$, and the last equality holds because the system $h_lambda^(-1) g_(Y,lambda)^(-1) R f_* cal(K) cong g_Y^(-1) R f_* cal(K)$ is constant in $lambda$. Thus $g_Y^(-1) R f_* cal(K) -> R f'_* g_X^(-1) cal(K)$ is an isomorphism.
+
+    - When $f$ is proper, $S$ itself is $(f, cal(K), S)$-good. This is due to proper base change @derived-base-changes (3) and finiteness of $R f_*$ (@finiteness-of-lower-shriek).
 
     - For $X ->^f Y ->^g Z$, if $U subset S$ is $(f, cal(K), S)$ good, then $U$ is $(g_U, R f_(U,*) (cal(K)|_(X_U)), S)$-good if and only if it is $(g compose f, cal(K), S)$-good. One can check this from the definition. 
 
@@ -503,7 +514,9 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
     $
       R^q f_* ul(ZZ\/ell) cong h^(q-2d) (RHHom_(ZZ\/ell) (R f_! ul(ZZ\/ell), ul(ZZ\/ell))) (-d) cong HHom_(ZZ\/ell) (R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) (-d)
     $
-    Thus $R^q f_* ul(ZZ\/ell)$ vanishes unless $0<=q<=2d$, and is l.c.c. (since $R^(2d-q) f_! ul(ZZ\/ell)$ is l.c.c. and a common etale cover trivializing $R^(2d-q) f_! ul(ZZ\/ell)$ and the Tate twist $ul(ZZ\/ell)(-d)$ also trivializes $R^q f_* ul(ZZ\/ell)$). Furthermore, for any $g: S' -> S$, the canonical map $g^(-1) HHom_(ZZ\/ell) (R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) -> HHom_(ZZ\/ell) (g^(-1) R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell))$ is an isomorphism. (This is not in general true, but in this case we can check by pulling back along a trivializing etale cover, after which everything is constant, and then apply @surjective-pullback-conservative.) Thus the base change map: 
+    Thus $R^q f_* ul(ZZ\/ell)$ vanishes unless $0<=q<=2d$, and is l.c.c. (since $R^(2d-q) f_! ul(ZZ\/ell)$ is l.c.c. and a common etale cover trivializing $R^(2d-q) f_! ul(ZZ\/ell)$ and the Tate twist $ul(ZZ\/ell)(-d)$ also trivializes $R^q f_* ul(ZZ\/ell)$). 
+    
+    By the first point of @good-open-basic-points, to check compatibility with base change it suffices to consider noetherian $S'$. For any $g: S' -> S$ with $S'$ noetherian, the canonical map $g^(-1) HHom_(ZZ\/ell) (R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) -> HHom_(ZZ\/ell) (g^(-1) R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell))$ is an isomorphism. (This is not in general true, but in this case we can check by pulling back along a trivializing etale cover, after which everything is constant, and then apply @surjective-pullback-conservative.) Applying @relative-poincare-duality to $f'$ as well, the base change map: 
     $
       g^(-1) R^q f_* ul(ZZ\/ell) -> R^q f'_* ul(ZZ\/ell)
     $
@@ -511,7 +524,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
     $
       g^(-1) R^(2d-q) f_! ul(ZZ\/ell) -> R^(2d-q) f'_! ul(ZZ\/ell)
     $
-    which is an isomorphism by proper base change. Thus the formation of $R f_* ul(ZZ\/ell)$ is compatible with base change. That is, we have shown that $S$ is $(f, ul(ZZ\/ell), S)$-good. 
+    which is an isomorphism by proper base change for $R f_!$ (@rf-lower-shriek-first-props (2)). Thus the formation of $R f_* ul(ZZ\/ell)$ is compatible with base change. That is, we have shown that $S$ is $(f, ul(ZZ\/ell), S)$-good. 
   ]
   Now put $f_1: X_1 ->^pi X -> S$, and let $pi^(-1) cal(F) = ul(M)$ for a finite $Lambda$-module $M$. Then we have a projection map (where since $ZZ\/ell$ is a field, tensors are exact and don't need to be left derived): 
   $
