@@ -7,11 +7,11 @@ We now want to generalize the notion of a Galois extension of fields, and the ac
 #definition(name: <defn-galois-covering-space>)[
   A finite etale covering space $Z in FEt_X$ is called *Galois* if:
   
-  + $Z$ is connected;
+  + $Z$ is nonempty and connected;
   
   + $Aut(Z\/X)^opp$ acts on $F_(ol(x)) (Z)$ transitively.
   
-  Here, the condition (2) is equivalent to condition (2') that $\#Aut(Z\/X)^opp = \#F_(ol(x)) (Z)$, since the same action is known to be free by @fet-first-props (1). Now for another geometric point $ol(x')$, we know that $\#F_(ol(x)) (Z) = \#F_(ol(x')) (Z)$. Thus the notion of a finite etale covering being Galois is independent from the choice of base point. 
+  Here, the condition (2) is equivalent to condition (2') that $\#Aut(Z\/X)^opp = \#F_(ol(x)) (Z)$, since $F_(ol(x)) (Z)$ is nonempty, and the same action in (2) is known to be free by @fet-first-props (1). Now for another geometric point $ol(x')$, we know that $\#F_(ol(x)) (Z) = \#F_(ol(x')) (Z)$. Thus the notion of a finite etale covering being Galois is independent from the choice of base point. 
   
   #example[
     Consider the example of $X = Spec(K)$. A finite etale covering $Z -> X$ must have $Z = Spec(A)$ for $A = product_i L_i$.
@@ -121,7 +121,7 @@ With the Galois closure construction done, we now generalize the construction of
 
   (3) Base changing $Y$ to the local scheme $Spec(cal(O)_(Y,y))$ (which is possible since taking the fixed subring is compatible with localization), we may assume that $(A, frak(m))$ is a local ring, and $z$ corresponds to a maximal ideal $frak(q) subset B$ above $frak(m)$. (Fibers of an integral morphism are zero-dimensional, and so the primes above $frak(m)$ are all maximal.)
   
-  Now $k(z) = B\/frak(q)$ is integral over $k = A\/frak(m)$ since $B$ is. For every $ol(b) in k(z) = B\/frak(q)$, 
+  Now $k(z) = B\/frak(q)$ is integral over $k = A\/frak(m)$ since $B$ is integral over $A$. For every $ol(b) in k(z) = B\/frak(q)$, 
   $
     product_(sigma in G) (X - ol(sigma(b))) in k[X]
   $
@@ -163,16 +163,16 @@ With the Galois closure construction done, we now generalize the construction of
 
   + There exists an affine $G$-invariant map $pi: Z -> Y$ s.t. $cal(O)_Y cong (pi_* cal(O)_Z)^G$.
 
-  + There exists an affine $G$-invariant affine map $pi: Z -> Y$ satisfying (1)-(4) in @affine-sch-quotient.
+  + There exists an affine $G$-invariant map $pi: Z -> Y$ satisfying (1)-(4) in @affine-sch-quotient.
 
   + $Z$ is a union of $G$-invariant affine opens.
 
   In this case, $pi: Z -> Y$ is unique.
 ]
 #proof[
-  (1)$==>$(2): Under (1), $pi$ looks like $Spec(B) -> Spec(B^G)$ locally on the base. Now properties (1)(2)(3) in @affine-sch-quotient are local on the base and thus holds. 
+  (1)$==>$(2): Under (1), $pi$ looks like $Spec(B) -> Spec(B^G)$ locally on the base. Now properties (1)(2)(3) in @affine-sch-quotient are local on the base and thus hold. 
   
-  As for property (4), the same argument in @affine-sch-quotient works in this case too. $pi$ is surjective on topological spaces and injective on structure sheaf, hence an epimorphism in the category of schemes. Thus $(-) compose pi$ is injective. Therefore, it suffices to show every $G$-invariant morphism $f: Z -> X$ descends to $g: Y -> X$.
+  As for property (4), the same argument in @affine-sch-quotient works in this case too. $pi$ is surjective on topological spaces and injective on structure sheaves, hence an epimorphism in the category of schemes. Thus $(-) compose pi$ is injective. Therefore, it suffices to show every $G$-invariant morphism $f: Z -> X$ descends to $g: Y -> X$.
   
   - Since $Y = Z\/G$ as topological spaces, the $G$-invariant map $f: Z -> X$ on topological spaces descends to some $g: Y -> X$. 
 
@@ -186,7 +186,7 @@ With the Galois closure construction done, we now generalize the construction of
 
   This defines the descent $g$.
 
-  (2)$==>$(3): By property (3) of @affine-sch-quotient, the fibers of $pi$ are $G$-invariant. Thus for every affine open $V = Spec(A) subset Y$, $pi^(-1) (V) subset Z$ is a $G$-invariant open of $Z$ that is affine since $pi$ is affine. $Z$ is covered by such affine opens.
+  (2)$==>$(3): By property (2) of @affine-sch-quotient, the fibers of $pi$ are $G$-invariant. Thus for every affine open $V = Spec(A) subset Y$, $pi^(-1) (V) subset Z$ is a $G$-invariant open of $Z$ that is affine since $pi$ is affine. $Z$ is covered by such affine opens.
 
   (3)$==>$(1): Given a cover of $Z$ by $G$-invariant affine opens $U_i = Spec(B_i)$, let $pi_i: U_i -> V_i = Spec(B_i^G)$ be the affine quotients from @affine-sch-quotient. We glue the $V_i$ as follows:
 
@@ -371,11 +371,11 @@ We now establish Galois theory for etale covering spaces:
   
   - Since the claim is local on $X$, fix $x in X$ and base change to $X' = Spec(cal(O)_(X,x)^#[sh])$. The morphism $X' -> Spec(cal(O)_(X,x))$ is faithfully flat. By the flat base-change lemma above, the base change of $Z\/G$ is the quotient of $Z times_X X'$ by $G$. Since $X'$ is strictly henselian, the finite etale covering $Z times_X X' -> X'$ is a finite disjoint union of copies of $X'$, on which $G$ acts by permuting the components. Its quotient is therefore again a finite disjoint union of copies of $X'$, so the base change of $q$ is finite etale. By @fpqc-descent-of-properties (6), the base change of $q$ to $Spec(cal(O)_(X,x))$ is etale.
 
-    Checking locally, $Z -> Z\/G -> X$ becomes $Spec(B) -> Spec(B^G) -> Spec(A)$ in which $B$ is finite over $A$. Thus $B^G$ is finite over $A$ (as an $A$-submodule of the finite $A$-module $B$ over noetherian $A$), and so $q$ is finite between noetherian schemes. Thus by @passage-to-limit-of-properties (3d), $q$ is etale over some open neighborhood of $x in X$. Since $x in X$ was arbitrary, we may conclude that $q: Z\/G -> X$ is etale, hence finite etale.
+    Locally on $X$, $Z -> Z\/G -> X$ becomes $Spec(B) -> Spec(B^G) -> Spec(A)$ in which $B$ is finite over $A$. Thus $B^G$ is finite over $A$ (as an $A$-submodule of the finite $A$-module $B$ over noetherian $A$), and so $q$ is finite between noetherian schemes. Thus by @passage-to-limit-of-properties (3d), $q$ is etale over some open neighborhood of $x in X$. Since $x in X$ was arbitrary, we may conclude that $q: Z\/G -> X$ is etale, hence finite etale.
 
   Thus, $Z\/G in FEt_X$ and $pi: Z -> Z\/G$ is a morphism in $FEt_X$. 
 
-  Finally, the given action defines an inclusion $G -> Aut(Z\/(Z\/G))^opp$. Conversely, any automorphism of $Z$ over $Z\/G$ preserves every geometric fiber of $pi$, and by @admissible-quotient-geom-fibers, these geometric fibers are nonempty and $G$ acts transitively on them. Pick a geometric point $ol(y)$ of $Z\/G$ and a geometric point $ol(z)$ of $Z$ above it. Then for any $gamma in Aut(Z\/(Z\/G))^opp$, $gamma(ol(z)) = g(ol(z))$ for some $g in G$. By @fet-first-props (1), $gamma = g$. Thus $G -> Aut(Z\/(Z\/G))^opp$ is an isomorphism. 
+  Finally, the given action defines an inclusion $G -> Aut(Z\/(Z\/G))^opp$. Conversely, any automorphism of $Z$ over $Z\/G$ preserves every geometric fiber of $pi$, and by @admissible-quotient-geom-fibers, these geometric fibers are nonempty and $G$ acts transitively on them. If $Z = emptyset$, then both $G$ and $Aut(Z\/(Z\/G))^opp$ are trivial, so this inclusion is an isomorphism. Otherwise, $Z\/G$ is nonempty, so we may pick a geometric point $ol(y)$ of $Z\/G$ and a geometric point $ol(z)$ of $Z$ above it. Then for any $gamma in Aut(Z\/(Z\/G))^opp$, $gamma(ol(z)) = g(ol(z))$ for some $g in G$. By @fet-first-props (1), $gamma = g$. Thus $G -> Aut(Z\/(Z\/G))^opp$ is an isomorphism. 
 
   (3) Let $G = Aut(Z\/X)^opp$. Since $Z -> X$ is connected finite etale, $G$ acts faithfully on every geometric fiber by @fet-first-props (1).
 

@@ -341,7 +341,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
 
     Let $u: R f_(1,*) j_X^(-1) -> R tilde(f)_* tilde(j)^(-1)$ be a section to $b_2$. 
 
-  - Also form the complement $i: Z -> X_2$ of $j_X: X_1 -> X_2$, a closed immersion. Now for a complex $cal(K) in D(X_(2,et), Lambda)$, there is a distinguished triangle: 
+  - Also form the complementary closed immersion $i: Z -> X_2$ of $j_X: X_1 -> X_2$. Now for a complex $cal(K) in D(X_(2,et), Lambda)$, there is a distinguished triangle: 
     $
       j_(X,!) j_X^(-1) cal(K) -> cal(K) -> i_* i^(-1) cal(K) ->^(+1)
     $
@@ -380,7 +380,7 @@ However, the choice of compactification is highly non-unique and non-canonical, 
   $
   and hence an isomorphism. Thus, take the complementary closed immersion $i: Z -> Y_2$ of $j_Y: Y_1 -> Y_2$, and it suffices to show that $j_(Y,!) R f_(1,*) cal(K) -> R f_(2,*) j_(X,!) cal(K)$ when pulled back along $i$ is still an isomorphism. 
 
-  Note that $i^(-1) j_(Y,!) = 0$, and so $i^(-1) j_(Y,!) R f_(1,*) cal(K) = 0$. On the other hand, since $f_2$ is proper, all schemes involved are noetherian, and $Lambda$ is a torsion ring, proper base change is applicable to $j_(X,!) cal(K) in D(X_(2,et), Lambda)$. We form the Cartesian square by $f_2$ and $i$: 
+  Note that $i^(-1) j_(Y,!) = 0$, and so $i^(-1) j_(Y,!) R f_(1,*) cal(K) = 0$. On the other hand, since $f_2$ is proper, all schemes involved are noetherian, and $Lambda$ is a torsion ring, proper base change is applicable to $j_(X,!) cal(K) in D(X_(2,et), Lambda)$. We form the Cartesian square from $f_2$ and $i$: 
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJYXzEiXSxbMCwxLCJYXzIiXSxbMSwxLCJZXzIiXSxbMSwwLCJZXzEiXSxbMSwyLCJaIl0sWzAsMiwiVyJdLFswLDMsImZfMSJdLFsxLDIsImZfMiIsMl0sWzAsMSwial9YIiwyXSxbMywyLCJqX1kiXSxbNSw0LCJmJyIsMl0sWzQsMiwiaSIsMl0sWzUsMSwiaSciXV0=
   #align(center, diagram({
     node((0, 0), [$X_1$])

@@ -128,7 +128,7 @@ The infinitesimal lifting criterion states that, among morphisms locally of fini
     edge((0, 0), (1, 0), [$u_0$], label-side: left, "->")
     edge((0, 1), (1, 0), [$u_i$], label-side: center, "-->")
   }, crossing-fill: thm-box-curr-color()))
-  By formal smoothness of $f_i$, the dotted lift $u_i$ exists. Now the composite $Spec(A_(f_(i,j))) ->^(u_i) X_i -> X$ lifts $u_0: Spec(A_(f_(i,j))\/I_(f_(i,j))) -> X$. Let $cal(L)$ be the sheaf of lifts as in the previous lemma, and we see: 
+  By formal smoothness of $f_i$, the dashed lift $u_i$ exists. Now the composite $Spec(A_(f_(i,j))) ->^(u_i) X_i -> X$ lifts $u_0: Spec(A_(f_(i,j))\/I_(f_(i,j))) -> X$. Let $cal(L)$ be the sheaf of lifts as in the previous lemma, and we see: 
   $
     cal(L)(Spec(A_(f_(i,j)))) != emptyset
   $
@@ -139,7 +139,7 @@ The infinitesimal lifting criterion states that, among morphisms locally of fini
   $
   as indicated in the previous lemma. Now: 
 
-  - There exists a unique $h_(alpha,beta) in cal(H)(U_(alpha,beta))$ s.t. $u_alpha|_(U_(alpha,beta)) = Phi(h_(alpha,beta)) (u_beta|_(U_(alpha,beta)))$. They formally satisfy the cocycle condition, thus defining a Cech 1-cocycle, hence a class: 
+  - There exists a unique $h_(alpha,beta) in cal(H)(U_(alpha,beta))$ s.t. $u_alpha|_(U_(alpha,beta)) = Phi(h_(alpha,beta)) (u_beta|_(U_(alpha,beta)))$. The sections $h_(alpha,beta)$ formally satisfy the cocycle condition, thus defining a Cech 1-cocycle, hence a class: 
     $
       [(h_(alpha,beta))] in caron(H)^1_#[Zar] ({U_alpha}, cal(H))
     $

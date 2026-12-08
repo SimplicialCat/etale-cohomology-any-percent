@@ -38,7 +38,7 @@ The theory of local acyclicity, roughly speaking, consists of the following stat
 
 Logically, (1) smooth base change is equivalent to (2) local acyclicity of smooth morphisms, with (3) smooth proper base change and (4) finiteness of $R f_!$ depending on (1)(2). The motivation to develop this theory lies in (3) and the sheaf-theoretic result @descs-of-lcc-sheaves (a)$<==>$(b): 
 
-- On noetherian $X$, a sheaf $cal(F) in cAb(X_et)$ with finite stalks is l.c.c. if and only if for every pair of geometric point specialization $ol(t) succ ol(s)$ in $X$, the specialization map $cal(F)_(ol(s)) -> cal(F)_(ol(t))$ is an isomorphism.
+- On noetherian $X$, a sheaf $cal(F) in cAb(X_et)$ with finite stalks is l.c.c. if and only if for every specialization of geometric points $ol(t) succ ol(s)$ in $X$, the specialization map $cal(F)_(ol(s)) -> cal(F)_(ol(t))$ is an isomorphism.
 
 This allows us to ask the question: For a proper morphism $f: X -> S$, when is $R^q f_* ul(ZZ\/n)$ l.c.c.? The finiteness of stalks may be established by reduction to curves, so all that is required is to establish the specialization maps as isomorphisms. By proper base change, this amounts to an isomorphism: 
 $
@@ -232,7 +232,7 @@ Throughout this chapter, $Lambda$ is assumed to be a torsion ring.
       edge((-1, 0), (0, 0), [$h'$], label-side: left, "->")
       edge((-1, 0), (-1, 1), [$g''$], label-side: right, "->")
     }))
-    the relative base change $g^(-1) R f_* R h_* cal(K) Lotimes_Lambda cal(L) -> R f'_* R h'_* (g''^(-1) cal(K) Lotimes_Lambda h'^(-1) f'^(-1) cal(L))$ is the composition: 
+    and $cal(K) in D(Z_et, Lambda)$, the relative base change $g^(-1) R f_* R h_* cal(K) Lotimes_Lambda cal(L) -> R f'_* R h'_* (g''^(-1) cal(K) Lotimes_Lambda h'^(-1) f'^(-1) cal(L))$ is the composition: 
     $
       g^(-1) R f_* R h_* cal(K) Lotimes_Lambda cal(L) -> R f'_* (g'^(-1) R h_* cal(K) Lotimes_Lambda f'^(-1) cal(L)) -> R f'_* R h'_* (g''^(-1) cal(K) Lotimes_Lambda h'^(-1) f'^(-1) cal(L))
     $

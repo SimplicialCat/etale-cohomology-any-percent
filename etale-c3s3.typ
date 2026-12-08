@@ -152,7 +152,7 @@ Mimicking the topological case, we define the etale fundamental group:
   from $FEt_X$ to the category of finite sets with a continuous $pi_1^et (X, ol(x))$-action.
 ]
 #proof[
-  If $Z$ is empty, the action is trivially continuous. Otherwise, choose a geometric point above $ol(x)$ in each connected component of $Z$, take its pointed Galois closure, and choose a common pointed Galois covering $X_i$ dominating these finitely many closures. By the construction of $pi_1^et (X, ol(x)) = invlim_(i in I) Aut(X_i\/X)^opp$, the action on the fiber of every connected component of $Z$ is determined by the $i$-th coordinate. Thus the open normal kernel of the projection to $Aut(X_i\/X)^opp$ fixes the entire fiber, proving continuity.
+  If $Z$ is empty, the action is trivially continuous. Otherwise, choose a geometric point above $ol(x)$ in each connected component of $Z$, take a pointed Galois closure of each pointed component, and choose a common pointed Galois covering $X_i$ dominating these finitely many closures. By the construction of $pi_1^et (X, ol(x)) = invlim_(i in I) Aut(X_i\/X)^opp$, the action on the fiber of every connected component of $Z$ is determined by the $i$-th coordinate. Thus the open normal kernel of the projection to $Aut(X_i\/X)^opp$ fixes the entire fiber, proving continuity.
 
   Finally, the fact that the given $pi_1^et (X, ol(x))$-action is functorial follows from unfolding the definition of the identification $pi_1^et (X, ol(x)) = invlim_(i in I) Aut(X_i\/X)^opp$.
 ]
@@ -163,7 +163,7 @@ Mimicking the topological case, we define the etale fundamental group:
 #proof[
   ($==>$) Suppose that $Z in FEt_X$ is connected. Fix a geometric point $ol(z) in F_(ol(x)) (Z)$, and take a pointed Galois closure $(Y, ol(y)) ->> (Z, ol(z))$ over $(X, ol(x))$. Then $pi_1^et (X, ol(x))$ acts transitively on $F_(ol(x)) (Y)$ via its finite quotient $Aut(Y\/X)^opp$. Thus for every $ol(z') in F_(ol(x)) (Z)$, pick $ol(y') in F_(ol(x)) (Y)$ mapping to $ol(z')$, and pick $sigma in pi_1^et (X, ol(x))$ s.t. $sigma(ol(y)) = ol(y')$. Applying $Y -> Z$ to this equation then yields $sigma(ol(z)) = ol(z')$. Thus $pi_1^et (X, ol(x))$ acts transitively on $F_(ol(x)) (Z)$.
 
-  ($<==$) Suppose that $Z = union.sq.big_(j=1)^r Z_r$ has $r >= 2$ connected components. Then unfolding the definitions, $F_(ol(x)) (Z) = union.sq.big_(j=1)^r F_(ol(x)) (Z_j)$ as $pi_1^et (X, ol(x))$-sets. In particular, $F_(ol(x)) (Z)$ is not a transitive $pi_1^et (X, ol(x))$-set.
+  ($<==$) Suppose that $Z = union.sq.big_(j=1)^r Z_j$ has $r >= 2$ connected components. Then, unfolding the definitions, we have $F_(ol(x)) (Z) = union.sq.big_(j=1)^r F_(ol(x)) (Z_j)$ as $pi_1^et (X, ol(x))$-sets. In particular, $F_(ol(x)) (Z)$ is not a transitive $pi_1^et (X, ol(x))$-set.
 ]
 
 #theorem[

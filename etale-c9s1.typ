@@ -490,7 +490,7 @@ We now start to glue these constructions by proving compatibility lemmas.
   #proof[
     ($f: X -> Y$ is automatically flat, since for closed points $x in X, y = f(x)$, each $cal(O)_(Y,y) -> cal(O)_(X,x)$ is a morphism of DVRs, and is injective since $f$ is dominant. Thus each $cal(O)_(X,x)$ is a torsion-free $cal(O)_(Y,y)$-module, hence flat.)
 
-    (1) Suppose that $D = (s) in Div(X)$ is a principal divisor. That is, $0 != s in K(X)$ is a rational function so that $D = sum_(x in abs(X)) v_x (s) x in Div(X)$, where each $v_x$ is the valuation $K(X)^times -> ZZ$ at $x$. Take $0 != Nm_(K(X)\/K(Y)) (s)$. Then for $y in abs(Y)$, we claim that: 
+    (1) Suppose that $D = (s) in Div(X)$ is a principal divisor. That is, $0 != s in K(X)$ is a rational function so that $D = sum_(x in abs(X)) v_x (s) x in Div(X)$, where each $v_x$ is the valuation $K(X)^times -> ZZ$ at $x$. Note that $Nm_(K(X)\/K(Y)) (s) != 0$. Then for $y in abs(Y)$, we claim that: 
     $
       v_y (Nm_(K(X)\/K(Y)) (s)) = sum_(x in f^(-1)(y)) v_x (s)
     $
@@ -773,7 +773,7 @@ We now start to glue these constructions by proving compatibility lemmas.
       $
         Nm_f: f_* cal(O)_X -> cal(O)_Y
       $
-      of the locally free sheaf $f_* cal(O)_X$ over $cal(O)_Y$. Locally this construction is $Nm_(B\/A): B -> A$ for a locally free finite $A$-algebra $B$, and is preserved under arbitrary base change in $A$ and also limits in $A$. Thus, taking a limit over all affine etale neighborhoods of $y in Y$, we see that the stalk of $Nm_f: f_* GG_(m,X) -> GG_(m,Y)$ at $y$ is: 
+      of the locally free sheaf $f_* cal(O)_X$ over $cal(O)_Y$. Locally this construction is $Nm_(B\/A): B -> A$ for a locally free finite $A$-algebra $B$, and is preserved under arbitrary base change in $A$ and hence commutes with filtered colimits in $A$. Thus, taking the filtered colimit of coordinate rings (and their unit groups) over all affine etale neighborhoods of $y in Y$, we see that the stalk of $Nm_f: f_* GG_(m,X) -> GG_(m,Y)$ at $y$ is: 
       $
         Nm: Gamma(X times_Y tilde(Y)_y, cal(O)_(X times_Y tilde(Y)_y))^times -> (cal(O)_(Y,y)^#[sh])^times
       $
@@ -883,7 +883,7 @@ We now start to glue these constructions by proving compatibility lemmas.
       Tr^square_(AA^d_k\/k) diamond.small Tr^compose_(j_(s_1,dots.c,s_d)) = Tr^square_(AA^d_k\/k) diamond.small Tr^compose_(j_(s_1-c_1,dots.c,s_d-c_d))
     $
     Indeed, by subtracting on one section at a time, we may assume that we are only replacing $s_i$ with $s_i - c_i$ for a single $i$. By the permutation invariance in the previous bullet, we may assume that $i=d$, i.e. we are modifying the last bullet. */
-    Suppose that $s_i = s'_i$ for all $i!=i_0$, i.e. the two lists of sections differ in at most one element. By permutation invariance as in (1), we may assume that $i_0 = d$, i.e. the two lists of sections differ only at the last element. 
+    Suppose that $s_i = s'_i$ for all $i!=i_0$, i.e. the two lists of sections differ in at most one element. By permutation invariance as in (1), we may assume that $i_0 = d$, i.e. the two lists of sections can differ only at the last element. 
     
     Now let $pi_d: AA^d_k -> AA^(d-1)_k$ be the projection onto the first $(d-1)$ components, and so: 
     $
@@ -1138,7 +1138,7 @@ We are now ready to glue ${Tr^((1))_(X\/Y)}$ to finally obtain the trace map.
     $
     By uniqueness, $Tr^((q))_(X\/Y) = Tr^((tilde(q)))_(X\/Y)$. 
 
-    Now for general different etale covers $q, tilde(q)$, we may pick their fiber product as a common refinement, and compare $Tr^((q))_(X\/Y), Tr^((tilde(q)))_(X\/Y)$ both against this common refinement. 
+    Now for general different etale covers $q, tilde(q)$, we may pick their fiber product as a common refinement, and compare $Tr^((q))_(X\/Y), Tr^((tilde(q)))_(X\/Y)$ both against the trace map defined by this common refinement. 
 
   Now that $Tr^((q))_(X\/Y)$ is independent from the choice of $q$, we may define: 
   $
@@ -1169,7 +1169,7 @@ We are now ready to glue ${Tr^((1))_(X\/Y)}$ to finally obtain the trace map.
     $
     By uniqueness, $Phi = Tr_(X'\/Y')$. 
 
-  - For compatibility with composition, let $f: X -> Y, g: Y -> Z$ be separated smooth of relative dimension $d,e$ respectively. Now pick etale covers $r: tilde(X) -> X$, $q: Y' -> Y$ s.t. $f compose r, g compose q in cal(S)^((1))$. Form the following commutative diagram: 
+  - For compatibility with composition, let $f: X -> Y, g: Y -> Z$ be separated smooth of relative dimensions $d,e$ respectively. Now pick etale covers $r: tilde(X) -> X$, $q: Y' -> Y$ s.t. $f compose r, g compose q in cal(S)^((1))$. Form the following commutative diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsNyxbMSwxLCJYIl0sWzIsMSwiWSJdLFszLDEsIloiXSxbMiwwLCJZJyJdLFsxLDAsIlgnIl0sWzAsMSwidGlsZGUoWCkiXSxbMCwwLCJ0aWxkZShYKSciXSxbMCwxLCJmIiwyXSxbMSwyLCJnIiwyXSxbMywxLCJxIl0sWzUsMCwiciIsMl0sWzQsMywiZiciXSxbNiw0LCJyJyJdLFs0LDAsInEnIiwyXSxbNiw1LCJ0aWxkZShxJykiLDJdXQ==
     #align(center, diagram({
       node((0, 1), [$X$])

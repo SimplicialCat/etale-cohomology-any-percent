@@ -216,7 +216,7 @@ Next, we give the bootstrapping compact case Brown representability theorem.
   $
     dirlim_(n>=0) Hom_(cal(D)) (G, P_n) -> Hom_(cal(D)) (G, X)
   $
-  is injective. Indeed, for any $h in Hom_(cal(D)) (G, P_n)$ in the kernel of this map, $p_n compose h = 0$, and so $h$ indexes a direct summand of $Q_n$. Thus $h: G -> P_n$ factors through $e_n: Q_n -> P_n$, and so $u_n compose h = 0$. That is, $h$ becomes $0$ in the next stage of the direct limit $dirlim_(n>=0) Hom_(cal(D)) (G, P_n)$. We have thus shown injectivity. 
+  is injective. Indeed, for any $h in Hom_(cal(D)) (G, P_n)$ representing an element in the kernel of this map, $p_n compose h = 0$, and so $h$ indexes a direct summand of $Q_n$. Thus $h: G -> P_n$ factors through $e_n: Q_n -> P_n$, and so $u_n compose h = 0$. That is, $h$ becomes $0$ in the next stage of the direct limit $dirlim_(n>=0) Hom_(cal(D)) (G, P_n)$. We have thus shown injectivity. 
 
   Now that we have shown that $Hom_(cal(D)) (G, P_oo) -> Hom_(cal(D)) (G, X)$ is an isomorphism, we may form the cone $P_oo -->^(p_oo) X -> C ->^(+1)$. Then: 
   $
@@ -308,7 +308,7 @@ Next, we give the bootstrapping compact case Brown representability theorem.
   (Pointwise Brown representability) Let $cal(A)$ be a Grothendieck abelian category. Let $H: D(cal(A))^opp -> cAb$ be a contravariant cohomological functor sending direct sums to direct products. Then $H$ is representable. 
 ]
 #proof[
-  By @gabriel-popescu-derived, we may pick a non-commutative ring $R$ and a pair of triangulated adjoint functors: 
+  By @gabriel-popescu-derived, we may pick a (not necessarily commutative) ring $R$ and a pair of triangulated adjoint functors: 
   $
     Q: D(R) arrows.rl D(cal(A)): G
   $

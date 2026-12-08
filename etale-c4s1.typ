@@ -51,7 +51,7 @@ Before we start our exposition on the etale site, we will define the general not
 
   - *A sheaf of sets/abelian groups on $cal(T)$* is a presheaf $cal(F)$ of sets/abelian groups (resp.) on $cal(T)$, satisfying the following sheaf axiom: 
 
-    - Given any $X in cal(C)$, any cover ${U_i -> X}_(i in I)$, we have an equalizer of sets: #h(1fr)
+    - Given any $X in cal(C)$ and any cover ${U_i -> X}_(i in I)$, we have an equalizer of sets: #h(1fr)
       $
         cal(F)(X) ->^(u |-> (u|_(U_i))_i) product_(i in I) cal(F)(U_i) arrows.rr^((u_i)_i |-> (u_i|_(U_i times_X U_j))_(i,j))_((u_i)_i |-> (u_j|_(U_i times_X U_j))_(i,j)) product_(i,j in I) cal(F)(U_i times_X U_j) 
       $

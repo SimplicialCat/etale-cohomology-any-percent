@@ -29,11 +29,11 @@ The arguments in this section mostly follow the Stacks Project.
   Step 1. Produce an immersion $X -> AA^1_Y$ by appropriately choosing a function $b in B$. 
   
   #proof[
-    Since etale morphisms are quasi-finite, by Zariski's main theorem, we may factor $f$ as: 
+    Since etale morphisms are locally quasi-finite and $X, Y$ are affine, $f$ is separated and quasi-finite. Thus, by Zariski's main theorem, we may factor $f$ as: 
     $
       X = Spec(B) ->^j Z = Spec(C) ->^(ol(f)) Y = Spec(A)
     $
-    with $j$ an open immersion and $ol(f)$ finite. Since restricting a standard etale morphism to a principal affine open of its source is still standard etale, it suffices to show that $ol(f)$ is standard etale around $x$, since then we can further shrink around $x$ within $X$ and show that $f$ is standard etale around $x$. Replacing $f$ with $ol(f)$, we may assume that $f$ is finite and etale at $x$ (and drop the assumption that $f$ is globally etale). Let $x in X, y in Y$ correspond to prime ideals $frak(q) subset B, frak(p) subset A$. Now consider the fiber $X_y$, being the spectrum of: 
+    with $j$ an open immersion and $ol(f)$ finite. Since the restriction of a standard etale morphism to a principal affine open of its source is still standard etale, it suffices to show that $ol(f)$ is standard etale around $x$, since then we can further shrink around $x$ within $X$ and show that $f$ is standard etale around $x$. Replacing $f$ with $ol(f)$, we may assume that $f$ is finite and etale at $x$ (and drop the assumption that $f$ is globally etale). Let $x in X, y in Y$ correspond to prime ideals $frak(q) subset B, frak(p) subset A$. Now consider the fiber $X_y$, being the spectrum of: 
     $
       B otimes_A k(y) = product_(i=1)^m T_i
     $

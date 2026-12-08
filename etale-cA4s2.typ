@@ -145,7 +145,7 @@ The purpose of the affine Neron blowup is that, whenever $D$ is smooth over $V$ 
 
   + If $D$ is smooth of relative dimension $d$ over $V$ at $frak(p)$ and $k(V')\/k(V)$ is a separable#footnote[Separability for a non-algebraic field extension is defined as in #cite-stacks("030O")[Definition 10.42.1].] field extension, then $D^+$ is smooth of relative dimension $d$ over $V$ at $frak(p)^+$. 
 
-  + In the setup of (2), assume that $D cong V[T_1,dots.c,T_r]_s$ is a localization of a polynomial ring over $V$. Then, after potentially increasing $s$ in $V[T_1,dots.c,T_r] - frak(p)$, put: 
+  + In the setup of (2), assume that $D cong V[T_1,dots.c,T_r]_s$ is a localization of a polynomial ring over $V$. Then, after potentially replacing $s$ by a multiple in $V[T_1,dots.c,T_r] - frak(p)$, put: 
     $
       Q_D &= Omega_(D\/V) otimes_D V' \
       Q_(D^+) &= Omega_(D^+\/V) otimes_(D^+) V'

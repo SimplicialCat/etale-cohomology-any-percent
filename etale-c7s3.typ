@@ -44,11 +44,11 @@ To establish these compatibilities, the best way is to construct the projection 
 
   We now verify the compatibilities for this map. 
 
-  - The projection map is compatible with composition of $f$. Suppose we have another scheme morphism $g: Y -> Z$ and $cal(L) in D(Z_et, Lambda)$. Then the consecutive projections: 
+  - The projection map is compatible with composition of $f$. Suppose we have another scheme morphism $g: Y -> Z$ and $cal(L) in D(Z_et, Lambda)$. Then the composition of consecutive projections: 
     $
       R g_* R f_* cal(K) Lotimes_Lambda cal(L) -> R g_* (R f_* cal(K) Lotimes_Lambda g^(-1) cal(L)) -> R g_* R f_* (cal(K) Lotimes_Lambda f^(-1) g^(-1) cal(L))
     $
-    are just the projection for $g compose f$. 
+    is just the projection for $g compose f$. 
 
     This compatibility follows from @bcbc-horizontal-concat, once we verify that the composition of adjunction isomorphisms: 
     $
@@ -58,7 +58,7 @@ To establish these compatibilities, the best way is to construct the projection 
     $
       f^(-1) g^(-1) (-) Lotimes_Lambda f^(-1) g^(-1) cal(L) -> f^(-1) (g^(-1) (-) Lotimes_Lambda g^(-1) cal(L)) -> f^(-1) g^(-1) (- Lotimes_Lambda cal(L))
     $
-    agrees with the monoidal isomorphism for $g compose f$, under the identification $f^(-1) g^(-1) cong (g compose f)^(-1)$. Passing to K-flat resolutions, this reduces to the corresponding termwise sheaf-level compatibility. 
+    agrees with the monoidal isomorphism for $g compose f$, under the identification $f^(-1) g^(-1) cong (g compose f)^(-1)$. Passing to K-flat resolutions, we reduce this to the corresponding termwise sheaf-level compatibility. 
 
   - The projection map is compatible with tensor products in $cal(L)$. That is, the composition of consecutive projections: #h(1fr)
     $
@@ -79,7 +79,7 @@ To establish these compatibilities, the best way is to construct the projection 
       edge((0, 0), (2, 0), "->")
       edge((0, 2), (2, 2), "->")
     }, spacing: (2em, 3em)))
-    Passing to left adjoints (equivalently, applying $Hom_Lambda (cal(T), -)$ for every $cal(T) in D(Y_et, Lambda)$ by Yoneda), it suffices to verify the commutativity of the following diagram: 
+    By passing to left adjoints (equivalently, by applying $Hom_Lambda (cal(T), -)$ for every $cal(T) in D(Y_et, Lambda)$ by Yoneda), it suffices to verify the commutativity of the following diagram: 
     #align(center, diagram({
       node((0, 0), $f^(-1) ((cal(T) Lotimes_Lambda cal(L)_1) Lotimes_Lambda cal(L)_2)$)
       node((0, 1), $f^(-1) (cal(T) Lotimes_Lambda cal(L)_1) Lotimes_Lambda f^(-1) cal(L)_2$)
@@ -231,7 +231,9 @@ To establish these compatibilities, the best way is to construct the projection 
       edge((2, 2), (2, 3), "->")
       edge((0, 3), (2, 3), "=")
     }, crossing-fill: thm-box-curr-color()))
-    It suffices to prove this commutation after applying $R Gamma(U, -)$ for $U in Et_X$. Furthermore, we may assume $U = X$. This is because upon applying $R Gamma(U, -)$ for general $U$ to the diagram above, we obtain what we would have obtained by applying global sections to the diagram above if we started with $U -> Y$ instead of $X -> Y$. By replacing $cal(L)$ with a K-flat complex and the complex in $(-)$ with a K-injective complex, we may drop all $R$'s from the derived functors by @hhom-from-kflat-to-kinj-is-kinj. 
+    By replacing $cal(L)$ with a K-flat complex and the complex in $(-)$ with a K-injective complex, we may drop all $R$'s from the derived functors by @hhom-from-kflat-to-kinj-is-kinj (since pullbacks preserve K-flatness, while etale pullbacks and pushforwards preserve K-injectivity). This represents both paths in the diagram by morphisms of complexes of sheaves. Hence it suffices to check strict equality of the resulting two chain maps after applying $Gamma(U, -)$ for every $U in Et_X$, which implies equality of the maps of sheaf complexes degree by degree.
+
+    Furthermore, we may assume $U = X$. This is because upon applying $Gamma(U, -)$ for general $U$ to the resulting diagram, we obtain what we would have obtained by applying global sections to the corresponding diagram if we started with $U -> Y$ instead of $X -> Y$. 
     
     For $U = X$, i.e. upon taking global sections, morphisms like $f^(-1) RHHom_Lambda (-, -) cong RHHom_Lambda (f^(-1) (-), f^(-1) (-))$ turn into the identity. Then the right path becomes: 
     $
@@ -367,7 +369,7 @@ With the projection map defined, we are now ready to prove the projection formul
   $
     R Gamma(X_(ol(y)), cal(K)|_(X_(ol(y)))) Lotimes_Lambda cal(L)_(ol(y)) -> R Gamma(X_(ol(y)), cal(K)|_(X_(ol(y))) Lotimes_Lambda ul(cal(L)_(ol(y))))
   $
-  is a quasi-isomorphism. This follows from the following lemma, where each fiber $X_(ol(y))$ is qcqs, and $R Gamma(X_(ol(y)), -)$ is bounded above on $D(X_(ol(y),et), Lambda)$ by Grothendieck vanishing: 
+  is a quasi-isomorphism. This follows from the following lemma, since each fiber $X_(ol(y))$ is qcqs, and $R Gamma(X_(ol(y)), -)$ is bounded above on $D(X_(ol(y),et), Lambda)$ by Grothendieck vanishing: 
   #lemma(name: <projection-formula-for-global-sections>)[
     (Projection formula for global sections) Let $X$ be a qcqs scheme s.t. $R Gamma(X, -)$ is bounded above on $D(X_et, Lambda)$. Then for any $cal(K) in D(X_et, Lambda), M in D(Lambda)$, the projection map: 
     $

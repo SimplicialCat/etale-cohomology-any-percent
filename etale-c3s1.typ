@@ -1,6 +1,6 @@
 #import "void-import.typ": *
 
-Recall that for a scheme $X$, we have $Et_X$, the category of all etale maps ${f: Z -> X}$. We then introduced the notion of an etale #furi[recouvrement][cover]. We also have the category $FEt_X$ consisting of all finite etale maps ${f: Z -> X}$. In this setting, the notion of etale #furi[revêtement][covering] space refers to an object of $FEt_X$.
+Recall that for a scheme $X$, we have $Et_X$, the category of all etale maps ${f: Z -> X}$. We then introduced the notion of an etale #furi[recouvrement][cover]. We also have the category $FEt_X$ consisting of all finite etale maps ${f: Z -> X}$. In this setting, the notion of an etale #furi[revêtement][covering] space refers to an object of $FEt_X$.
 
 The etale fundamental group aims to solve the following classification problem: 
 #question[
@@ -25,7 +25,7 @@ $
 
 One might imagine what the group $pi_1^et (X, ol(x))$ could possibly look like. The intuition comes from the case where $X = Spec(K)$ is the spectrum of a field. 
 #example(name: <pi1et-motivation-eg>)[
-  When $X = Spec(K)$ for a field $K$, any object $Z in FEt_X$ is a disjoint union $union.sq.big_i Spec(L_i)$, where $L_i\/K$ is a finite separable extension. From Galois theory, a finite separable extension $L\/K$ with a chosen embedding $L -> K^sep$ corresponds to the open subgroup $Gal(K^sep\/L)$ of the absolute Galois group $Gal(K^sep\/K)$. With $L\/K$ as an abstract field extension, this open subgroup is only determined up to conjugacy. Therefore, the connected objects of $FEt_X$ are equivalent to conjugacy classes of open subgroups of $Gal(K^sep\/K)$, which are further equivalent to finite discrete transitive $Gal(K^sep\/K)$-sets.   Taking the disjoint union of the various $Spec(L_i)$'s corresponds to taking the disjoint union of the corresponding $Gal(K^sep\/K)$-sets, so in summary, we may conclude that 
+  When $X = Spec(K)$ for a field $K$, any object $Z in FEt_X$ is a disjoint union $union.sq.big_i Spec(L_i)$, where $L_i\/K$ is a finite separable extension. From Galois theory, a finite separable extension $L\/K$ with a chosen embedding $L -> K^sep$ corresponds to the open subgroup $Gal(K^sep\/L)$ of the absolute Galois group $Gal(K^sep\/K)$. With $L\/K$ as an abstract field extension, this open subgroup is only determined up to conjugacy. Therefore, the nonempty connected objects of $FEt_X$ are equivalent to conjugacy classes of open subgroups of $Gal(K^sep\/K)$, which are further equivalent to finite discrete transitive $Gal(K^sep\/K)$-sets.   Taking the disjoint union of the various $Spec(L_i)$'s corresponds to taking the disjoint union of the corresponding $Gal(K^sep\/K)$-sets, so in summary, we may conclude that 
   $
     FEt_X &-> GSet(Gal(K^sep\/K))^#[fin,cont] \
     union.sq.big_i Spec(L_i) &|-> union.sq.big_i Gal(K^sep\/K)\/Gal(K^sep\/L_i)
@@ -39,10 +39,10 @@ In this chapter, we assume that $X$ is a connected noetherian scheme, and all sc
 The theory of etale fundamental groups can still be developed in a non-noetherian context. However, we try to keep this material concise and self-contained, so we won't bother. 
 
 #notation(name: <terminology-etale-coverings>)[
-  The French words for the #furi[recouvrement][cover] and the #furi[revêtement][covering] look very different, but unfortunately they look similar in English. Try to distinguish between these notions. In this document, we will use the following notation for disambiguation:
-  - An _etale cover_ refers to a jointly surjective family of etale morphisms ${f_i: Z_i -> X}$
+  The French words for the #furi[recouvrement][cover] and the #furi[revêtement][covering] look very different, but unfortunately the English words look similar. Try to distinguish between these notions. In this document, we will use the following notation for disambiguation:
+  - An _etale cover_ refers to a jointly surjective family of etale morphisms ${f_i: Z_i -> X}$.
   - A _finite etale covering space_ refers to a finite etale morphism $f: Z -> X$.
-  However I am not perfect and may forget whether to use 'cover' or 'covering' every now and then. 'Finite etale covering spaces' is 4 words and I won't bother to write all 4 words in most cases. The rule of thumb is that whenever you see 'finite' or 'covering space', I am referring to the second concept. If you see 'etale cover', I am referring to the first. If you see 'etale covering' without the word 'finite' or 'space', you need to use the context to disambiguate, and you should probably contact me. 
+  However, I am not perfect and may forget whether to use 'cover' or 'covering' every now and then. 'Finite etale covering spaces' is 4 words and I won't bother to write all 4 words in most cases. The rule of thumb is that whenever you see 'finite' or 'covering space', I am referring to the second concept. If you see 'etale cover', I am referring to the first. If you see 'etale covering' without the word 'finite' or 'space', you need to use the context to disambiguate, and you should probably contact me. 
 ]
 
 == Etale covering spaces
@@ -94,7 +94,7 @@ The theory of etale fundamental groups can still be developed in a non-noetheria
   $
     abs(F_(ol(x)) (Z)) = dim_(k(x)) (cal(O)_(Z_x) (Z_x)) = deg(p)
   $
-  is independent from $x$ since $p$ is flat. 
+  is independent of $x$ since $p$ is flat. 
 ]
 
 #properties(name: <fet-first-props>)[

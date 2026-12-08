@@ -93,7 +93,7 @@
   $
     dots.c -> oplus.big_(i_0,dots.c,i_(p+1) in I) ul(ZZ)_(!,U_(i_0,dots.c,i_(p+1)),0) ->^partial oplus.big_(i_0,dots.c,i_p in I) ul(ZZ)_(!,U_(i_0,dots.c,i_p),0) -> dots.c -> oplus.big_(i_0 in I) ul(ZZ)_(!,U_(i_0),0)
   $
-  where, after evaluating at $V in Et_X$, we write $[i_0,dots.c,i_p; f]$ for the generator indexed by $f in Hom_X (V, U_(i_0,dots.c,i_p))$ in the corresponding summand. The boundary is defined on generators and extended linearly by:
+  where, after evaluating at $V in Et_X$, we write $[i_0,dots.c,i_p; f]$ for the generator indexed by $f in Hom_X (V, U_(i_0,dots.c,i_p))$ in the corresponding summand. The boundary is the linear map defined on generators by:
   $
     partial [i_0,dots.c,i_(p+1); f] = sum_(k=0)^(p+1) (-1)^k [i_0,dots.c,cancel(i_k),dots.c,i_(p+1); #[pr]_k compose f]
   $
@@ -114,7 +114,7 @@
   $
   for $p >= 0$. These satisfy $partial h_p + h_(p-1) partial = id$ for all $p >= 1$. Thus each summand, and hence their direct sum, is exact in positive degrees.
 
-  (2) follows from (1): $caron(H)^p (U, -)$ is a $delta$-functor, by taking the direct limit of the long exact sequences for each $caron(H)^p (cal(U), -)$ and using (Ab5) of $cAb$, and for injective $cal(I) in cPAb(X_et)$, $caron(H)^p (U, cal(I)) = 0$ as a direct limit of zeroes. 
+  (2) follows from (1): $caron(H)^p (U, -)$ is a $delta$-functor, by taking the direct limit of the long exact sequences for each $caron(H)^p (cal(U), -)$ and using (Ab5) of $cAb$, and for $p >= 1$ and injective $cal(I) in cPAb(X_et)$, $caron(H)^p (U, cal(I)) = 0$ as a direct limit of zeroes. 
 ]
 
 #theorem(name: <cech-to-derived-functor-spectral-sequence>)[

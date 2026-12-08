@@ -152,7 +152,7 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
   $
     psi_i: U_i times G -> Y_i, (u_i, g) |-> s_i (u_i) g 
   $
-  This is an isomorphism, for given a fixed geometric point $ol(u_i)$ of $U_i$ above $ol(x)$ of $X$, under $F_(ol(u_i))$, this map is: 
+  This is an isomorphism, for given any geometric point $ol(u_i)$ of $U_i$ above $ol(x)$ of $X$, under $F_(ol(u_i))$, this map is: 
   $
     G -> F_(ol(u_i)) (Y_i) cong F_(ol(x)) (Y), g |-> s_i (ol(u_i)) g
   $ 
@@ -344,11 +344,11 @@ Next, we classify etale $G$-torsors over $X$ by $caron(H)^1_et (X, ul(G))$.
       Q times Q times G &-> Q times Q times G \
       (q_1, q_2, g) &|-> (q_1, q_2, g + rho_Q (q_1)) |-> (q_1, q_2, g + rho_Q (q_1) - rho_Q (q_2))
     $
-    which is addition by the element $rho_Q (q_1) - rho_Q (q_2) in G$. Thus, for $q_1, q_2 in Q$, $c_rho in caron(H)^1 (X, ul(G))$ is represented by the cocycle $alpha_rho in ul(G)(X'')$, which is a locally constant function $alpha_rho: X'' = X' times_X X' -> G$ characterized by: 
+    which is addition by the element $rho_Q (q_1) - rho_Q (q_2) in G$. Thus, $c_rho in caron(H)^1 (X, ul(G))$ is represented by the cocycle $alpha_rho in ul(G)(X'')$, which is a locally constant function $alpha_rho: X'' = X' times_X X' -> G$ characterized by: 
     $
       alpha_rho (q_1 ol(x'), q_2 ol(x')) = rho_Q (q_1) - rho_Q (q_2)
     $
-    This equation uniquely characterizes $alpha_rho: X'' = X' times_X X' -> G$, since every connected component of $X''$ contains a geometric point above $ol(x)$. 
+    for all $q_1, q_2 in Q$. This equation uniquely characterizes $alpha_rho: X'' = X' times_X X' -> G$, since every connected component of $X''$ contains a geometric point above $ol(x)$. 
 
     In summary: 
 

@@ -34,7 +34,7 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   is bijective. In other words, proper base change along $X -> Spec(A)$ always holds in degree $0$. 
 ]
 #proof[
-  By the abstract devissage @abstract-devissage applied to $cAb(X_et, ZZ\/n)$ with $a = b = 0$, writing every sheaf in $cAb(X_et, ZZ\/n)$ as a direct limit of its constructible subsheaves (@constructible-sheaves-first-props (6)), and embedding constructible sheaves into $h_* ul(ZZ\/n)$ for $h: tilde(X) -> X$ finite (@finite-morphisms-and-constructible-sheaves (2)), it suffices to prove this when $cal(F) = h_* ul(ZZ\/n)$. Base changing $h$ to $h_0: tilde(X)_0 -> X_0$, we see: 
+  By the abstract devissage @abstract-devissage applied to $cAb(X_et, ZZ\/n)$ with $a = b = 0$, since every sheaf in $cAb(X_et, ZZ\/n)$ is a direct limit of its constructible subsheaves (@constructible-sheaves-first-props (6)) and every constructible sheaf embeds into $h_* ul(ZZ\/n)$ for $h: tilde(X) -> X$ finite (@finite-morphisms-and-constructible-sheaves (2)), it suffices to prove this when $cal(F) = h_* ul(ZZ\/n)$. Base changing $h$ to $h_0: tilde(X)_0 -> X_0$, we see: 
   $
     Gamma(X, h_* ul(ZZ\/n)) = Gamma(tilde(X), ul(ZZ\/n)) = (ZZ\/n)^(oplus pi_0 (tilde(X))) \
     Gamma(X_0, (h_* ul(ZZ\/n))|_(X_0)) = Gamma(X_0, h_(0,*) ul(ZZ\/n)) = Gamma(tilde(X)_0, ul(ZZ\/n)) = (ZZ\/n)^(oplus pi_0 (tilde(X)_0))
@@ -144,7 +144,9 @@ In this section, we prove (Shift), an intermediate step that allows us to transf
   $
     H^q (X_0, pi_(0,*) (cal(J)|_(X'_0))) cong H^q (X'_0, cal(J)|_(X'_0))
   $
-  where the RHS is $0$ for $q>=1$ by the second point of @pbc-and-injectives-of-ab-zn, since base change holds for the large rectangle. Thus $H^q (X_0, (pi_* cal(J))|_(X_0)) = 0$ for all $q >= 1$ and we are done. 
+  where the RHS is $0$ for $q>=1$ by the second point of @pbc-and-injectives-of-ab-zn, since base change holds for the large rectangle. Thus $H^q (X_0, (pi_* cal(J))|_(X_0)) = 0$ for all $q >= 1$, proving that base change for the large rectangle implies base change for the right square.
+
+  Conversely, since all schemes are noetherian (so $pi$ and $X -> Spec(A)$ are qcqs), @pbc-comp (1) applied to the left and right squares shows that base change for the right square implies base change for the large rectangle, and we are done. 
 ]
 // We give two essentially identical proofs of this result, one phrased using explicit resolutions and complexes, and one phrased in the derived category. The second proof is merely the first one with some details encapsulated in the mechanisms of derived categories. However, I think that we haven't used derived categories up to now, and we probably shouldn't require readers to digress to a hard categorical construction in the middle of a lengthy proof. Therefore, the manual proof will be the main line, and I will write how to abbreviate the long manual proof using derived category vocabulary in nested proof boxes. 
 

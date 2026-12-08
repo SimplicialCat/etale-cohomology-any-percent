@@ -2,7 +2,7 @@
 
 == Generic base change and finiteness
 
-In this section, we establish the generic base change theorem, that for $f$ a morphism between finite type schemes over a base, the formation of $R f_*$ preserves $D^b_c$ and is compatible with base change, up to shrinking the base to a dense open. As an application, we establish the finiteness of Grothendieck's six functors. In the proof of generic base change, Poincare duality will be used to bootstrap the last step, after a chain of reductions. 
+In this section, we establish the generic base change theorem, that for $f$ a morphism between finite type schemes over a base, $R f_*$ preserves $D^b_c$ and its formation is compatible with base change, up to shrinking the base to a dense open. As an application, we establish the finiteness of Grothendieck's six functors. In the proof of generic base change, Poincare duality will be used to bootstrap the last step, after a chain of reductions. 
 
 The proof method used in this section closely follows that of @cite-lei-fu[Section 9.3] with order rearrangements and minor variations. It is ultimately the method of @cite-SGA4half. 
 
@@ -40,7 +40,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
     - Once we know $R f_(U,*) (cal(K)|_(X_U)) in D^b_c ((Y_U)_et, Lambda)$, to check that $U subset S$ is $(f, cal(K), S)$-good, it suffices to verify the base change isomorphism for morphisms $g: S' -> S$ with $g(S') subset U$ that are of finite type (in particular, with $S'$ noetherian).
 
-      Indeed, replacing $S$ with $U$, base change is compatible with vertical concatenation and holds along open immersions. Covering $S$ by affine opens $S_i$ and each $g^(-1)(S_i)$ by affine opens $S'_(i,j)$, we may assume that $S = Spec(A)$ and $S' = Spec(A')$ are affine (note that any finite type $S_i$-scheme is also of finite type over $S$, as $S$ is noetherian). Write $A' = dirlim_lambda A'_lambda$ as the filtered colimit of its finite type $A$-subalgebras, and put $S'_lambda = Spec(A'_lambda)$ with base-changed Cartesian diagrams $f'_lambda: X'_lambda -> Y'_lambda$, projections $h_lambda: Y' -> Y'_lambda$, and base change maps $g_(X,lambda): X'_lambda -> X$, $g_(Y,lambda): Y'_lambda -> Y$.
+      Indeed, since base change is compatible with vertical concatenation and holds along open immersions, we may replace $S$ with $U$. Covering $S$ by affine opens $S_i$ and each $g^(-1)(S_i)$ by affine opens $S'_(i,j)$, we may assume that $S = Spec(A)$ and $S' = Spec(A')$ are affine (note that any finite type $S_i$-scheme is also of finite type over $S$, as $S$ is noetherian). Write $A' = dirlim_lambda A'_lambda$ as the filtered colimit of its finite type $A$-subalgebras, and put $S'_lambda = Spec(A'_lambda)$ with base-changed morphisms $f'_lambda: X'_lambda -> Y'_lambda$, projections $h_lambda: Y' -> Y'_lambda$, and base change maps $g_(X,lambda): X'_lambda -> X$, $g_(Y,lambda): Y'_lambda -> Y$.
 
       Since $S$ is noetherian, each $S'_lambda$ is noetherian and of finite type over $S$. Moreover, all schemes $X'_lambda, Y'_lambda, X', Y'$ are qcqs with affine transition maps. Since $cal(K) in D^b_c (X_et, Lambda)$ is bounded below, @derived-limit-formula-for-base-change gives for every $q in ZZ$:
       $
@@ -51,7 +51,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
     - When $f$ is proper, $S$ itself is $(f, cal(K), S)$-good. This is due to proper base change @derived-base-changes (3) and finiteness of $R f_*$ (@finiteness-of-lower-shriek).
 
-    - For $X ->^f Y ->^g Z$, if $U subset S$ is $(f, cal(K), S)$ good, then $U$ is $(g_U, R f_(U,*) (cal(K)|_(X_U)), S)$-good if and only if it is $(g compose f, cal(K), S)$-good. One can check this from the definition. 
+    - For $X ->^f Y ->^g Z$, if $U subset S$ is $(f, cal(K), S)$-good, then $U$ is $(g_U, R f_(U,*) (cal(K)|_(X_U)), S)$-good if and only if it is $(g compose f, cal(K), S)$-good. One can check this from the definition. 
 
       // Conversely, if $U subset S$ is $(g compose f, cal(K))$-good and $(f, cal(K))$-good, then it is also $(g, R f_(U,*) (cal(K)|_(X_U)))$-good. 
 
@@ -110,7 +110,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
   - $f: X -> Y$ is an open immersion between finite type $S$-schemes with $dim(X_sigma) = d$, $Y$ affine and $f$ dominant; 
 
-  - For every noetherian $ZZ[n^(-1)]$-scheme $S$, every morphism $f: X -> Y$ between finite type $S$-schemes with $dim(X_eta) <= d-1$ for every generic point $eta$ of $S$, every complex $cal(K) in D^b_c (X_et, Lambda)$ admits an $(f, cal(K), S)$-good dense open of $S$. 
+  - For every noetherian $ZZ[n^(-1)]$-scheme $S$ and every morphism $f: X -> Y$ between finite type $S$-schemes with $dim(X_eta) <= d-1$ for every generic point $eta$ of $S$, every complex $cal(K) in D^b_c (X_et, Lambda)$ admits an $(f, cal(K), S)$-good dense open of $S$. 
 
   In the $d <= 0$ case, we claim that $X_sigma = Y_sigma$. 
   
@@ -516,7 +516,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
     $
     Thus $R^q f_* ul(ZZ\/ell)$ vanishes unless $0<=q<=2d$, and is l.c.c. (since $R^(2d-q) f_! ul(ZZ\/ell)$ is l.c.c. and a common etale cover trivializing $R^(2d-q) f_! ul(ZZ\/ell)$ and the Tate twist $ul(ZZ\/ell)(-d)$ also trivializes $R^q f_* ul(ZZ\/ell)$). 
     
-    By the first point of @good-open-basic-points, to check compatibility with base change it suffices to consider noetherian $S'$. For any $g: S' -> S$ with $S'$ noetherian, the canonical map $g^(-1) HHom_(ZZ\/ell) (R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) -> HHom_(ZZ\/ell) (g^(-1) R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell))$ is an isomorphism. (This is not in general true, but in this case we can check by pulling back along a trivializing etale cover, after which everything is constant, and then apply @surjective-pullback-conservative.) Applying @relative-poincare-duality to $f'$ as well, the base change map: 
+    By the first point of @good-open-basic-points, to check compatibility with base change it suffices to consider noetherian $S'$. For any $g: S' -> S$ with $S'$ noetherian, the canonical map $g^(-1) HHom_(ZZ\/ell) (R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell)) -> HHom_(ZZ\/ell) (g^(-1) R^(2d-q) f_! ul(ZZ\/ell), ul(ZZ\/ell))$ is an isomorphism. (This is not in general true, but in this case we can check by pulling back along a trivializing etale cover, after which everything is constant, and then apply @surjective-pullback-conservative.) Applying @relative-poincare-duality to $f'$ as well, we see that the base change map: 
     $
       g^(-1) R^q f_* ul(ZZ\/ell) -> R^q f'_* ul(ZZ\/ell)
     $
@@ -536,7 +536,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
   $*/Indeed, write $M = dirlim_i M_i$ as the filtered colimit of its finite-dimensional $ZZ\/ell$-subspaces. For each $i$, $ul(M_i)$ is a finite direct sum of copies of $ul(ZZ\/ell)$, so the projection map is an isomorphism for $ul(M_i)$. Since tensor products commute with colimits and $R^q f_(1,*)$ commutes with directed limits by @relative-limit-formula-for-sheaves, taking the directed limit over $i$ yields the desired isomorphism on every cohomology sheaf. 
 
 
-  However, $R^q f_(1,*) ul(ZZ\/ell)$ are l.c.c. sheaves of $ul(ZZ\/ell)$-modules. Hence $R^q f_(1,*) ul(M)$ are l.c.c. sheaves of $Lambda$-modules, trivialized by the same finite etale coverings of $S$ trivializing $R^q f_(1,*) ul(ZZ\/ell)$. Base change compatibility of $R^q f_(1,*) ul(ZZ\/ell)$ also passes to $R^q f_(1,*) ul(M)$. Hence, we conclude that: 
+  Moreover, $R^q f_(1,*) ul(ZZ\/ell)$ are l.c.c. sheaves of $ul(ZZ\/ell)$-modules. Hence $R^q f_(1,*) ul(M)$ are l.c.c. sheaves of $Lambda$-modules, trivialized by the same finite etale coverings of $S$ trivializing $R^q f_(1,*) ul(ZZ\/ell)$. Base change compatibility of $R^q f_(1,*) ul(ZZ\/ell)$ also passes to $R^q f_(1,*) ul(M)$. Hence, we conclude that: 
 
   - $S$ is $(f_1, ul(M), S)$-good with $R^q f_(1,*) ul(M) = R^q f_* pi_* pi^(-1) cal(F)$ being l.c.c. sheaves of $Lambda$-modules. 
 
@@ -544,7 +544,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
   
   - Suppose that $S$ is noetherian, $f: X -> S$ is a quasi-compact separated smooth morphism of pure relative dimension with $X$ connected, and $Lambda$ is an $ell$-torsion noetherian ring for a prime number $ell in cal(O)_S^times$. Suppose that we have a Galois etale covering space $pi: X_1 -> X$, with $f_1: X_1 ->^pi X -> S$. 
   
-    Then after shrinking $S$ so that every $R^q f_(1,!) ul(ZZ\/ell)$ is l.c.c., for any $cal(F) in cAb(X_et, Lambda)$, an l.c.c. sheaf of $Lambda$-modules trivialized by $pi$, $S$ is $(f_1, pi^(-1) cal(F), S)$-good. 
+    Then after shrinking $S$ so that every $R^q f_(1,!) ul(ZZ\/ell)$ is l.c.c., for any l.c.c. sheaf of $Lambda$-modules $cal(F) in cAb(X_et, Lambda)$ trivialized by $pi$, $S$ is $(f_1, pi^(-1) cal(F), S)$-good. 
 
   To proceed, we essentially need to use a sort of group cohomology for the group $Aut(X_1\/X)$ on etale sheaves. I don't want to write a long construction for that, so I replaced it with a janky four lemma induction that you have seen multiple times. 
 
@@ -552,7 +552,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
   $
     0 -> cal(F) -> pi_* pi^(-1) cal(F) -> cal(R) -> 0
   $
-  Now $cal(F)$ and $pi_* pi^(-1) cal(F)$ are both l.c.c. sheaves of $Lambda$-modules both trivialized by $pi$, and consequently so is $cal(R)$. Denote by: 
+  Now $cal(F)$ and $pi_* pi^(-1) cal(F)$ are both l.c.c. sheaves of $Lambda$-modules trivialized by $pi$, and consequently so is $cal(R)$. Denote by: 
 
   - $T(q)$ the proposition: For every l.c.c. sheaf $cal(F)$ of $Lambda$-modules on $X$ trivialized by $pi$:
   
@@ -629,7 +629,7 @@ The proof method used in this section closely follows that of @cite-lei-fu[Secti
 
   Summarizing the discussion above, we have shown that: 
 
-  - Suppose that $f: X -> S$ is a separated smooth morphism of pure relative dimension with $X$ connected, and $Lambda$ is an $ell$-torsion noetherian ring for a prime number $ell in cal(O)_S^times$. Suppose that we have a Galois etale covering space $pi: X_1 -> X$, with $f_1: X_1 ->^pi X -> S$. 
+  - Suppose that $f: X -> S$ is a quasi-compact separated smooth morphism of pure relative dimension with $X$ connected, and $Lambda$ is an $ell$-torsion noetherian ring for a prime number $ell in cal(O)_S^times$. Suppose that we have a Galois etale covering space $pi: X_1 -> X$, with $f_1: X_1 ->^pi X -> S$. 
   
     Then after shrinking $S$ so that every $R^q f_(1,!) ul(ZZ\/ell)$ is l.c.c., for any $cal(F) in cAb(X_et, Lambda)$, an l.c.c. sheaf of $Lambda$-modules trivialized by $pi$, $S$ is $(f, cal(F), S)$-good. 
 
@@ -688,7 +688,7 @@ The generic base change theorem has profound implications.
   (Generic universal local acyclicity) Let $k$ be any field and $g: S -> Spec(k)$ be any finite type morphism. Let $Lambda$ be an $n$-torsion noetherian ring with $n in k^times$. Then $g$ is universally locally acyclic relative to every $cal(K) in D^b_#[ctf] (S_et, Lambda)$. 
 ]
 #proof[
-  Since $Spec(k)$ and $S$ are noetherian (as $g$ is of finite type), by @loc-acyc-and-base-change, and Step 3 and the early half of Step 4 in the proof of @rel-bc-reductions, it suffices to show that for every Cartesian diagram: 
+  Since $Spec(k)$ and $S$ are noetherian (as $g$ is of finite type), by @loc-acyc-and-base-change, and Step 3 and the direct limit reduction in the latter half of Step 4 in the proof of @rel-bc-reductions, it suffices to show that for every Cartesian diagram: 
   #align(center, diagram({
     node((0, 0), [$X$])
     node((1, 0), [$Y$])
@@ -741,7 +741,7 @@ The generic base change theorem has profound implications.
       $
       where the second step is due to @derived-bounded-limit-formula-for-direct-sum. Here $S$ is finite type over the algebraically closed field $k$, and so is $U$, which gives $R Gamma(U, -)$ finite cohomological dimension above. 
 
-  Hence, by @cpct-generation-of-triangulated-cat, it suffices to prove for all affine etale $j: U -> S$ that: 
+  Hence, by @cpct-generation-of-triangulated-cat, it suffices to prove for all etale $j: U -> S$ with $U$ affine that: 
   $
     g_Y^(-1) R f_(0,*) cal(F) Lotimes_Lambda cal(K)_Y -> R f_* (g_X^(-1) cal(F) Lotimes_Lambda f^(-1) cal(K)_Y)
   $
@@ -869,11 +869,11 @@ Finally, as an application, we prove the preservation of $D^b_#[ctf]$ under the 
 
   - By @finiteness-of-rf-lower-star, $R f_*$ preserves $D^b_c$ and is bounded above. It thus suffices to prove preservation of finite Tor-amplitude. #h(1fr)
 
-    For this, we claim that for any complex $M in D(Lambda)$, the projection map identifies
+    For this, we claim that for any complex $M in D(Lambda)$, the projection map gives an isomorphism:
     $
       R f_* cal(K) Lotimes_Lambda ul(M)_Y cong R f_* (cal(K) Lotimes_Lambda ul(M)_X)
     $
-    Indeed, this property on $M$ is invariant under shifts and completion of distinguished triangles, since both sides are triangulated functors in $M$. Furthermore, both sides commute with arbitrary direct sums in $M$. Indeed, for LHS, the tensor product commutes with direct limits as a left adjoint. For RHS, we use the boundedness of $R f_*$ to truncate each direct summand complex to be supported on degrees $>=a$ for a fixed $a in ZZ$, then invoke @derived-relative-limit-formula-composite. Our claim is thus verified by @cpct-generator-of-d-lambda. 
+    Indeed, this property on $M$ is invariant under shifts and completion of distinguished triangles, since both sides are triangulated functors in $M$. Furthermore, both sides commute with arbitrary direct sums in $M$. Indeed, for the LHS, the tensor product commutes with direct limits as a left adjoint. For the RHS, we use the boundedness of $R f_*$ to truncate each direct summand complex to be supported on degrees $>=a$ for a fixed $a in ZZ$, then invoke @derived-relative-limit-formula-composite. Our claim is thus verified by @cpct-generator-of-d-lambda. 
 
     In particular, let $d$ be the cohomological dimension above of $R f_*$, and $[a,b]$ be the Tor-amplitude of $cal(K)$. Then we have shown that for every geometric point $ol(y)$ of $Y$ and every complex $M$ of $Lambda$-modules supported on $[a',b']$,
     $

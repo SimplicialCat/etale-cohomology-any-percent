@@ -212,7 +212,7 @@ By the previous lemma, $(cal(G)^+)^+$ is always a sheaf for any presheaf $cal(G)
 #proof[
   It suffices to show that $(-)^+$ commutes with finite limits since $(-)^\#$ is just $(-)^+$ applied twice. 
 
-  However, we consider the two steps taken in the construction of $(-)^+$. Since limits and colimits in $cPSh(X_et)$ and $cPAb(X_et)$ are taken section-wise, it suffices to work on a fixed $U in Et_X$. Now: 
+  For this, we consider the two steps taken in the construction of $(-)^+$. Since limits and colimits in $cPSh(X_et)$ and $cPAb(X_et)$ are taken section-wise, it suffices to work on a fixed $U in Et_X$. Now: 
   
   - $caron(H)^0 (cal(U), cal(F)) = ker(product_i cal(F)(U_i) arrows.rr product_(i,j) cal(F)(U_i times_U U_j))$ is an equalizer, which is a limit. Of course it commutes with any limits. 
 

@@ -23,7 +23,7 @@ There is also a historical reason for Artin vanishing to hold a natural place in
 // As in most results in etale cohomology, Artin vanishing is proved by induction on dimension. In our case, all that's needed to bootstrap the induction is one seemingly innocent invocation of proper base change, and some vanishing results in dimension 1. 
 
 #lemma(name: <relative-grothendieck-vanishing-in-dim-1>)[
-  Let $f: X -> Y$ be a proper morphism between locally noetherian schemes whose fibers have dimension $<=1$. Then for all $n >= 1$, all $cal(F) in cAb(X_et, ZZ\/n)$, and all $q>2$, $R^q f_* cal(F) = 0$. 
+  Let $f: X -> Y$ be a proper morphism between locally noetherian schemes s.t. the fibers of $f$ have dimension $<=1$. Then for all $n >= 1$, all $cal(F) in cAb(X_et, ZZ\/n)$, and all $q>2$, $R^q f_* cal(F) = 0$. 
 ]
 #proof[
   For every geometric point $ol(y) = Spec(k(y)^sep)$ of $Y$, 
@@ -41,7 +41,7 @@ There is also a historical reason for Artin vanishing to hold a natural place in
   $
     cd(X) := min({d >= 0 : forall n >= 1, forall cal(F) in cAb(X_et, ZZ\/n), forall q > d, H^q (X, cal(F)) = 0}) in NN union {oo}
   $
-  its *etale cohomological dimension*. For a ring $A$, we use $cd(A)$ to denote $cd(Spec(A))$. (Equivalently, by forgetting scalars along $ZZ\/n -> Lambda$ where $n Lambda = 0$, $H^q (X, cal(F)) = 0$ for all $q > cd(X)$, every torsion ring $Lambda$, and every $cal(F) in cAb(X_et, Lambda)$.)
+  its *etale cohomological dimension*. For a ring $A$, we use $cd(A)$ to denote $cd(Spec(A))$. (Equivalently, by forgetting scalars along $ZZ\/n -> Lambda$ where $n Lambda = 0$, we have $H^q (X, cal(F)) = 0$ for all $q > cd(X)$, every torsion ring $Lambda$, and every $cal(F) in cAb(X_et, Lambda)$.)
 ]
 
 #lemma(name: <cohom-dim-of-rings-props>)[
@@ -114,7 +114,7 @@ There is also a historical reason for Artin vanishing to hold a natural place in
 The technical engine of Artin vanishing is the following proposition: 
 
 #proposition(name: <artin-vanishing-engine>)[
-  Let $K$ be a field, and $X$ be a finite type scheme over $K$ of dimension $d$. Let $x in X$ with $a = dim(ol({x}))$. Then there exists a finite type scheme $Y$ of dimension $<=d-a$ over $K(t_1, dots.c, t_a)^sep$ that is also an $X$-scheme, and a closed point $y in Y$ lying above $x in X$, s.t. there is a $K$-algebra isomorphism: 
+  Let $K$ be a field, and $X$ be a finite type scheme over $K$ of dimension $d$. Let $x in X$ with $a = dim(ol({x}))$. Then there exist a finite type scheme $Y$ of dimension $<=d-a$ over $K(t_1, dots.c, t_a)^sep$ that is also an $X$-scheme, and a closed point $y in Y$ lying above $x in X$, s.t. there is a $K$-algebra isomorphism: 
   $
     cal(O)_(X,x)^#[sh] cong cal(O)_(Y,y)^#[sh]
   $
@@ -230,7 +230,7 @@ We are now ready to start the induction required to prove Artin vanishing. We wi
       $
       Now $cal(O)_(Y,y)^#[sh] [f^(-1)]$ is the directed limit of its finite type $k(s)$-subalgebras ${A_lambda}$. For each such $A_lambda$, $Frac(A_lambda) subset Frac(cal(O)_(Y,y)^#[sh] [f^(-1)])$ has transcendence degree $<= d - 1$ over $k(s)$, and so $dim(A_lambda) <= d - 1$. We are thereby done. 
     ]
-    We now apply the lemma just proved to the vanishing of $R^q j_* cal(F)$. Recall: 
+    We now apply the lemma just proved to $R^q j_* cal(F)$. Recall: 
     $
       (R^q j_* cal(F))_(ol(x)) &= H^q (Spec(cal(O)_(X,x)^#[sh] [f^(-1)]), cal(F)|_(Spec(cal(O)_(X,x)^#[sh] [f^(-1)]))) \
       &cong H^q (Spec(cal(O)_(Y,y)^#[sh] [f^(-1)]), cal(G))

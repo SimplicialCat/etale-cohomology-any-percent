@@ -7,7 +7,7 @@ In this section, we use devissage arguments with constructible sheaves to prove 
 #theorem(name: <pbc-comp>)[
   (Comp) 
   
-  + In a diagram of successive base changes with $f$ and $h$ qcqs:
+  + In a diagram of successive base changes:
     // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJaJyJdLFsxLDAsIlgnIl0sWzIsMCwiWSciXSxbMiwxLCJZIl0sWzEsMSwiWCJdLFswLDEsIloiXSxbMiwzLCJnIl0sWzEsNCwiZyciXSxbMCw1LCJnJyciXSxbNCwzLCJmIiwyXSxbNSw0LCJoIiwyXSxbMCwxLCJoJyJdLFsxLDIsImYnIl1d
     #align(center, diagram({
       node((-2, -1), [$Z'$])
@@ -111,7 +111,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
 
   Then $eta^q: S^q -> T^q$ is a natural isomorphism of $delta$-functors.
 
-  If we may take $cal(A)_0 = cal(A)$ itself, then the requirements on commuting with directed limits and on (Ab5) may be omitted. If the fourth bullet is weakened to require $a <= q <= b$ for a fixed $b$, then $eta^q: S^q -> T^q$ remains a natural isomorphism for $q <= b$. 
+  If we may take $cal(A)_0 = cal(A)$ itself, then the requirements on commuting with directed limits and on (Ab5) may be omitted. If the fourth bullet is weakened to hold only in degrees $a <= q <= b$ for a fixed $b$, then $eta^q: S^q -> T^q$ remains a natural isomorphism for $q <= b$. 
 ]
 #proof[
   Let $P(n)$ denote the statement that: 
@@ -218,7 +218,7 @@ First, we prove an abstract lemma that serves as the framework of devissage.
   $
     res_(cal(F))^(q,tilde(X)): H^q (tilde(X), cal(F)) -> H^q (tilde(X)_0, cal(F)|_(tilde(X)_0))
   $
-  is bijective for all $n >= 1$ and all $cal(F) in cAb(tilde(X)_et, ZZ\/n)$. 
+  is bijective for all $q >= 0$, all $n >= 1$, and all $cal(F) in cAb(tilde(X)_et, ZZ\/n)$. 
 ]
 #proof[
   The same hypothesis holds for all finite $tilde(X)$ over $X$. Thus, we may assume that $tilde(X) = X$, fix $n >= 1$, and focus on sheaves in $cAb(X_et, ZZ\/n)$.

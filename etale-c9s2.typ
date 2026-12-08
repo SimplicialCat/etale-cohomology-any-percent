@@ -187,7 +187,7 @@ We are now motivated to find a right adjoint $R f^!$ to $R f_!$ for any $f: X ->
   $
     iota(ul(A) Lotimes_Lambda R f^Lambda_! (-)) cong R f^Lambda_! iota (ul(A) Lotimes_Lambda -) = iota R f^A_! (ul(A) Lotimes_Lambda -)
   $
-  Since $iota$ is conservative, we have a canonical natural isomorphism $ul(A) Lotimes_Lambda R f^Lambda_! (-) cong R f^A_! (ul(A) Lotimes_Lambda -)$ between the two left adjoints, and they induce a canonical natural isomorphism:
+  Since $iota$ is conservative, we have a canonical natural isomorphism $ul(A) Lotimes_Lambda R f^Lambda_! (-) cong R f^A_! (ul(A) Lotimes_Lambda -)$ between the two left adjoints, and this induces a canonical natural isomorphism:
   $
     iota compose R f^!_A cong R f^!_Lambda compose iota
   $
@@ -344,7 +344,7 @@ For this, it turns out that we need to establish a special case Gysin purity sta
     }))
     where $u_j, u_q, u_(i_oo)$ are unit maps for the right adjoints $R j_*, R q_*, i_(oo,*)$. This is formal.
 
-  - Combining the first two bullets, the distinguished triangle above becomes:
+  - Combining the first two bullets, we see that the distinguished triangle above becomes:
     $
       RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)(1)[2]) &->^Q RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y) oplus RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y (1)[2]) \
       &->^(#[pr]_2) RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y (1)[2]) ->^(+1)
@@ -353,7 +353,7 @@ For this, it turns out that we need to establish a special case Gysin purity sta
     $
       #[pr]_1 compose Q: RHom_(ZZ\/n) (i_* ul(ZZ\/n)_Y, ul(ZZ\/n)_(PP^1_Y)(1)[2]) ->^tilde RHom_(ZZ\/n) (ul(ZZ\/n)_Y, ul(ZZ\/n)_Y)
     $
-    By the first bullet, $Q$ is given by $R p_* (-)$ followed by $T(1)[2]$. Since the first component of $T(1)[2]$ is $Tr_(PP^1_Y\/Y)$, the map $#[pr]_1 compose Q$ induces $gamma |-> Tr_(PP^1_Y\/Y) compose R p_* (gamma)$ on $h^0$, which is precisely $Phi$.
+    By the first bullet, $Q$ is given by $R p_* (-)$ followed by $T(1)[2]$. Since the first component of $T(1)[2]$ is $Tr_(PP^1_Y\/Y)$, the map $#[pr]_1 compose Q$ induces $gamma |-> Tr_(PP^1_Y\/Y) compose R p_* (gamma)$ on $h^0$, and this induced map is precisely $Phi$.
 
   Taking $h^0$, we see that:
   $
@@ -471,7 +471,7 @@ We are now ready to prove Poincare duality.
   is an isomorphism for all $cal(K) in D(Y_et, Lambda)$. 
 ]
 #proof[
-  By @lower-upper-shrieks-and-forgetting-coeffs, $R p^!$ and the purity map are compatible with forgetting coefficients. Also, forgetting coefficients is conservative. Thus, we may forget $Lambda$ to $ZZ\/n$, and assume $Lambda = ZZ\/n$. 
+  By @lower-upper-shrieks-and-forgetting-coeffs, $R p^!$ and the purity map are compatible with forgetting coefficients. Also, forgetting coefficients is conservative. Thus, we may forget coefficients from $Lambda$ to $ZZ\/n$, and assume $Lambda = ZZ\/n$. 
 
   We directly prove the adjunction: 
   $
@@ -543,7 +543,7 @@ We are now ready to prove Poincare duality.
       R r_! (q_1^(-1) cal(L) Lotimes_(ZZ\/n) q_2^(-1) ul(ZZ\/n)) &-->^(P^(-1)) R p_! (cal(L) Lotimes_(ZZ\/n) R q_(1,!) q_2^(-1) ul(ZZ\/n)) -->^(BC^(-1)) R p_! (cal(L) Lotimes_(ZZ\/n) p^(-1) R p_! ul(ZZ\/n)) \
       &-->^(P^(-1)) R p_! cal(L) Lotimes_(ZZ\/n) R p_! ul(ZZ\/n) -->^(Tr_p) R p_! cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]
     $
-    The last two maps may be swapped by naturality to: 
+    The last two maps may be swapped by naturality to give: 
     $
       dots.c -->^(Tr_p) R p_! (cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]) -->^(P^(-1)) R p_! cal(L) Lotimes_(ZZ\/n) ul(ZZ\/n)(-1)[-2]
     $
@@ -572,22 +572,22 @@ We are now ready to prove Poincare duality.
       node((2, 3), [$R p_! (cal(L) Lotimes_(ZZ\/n) R q_(1,!) R Delta_* ul(ZZ\/n))$])
       node((2, 4), [$R p_! (cal(L) Lotimes_(ZZ\/n) R q_(1,!) ul(ZZ\/n) (1)[2])$])
       edge((0, 0), (0, 1), [$tilde$], label-side: right, "->")
-      edge((0, 1), (0, 2), [$P$], label-side: right, "->")
+      edge((0, 1), (0, 2), [$P^(-1)$], label-side: right, "->")
       edge((0, 2), (0, 3), [$c$], label-side: right, "->")
       edge((0, 3), (0, 4), [$BC^(-1)$], label-side: right, "->")
       edge((0, 4), (0, 5), [$Tr_p$], label-side: right, "->")
       edge((1, 0), (1, 1), [$tilde$], label-side: left, "->")
-      edge((1, 1), (1, 2), [$P$], label-side: left, "->")
+      edge((1, 1), (1, 2), [$P^(-1)$], label-side: left, "->")
       edge((1, 2), (1, 3), [$c$], label-side: left, "->")
       edge((0, 0), (1, 0), "=")
       edge((0, 1), (1, 1), [$tilde$], label-side: center, "->")
       edge((0, 2), (1, 2), [$tilde$], label-side: center, "->")
       edge((0, 5), (1, 5), label-side: right, "=")
       edge((0, 3), (1, 3), [$tilde$], label-side: center, "->")
-      edge((1, 3), (1, 4), [$P$], label-side: left, "->")
+      edge((1, 3), (1, 4), [$P^(-1)$], label-side: left, "->")
       edge((1, 4), (1, 5), [$Tr_(q_1)$], label-side: left, "->")
-      edge((1, 2), (2, 3), [$P$], label-side: center, "->")
-      edge((1, 1), (2, 3), [$P$], label-side: center, "->", bend: 30deg)
+      edge((1, 2), (2, 3), [$P^(-1)$], label-side: center, "->")
+      edge((1, 1), (2, 3), [$P^(-1)$], label-side: center, "->", bend: 30deg)
       edge((2, 3), (2, 4), [$c$], label-side: left, "->")
       edge((2, 4), (1, 5), [$Tr_(q_1)$], label-side: left, "->")
     }, crossing-fill: thm-box-curr-color()))
@@ -708,7 +708,7 @@ We are now ready to prove Poincare duality.
     $
       smile: H^q_c (X, cal(F)) times H^(2d-q) (X, caron(cal(F))(d)) -> Lambda
     $
-    where $cal(F)^caron = HHom_Lambda (cal(F), ul(Lambda))$. 
+    where $caron(cal(F)) = HHom_Lambda (cal(F), ul(Lambda))$. 
 ]
 #proof[
   (1) follows from @relative-poincare-duality and the discussion in @constr-pd-relative-to-absolute. For (2), we first note that $H^q_c (X, cal(F))$ is a finite $Lambda$-module by @finiteness-of-lower-shriek. Moreover, for any finite $Lambda$-module $M$, the evaluation map:
@@ -719,7 +719,7 @@ We are now ready to prove Poincare duality.
 
   - Indeed, since $Lambda$ is noetherian, $M$ admits a finite presentation $Lambda^m -> Lambda^r -> M -> 0$. Since $Lambda$ is an injective $Lambda$-module, $D(-) = Hom_Lambda (-, Lambda)$ is exact. Comparing the presentation with its image under $D compose D$ via the five lemma reduces to finite free modules, where evaluation is visibly an isomorphism.
 
-  Now combined with (1), once we establish $Ext^(2d-q)_Lambda (cal(F), ul(Lambda)(d)) cong H^(2d-q) (X, caron(cal(F))(d))$, the pairing induces an isomorphism:
+  Now by (1), once we establish $Ext^(2d-q)_Lambda (cal(F), ul(Lambda)(d)) cong H^(2d-q) (X, caron(cal(F))(d))$, the pairing induces an isomorphism:
   $
     H^(2d-q) (X, caron(cal(F))(d)) cong Hom_Lambda (H^q_c (X, cal(F)), Lambda)
   $

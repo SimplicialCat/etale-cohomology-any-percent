@@ -361,7 +361,7 @@
       edge((0, 0), (1, 0), [$t_i$], label-side: left, "->")
       edge((0, 0), (0, 1), [$s_i$], label-side: left, "->")
     }))
-    Now $phi_i, s_i$ are proper and $ell_i$ is an open immersion, so $q_i$ is a morphism between $tilde(X)_i$ schemes that are separated of finite type. Thus $q_i$ is separated of finite type, and we may form a compactification $ol(X) ->^(ell'_i) tilde(X)'_i ->^(h_i) T_i$ of $q_i$. Take $tilde(f)'_i = t_i compose h_i: tilde(X)'_i -> ol(Y)$ and $chi'_i = s_i compose h_i: tilde(X)'_i -> tilde(X)_i$. Then since $t_i$ is proper, $ol(X) ->^(ell'_i) tilde(X)'_i ->^(t_i compose h_i) ol(Y)$ is a compactification of $k compose ol(f): ol(X) -> ol(Y)$ that fits in the commutative diagram: 
+    Now $phi_i, s_i$ are proper and $ell_i$ is an open immersion, so $q_i$ is a morphism between $tilde(X)_i$-schemes that are separated of finite type. Thus $q_i$ is separated of finite type, and we may form a compactification $ol(X) ->^(ell'_i) tilde(X)'_i ->^(h_i) T_i$ of $q_i$. Take $tilde(f)'_i = t_i compose h_i: tilde(X)'_i -> ol(Y)$ and $chi'_i = s_i compose h_i: tilde(X)'_i -> tilde(X)_i$. Then since $t_i$ is proper, $ol(X) ->^(ell'_i) tilde(X)'_i ->^(t_i compose h_i) ol(Y)$ is a compactification of $k compose ol(f): ol(X) -> ol(Y)$ that fits in the commutative diagram: 
     // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJvbChYKSJdLFsxLDAsInRpbGRlKFgpJ19pIl0sWzIsMCwib2woWSkiXSxbMCwxLCJvbChYKV9pIl0sWzEsMSwidGlsZGUoWClfaSJdLFsyLDEsIm9sKFkpX2kiXSxbMCwzLCJwaGlfaSIsMl0sWzIsNSwicHNpX2kiXSxbMyw0LCJlbGxfaSIsMl0sWzQsNSwidGlsZGUoZilfaSIsMl0sWzAsMSwiZWxsIl0sWzEsMiwidGlsZGUoZiknX2kiXSxbMSw0LCJjaGlfaSJdXQ==
     #align(center, diagram({
       node((-1, 0), [$ol(X)$])
@@ -750,7 +750,7 @@ There is one more point to prove here, namely the compatibility of the $R f_!$ w
   $
   Hence $R^q ol(f)_* (j_! cal(F)) = 0$ for all $q >= 1$, i.e. $j_! cal(F)$ is $ol(f)_*$-acyclic. 
 
-  Since $ol(f): ol(X) -> Y$ is proper between noetherian schemes, its fibers have bounded dimension $d$, so $R^q ol(f)_* = 0$ on $cAb(ol(X)_et, Lambda)$ for all $q > 2d$ by @relative-artin-grothendieck-vanishing (3). As $cAb(ol(X)_et, Lambda)$ has enough injectives, #cite-stacks("07K7")[Lemma 13.32.2] implies that any complex of $ol(f)_*$-acyclic sheaves computes $R ol(f)_*$. Since $j_!$ is exact, for every complex $cal(K) in D(X_et, Lambda)$, $j_! cal(K)$ is a complex of $ol(f)_*$-acyclic sheaves, and therefore the canonical morphism from the termwise pushforward to the derived pushforward: 
+  Since $ol(f): ol(X) -> Y$ is proper between noetherian schemes, its fibers have dimensions bounded by some $d$, so $R^q ol(f)_* = 0$ on $cAb(ol(X)_et, Lambda)$ for all $q > 2d$ by @relative-artin-grothendieck-vanishing (3). As $cAb(ol(X)_et, Lambda)$ has enough injectives, #cite-stacks("07K7")[Lemma 13.32.2] implies that any complex of $ol(f)_*$-acyclic sheaves computes $R ol(f)_*$. Since $j_!$ is exact, for every complex $cal(K) in D(X_et, Lambda)$, $j_! cal(K)$ is a complex of $ol(f)_*$-acyclic sheaves, and therefore the canonical morphism from the termwise pushforward to the derived pushforward: 
   $
     ol(f)_* (j_! cal(K)) ->^tilde R ol(f)_* (j_! cal(K)) = R f_! cal(K)
   $
@@ -767,7 +767,7 @@ There is one more point to prove here, namely the compatibility of the $R f_!$ w
     f_! cal(K) cong ol(f)_* j_! cal(K) ->^tilde R ol(f)_* j_! cal(K) = R f_! cal(K)
   $
 
-  To check independence from the choice of compactification, let $phi: ol(X)_1 -> ol(X)_2$ be a morphism of compactifications of $f$. By @open-proper-compat, the canonical map $q: j_(2,!) cal(F) ->^tilde R phi_* j_(1,!) cal(F)$ is a quasi-isomorphism for every $cal(F) in cAb(X_et, Lambda)$; taking $h^q$ for $q >= 1$ shows that $j_(1,!) cal(F)$ is $phi_*$-acyclic. Applying #cite-stacks("07K7")[Lemma 13.32.2] to the proper morphism $phi$, $R phi_* (j_(1,!) cal(K))$ is computed termwise as $phi_* (j_(1,!) cal(K))$ for every $cal(K) in D(X_et, Lambda)$, and checking adjoints under $j_(2,!) tack.l j_2^(-1)$ shows that $q$ factors as $j_(2,!) cal(K) ->^T phi_* j_(1,!) cal(K) ->^tilde R phi_* j_(1,!) cal(K)$. 
+  To check independence from the choice of compactification, let $phi: ol(X)_1 -> ol(X)_2$ be a morphism of compactifications of $f$. By @open-proper-compat, the canonical map $q: j_(2,!) cal(F) ->^tilde R phi_* j_(1,!) cal(F)$ is a quasi-isomorphism for every $cal(F) in cAb(X_et, Lambda)$; taking $h^i$ for $i >= 1$ shows that $j_(1,!) cal(F)$ is $phi_*$-acyclic. Applying #cite-stacks("07K7")[Lemma 13.32.2] to the proper morphism $phi$, we see that $R phi_* (j_(1,!) cal(K))$ is computed termwise as $phi_* (j_(1,!) cal(K))$ for every $cal(K) in D(X_et, Lambda)$, and checking adjoints under $j_(2,!) tack.l j_2^(-1)$ shows that $q$ factors as $j_(2,!) cal(K) ->^T phi_* j_(1,!) cal(K) ->^tilde R phi_* j_(1,!) cal(K)$. 
 
   Similarly, in a composition $X ->^f Y ->^g Z$ of separated etale morphisms, all intermediate proper pushforwards in the definition of $R g_! R f_! cong R(g compose f)_!$ are computed termwise on complexes of acyclic sheaves. Thus, independence from the compactification and compatibility with composition reduce to the sheaf-level statement in the following lemma together with the compatibility of the inclusion in @sep-etale-lower-shriek-alt-desc with composition: 
 
@@ -818,7 +818,7 @@ Furthermore, we have an identification of $f_! cal(F)$ as a subsheaf of $f_* cal
   $
     f_! cal(F) -> f_* cal(F)
   $
-  for $cal(F) in cAb(X_et, Lambda)$ whose image is given as follows. For $U in Et_Y$, 
+  for $cal(F) in cAb(X_et, Lambda)$. The image of this injection is given as follows. For $U in Et_Y$, 
   $
     f_! cal(F)(U) = {s in cal(F)(U times_Y X) : supp(s) -> U times_Y X -> U #[is proper]} subset cal(F)(U times_Y X) = f_* cal(F)(U)
   $

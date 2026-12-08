@@ -89,7 +89,7 @@ This appendix mostly follows the development of #cite-stacks("0GIN")[Section 10.
     B^#[sh] otimes_(A^#[sh]) C^#[sh] &cong dircolim_i ((B_i)_(frak(p)_(B_i))^#[sh] otimes_(A^#[sh]) C^#[sh]) \
     D_(frak(p)_D)^#[sh] &cong dircolim_i (D_i)_(frak(p)_(D_i))^#[sh]
   $
-  Replacing $B$ with a stage $B_i$ (no longer necessarily local, and abbreviating $B_(frak(p)_B)^#[sh]$ as $B^#[sh]$) and $D$ with $D_i$, we may assume that $B$ is a quasi-finite $A$-algebra. 
+  Replacing $B$ with a stage $B_i$ (no longer necessarily local, with $B_(frak(p)_B)^#[sh]$ abbreviated as $B^#[sh]$) and $D$ with $D_i$, we may assume that $B$ is a quasi-finite $A$-algebra. 
 
   Consider the canonical map: 
   $

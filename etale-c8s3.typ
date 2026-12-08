@@ -395,7 +395,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
   $
 ]
 #proof[
-  Using the exact sequences $0 -> ul(ZZ\/n) -> ul(ZZ\/m n) -> ul(ZZ\/m) -> 0$, we may break down $n$ to its prime factors and assume that $n$ is a prime number. 
+  Using the exact sequences $0 -> ul(ZZ\/n) -> ul(ZZ\/m n) -> ul(ZZ\/m) -> 0$, we may factor $n$ into its prime factors and assume that $n$ is a prime number. 
 
   By topological invariance, it suffices to prove that: 
   $
@@ -406,9 +406,9 @@ We now develop the algebraic engine required for spreading the finite etale cove
   $
     H^1 (Spec(K^sep otimes_A A{T}), ul(ZZ\/n)) = dirlim_(L\/K #[finite separable]) H^1 (Spec(L otimes_A A{T}), ul(ZZ\/n))
   $
-  For each finite separable $L\/K$, let $B$ be the normalization of $A$ in $L$. Then $Spec(L otimes_A A{T}) cong Spec(L otimes_B B{T})$ by @a-braces-t-and-normalization-in-fin-sep-ext. This spectrum is connected (as in @sbc-core-h0) and noetherian (for being finite over $B{T}$, necessarily noetherian by @permanence-of-properties-under-henselization (0)). Thus @cech-h1-classifies-torsors classifies $H^1 (Spec(L otimes_A A{T}), ul(ZZ\/n))$ by etale $ZZ\/n$-torsors over $Spec(L otimes_A A{T})$.
+  For each finite separable $L\/K$, let $B$ be the normalization of $A$ in $L$. Then $Spec(L otimes_A A{T}) cong Spec(L otimes_B B{T})$ by @a-braces-t-and-normalization-in-fin-sep-ext. This spectrum is connected (as in @sbc-core-h0) and noetherian (as $L otimes_B B{T}$ is the localization of $B{T}$ at $B - {0}$, and $B{T}$ is noetherian by @permanence-of-properties-under-henselization (0)). Thus @cech-h1-classifies-torsors classifies $H^1 (Spec(L otimes_A A{T}), ul(ZZ\/n))$ by etale $ZZ\/n$-torsors over $Spec(L otimes_A A{T})$.
 
-  Now suppose that every etale $ZZ\/n$-torsor over $Spec(K^sep otimes_A A{T})$ is trivial. Then the pullback of any etale $ZZ\/n$-torsor over $Spec(L otimes_A A{T})$ admits a section over $Spec(K^sep otimes_A A{T})$. By @passage-to-limit-of-morphisms (2)(3), this section descends to a section over $Spec(L' otimes_A A{T})$ for some finite separable $L'\/L$. Hence its class vanishes in $H^1 (Spec(L' otimes_A A{T}), ul(ZZ\/n))$, and thus in the limit. Therefore, it suffices to show that every etale $ZZ\/n$-torsor over $Spec(K^sep otimes_A A{T})$ is trivial. Let $pi: Z -> Y := Spec(K^sep otimes_A A{T})$ be an etale $ZZ\/n$-torsor. 
+  Now suppose that every etale $ZZ\/n$-torsor over $Spec(K^sep otimes_A A{T})$ is trivial. Then the pullback of any etale $ZZ\/n$-torsor over $Spec(L otimes_A A{T})$ admits a section over $Spec(K^sep otimes_A A{T})$. By @passage-to-limit-of-morphisms (2)(3), this section descends to a section over $Spec(L' otimes_A A{T})$ for some finite separable $L'\/L$. Hence the class of this torsor vanishes in $H^1 (Spec(L' otimes_A A{T}), ul(ZZ\/n))$, and thus in the limit. Therefore, it suffices to show that every etale $ZZ\/n$-torsor over $Spec(K^sep otimes_A A{T})$ is trivial. Let $pi: Z -> Y := Spec(K^sep otimes_A A{T})$ be an etale $ZZ\/n$-torsor. 
 
   - Since: #h(1fr)
     $
@@ -676,7 +676,7 @@ We now develop the algebraic engine required for spreading the finite etale cove
 
   Base change holds along any etale morphism and is compatible with vertical concatenation of diagrams, so the statement is etale local on both $S$ and $S'$. Base changing the whole diagram to each element of an affine cover of $S$, we may assume that $S$ is affine. Then base changing $X' -> S'$ further to each element of an affine cover of $S'$, we may assume that $S'$ is affine too. Thus $S' -> S$ is qcqs smooth, and in particular of finite presentation.
 
-  Write $S = invlim_lambda S_lambda$ where each $S_lambda$ is an affine scheme of finite type over $ZZ[n^(-1)]$. By @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (3c), there exists some index $mu$ and a finitely presented smooth morphism $S'_mu -> S_mu$ that base changes to $S' -> S$.
+  Write $S = invlim_lambda S_lambda$ where each $S_lambda$ is an affine scheme of finite type over $ZZ[n^(-1)]$. By @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (3c), there exist some index $mu$ and a finitely presented smooth morphism $S'_mu -> S_mu$ that base changes to $S' -> S$.
 
   Now apply @loc-acyc-and-base-change (2)$==>$(1) to the Cartesian diagram:
   // https://q.uiver.app/#r=typst&q=WzAsNixbMCwwLCJYJyJdLFsxLDAsIlMnIl0sWzIsMCwiUydfbXUiXSxbMiwxLCJTX211Il0sWzEsMSwiUyJdLFswLDEsIlgiXSxbNSw0LCJmIiwyXSxbMCwxLCJmJyJdLFsxLDQsImciXSxbMCw1LCJnJyIsMl0sWzEsMl0sWzQsM10sWzIsM11d

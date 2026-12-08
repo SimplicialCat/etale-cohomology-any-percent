@@ -65,7 +65,7 @@ Firstly, we establish a version of the composite limit formula @limit-formula-co
     $
     and $psi_(i,i) = id$.
   
-  The *limit presheaf* of this system of presheaves in $cPAb(X_et^#[qcqs])$ is defined as:
+  The *limit presheaf* in $cPAb(X_et^#[qcqs])$ of this system of presheaves is defined as:
   $
     cal(P) := dirlim_(i in I) v_(i,cPSh)^(-1) cal(P)_i
   $
@@ -76,7 +76,7 @@ Firstly, we establish a version of the composite limit formula @limit-formula-co
   is an isomorphism. 
 ]
 #proof[
-  The proof will be similar to that of @limit-formula-composite, where we use both a limit formula on presheaves and one for schemes. The limit formula for presheaves is not a proposition, but rather the fact that colimits in the category of presheaves are computed section-wise. 
+  The proof will be similar to that of @limit-formula-composite. Here we use both a limit formula on presheaves and one for schemes. The limit formula for presheaves is not a proposition, but rather the fact that colimits in the category of presheaves are computed section-wise. 
 
   Now: 
   $
@@ -160,7 +160,7 @@ Next, we establish a limit formula for base change, involving passage to the lim
   $
     (dirlim_(i in I \ cPAb) h_(i,cPSh)^(-1) cal(P)_i)(V) = cal(P)(V)
   $
-  LHS may be computed by @limit-formula-composite-pab: If $V in Et_S$ is base changed from qcqs $V_k in Et_(S_k)$, then: 
+  The LHS may be computed by @limit-formula-composite-pab: If $V in Et_S$ is base changed from qcqs $V_k in Et_(S_k)$, then: 
   $
     (dirlim_(i in I \ cPAb) h_(i,cPSh)^(-1) cal(P)_i)(V) = dirlim_(i>=k) cal(P)_i (V_i) = dirlim_(i>=k) H^q (X_i times_(S_i) V_i, cal(F)_i)
   $

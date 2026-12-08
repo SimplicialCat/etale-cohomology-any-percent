@@ -161,7 +161,7 @@ We will deal with these topics in this section and the following few sections. O
   
   - Since $W$ is arbitrary, from the previous point $cal(F)(Z) -> cal(F)(Z')$ is injective for every $Z in Et_X$ and every etale cover $Z' -> Z$ in $Et_X$. In particular it holds for each $(U_p ∩ U_q) times_W W' -> U_p ∩ U_q$. In other words, the first arrow of the last row is injective. 
 
-    Now that we have all columns and the second row being equalizers, and the first arrow of the first and third rows being injective, the nine lemma on sets is applicable, and the first row is an equalizer. 
+    Now that we have all columns and the second row being equalizers, and the first arrows of the first and third rows being injective, the nine lemma on sets is applicable, and the first row is an equalizer. 
 
   Therefore, the general sheaf condition is reduced to (c). We need to show that for any surjective etale $U' -> U$ in $Et_X$ with $U$ affine, the sheaf condition holds for $U' -> U$. 
 

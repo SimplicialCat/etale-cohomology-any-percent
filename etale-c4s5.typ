@@ -32,7 +32,7 @@ Let $Omega$ be a separably closed field.
 #proof[
   (0) Full faithfulness is evident, so we only prove essential surjectivity, i.e. every etale $X -> Spec(Omega)$ is a disjoint union of copies of $Spec(Omega)$. 
   
-  For any etale $X -> Spec(Omega)$ and any point $x in X$, by definition $k(x)\/Omega$ is a finite separable extension. Since $Omega$ is separably closed, it can only be that $k(x) = Omega$. Thus, the inclusion $Spec(k(x)) -> X -> Spec(Omega)$ is an isomorphism, and so $Spec(k(x)) -> X$ is a closed immersion. Thus $x$ is a closed point of $X$ with residue field $Omega$. 
+  For any etale $X -> Spec(Omega)$ and any point $x in X$, by definition $k(x)\/Omega$ is a finite separable extension. Since $Omega$ is separably closed, it can only be that $k(x) = Omega$. Thus, the composite $Spec(k(x)) -> X -> Spec(Omega)$ is an isomorphism, and so $Spec(k(x)) -> X$ is a closed immersion. Thus $x$ is a closed point of $X$ with residue field $Omega$. 
 
   On the other hand, fix $x in X$, and let $U = Spec(A) subset X$ be any affine open around $x$. Then $U$ has only closed points. Since $A\/Omega$ is finite type, $A$ is noetherian. This combined with the fact that $U$ has only closed points shows that $A$ is artinian. Thus $U$ is a finite discrete scheme, and so ${x}$ is an open subset of $U$, hence an open subset of $X$. 
 
@@ -41,7 +41,7 @@ Let $Omega$ be a separably closed field.
     X cong union.sq.big_(x in X) Spec(Omega)
   $
 
-  (1) By (0), any etale cover $cal(U) = {U_i -> Spec(Omega)}$ is (non-canonically) refined by the single etale cover $id: Spec(Omega) -> Spec(Omega)$, by factoring $Spec(Omega)$ through a connected component $Spec(Omega)$ of a nonempty $U_i$. In other words, the direct limit: 
+  (1) By (0), any etale cover $cal(U) = {U_i -> Spec(Omega)}$ is (non-canonically) refined by the single etale cover $id: Spec(Omega) -> Spec(Omega)$, by factoring $id$ through a connected component $Spec(Omega)$ of a nonempty $U_i$. In other words, the direct limit: 
   $
     cal(G)^+ (Spec(Omega)) = dircolim_(cal(U)) caron(H)^0 (cal(U), cal(G))
   $
@@ -51,7 +51,7 @@ Let $Omega$ be a separably closed field.
   $
   Taking $(-)^+$ twice, we see that $cal(G)^\# (Spec(Omega)) = cal(G) (Spec(Omega))$. 
 
-  (2) From (0), we see that every etale sheaf $cal(G)$ over $Spec(Omega)$ is determined by its sections on $Spec(Omega)$, since its sections on $union.sq.big_(i in I) Spec(Omega)$ are just $product_(i in I) Gamma(Spec(Omega), cal(G))$. In other words, every etale sheaf on $Spec(Omega)$ is a constant sheaf. The equivalence of categories is thus evident. 
+  (2) From (0), we see that every etale sheaf $cal(G)$ over $Spec(Omega)$ is determined by its sections on $Spec(Omega)$, since its sections on $union.sq.big_(i in I) Spec(Omega)$ are just $product_(i in I) Gamma(Spec(Omega), cal(G))$. In other words, every etale sheaf on $Spec(Omega)$ is a constant sheaf. The equivalences of categories are thus evident. 
 ]
 
 #definition(name: <defn-etale-stalk>)[

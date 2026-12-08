@@ -87,7 +87,7 @@ Local acyclicity is a sort of compatibility condition between the cohomology of 
   $
   for the vanishing cycle variety $F_(ol(x),ol(t))$. This is just the map $alpha_(cal(K),ol(x),ol(t))$ in the definition of local acyclicity. 
   
-  Thus, by checking stalks, condition (2) is equivalent to the statement: 
+  Thus, by checking stalks, we see that condition (2) is equivalent to the statement: 
 
   - For any geometric point $ol(x)$ of $X_(ol(s))$ and any algebraic geometric point $ol(t)$ of $tilde(S)_(f(ol(x)))$, #h(1fr)
     $
@@ -130,7 +130,7 @@ We are now ready to establish the relation between local acyclicity and base cha
 
   + Let $X$ be any $S$-scheme that is the normalization of a finite type integral $S$-scheme in the algebraic closure of its function field, and let $xi$ be the generic point of $X$. Then the base change $g_X: X' -> X$ and $cal(L)_X = cal(L)_S|_(X')$ satisfy the following condition: 
 
-    - For a very dense subset $E subset X'$ and a family of geometric points ${ol(x')}$ above each point of $E$, the map: 
+    - For a very dense subset $E subset X'$ and a family of geometric points ${ol(x')}$ with one above each point of $E$, for every $ol(x')$ in the family the map: 
       $
         alpha_(ol(x'),xi): (cal(L)_X)_(ol(x')) -> R Gamma(F_(ol(x'),xi), cal(L)_X|_(F_(ol(x'),xi)))
       $
@@ -189,7 +189,7 @@ We are now ready to establish the relation between local acyclicity and base cha
     edge((2, 0), (1, 0), [$i'$], label-side: right, "->")
     edge((0, 0), (1, 0), [$j'$], label-side: left, "->")
   }))
-  and $tilde(cal(L)) = cal(L)_S|_(S' times_S tilde(S)_(ol(s)))$. By the previous lemma, the unit:
+  and put $tilde(cal(L)) = cal(L)_S|_(S' times_S tilde(S)_(ol(s)))$. By the previous lemma, the unit:
   $
     tilde(cal(L)) -> R j'_* j'^(-1) tilde(cal(L))
   $
@@ -201,7 +201,7 @@ We are now ready to establish the relation between local acyclicity and base cha
   $
     i'^(-1) tilde(cal(L)) -> i'^(-1) R j'_* j'^(-1) tilde(cal(L))
   $
-  is an isomorphism, it suffices to prove that $tilde(g)^(-1) ul(Lambda) Lotimes_Lambda tilde(cal(L)) -> tilde(g)^(-1) R j_* ul(Lambda) Lotimes_Lambda tilde(cal(L))$ is an isomorphism upon pulling back along $i'^(-1)$. Since $i'^(-1)$ commutes with $Lotimes_Lambda$ and $i'^(-1) tilde(g)^(-1) = g_(ol(s))^(-1) i^(-1)$, it suffices to show that: 
+  is an isomorphism, it suffices to prove that $tilde(g)^(-1) ul(Lambda) Lotimes_Lambda tilde(cal(L)) -> tilde(g)^(-1) R j_* ul(Lambda) Lotimes_Lambda tilde(cal(L))$ is an isomorphism upon pulling back along $i'$. Since $i'^(-1)$ commutes with $Lotimes_Lambda$ and $i'^(-1) tilde(g)^(-1) = g_(ol(s))^(-1) i^(-1)$, it suffices to show that: 
   $
     g_(ol(s))^(-1) i^(-1) ul(Lambda) -> g_(ol(s))^(-1) i^(-1) R j_* ul(Lambda)
   $
@@ -209,7 +209,7 @@ We are now ready to establish the relation between local acyclicity and base cha
   $
     (R j_* ul(Lambda))_(ol(s)) = R Gamma(ol(t) times_(tilde(S)_(ol(s))) (tilde(S)_(ol(s)))^tilde_(ol(s)), ul(Lambda)) = R Gamma(ol(t) times_(tilde(S)_(ol(s))) tilde(S)_(ol(s)), ul(Lambda)) = R Gamma(ol(t), ul(Lambda)) = Lambda
   $
-  and we are done showing that $i'^(-1) tilde(cal(L)) -> i'^(-1) R j'_* j'^(-1) tilde(cal(L))$ is an isomorphism. Thus by @loc-acyc-alt-desc, $g$ is locally acyclic. 
+  and we are done showing that $i'^(-1) tilde(cal(L)) -> i'^(-1) R j'_* j'^(-1) tilde(cal(L))$ is an isomorphism. Thus by @loc-acyc-alt-desc, $g$ is locally acyclic relative to $cal(L)_S$. 
 
   (2)$==>$(3) is tautological. 
 
@@ -242,7 +242,7 @@ We are now ready to establish the relation between local acyclicity and base cha
     (2) The local rings of $S$ are integral, normal and strictly henselian, with algebraically closed residue fields. 
   ]
   #proof[
-    (1) Any monic polynomial in $A[T]$ splits completely in $K$, since $K$ is algebraically closed. Now that $A$ is integrally closed in $K$, the roots of this monic polynomial must lie in $A$. Thus this polynomial splits completely in $A$. 
+    (1) Any monic polynomial in $A[T]$ splits completely in $K$, since $K$ is algebraically closed. Since $A$ is integrally closed in $K$, the roots of this monic polynomial must lie in $A$. Thus this polynomial splits completely in $A$. 
 
     The same argument holds for a local ring of $S$, since these local rings are also integral normal with algebraically closed fraction field $K$. 
 
@@ -261,7 +261,7 @@ We are now ready to establish the relation between local acyclicity and base cha
   $
   is an isomorphism. 
 
-  Let $ol(x')$ be a geometric point of $X'$ above $x in X$ in the family ${ol(x')}$ above $E$, as in the hypothesis, and so: 
+  Let $ol(x')$ be a geometric point of $X'$ in the family ${ol(x')}$ above $E$ (as in the hypothesis), lying above $x in X$, and so: 
   $
     (R j'_* j'^(-1) cal(L)_X)_(ol(x')) = R Gamma(xi times_X tilde(X')_(ol(x')), cal(L)_X|_(xi times_X tilde(X')_(ol(x'))))
   $
@@ -360,7 +360,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
     F_(ol(x),ol(t)) = ol(t) times_(tilde(S)_(ol(s))) tilde(X)_(ol(x))
   $
 
-  By applying @strict-henselizations-tensors-and-qfinites, 
+  By @strict-henselizations-tensors-and-qfinites, 
   $
     cal(O)_(X,ol(x))^#[sh] otimes_(cal(O)_(S,ol(s))^#[sh]) cal(O)_(S',ol(s'))^#[sh] cong cal(O)_(X',ol(x'))^#[sh]
   $
@@ -436,7 +436,7 @@ Now that we have seen the intimate connection between local acyclicity and base 
     $
     These isomorphisms are compatible with restrictions and base changes to a stalk (which are essentially restrictions), hence specializations (which are also essentially restrictions). Thus, the left side of the diagram passes over. 
 
-  - The construction of $cosp$ is only dependent on the map $tilde(f): X times_S tilde(S)_(ol(s))$ and its fibers above $ol(s)$ and $ol(t)$, and so the right side of the diagram passes over. 
+  - The construction of $cosp$ is only dependent on the map $tilde(f): X times_S tilde(S)_(ol(s)) -> tilde(S)_(ol(s))$ and its fibers above $ol(s)$ and $ol(t)$, and so the right side of the diagram passes over. 
 
   Thus, we may assume that $S$ is the spectrum of a strictly henselian local ring and $ol(s)$ lies above the closed point of $S$. 
 

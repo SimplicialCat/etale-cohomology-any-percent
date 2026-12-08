@@ -32,7 +32,7 @@ We now introduce first properties of etale fundamental groups.
       $
         eta_i (f_(i,j) (sigma_j (ol(x_j)))) = f_(i,j) (eta_j (sigma_j (ol(x_j)))), forall sigma_j in Aut(X_j\/X)
       $
-      Let $sigma_j |-> sigma_i$ under $Aut(X_j\/X) -> Aut(X_i\/X)$ induced by $f_(i,j)$.  Now for RHS $f_(i,j) (eta_j (sigma_j (ol(x_j)))) = f_(i,j) (sigma_j (ol(x'_j))) = sigma_i (f_(i,j) (ol(x'_j)))$, and for LHS, $eta_i (f_(i,j) (sigma_j (ol(x_j)))) = eta_i (sigma_i (ol(x_i))) = sigma_i (ol(x'_i))$. In other words, the naturality condition above for all $i<=j$ is equivalent to: 
+      Let $sigma_j |-> sigma_i$ under $Aut(X_j\/X) -> Aut(X_i\/X)$ induced by $f_(i,j)$.  Now for the RHS, $f_(i,j) (eta_j (sigma_j (ol(x_j)))) = f_(i,j) (sigma_j (ol(x'_j))) = sigma_i (f_(i,j) (ol(x'_j)))$, and for the LHS, $eta_i (f_(i,j) (sigma_j (ol(x_j)))) = eta_i (sigma_i (ol(x_i))) = sigma_i (ol(x'_i))$. In other words, the naturality condition above for all $i<=j$ is equivalent to: 
       $
         f_(i,j) (ol(x'_j)) = ol(x'_i), forall i <= j
       $
@@ -114,7 +114,7 @@ We now introduce first properties of etale fundamental groups.
         $
         and naturality is verified. 
 
-      Finally, we need to verify continuity of the isomorphism $pi_1^et (X, ol(x)) -> pi_1^et (X, ol(x'))$ arising from such an $eta$. However, our construction of $eta$ realized ${(X_i, ol(x'_i))}_(i in I)$ as the directed system of pointed Galois coverings of $(X, ol(x'))$, so the isomorphism constructed is essentially: 
+      Finally, we need to verify continuity of the isomorphism $pi_1^et (X, ol(x)) -> pi_1^et (X, ol(x'))$ arising from such an $eta$. However, our construction of $eta$ realized ${(X_i, ol(x'_i))}_(i in I)$ as the projective system of pointed Galois coverings of $(X, ol(x'))$, so the isomorphism constructed is essentially: 
       $
         pi_1^et (X, ol(x)) cong invlim_(i in I) Aut(X_i\/X)^opp cong pi_1^et (X, ol(x')) 
       $
@@ -275,13 +275,13 @@ By translating these algebraic results into the language of etale covering space
   
   + $alpha_*$ is trivial if and only if for all $Y' in FEt_Y$, $X times_Y Y' in FEt_X$ is the disjoint union of some copies of $X$.
   
-  + $alpha_*$ is injective if and only if for any nonempty $(Z -> X) in FEt_X$, there exists a $(W -> Y) in FEt_Y$ and a morphism in $FEt_X$ from a connected component of $X times_Y W$ to $Z$. 
+  + $alpha_*$ is injective if and only if for any nonempty $(Z -> X) in FEt_X$, there exist a $(W -> Y) in FEt_Y$ and a morphism in $FEt_X$ from a connected component of $X times_Y W$ to $Z$. 
 
   + Given a third connected scheme $(Z, ol(z))$ with $beta: (Y, ol(y)) -> (Z, ol(z))$ s.t. $beta_*$ is surjective, 
     $
       pi_1^et (X, ol(x)) ->^(alpha_*) pi_1^et (Y, ol(y)) ->^(beta_*) pi_1^et (Z, ol(z)) -> 1
     $
-    is exact if and only if for every connected $Y' in FEt_Y$, $Y'$ is the base change of some $Z' in FEt_Z$ (necessarily connected for $Y'$ to be connected) if and only if $X' = Y' times_Y X in FEt_X$ has a connected component that is just $X$. 
+    is exact if and only if for every nonempty connected $Y' in FEt_Y$, $Y'$ is the base change of some $Z' in FEt_Z$ (necessarily connected for $Y'$ to be connected) if and only if $X' = Y' times_Y X in FEt_X$ has a connected component that is just $X$. 
   /*
   + $alpha_*$ is surjective if and only if $alpha^(-1)$ sends transitive $pi_1 (Y)$-sets to transitive $pi_1 (X)$-sets, if and only if $Y' in FEt_Y$ connected $==>$ $X times_Y Y' in FEt_X$ connected.
   
@@ -292,7 +292,7 @@ By translating these algebraic results into the language of etale covering space
 #proof[
   This is a simple translation of @profin-grp-action-props (1)(2)(3)(4), where finite continuous $pi_1^et (X, ol(x))$-sets are translated into objects of $FEt_X$ under the equivalence $F_(ol(x)): FEt_X -> GSet(pi_1^et (X, ol(x)))^#[fin,cont]$. The translations are: 
 
-  - $Z in FEt_X$ is connected if and only if $F_(ol(x)) (Z)$ is transitive; 
+  - A nonempty $Z in FEt_X$ is connected if and only if $F_(ol(x)) (Z)$ is transitive; 
 
   - $Z in FEt_X$ is trivial (i.e. a disjoint union of copies of $X$) if and only if $F_(ol(x)) (Z)$ has a trivial $pi_1^et (X, ol(x))$-action; 
 

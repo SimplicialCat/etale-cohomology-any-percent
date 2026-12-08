@@ -50,7 +50,7 @@ We now start the proof. We first prove a lemma for limit arguments.
 
   Thus by the claim, each $Spec(A'_lambda) -> Spec(A)$ is a universal homeomorphism. 
 
-  (2) Pick $t_1, dots.c, t_n in A'$ s.t. $A' = A[t_1, dots.c, t_n]$, so that we may write $A' = A[T_1,dots.c,T_n]\/I$ for an ideal $I$. By finiteness, for each $i$ there is a monic polynomial $p_i (T_i) in I$. Now let $K_0 = (p_1 (T_1), dots.c, p_n (T_n))$, and put $A'_0 = A[T_1,dots.c,T_n]\/K_0$, a finite free $A$-algebra. Then $A'_0 ->> A'$ is a surjection with kernel $J$, and put: 
+  (2) Pick $t_1, dots.c, t_n in A'$ s.t. $A' = A[t_1, dots.c, t_n]$, so that we may write $A' = A[T_1,dots.c,T_n]\/I$ for an ideal $I$. By finiteness, for each $i$ there is a monic polynomial $p_i (T_i) in I$. Now let $K_0 = (p_1 (T_1), dots.c, p_n (T_n))$, and put $A'_0 = A[T_1,dots.c,T_n]\/K_0$, a finite free $A$-algebra. Then $A'_0 ->> A'$ is a surjection with kernel $J$, and we have: 
   $
     A' = dirlim_(K_lambda subset J \ #[finitely generated ideal]) A'_0\/K_lambda
   $
@@ -144,7 +144,7 @@ We now start the proof. We first prove a lemma for limit arguments.
 
       By diagram tracing, the first arrow is surjective, so we have full faithfulness. 
 
-    Next, we prove essential surjectivity. For any etale $X'$-scheme $Y'$, form $Y'_i = Y' times_(X') X'_i$. By the affine case, each $Y'_i$ descends to an etale $X_i$-scheme $Y_i$. By full faithfulness, there are compatible isomorphisms $Y_i times_(X_i) X_(i,j) cong Y_j times_(X_j) X_(i,j)$. They thus glue to an etale $X$-scheme $Y$ s.t. $Y' cong Y times_X X'$. 
+    Next, we prove essential surjectivity. For any etale $X'$-scheme $Y'$, form $Y'_i = Y' times_(X') X'_i$. By the affine case, each $Y'_i$ descends to an etale $X_i$-scheme $Y_i$. By full faithfulness, there are compatible isomorphisms $Y_i times_(X_i) X_(i,j) cong Y_j times_(X_j) X_(i,j)$. The $Y_i$'s thus glue to an etale $X$-scheme $Y$ s.t. $Y' cong Y times_X X'$. 
   ]
 
   To proceed, we prove a lemma that allows us to replace $Et_(Spec(A))$ with the category of etale $A$-algebras, thus introducing necessary qcqs conditions. 
@@ -259,7 +259,7 @@ We now start the proof. We first prove a lemma for limit arguments.
         phi: B_1 otimes_A A' -> B' otimes_A A_1
       $
 
-    We now define an isomorphism $eta: B_1 otimes_A A_1 -> A_1 otimes_A B_1$ as follows. A morphism $s$ suffixed by a permutation will denote a permutation of tensor factors. A suffix to a morphism denotes the tensor factors it acts on. We first define it up to tensoring with $A'$: 
+    We now define an isomorphism $eta: B_1 otimes_A A_1 -> A_1 otimes_A B_1$ as follows. A morphism $s$ suffixed by a permutation will denote a permutation of tensor factors. A suffix to a morphism denotes the tensor factors it acts on. We first define it after tensoring with $A'$: 
     $
       eta': B_1 otimes_A A_1 otimes_A A' &->^(phi_(1,3)) B' otimes_A A_1 otimes_A A_1 ->^(phi_(1,2)^(-1)) B_1 otimes_A A' otimes_A A_1 ->^(s_((1,2,3))) A_1 otimes_A B_1 otimes_A A'
     $
@@ -269,7 +269,7 @@ We now start the proof. We first prove a lemma for limit arguments.
     $
     We now verify the cocycle condition. 
 
-    - By full faithfulness, it suffices to verify the cocycle conditions after tensoring with $A'$. Expanding, we need to show that the following composition is exactly $eta'_(1,3,4)$: 
+    - By full faithfulness, it suffices to verify the cocycle condition after tensoring with $A'$. Expanding, we need to show that the following composition is exactly $eta'_(1,3,4)$: 
       $
         B_1 otimes_A A_1 otimes_A A_1 otimes_A A' &-->^(phi_(1,4)) B' otimes_A A_1 otimes_A A_1 otimes_A A_1 -->^(phi_(1,2)^(-1)) B_1 otimes_A A' otimes_A A_1 otimes_A A_1 \
         &-->^(s_((1,2,4))) A_1 otimes_A B_1 otimes_A A_1 otimes_A A' -->^(phi_(2,4)) A_1 otimes_A B' otimes_A A_1 otimes_A A_1 \
@@ -307,7 +307,7 @@ We now start the proof. We first prove a lemma for limit arguments.
       $
         B = A^(Spec(B\/frak(m)_A B)) times B_1
       $ 
-      where $B_1$ has image above $U$. Thus $Spec(B_1) in Et_U$. 
+      where $Spec(B_1) -> Spec(A)$ has image in $U$. Thus $Spec(B_1) in Et_U$. 
 
       The same decomposition:
       $

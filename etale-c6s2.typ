@@ -112,7 +112,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   $
     h_(X')|_(U)(Y) = Hom_X (Y, X') = Hom_U (Y, X' times_X U)
   $
-  In other words, $h_(X')|_U = h_(X' times_X U)$. Thus, it suffices to find a finite etale covering $Z -> X$ s.t. $X' times_X Z$ is a trivial covering of $Z$. We are done by @fet-trivializes-fet-locally. 
+  In other words, $h_(X')|_U = h_(X' times_X U)$. Thus, it suffices to find a finite etale covering $Z ->> X$ s.t. $X' times_X Z$ is a trivial covering of $Z$. We are done by @fet-trivializes-fet-locally. 
 ]
 
 #lemma(name: <descs-of-lcc-sheaves>)[
@@ -121,7 +121,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   
   + $cal(F)$ is locally constant, hence l.c.c.;
 
-  + All specialization morphisms of $cal(F)$ are isomorphisms; 
+  + All specialization morphisms of $cal(F)$ are isomorphisms. 
   
   // + There exists an etale cover ${U_i -> X}_i$ s.t. $cal(F)|_(U_i) cong tilde((G_i)_(U_i)) = ul(G_i)_(U_i)$ for some finite abelian groups $G_i$.
   
@@ -374,7 +374,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
         $
         whose composition is bijective. Thus every step in this chain is bijective, and in particular $cal(G)_N (U) -> cal(G)_m (V)$ is bijective. Taking $m = N$, we see that $cal(G)_N (U) -> cal(G)_N (V)$ is also bijective. As such, for all such $V$, $cal(G)_N (V) -> cal(G)_m (V)$ is bijective.
       
-      As such, there exists a nonempty etale open $phi: U -> X$ s.t. for all $m >= N$, $cal(G)_N|_U -> cal(G)_m|_U$ is an isomorphism. Let $Z = X - phi(U)$, a closed subscheme of $X$ equipped with reduced induced subscheme structure. Now by the inductive hypothesis, upon enlarging $N$ if necessary, for all $m >= N$, $cal(G)_N|_U -> cal(G)_m|_U$ and $cal(G)_N|_Z -> cal(G)_m|_Z$ are both isomorphisms. Applying @surjective-pullback-conservative to $U union.sq Z -> X$, we see that the chain of inclusions stabilizes at stage $N$.
+      As such, there exists a nonempty etale open $phi: U -> X$ s.t. for all $m >= N$, $cal(G)_N|_U -> cal(G)_m|_U$ is an isomorphism. Let $Z = X - phi(U)$, a closed subscheme of $X$ equipped with reduced induced subscheme structure. Now by the inductive hypothesis, we may enlarge $N$ if necessary so that for all $m >= N$, $cal(G)_N|_U -> cal(G)_m|_U$ and $cal(G)_N|_Z -> cal(G)_m|_Z$ are both isomorphisms. Applying @surjective-pullback-conservative to $U union.sq Z -> X$, we see that the chain of inclusions stabilizes at stage $N$.
     ]
     By the lemma, our chain $0 = cal(F)_0|_U subset cal(F)_1|_U subset dots.c subset ul(G)_U$ stabilizes at some stage $N$. Enlarging $N$ if necessary, we see by the inductive hypothesis that $0 = cal(F)_0|_Z subset cal(F)_1|_Z subset dots.c subset cal(F)|_Z$ stabilizes at stage $N$ for $Z = X - V$. Now applying @surjective-pullback-conservative to $U union.sq Z -> X$, we see that $0 = cal(F)_0 subset cal(F)_1 subset dots.c subset cal(F)$ stabilizes at stage $N$.
     
@@ -485,7 +485,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
 #proof[
   (1) ($<==$) holds since the adjunction map $f^(-1)f_* cal(F) -> cal(F)$ is surjective for $f$ finite, by checking stalks using @stalks-of-finite-pushforward.
   
-  ($==>$) We want to invoke @constructible-sheaves-first-props (2). Let $Y' subset Y$ be an irreducible closed subscheme of $Y$ equipped with reduced induced subscheme structure, and we want to show that $(f_* cal(F))|_(Y')$ is l.c.c. on an open subset of $Y'$. Now $(f_* cal(F))|_(Y') = f'_* (cal(F)|_(X'))$ by (Finite) (@pbc-finite), which says that base change holds for finite morphisms, where we form the Cartesian square: 
+  ($==>$) We want to invoke @constructible-sheaves-first-props (2). Let $Y' subset Y$ be an irreducible closed subscheme of $Y$ equipped with reduced induced subscheme structure, and we want to show that $(f_* cal(F))|_(Y')$ is l.c.c. on a nonempty open subset of $Y'$. Now $(f_* cal(F))|_(Y') = f'_* (cal(F)|_(X'))$ by (Finite) (@pbc-finite), which says that base change holds for finite morphisms, where we form the Cartesian square: 
   // https://q.uiver.app/#r=typst&q=WzAsNCxbMCwxLCJYIl0sWzEsMSwiWSJdLFsxLDAsIlknIl0sWzAsMCwiWCciXSxbMCwxLCJmIiwyXSxbMywyLCJmJyJdLFsyLDFdLFszLDBdXQ==
   #align(center, diagram({
     node((-1, 0), [$X$])
@@ -499,7 +499,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
   }))
   Since $cal(F)|_(X')$ is constructible and $f'$ is finite, we may assume that $Y$ is integral with generic point $eta$, and check that $f_* cal(F)$ is l.c.c. on a nonempty open subset of $Y$. 
   
-  By generic flatness (see @generic-flatness) and using (Finite) (@pbc-finite) in the same way as above, we may assume that $f$ is finite flat, upon passing to an open subset of $Y$. By topological invariance, we may assume that $X$ is reduced by passing to its reduction. Now let $eta in Y$ be the generic point, and consider the generic fiber $X_eta -> eta = Spec(K(Y))$, which is finite with $X_eta$ reduced. This forces $X_eta = Spec(A)$, where $A = product_(i=1)^m L_i$, and also forces each $L_i\/K(Y)$ to be a finite field extension. Now for each $i$, $L_i\/K(Y)$ factors as $L_i\/L'_i\/K(Y)$, with $L_i\/L'_i$ purely inseparable and $L'_i\/K(Y)$ etale. Thus, with $A' = product_(i=1)^m L'_i$, $f_eta: X_eta -> eta$ factors as: 
+  By topological invariance, we may assume that $X$ is reduced by passing to its reduction. Now let $eta in Y$ be the generic point, and consider the generic fiber $X_eta -> eta = Spec(K(Y))$, which is finite with $X_eta$ reduced. This forces $X_eta = Spec(A)$, where $A = product_(i=1)^m L_i$, and also forces each $L_i\/K(Y)$ to be a finite field extension. Now for each $i$, $L_i\/K(Y)$ factors as $L_i\/L'_i\/K(Y)$, with $L_i\/L'_i$ purely inseparable and $L'_i\/K(Y)$ etale. Thus, with $A' = product_(i=1)^m L'_i$, $f_eta: X_eta -> eta$ factors as: 
   $
     underbrace(X_eta, Spec(A)) ->^(g_eta) underbrace(X'_eta, Spec(A')) ->^(h_eta) underbrace(eta, Spec(K(Y)))
   $
@@ -562,7 +562,7 @@ For simplicity, in this section, we assume that $X$ is a noetherian scheme. $Lam
       $
       is just the identity. Thus, since $s_(ol(u)) in cal(G)_(ol(eta)) = 0$, $s = 0$. */
     ]
-    By the lemma, $ker(phi)|_(X_i) = 0$ for each $i$. Applying @surjective-pullback-conservative to $union.sq.big_i X_i -> X$, we conclude that $ker(phi) = 0$ and $phi$ is injective. /*Finally, we embed each finite group $G_(i,j)$ into a finite direct sum $(ZZ\/n)^(oplus m_(i,j))$ for some uniform $n$, we replace $G_(i,j)$ with $ZZ\/n$, and we have found finitely many finite morphisms $g_k: Z_k -> X$ and an injection $cal(F) arrow.r.hook oplus.big_k g_(k,*) ul(ZZ\/n)$. Finally, we form the disjoint union $g: Z := union.sq.big_k Z_k -> X$, and so we have an injection $cal(F) -> g_* ul(ZZ\/n)$. */Finally, we take $M = oplus.big_(i,j) G_(i,j)$ and so we have found a finite $Lambda$-module $M$, and finitely many finite morphisms $g_k: Z_k -> X$, with an injection: 
+    By the lemma, $ker(phi)|_(X_i) = 0$ for each $i$. Applying @surjective-pullback-conservative to $union.sq.big_i X_i -> X$, we conclude that $ker(phi) = 0$ and $phi$ is injective. /*Finally, we embed each finite group $G_(i,j)$ into a finite direct sum $(ZZ\/n)^(oplus m_(i,j))$ for some uniform $n$, we replace $G_(i,j)$ with $ZZ\/n$, and we have found finitely many finite morphisms $g_k: Z_k -> X$ and an injection $cal(F) arrow.r.hook oplus.big_k g_(k,*) ul(ZZ\/n)$. Finally, we form the disjoint union $g: Z := union.sq.big_k Z_k -> X$, and so we have an injection $cal(F) -> g_* ul(ZZ\/n)$. */Next, we take $M = oplus.big_(i,j) G_(i,j)$ and so we have found a finite $Lambda$-module $M$, and finitely many finite morphisms $g_k: Z_k -> X$, with an injection: 
     $
       cal(F) arrow.r.hook oplus.big_k g_(k,*) ul(M)
     $

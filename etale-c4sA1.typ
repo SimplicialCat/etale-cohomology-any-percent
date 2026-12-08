@@ -424,7 +424,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
   $
   These two left adjoints are identical by computing termwise on K-flat complexes and applying @monoidal-isomorphism-on-sheaves (4). Thus, we have a natural isomorphism $iota compose R Gamma^A (U, -) cong R Gamma^Lambda (U, -) compose iota$.
 
-  The point is that, when proving a property on complexes with a general coefficient ring $A$ involving just $R Gamma$ and $R f_*$, it suffices to prove this property after forgetting $A$ to a simpler coefficient ring $Lambda$, like $ZZ$ or $ZZ\/n$. 
+  The point is that, when proving a property on complexes with a general coefficient ring $A$ involving just $R Gamma$ and $R f_*$ provided the property is reflected by $iota$, it suffices to prove this property after forgetting $A$ to a simpler coefficient ring $Lambda$, like $ZZ$ or $ZZ\/n$. 
 
   #corollary(name: <forgetting-coefficients-sends-injectives-to-acyclics>)[
     Let $Lambda -> A$ be a morphism of coefficient rings. If $cal(I) in cAb(X_et, A)$ is an injective object, then for all $U in Et_X$, all $f: X -> Y$ and every $q >= 1$, 
@@ -433,7 +433,7 @@ We now start by translating results from @sect-ab-x-et-as-abelian-cat, @sect-fun
     $
     where the subscript $Lambda$ means that these functors are derived functors on the category $cAb(X_et, Lambda)$.
     
-    That is, injective etale sheaves of $A$-modules become $Gamma(U, -)$ and $f_*$-acyclic sheaves of $Lambda$-modules, after applying the forgetful functor.
+    That is, injective etale sheaves of $A$-modules become $Gamma(U, -)$- and $f_*$-acyclic sheaves of $Lambda$-modules, after applying the forgetful functor.
   ]
   #proof[
     Applying the compatibility of $R Gamma(U, -)$ and $R f_*$ with the forgetful functor to the complexes $R Gamma^Lambda (U, iota cal(I))$ and $R f_*^Lambda (iota cal(I))$ concludes the proof.

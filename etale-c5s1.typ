@@ -10,7 +10,7 @@ In this chapter, we will establish basic results of etale cohomology, and explor
   $
     H^q (X, dirlim_i cal(F)_i) #[#h(10%) and #h(10%)] H^q (invlim_i X_i, v_0^(-1) cal(F)_0)
   $
-  from cohomology of their parts. Limit formulas are of theoretic importance, in the sense that they allow for _devissage_ on sheaves of $Lambda$-modules for a torsion ring $Lambda$. One will observe later that for a noetherian torsion ring $Lambda$ (in particular $Lambda = ZZ\/n$), every sheaf in $cAb(X_et, Lambda)$ on a noetherian scheme $X$ is a filtered colimit of a certain type of sheaves called constructible sheaves, which are in turn reduced to $ul(ZZ\/n)$. This allows us to reduce statements on general sheaves over a torsion ring to statements on $ul(ZZ\/n)$. 
+  from the cohomology at each stage $i$. Limit formulas are of theoretic importance, in the sense that they allow for _devissage_ on sheaves of $Lambda$-modules for a torsion ring $Lambda$. One will observe later that for a noetherian torsion ring $Lambda$ (in particular $Lambda = ZZ\/n$), every sheaf in $cAb(X_et, Lambda)$ on a noetherian scheme $X$ is a filtered colimit of a certain type of sheaves called constructible sheaves, which are in turn reduced to $ul(ZZ\/n)$. This allows us to reduce statements on general sheaves over a torsion ring to statements on $ul(ZZ\/n)$. 
 
 - Cohomology of $cal(M)_et$, and first cohomology of $GG_m$ and $ul(M)$: 
 
@@ -165,7 +165,7 @@ We first discuss the limit formula for sheaves on a fixed scheme.
     #suppress-qed
   ]
 
-  Step 4. Proof for the general case. Fix a set of geometric points ${ol(x)}_(x in X)$ above each point of $X$. For each $cal(F)_i$, we may then construct the Godement resolution: 
+  Step 4. Proof for the general case. Fix a set of geometric points ${ol(x)}_(x in X)$, one above each point $x in X$. For each $cal(F)_i$, we may then construct the Godement resolution: 
   $
     0 -> cal(F)_i -> cal(I)_i^bullet
   $
@@ -239,7 +239,7 @@ Next, we deal with the limit formula for schemes.
     Since there are only finitely many $alpha$'s, we may replace $k$ with a common upper bound of the $k_alpha$'s. Then each $U_(alpha,k)$ is affine while ${U_(alpha,k) -> U_k}_alpha$ remains an etale cover, so ${U_alpha -> U}_alpha$ lies in $cal(S)$. We are thereby done. 
   ]
 
-  We now prove the result in 3 steps: For $H^0$, for Cech cohomology, and with the Cech-to-derived-functor spectral sequence, analogously to the proof for the limit formula for sheaves. 
+  We now prove the result in 3 steps: for $H^0$, for Cech cohomology, and with the Cech-to-derived-functor spectral sequence, analogously to the proof for the limit formula for sheaves. 
 
   Step 1. Proof for $q = 0$. Write $cal(F)_i = u_i^(-1) cal(F)_0$ and $cal(F) = v_0^(-1) cal(F)_0$. We claim that there exists a canonical identification: 
   $
@@ -345,7 +345,7 @@ Next, we deal with the limit formula for schemes.
     $
       (v_(0,cPSh)^(-1) cal(F)_0)^+ (U) = dirlim_(j>=k) (u_(j,cPSh)^(-1) cal(F)_0)^+ (U_j)
     $
-    for all $U in Et_Z^#[qcqs]$. Next, we repeat the argument above again for computing $caron(H)^0 (U, (v_(0,cPSh)^(-1) cal(F)_0)^+)$, where every etale cover is refined by one in $cal(S)$, which has all etale opens and their fiber products being qcqs. We then see that:
+    for all $U in Et_Z^#[qcqs]$. Next, we repeat the argument above for computing $caron(H)^0 (U, (v_(0,cPSh)^(-1) cal(F)_0)^+)$, where every etale cover is refined by one in $cal(S)$ (for every cover in $cal(S)$, all its etale opens and their fiber products are qcqs). We then see that:
     $
       cal(F) (U) = (v_(0,cPSh)^(-1) cal(F)_0)^\# (U) = dirlim_(j>=k) (u_(j,cPSh)^(-1) cal(F)_0)^\# (U_j) = dirlim_(j>=k) cal(F)_j (U_j)
     $
@@ -421,9 +421,9 @@ Next, we deal with the limit formula for schemes.
 
   Note that both spectral sequences are first quadrant, so all terms outside $p, q >= 0$ vanish and $Phi$ is trivially an isomorphism there. For the base case $r = 2$, assume $p, q >= 0$:
 
-  - If $p + q <= n$, then either $q < n$ or $(p, q) = (0, n)$. In both cases, $Phi$ is an isomorphism on $tilde(E)_2^(p,q) -> E_2^(p,q)$.
+  - If $p + q <= n$, then either $q < n$ or $(p, q) = (0, n)$. In both cases, $Phi: tilde(E)_2^(p,q) -> E_2^(p,q)$ is an isomorphism.
 
-  - If $p + q = n + 1$ with $p >= 2$, then $q <= n - 1 < n$, so $Phi$ is an isomorphism (in particular, injective) on $tilde(E)_2^(p,q) -> E_2^(p,q)$.
+  - If $p + q = n + 1$ with $p >= 2$, then $q <= n - 1 < n$, so $Phi: tilde(E)_2^(p,q) -> E_2^(p,q)$ is an isomorphism (in particular, injective).
 
   Now assume the claim holds on page $r >= 2$, and consider page $r + 1$. For $p, q >= 0$, the terms at $(p, q)$ on page $r + 1$ are computed as the cohomology of:
   $

@@ -325,9 +325,9 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
 
   Essential surjectivity: 
   #proof[
-    Given any descent datum $(cal(G), eta) in DD(f)$, note that each $(cal(G)|_(S'_i), lambda_i^* eta)$ is a descent datum w.r.t. $f_i: S'_i -> S_i$. By the affine case, it is isomorphic to $(f_i^* cal(F)_i, eta_(cal(F)_i))$ for some $cal(F)_i in QCoh(S_i)$. 
+    Given any descent datum $(cal(G), eta) in DD(f)$, note that each $(cal(G)|_(S'_i), (lambda_i times_S lambda_i)^* eta)$ is a descent datum w.r.t. $f_i: S'_i -> S_i$. By the affine case, it is isomorphic to $(f_i^* cal(F)_i, eta_(cal(F)_i))$ for some $cal(F)_i in QCoh(S_i)$. 
 
-    Let $alpha_i: (f_i^* cal(F)_i, eta_(cal(F)_i)) -> (cal(G)|_(S'_i), lambda_i^* eta)$ be such an isomorphism for each $i$, and put $tilde(f)_i: f^(-1) (S_i) -> S_i$ for the restriction of $f$. We first claim that $alpha_i$ glues along the surjective local isomorphism $lambda_i: S'_i -> f^(-1) (S_i)$ to an isomorphism:
+    Let $alpha_i: (f_i^* cal(F)_i, eta_(cal(F)_i)) -> (cal(G)|_(S'_i), (lambda_i times_S lambda_i)^* eta)$ be such an isomorphism for each $i$, and put $tilde(f)_i: f^(-1) (S_i) -> S_i$ for the restriction of $f$. We first claim that $alpha_i$ glues along the surjective local isomorphism $lambda_i: S'_i -> f^(-1) (S_i)$ to an isomorphism:
     $
       tilde(alpha)_i: tilde(f)_i^* cal(F)_i -> cal(G)|_(f^(-1) (S_i))
     $
@@ -345,7 +345,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
     $
       (tilde(f)_(i,j)^* cal(F)_i|_(S_(i,j)), eta_#[natural]) cong (tilde(f)_(i,j)^* cal(F)_j|_(S_(i,j)), eta_#[natural])
     $
-    in $DD(tilde(f)_(i,j))$. By full faithfulness for the fpqc morphism $tilde(f)_(i,j)$, these descend uniquely to isomorphisms:
+    in $DD(tilde(f)_(i,j))$. By full faithfulness for the fpqc morphism $tilde(f)_(i,j)$, it descends uniquely to an isomorphism:
     $
       phi_(i,j): cal(F)_i|_(S_(i,j)) cong cal(F)_j|_(S_(i,j))
     $
@@ -414,7 +414,7 @@ It turns out that when $S' -> S$ is fpqc, both questions have satisfactory answe
     $
       psi_i|_(V_(i,j)) compose f_(i,j) = phi|_(V'_i inter V'_j) = psi_j|_(V_(i,j)) compose f_(i,j)
     $
-    By the injectivity part just proved, $psi_i|_(V_(i,j)) = psi_j|_(V_(i,j))$. Thus the ${psi_i}$'s glue together to a global $T$-morphism $psi: S -> X$ s.t. $phi = psi compose f$. 
+    By the injectivity part just proved, $psi_i|_(V_(i,j)) = psi_j|_(V_(i,j))$. Thus the $psi_i$'s glue together to a global $T$-morphism $psi: S -> X$ s.t. $phi = psi compose f$. 
 
   We are thereby done. 
 ]

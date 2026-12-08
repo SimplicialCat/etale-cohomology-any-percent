@@ -238,7 +238,7 @@ We are now ready to perform the induction. The following lemma is Artin's Lemma 
 
   We would like to perform long division on each component of $hat(y) in hat(A_n)^m = B fps(T)^m$ by the monic polynomial $hat(a)$, but for power series, there might be no highest degree term to start on. Instead, we perform formal Weierstrass division:
 
-  - Since $B$ is $frak(b)$-adically complete and $hat(a) = T^d + b$ with $b in frak(b) B[T]_(<d)$, using $pi, sigma$ from the previous proof, writing $f = hat(a) q + r$ with $q in B fps(T)$ and $r in B[T]_(<d)$ is equivalent to:
+  - Since $B$ is $frak(b)$-adically complete and $hat(a) = T^d + b$ with $b in frak(b) B[T]_(<d)$, using $pi, sigma$ from the previous proof, we see that the equation $f = hat(a) q + r$ with $q in B fps(T)$ and $r in B[T]_(<d)$ is equivalent to:
     $
       q = sigma(f - b q) \
       r = pi(f - b q)

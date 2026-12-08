@@ -105,7 +105,7 @@ It will turn out that such rings are a special type of local rings characterized
     $
     Put $p_k (T) = sum_(1<=i,j<=n) a_(i,j,k) T_i T_j - T_k$ and $R = A[T_1, dots.c, T_n]\/(p_1 (T), dots.c, p_n (T))$. Then: 
 
-    - $R$ represents the idempotents of $B$. Indeed, any $A$-algebra homomorphism $R -> A$ corresponds to coefficients $alpha_1, dots.c, alpha_n in A$ s.t: 
+    - $R$ represents the idempotents of $B$. Indeed, any $A$-algebra homomorphism $R -> A$ corresponds to coefficients $alpha_1, dots.c, alpha_n in A$ s.t.: 
       $
         sum_(1<=i,j<=n) a_(i,j,k) alpha_i alpha_j - alpha_k = 0
       $

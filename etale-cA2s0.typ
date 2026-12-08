@@ -47,7 +47,7 @@ Tsen's theorem describes the algebraic properties of the function field of a cur
 ]
 
 #theorem(name: <tsen-theorem>)[
-  (Tsen) If $K$ is a field extension of an algebraically closed field of transcendence degree $1$, then $K$ is $C_1$. In particular,
+  (Tsen) If $K$ is a field extension of transcendence degree $1$ over an algebraically closed field, then $K$ is $C_1$. In particular,
   $
     H^2_et (Spec(K), GG_m) = H^2_"cont" (Gal_K, (K^sep)^times) = "Br"(K) = 0
   $

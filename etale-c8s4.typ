@@ -45,7 +45,7 @@ The proofs for proper smooth base change and for finiteness of $R f_!$ intertwin
     and an isomorphism $H^2 (X', ul(ZZ\/n)) cong H^2 (X, ul(ZZ\/n))$. Thus, we may replace $X$ with $X'$ and assume that $X$ is a smooth projective curve. Now $H^q (X, ul(ZZ\/n))$ are finite abelian groups by @cohom-of-proj-curve. 
   ]
 
-  Now that $R^q f_* ul(ZZ\/n)$ has finite stalks, to show that these sheaves are l.c.c., it suffices to show that all specialization maps are isomorphisms by @descs-of-lcc-sheaves. This follows from @loc-acyc-of-smooth-maps (local acyclicity of smooth morphisms) and @proper-loc-acyc-bc. 
+  Now that $R^q f_* ul(ZZ\/n)$ have finite stalks, to show that these sheaves are l.c.c., it suffices to show that all specialization maps are isomorphisms by @descs-of-lcc-sheaves. This follows from @loc-acyc-of-smooth-maps (local acyclicity of smooth morphisms) and @proper-loc-acyc-bc. 
 ]
 
 #theorem(name: <finiteness-of-lower-shriek>)[

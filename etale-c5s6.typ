@@ -5,7 +5,7 @@
 In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X_et)$ when $X = Spec(K)$ is the spectrum of a field $K$.
 
 #theorem(name: <struct-of-spec-k-et>)[
-  The stalk at $overline(x)$, i.e. $cal(F) |-> cal(F)_(overline(x)) = dirlim_(L\/K #[finite Galois]) cal(F)(Spec(L))$, induces an equivalence of categories: 
+  The stalk at $overline(x)$, i.e. $cal(F) |-> cal(F)_(overline(x)) = dirlim_(L\/K #[finite Galois]) cal(F)(Spec(L))$, induces equivalences of categories: 
   $
     (-)_(ol(x)): cSh(Spec(K)_et) overset(->, tilde) GSet(Gal_K)^("disc,cont"), cAb(Spec(K)_et) overset(->, tilde) AMod(Gal_K)^("disc,cont")
   $
@@ -26,7 +26,7 @@ In this short section, we will establish the structure of $cSh(X_et)$ and $cAb(X
 
     To show that $(-)_(ol(x)): cSh(Spec(K)_et) -> GSet(Gal_K)^("disc,cont")$ is an equivalence, we directly construct its quasi-inverse $Phi$.
 
-  By @defn-fiber-functor and @pi1et-as-invlim, the fiber functor $F_(ol(x)) (U) = Hom_(Spec(K)) (ol(x), U)$ carries a natural continuous left action of $Gal_K = pi_1^et (Spec(K), ol(x))$ on $FEt_(Spec(K))$. Since every $U in Et_(Spec(K))$ is a disjoint union $U = union.sq.big_i Spec(L_i)$ of connected objects in $FEt_(Spec(K))$ and $ol(x) = Spec(K^sep)$ is connected, $F_(ol(x)) (U) = union.sq.big_i F_(ol(x)) (Spec(L_i))$ extends $F_(ol(x))$ to a functor from $Et_(Spec(K))$ to $GSet(Gal_K)^#[disc,cont]$.
+  By @defn-fiber-functor and @pi1et-as-invlim, the fiber functor $F_(ol(x)) (U) = Hom_(Spec(K)) (ol(x), U)$ on $FEt_(Spec(K))$ carries a natural continuous left action of $Gal_K = pi_1^et (Spec(K), ol(x))$. Since every $U in Et_(Spec(K))$ is a disjoint union $U = union.sq.big_i Spec(L_i)$ of connected objects in $FEt_(Spec(K))$ and $ol(x) = Spec(K^sep)$ is connected, $F_(ol(x)) (U) = union.sq.big_i F_(ol(x)) (Spec(L_i))$ extends $F_(ol(x))$ to a functor from $Et_(Spec(K))$ to $GSet(Gal_K)^#[disc,cont]$.
 
   For $M in GSet(Gal_K)^#[disc,cont]$, we define a presheaf $Phi(M)$ on $Et_(Spec(K))$ by:
   $

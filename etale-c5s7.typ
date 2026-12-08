@@ -391,7 +391,7 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
     $
     and an abelian variety $Jac(X)$ over $k$ so that $Pic^0 (X) cong Jac(X)(k)$ is identified with the $k$-points of $Jac(X)$. Furthermore, $times n: Jac(X)(k) -> Jac(X)(k)$ is surjective with kernel isomorphic to $(ZZ\/n)^(oplus 2g(X))$. 
   ]
-  Using this fact, 
+  By this fact, 
   $
     H^1_et (X, mu_n) = Pic(X)[n] cong Pic^0 (X)[n] cong (ZZ\/n)^(oplus 2g(X))
   $
@@ -490,7 +490,7 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
     $
       ({X_i - sum_(j=1)^n m_(i,j) X_j^p, forall 1<=i<=n}) = ({X_i^p - sum_(j=1)^n r_(i,j) X_j, forall 1<=i<=n})
     $
-    for some matrix $R = display(mat(r_(i,j))_(i,j)) in GL_n (k)$. Thus every element of $A$ has a representative by a polynomial in $X_1, dots.c, X_n$ with degree $<p$ in every variable.
+    for some matrix $R = display(mat(r_(i,j))_(i,j)) in GL_n (k)$. Thus every element of $A$ is represented by a polynomial in $X_1, dots.c, X_n$ with degree $<p$ in every variable.
 
     - Such a representative is unique. Indeed, put $f_i = X_i^p - sum_(j=1)^n r_(i,j) X_j$, and suppose for contradiction that a nonzero polynomial $g$ with degree $< p$ in every variable lies in $(f_1, dots.c, f_n)$. Write:
       $
@@ -502,7 +502,7 @@ Next, we explicitly compute the cohomology for a projective smooth curve.
       $
         h_m X_m^p = - sum_(i=1)^(m-1) h_i X_i^p
       $
-      Thus every monomial of $h_m X_m^p$ is divisible by $X_i^p$ for some $i < m$ (in particular $m >= 2$). Since $X_m^p$ is coprime to $X_i^p$ for $i < m$, every monomial of $h_m$ is divisible by some $X_i^p$ ($i < m$), so we may write $h_m = sum_(i=1)^(m-1) q_i X_i^p$ with each $q_i$ homogeneous of degree $D - 2p$ (or $0$). Replacing:
+      Thus every monomial of $h_m X_m^p$ is divisible by $X_i^p$ for some $i < m$ (in particular $m >= 2$). Since $X_m^p$ is coprime to $X_i^p$ for $i < m$, every monomial of $h_m$ is divisible by some $X_i^p$ ($i < m$), so we may write $h_m = sum_(i=1)^(m-1) q_i X_i^p$ with each $q_i$ either $0$ or homogeneous of degree $D - 2p$. Replacing:
       $
         g_m &|-> g_m - sum_(i=1)^(m-1) q_i f_i \
         g_i &|-> g_i + q_i f_m, forall 1 <= i < m
@@ -577,7 +577,7 @@ Next, we prove vanishing for an affine smooth curve:
   $
     H^2_et (X, ZZ\/n) = Pic(X)\/n Pic(X)
   $
-  Take a projective completion $ol(X)$ of $X$, which is a smooth projective curve. From the theory of divisors, we have a right exact sequence: 
+  Take a projective completion $ol(X)$ of $X$, where $ol(X)$ is a smooth projective curve. From the theory of divisors, we have a right exact sequence: 
   $
     oplus.big_(z in ol(X)-X) ZZ -> Pic(ol(X)) -> Pic(X) -> 0
   $

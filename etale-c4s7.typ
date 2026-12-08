@@ -225,7 +225,7 @@ Let $i: Z arrow.r.hook X$ be a closed immersion, and $j: U = X - Z arrow.r.hook 
 ]
 
 #example[
-  The sheaf $ul(ZZ)_(!,V)$ defined in @detection-and-const-sheaf, satisfying $Hom_cAb (ul(ZZ)_(!,V), cal(F)) = cal(F)(V)$, is simply $i_(V,!) ul(ZZ)_V$ where $i_V: V -> X$ is the structure map, which can be checked either by Yoneda or by checking definitions directly.#footnote[Hence the notation $ul(ZZ)_(!,V)$. I need to distinguish this sheaf from the constant sheaf $ul(ZZ)_V in cAb(V_et)$, so I added a shriek in the subscript, since this sheaf is just $i_(V,!) ul(ZZ)_V$.]
+  The sheaf $ul(ZZ)_(!,V)$ defined in @detection-and-const-sheaf, satisfying $Hom_(cAb(X_et)) (ul(ZZ)_(!,V), cal(F)) = cal(F)(V)$, is simply $i_(V,!) ul(ZZ)_V$ where $i_V: V -> X$ is the structure map, which can be checked either by Yoneda or by checking definitions directly.#footnote[Hence the notation $ul(ZZ)_(!,V)$. I need to distinguish this sheaf from the constant sheaf $ul(ZZ)_V in cAb(V_et)$, so I added a shriek in the subscript, since this sheaf is just $i_(V,!) ul(ZZ)_V$.]
 ]
 
 Furthermore, for a separated etale morphism $f$, we may identify $f_! cal(H)$ with a subsheaf of $f_* cal(H)$: 

@@ -602,25 +602,25 @@ Next, we need to define smooth morphisms. We need to establish the equivalences 
     $
       ol(B) = k(y)[T_1, dots.c, T_n]\/ol(I)
     $
-    By @equiv-defns-of-smooth-auxiliary, up to suitably shrinking $Spec(B)$, we may assume that $ol(I) = (ol(F)_1, dots.c, ol(F)_(n-d))$ s.t. $ol(J) = display(mat(nabla ol(F)_1, dots.c, nabla ol(F)_(n-d)))$ has an $(n-d) times (n-d)$ minor invertible over $ol(B)$. WLOG we may assume that: 
+    Let $frak(r) in Spec(P)$ correspond to $frak(q) in Spec(B)$, and let $ol(frak(r)) in Spec(k(y)[T_1, dots.c, T_n])$ correspond to $ol(frak(q)) in Spec(ol(B))$. By @equiv-defns-of-smooth-auxiliary, there exist $ol(F)_1, dots.c, ol(F)_(n-d) in ol(I)$ generating $ol(I)$ around $x$ (so $ol(I)_(ol(frak(r))) = (ol(F)_1, dots.c, ol(F)_(n-d))$ in $k(y)[T_1, dots.c, T_n]_(ol(frak(r)))$), s.t. $ol(J) = display(mat(nabla ol(F)_1, dots.c, nabla ol(F)_(n-d)))$ has an $(n-d) times (n-d)$ minor invertible in $ol(B)$ around $ol(frak(q))$. WLOG we may assume that: 
     $
-      det mat(display((partial ol(F)_j)/(partial T_i)))_(1<=i,j<=n-d) in ol(B)^times
+      det mat(display((partial ol(F)_j)/(partial T_i)))_(1<=i,j<=n-d) in ol(B)_(ol(frak(q)))^times
     $
     Now consider the exact sequence $0 -> I -> P -> B -> 0$. Applying $- otimes_A k(y)$ gives: 
     $
       "Tor"_1^A (k(y), B) -> I_(frak(p))\/frak(p) I_(frak(p)) -> k(y)[T_1, dots.c, T_n] -> ol(B) -> 0
     $
-    Now $B$ is flat over $A$, so the Tor term vanishes. Thus $ol(I) = I_(frak(p))\/frak(p) I_(frak(p))$. We may arbitrarily lift each $ol(F)_i$ to $F_i in I_(frak(p))$, which must belong to $I_h$ for some $h in A$. Thus shrinking $A$, we may assume that we have lifts $F_i in I$ of $ol(F)_i$. Put $N = I\/(F_1, dots.c, F_(n-d))$, and let $frak(r) in Spec(P)$ correspond to $frak(q) in Spec(B)$. Then: 
+    Now $B$ is flat over $A$, so the Tor term vanishes. Thus $ol(I) = I_(frak(p))\/frak(p) I_(frak(p))$. We may arbitrarily lift each $ol(F)_i$ to $F_i in I_(frak(p))$, which must belong to $I_h$ for some $h in A - frak(p)$. Thus shrinking $A$, we may assume that we have lifts $F_i in I$ of $ol(F)_i$. Put $N = I\/(F_1, dots.c, F_(n-d))$. Then: 
     $
-      N_(frak(r))\/frak(p) N_(frak(r)) = (N_(frak(p))\/frak(p) N_(frak(p)))_(frak(r)) = 0
+      N_(frak(r))\/frak(p) N_(frak(r)) = (N_(frak(p))\/frak(p) N_(frak(p)))_(frak(r)) = (ol(I)\/(ol(F)_1, dots.c, ol(F)_(n-d)))_(ol(frak(r))) = 0
     $ 
-    since $ol(I) = (ol(F)_1, dots.c, ol(F)_(n-d))$ and so $I_(frak(p)) = (F_1, dots.c, F_(n-d)) + frak(p) I_(frak(p))$. Now $I$ is a finitely generated ideal, so $I$ is a finite $P$-module. Hence $N_(frak(r))$ is a finite $P_(frak(r))$-module, allowing Nakayama's lemma to be applied, showing $N_(frak(r)) = 0$, and so: 
+    since $ol(I)_(ol(frak(r))) = (ol(F)_1, dots.c, ol(F)_(n-d))$. Now $I$ is a finitely generated ideal, so $I$ is a finite $P$-module. Hence $N_(frak(r))$ is a finite $P_(frak(r))$-module, allowing Nakayama's lemma to be applied, showing $N_(frak(r)) = 0$, and so: 
     $
       I_(frak(r)) = (F_1, dots.c, F_(n-d))
     $
-    Thus, after shrinking $Spec(B)$ around $frak(q)$ again, we may arrange lifts $F_i in I$ s.t. $I = (F_1, dots.c, F_(n-d))$. We know that: 
+    Thus, after shrinking $Spec(B)$ around $frak(q)$ (replacing $P, I, B$ by $P_g, I_g, B_g$ for some $g in P - frak(r)$), we have $I = (F_1, dots.c, F_(n-d))$. We know that: 
     $
-      det mat(display((partial F_j)/(partial T_i)))_(1<=i,j<=n-d) mod frak(p) B_(frak(p)) = det mat(display((partial ol(F)_j)/(partial T_i)))_(1<=i,j<=n-d) in ol(B)^times
+      det mat(display((partial F_j)/(partial T_i)))_(1<=i,j<=n-d) mod frak(p) B_(frak(q)) = det mat(display((partial ol(F)_j)/(partial T_i)))_(1<=i,j<=n-d) in ol(B)_(ol(frak(q)))^times
     $
     Therefore, at least $det display(mat((partial F_j)/(partial T_i))_(1<=i,j<=n-d)) in B$ is outside $frak(q)$. Shrinking $Spec(B)$ around $frak(q)$ once more by inverting this determinant, we may assume that: 
     $

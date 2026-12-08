@@ -8,7 +8,7 @@ In other words, all that remains to be proved to obtain the general proper base 
 
 To prove necessary results, we will largely arrange our proof in two steps: 
 
-+ Pass from an object on $X_0 = X otimes_A k$ to $X_n = X otimes_A A\/frak(m)^(n+1)$ via topological invariance and vanishing obstruction, then pass to the limit and get an object on $hat(X) = X otimes_A hat(A)$. 
++ Pass from an object on $X_0 = X otimes_A k$ to compatible objects on $X_n = X otimes_A A\/frak(m)^(n+1)$ via topological invariance and vanishing of obstructions, then pass to the limit and get an object on $hat(X) = X otimes_A hat(A)$. 
 
 + Pass an object from the completion $hat(A)$ to the henselian local ring $A$. 
 
@@ -44,7 +44,7 @@ The proof for (Seed) in this section is inspired by the proof in @cite-lei-fu, b
 #proof[
   We invite the reader to read #cite-stacks("088C")[Proposition 30.25.4]. 
 
-  To reduce the burden of a depth-first context search when unfolding the proof of a result in the Stacks Project, we suggest that the reader should read #cite-stacks("0EHN,087V,0886")[Sections 30.23\~30.25] sequentially. 
+  To reduce the burden of a depth-first context search when unfolding the proof of a result in the Stacks Project, we suggest that the reader should read #cite-stacks("0EHN")[Section 30.23], #cite-stacks("087V")[Section 30.24] and #cite-stacks("0886")[Section 30.25] sequentially. 
 
   The statement on cohomology is the theorem on formal functions, which can be found as #cite-stacks("02OC")[Theorem 30.20.5]. 
 ]
@@ -178,7 +178,7 @@ Next, we deal with degree 2.
   is surjective. 
 ]
 #proof[
-  As in the proof of the claim in the proof of @pbc-seed-precursor-1, we may write $A = dirlim_lambda A_lambda$ where $A_lambda$ is the henselization of a finite type $ZZ$-algebra at a prime ideal, with all transition maps local. Let $X -> Spec(A)$ come from some proper $X_lambda -> Spec(A_lambda)$ by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2e). 
+  As in the proof of @pbc-seed-precursor-1, we may write $A = dirlim_lambda A_lambda$ where $A_lambda$ is the henselization of a finite type $ZZ$-algebra at a prime ideal, with all transition maps local. Let $X -> Spec(A)$ come from some proper $X_lambda -> Spec(A_lambda)$ by @passage-to-limit-of-morphisms (1) and @passage-to-limit-of-properties (2e). 
 
   #lemma(name: <passage-of-limit-of-picard-group>)[
     Let $X = invlim_lambda X_lambda$ be a projective limit of qcqs schemes with affine transition maps. Then: 

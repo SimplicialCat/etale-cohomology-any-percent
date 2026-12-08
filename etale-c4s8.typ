@@ -48,7 +48,7 @@ In this section, we establish a hom-tensor duality of etale sheaves.
     We call a ring $Lambda$ a *torsion ring* if $n Lambda = 0$ for some integer $n >= 1$ (equivalently, $Lambda$ is a $ZZ\/n$-algebra), in which case every sheaf in $cAb(X_et, Lambda)$ is $n$-torsion. 
 ]
 
-These are actually pretty much all examples that we will use in this document. Nevertheless, it is worthwhile to state the theory of internal hom and tensors in the general setting. 
+These are actually pretty much all the examples that we will use in this document. Nevertheless, it is worthwhile to state the theory of internal hom and tensors in the general setting. 
 
 #proposition[
   Let $X$ be a scheme and $cal(A)$ be an etale sheaf of rings on $X$. Given $cal(M), cal(N) in cAb(X_et, cal(A))$, the presheaf: 
@@ -184,7 +184,7 @@ Next, we study how functors like $f_*$ and $f^(-1)$ interact with hom and tensor
   
 ]
 #proof[
-  (1) and (3) can be checked on sections, and really just reduce to the adjunction of $f_*$ with $f^(-1)$, and $f^(-1)$ with $f_!$. 
+  (1) and (3) can be checked on sections, and really just reduce to the adjunctions of $f_*$ with $f^(-1)$, and of $f^(-1)$ with $f_!$. 
 
   (2) can be checked by Yoneda and (1): 
   $
@@ -199,7 +199,7 @@ Next, we study how functors like $f_*$ and $f^(-1)$ interact with hom and tensor
   $
     f_! (f^(-1) cal(G) otimes_(f^(-1) cal(A)) cal(F)) -> cal(G) otimes_(cal(A)) f_! cal(F)
   $
-  by adjunction of $f^(-1) cal(G) otimes_(f^(-1) cal(A)) cal(F) -> f^(-1) cal(G) otimes_(f^(-1) cal(A)) f^(-1) f_! cal(F) = f^(-1) (cal(G) otimes_(cal(A)) f_! cal(F))$ (where the last isomorphism is by (2)). This morphism is an isomorphism, as can be checked on stalks by (2) and @etale-lower-shriek-first-props: 
+  by adjunction from $f^(-1) cal(G) otimes_(f^(-1) cal(A)) cal(F) -> f^(-1) cal(G) otimes_(f^(-1) cal(A)) f^(-1) f_! cal(F) = f^(-1) (cal(G) otimes_(cal(A)) f_! cal(F))$ (where the last isomorphism is by (2)). This morphism is an isomorphism, as can be checked on stalks by (2) and @etale-lower-shriek-first-props: 
   $
     (f_! (f^(-1) cal(G) otimes_(f^(-1) cal(A)) cal(F)))_(ol(x)) &= oplus.big_(ol(u) in f^(-1)(ol(x))) (f^(-1) cal(G) otimes_(f^(-1) cal(A)) cal(F))_(ol(u)) = oplus.big_(ol(u) in f^(-1)(ol(x))) cal(G)_(f(ol(u))) otimes_(cal(A)_(f(ol(u)))) cal(F)_(ol(u)) \
     &= cal(G)_(ol(x)) otimes_(cal(A)_(ol(x))) oplus.big_(ol(u) in f^(-1)(ol(x))) cal(F)_(ol(u)) \
@@ -229,7 +229,7 @@ Finally, we deal with flat objects.
   $
     oplus.big_((f: U -> X) in cal(S)) oplus.big_(s in cal(M)(f)) f_! f^(-1) cal(A) -> cal(M)
   $
-  where for each $(f, s)$ indexing this direct sum, $f_! f^(-1) cal(A) -> cal(M)$ is obtained by adjunction from $f^(-1) cal(A) -> f^(-1) cal(M)$, defined by the global section $s$ of $f^(-1) cal(M)$. $s in cal(M)(f)$ is thus in the image of this $f_! f^(-1) cal(A) -> cal(M)$. Since every object of $Et_X$ is covered by objects $f: U -> X$ of $Et_X$ s.t. $U$ is affine and $f(U)$ is contained in an affine open of $X$, this morphism is surjective, and its LHS is a direct sum of flat objects, hence flat. 
+  where for each $(f, s)$ indexing this direct sum, $f_! f^(-1) cal(A) -> cal(M)$ is obtained by adjunction from $f^(-1) cal(A) -> f^(-1) cal(M)$, defined by the global section $s$ of $f^(-1) cal(M)$. $s in cal(M)(f)$ is thus in the image of this $f_! f^(-1) cal(A) -> cal(M)$. Since every object of $Et_X$ is covered by objects $f: U -> X$ of $Et_X$ s.t. $U$ is affine and $f(U)$ is contained in an affine open of $X$, the displayed morphism is surjective, and its LHS is a direct sum of flat objects, hence flat. 
 
   #remark[
     The choice of a fixed representative set $cal(S)$ in the direct sum avoids a set-theoretic difficulty, as discussed in @set-categorical-subtleties. 

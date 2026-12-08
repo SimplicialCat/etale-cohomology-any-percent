@@ -138,7 +138,7 @@ Finally, we study properties on the limit that pass to some finite stage.
 
   (3d) follows from (3a) and (3h), since etaleness is just unramifiedness and flatness. 
 
-  For (3c), by @equiv-defns-of-smooth (3), locally around every point of $X$, $f$ factors as $U ->^j AA^d_Y -> Y$ for $j$ etale for some affine open $U$. Since $X$ is qcqs, we may pick finitely many affine opens $U_1, dots.c, U_m$ covering $X$, with inclusions $ell_k: U_k -> X$ and etale charts $U_k ->^(j_k) AA^d_Y -> Y$.
+  For (3c), by @equiv-defns-of-smooth (3), locally around every point of $X$, $f$ factors as $U ->^j AA^d_Y -> Y$ for some affine open $U$ with $j$ etale. Since $X$ is qcqs, we may pick finitely many affine opens $U_1, dots.c, U_m$ covering $X$, with inclusions $ell_k: U_k -> X$ and etale charts $U_k ->^(j_k) AA^d_Y -> Y$.
 
   By @passage-to-limit-of-morphisms (1) applied to the finite set of schemes $U_1, dots.c, U_m$ of finite presentation over $Y$, and (2) applied to the finite set of morphisms $ell_1, dots.c, ell_m, j_1, dots.c, j_m$ over $Y$, we may pick a finite stage $i$ so that for every $1 <= k <= m$, there exist morphisms:
   $
