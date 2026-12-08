@@ -16,7 +16,7 @@
 
   Regarding their role, I asked them to help me understand the underlying ideas for many proofs and also to explain details of proofs that I did not understand. I also used them to do hard work such as finding and correcting typos, finding sketchy paragraphs that require attention, and proposing resolutions of questionable paragraphs and todos. 
 
-  Nevertheless, I typed 99% of the text within this document myself, and I did manually check each of the few blocks of text proposed by an AI model. I hereby declare that, as far as I know, this document consists of sound mathematics that I can personally agree with and is free of AI hallucinations. 
+  Nevertheless, I typed 96% of the text within this document myself, and I did manually check the blocks of text proposed by AI models. I hereby declare that, as far as I know, this document consists of sound mathematics that I can personally agree with and is free of AI hallucinations. 
 ]
 
 #let preface = [
@@ -59,13 +59,13 @@
 
   The rest of the story has some repetition with the acknowledgements. Many of my friends took the same 2025 Fall course as me, but for the purpose of compiling these notes, it's not like I should have asked them to dive into all kinds of technicalities in place of me. As a result, I mostly got help from textbooks (including @cite-SP, of course) and AI models. The compilation of this document burnt through a substantial portion of my free time for half a year. You can even infer this timespan from the disclosure of AI usage section - it lasted from Gemini 3.1 to ChatGPT 6 Astra (#furi[who?][which] didn't get to participate in this project). 
   
-  It really has been an incredible journey for me. Like many mathematicians, I do have some doubts and anxiety about the impact of recent developments in large language models on mathematics. Yet at least in the short term, they have been and will be powerful and pleasant tools. This experience also gave me the idea that it is not only possible, but also practical to step outside one's own comfort zone, especially with AI assistance these days. The hardest part is of course to have enough free time to burn. Other than that, all it takes is probably some courage to make the commitment, and some enthusiasm to drive you through at least the initial part of the project.#footnote[After that, I personally think that sunk costs can partially take over the role of enthusiasm.] Then it boils down to a test of diligence to push the project to the end. 
+  It really has been an incredible journey for me. Like many mathematicians, I do have some doubts and anxiety about the impact of recent developments in large language models on mathematics. Yet at least in the short term, they have been and will be powerful and pleasant tools.#footnote[(2026-12-09) I guess that claim didn't age well.] This experience also gave me the idea that it is not only possible, but also practical to step outside one's own comfort zone, especially with AI assistance these days. The hardest part is of course to have enough free time to burn. Other than that, all it takes is probably some courage to make the commitment, and some enthusiasm to drive you through at least the initial part of the project.#footnote[After that, I personally think that sunk costs can partially take over the role of enthusiasm.] Then it boils down to a test of diligence to push the project to the end. 
 
   I've finished this bittersweet project, and will move on to the next task. You've finished reading this book, and will probably also move on. Hopefully I told a good story, and hopefully you can get a little bit of courage from it, when you need some. 
 
   You should probably take a long break now, while looking forward to setting sail again. As the Chinese saying goes, "_Do all you can, and accept what fate has ordained._" (尽人事，听天命). While going forward, you are always free to reevaluate your choices and your destination, but try not to let a difficult day decide for you. May you paint your own story with colors of your choice. Good luck, and keep going. #v(0.5em)
   #align(right)[
-    Void, 2026/9/8
+    Void, 2026-09-08
   ]
 ]
 
